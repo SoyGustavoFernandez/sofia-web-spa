@@ -32,6 +32,13 @@ export const ROUTE_ACTIONS: Readonly<Record<string, string>> = {
   'stock-por-sucursal/nueva': 'Actualizar',
 };
 
+// Shell routes only the platform operator may open; they have no permission module on purpose
+export const PLATFORM_ROUTES: readonly string[] = ['configuracion-pago'];
+
+export function isPlatformRoute(url: string): boolean {
+  return PLATFORM_ROUTES.includes(pathSegments(url)[0] ?? '');
+}
+
 // Second segments that open the create form or the bulk import of any mapped route
 export const CREATE_SEGMENTS: readonly string[] = ['nueva', 'nuevo', 'carga-masiva'];
 
@@ -42,6 +49,9 @@ export interface PermissionGrant {
   modulo: string;
   accion: string;
 }
+
+// What being the platform operator grants on its own, without any role: reading companies to manage their subscriptions
+export const PLATFORM_OPERATOR_GRANTS: readonly PermissionGrant[] = [{ modulo: 'Empresas', accion: READ_ACTION }];
 
 // Mirrors the API's PermissionAuthorizationHandler: Admin bypasses and names compare case-insensitively
 export function grantsPermission(

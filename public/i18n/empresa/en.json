@@ -119,10 +119,36 @@
     "fechaVencimientoHasta": "Expiry to",
     "sucursalesCount": "Branches"
   },
+  "suscripcion": {
+    "activar": "Activate subscription",
+    "extender": "Extend trial",
+    "suspender": "Suspend",
+    "cancelar": "Cancel subscription",
+    "vigenteHasta": "Active until",
+    "atajoUnMes": "1 month",
+    "atajoMeses": "{{meses}} months",
+    "activarTitulo": "Activate subscription",
+    "activarMensaje": "Choose until which day the subscription of {{empresa}} stays active. Access is blocked automatically on that date.",
+    "activarOk": "Subscription activated.",
+    "extenderTitulo": "Extend trial",
+    "extenderMensaje": "Choose until which day the trial of {{empresa}} lasts.",
+    "extenderOk": "Trial extended.",
+    "suspenderTitulo": "Suspend company",
+    "suspenderMensaje": "{{empresa}} will lose access immediately. You can restore it by activating its subscription.",
+    "suspenderOk": "Company suspended.",
+    "cancelarTitulo": "Cancel subscription",
+    "cancelarMensaje": "{{empresa}} will lose access immediately and will be marked as cancelled. You can restore it by activating its subscription.",
+    "cancelarOk": "Subscription cancelled.",
+    "error": "The subscription could not be changed.",
+    "errorNoEstaEnPrueba": "Only a company that is still on trial can have its trial extended.",
+    "errorPropiaEmpresa": "You cannot suspend or cancel your own company.",
+    "errorFecha": "The expiry date must be after today."
+  },
   "table": {
     "nombre": "Company",
     "ruc": "Tax ID",
     "estado": "Status",
+    "fechaVencimiento": "Expiry",
     "estaVigente": "Active"
   }
 }

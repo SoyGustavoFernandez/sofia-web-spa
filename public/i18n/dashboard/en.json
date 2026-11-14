@@ -9,6 +9,28 @@
     "noSections": "Your user has no indicators available here. Use the side menu to go to your modules.",
     "permissionsError": "Your permissions could not be loaded."
   },
+  "plataforma": {
+    "title": "Subscriptions",
+    "active": "Active companies",
+    "activeDetail": "{{prueba}} on trial · {{suscripcion}} subscribed",
+    "expiring": "Expiring in {{dias}} days or less",
+    "expired": "Expired, not renewed",
+    "suspended": "Suspended",
+    "cancelled": "Cancelled",
+    "registeredThisMonth": "Registered this month",
+    "total": "{{total}} companies in total",
+    "linkList": "View list",
+    "linkAll": "View all companies",
+    "expiringListTitle": "Expiring soon ({{dias}} days)",
+    "expiringListEmpty": "No company expires in the coming days.",
+    "expiringListMore": "Showing the {{mostradas}} soonest of {{total}}.",
+    "colCompany": "Company",
+    "colState": "Type",
+    "colExpiry": "Expires",
+    "colDaysLeft": "Days left",
+    "stateTrial": "Trial",
+    "statePaid": "Subscription"
+  },
   "error": {
     "section": "This section could not be loaded.",
     "retry": "Retry"

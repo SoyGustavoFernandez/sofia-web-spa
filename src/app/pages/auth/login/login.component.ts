@@ -10,10 +10,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
 import { environment } from '@environment/environment';
+import { PagoSuscripcionComponent } from '@shared/components/pago-suscripcion/pago-suscripcion.component';
+
+const EMPRESA_NO_VIGENTE_KEY = 'auth.empresaNoVigente';
 
 // Login rejections that have a specific message
 const LOGIN_ERROR_KEYS: Record<string, string> = {
-  'Auth.EmpresaNoVigente': 'auth.empresaNoVigente',
+  'Auth.EmpresaNoVigente': EMPRESA_NO_VIGENTE_KEY,
 };
 
 // Blames the credentials only when the API answered; an unreachable or failing API gets its own message
@@ -38,6 +41,7 @@ export function loginErrorKey(err: unknown): string {
     MatProgressSpinnerModule,
     MatIconModule,
     TranslocoModule,
+    PagoSuscripcionComponent,
   ],
   providers: [provideTranslocoScope('auth')],
   templateUrl: './login.component.html',
@@ -52,6 +56,7 @@ export class LoginComponent {
   readonly submitting = signal(false);
   readonly hidePassword = signal(true);
   readonly loginError = signal<string | null>(null);
+  readonly usuarioSinSuscripcion = signal<string | null>(null);
   readonly appVersion = environment.appVersion;
   readonly currentYear = new Date().getFullYear();
 
@@ -62,6 +67,7 @@ export class LoginComponent {
 
   submit(): void {
     this.loginError.set(null);
+    this.usuarioSinSuscripcion.set(null);
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -76,7 +82,10 @@ export class LoginComponent {
       },
       error: (err: unknown) => {
         this.submitting.set(false);
-        this.loginError.set(this.transloco.translate(loginErrorKey(err)));
+        const key = loginErrorKey(err);
+        this.loginError.set(this.transloco.translate(key));
+        // The password was right but the company must pay: show how, identifying the payer by username
+        this.usuarioSinSuscripcion.set(key === EMPRESA_NO_VIGENTE_KEY ? usuario! : null);
       },
     });
   }

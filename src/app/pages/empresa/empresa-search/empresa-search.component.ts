@@ -62,7 +62,7 @@ export class EmpresaSearchComponent implements OnInit {
     { label: 'breadcrumbs.empresa', isActive: true },
   ];
 
-  readonly displayedColumns = ['nombre', 'ruc', 'estado', 'estaVigente'];
+  readonly displayedColumns = ['nombre', 'ruc', 'estado', 'fechaVencimiento', 'estaVigente'];
 
   private get stateKey(): string {
     return this.router.url.split('?')[0];

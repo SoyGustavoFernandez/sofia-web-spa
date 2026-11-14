@@ -1,3 +1,4 @@
+import { isPlatformRoute } from '@core/auth/route-permissions';
 import { NavItem } from '@matdash/layouts/full/vertical/sidebar/nav-item/nav-item';
 
 export interface MenuPreviewItem {
@@ -17,8 +18,11 @@ export function buildMenuPreview(groups: NavItem[], canOpen: (route: string) => 
     const children = group.children ?? [];
     return {
       label: children.find(child => child.navCap)?.navCap ?? '',
+      // Platform screens are left out: no role of a company can ever grant them
       items: children.flatMap(child =>
-        child.route ? [{ label: child.displayName ?? '', route: child.route, visible: canOpen(child.route) }] : [],
+        child.route && !isPlatformRoute(child.route)
+          ? [{ label: child.displayName ?? '', route: child.route, visible: canOpen(child.route) }]
+          : [],
       ),
     };
   });

@@ -8,6 +8,7 @@ import { provideTranslocoTesting } from '@shared/testing/transloco-testing.provi
 import { LoginComponent, loginErrorKey } from './login.component';
 
 const URL = `${environment.api.baseurl}/api/v1/auth/login`;
+const PAGO_URL = `${environment.api.baseurl}/api/v1/plataforma/pago`;
 
 function setup() {
   TestBed.configureTestingModule({
@@ -70,6 +71,36 @@ describe('LoginComponent', () => {
     req.flush({ code: 'Auth.EmpresaNoVigente' }, { status: 403, statusText: 'Forbidden' });
 
     expect(component.loginError()).toBe('auth.empresaNoVigente');
+  });
+
+  it('shows how to pay, identifying the payer by username, when the company subscription is not active', () => {
+    const { fixture, httpMock, req } = submitLogin();
+    const element = fixture.nativeElement as HTMLElement;
+
+    req.flush({ code: 'Auth.EmpresaNoVigente' }, { status: 403, statusText: 'Forbidden' });
+    fixture.detectChanges();
+    httpMock.expectOne(PAGO_URL).flush({ whatsappNumero: '51987654321', yapeNumero: null, instrucciones: null, qrDataUrl: null });
+    fixture.detectChanges();
+
+    expect(element.querySelector('[data-testid="login-pago"]')).not.toBeNull();
+    expect(element.querySelector('[data-testid="pago-whatsapp"]')?.getAttribute('href')).toContain(encodeURIComponent('suscripcion.pago.mensajeUsuario'));
+  });
+
+  it('hides the payment details for any other rejection and on a new attempt', () => {
+    const { fixture, component, httpMock, req } = submitLogin();
+    const element = fixture.nativeElement as HTMLElement;
+    req.flush({ code: 'Auth.EmpresaNoVigente' }, { status: 403, statusText: 'Forbidden' });
+    fixture.detectChanges();
+    httpMock.expectOne(PAGO_URL).flush({ whatsappNumero: null, yapeNumero: null, instrucciones: null, qrDataUrl: null });
+
+    component.submit();
+    fixture.detectChanges();
+    expect(element.querySelector('[data-testid="login-pago"]')).toBeNull();
+
+    httpMock.expectOne(URL).flush({ code: 'Auth.InvalidCredentials' }, { status: 401, statusText: 'Unauthorized' });
+    fixture.detectChanges();
+    expect(element.querySelector('[data-testid="login-pago"]')).toBeNull();
+    httpMock.expectNone(PAGO_URL);
   });
 
   it('shows the rate-limit message on 429', () => {

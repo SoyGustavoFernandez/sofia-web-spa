@@ -13,10 +13,15 @@ import { toLocalDayEndIso, toLocalDayStartIso, toLocalMidnightIso } from '@share
 import { VentasSearchComponent } from '../pos/search/ventas-search.component';
 import { SesionesSearchComponent } from '../sesiones-caja/sesiones-search/sesiones-search.component';
 import { StockSearchComponent } from '../stock-por-sucursal/stock-search/stock-search.component';
+import { EmpresaSearchComponent } from '../empresa/empresa-search/empresa-search.component';
+import { EstadoEmpresa } from '../empresa/models/empresa.model';
 import { EstadoVenta } from '../pos/models/venta.model';
 import { EstadoSesion } from '../sesiones-caja/models/sesion-caja.model';
 import {
   DashboardLink,
+  diasHasta,
+  empresasLink,
+  inicioDelMes,
   lotesPorVencerLink,
   lotesVencidosLink,
   misVentasDeHoyLink,
@@ -40,7 +45,7 @@ function abrirDestino<T>(componente: Type<T>, link: DashboardLink, urlApi: strin
       provideRouter([]),
       provideNoopAnimations(),
       provideTranslocoTesting(),
-      providePermissions(['Ventas:Leer', 'POS:Leer', 'Inventarios:Leer']),
+      providePermissions(['Ventas:Leer', 'POS:Leer', 'Inventarios:Leer', 'Empresas:Leer']),
     ],
   });
   stubRouterUrl(link.path);
@@ -104,6 +109,21 @@ describe('dashboard links', () => {
     req.flush(EMPTY_PAGE);
   });
 
+  it('opens the company search filtered by state, or unfiltered, with no expiry range', () => {
+    for (const estado of [EstadoEmpresa.Suspendido, EstadoEmpresa.Cancelado, null]) {
+      TestBed.resetTestingModule();
+      const link = empresasLink(estado);
+      const { form, req } = abrirDestino(EmpresaSearchComponent, link, `${API}/empresas`);
+
+      expect(Object.keys(form)).toEqual(jasmine.arrayContaining(controlesSembrados(link)));
+      expect(req.request.params.get('estado')).toBe(estado === null ? null : String(estado));
+      expect(req.request.params.has('fechaVencimientoDesde')).toBeFalse();
+      expect(req.request.params.has('fechaVencimientoHasta')).toBeFalse();
+      req.flush(EMPTY_PAGE);
+      TestBed.inject(HttpTestingController).verify();
+    }
+  });
+
   it('opens the lots with stock whose expiry day is before today', () => {
     const link = lotesVencidosLink(HOY);
     const { form, req } = abrirDestino(StockSearchComponent, link, `${API}/stockporsucursal`);
@@ -128,5 +148,26 @@ describe('dashboard links', () => {
       req.flush(EMPTY_PAGE);
       TestBed.inject(HttpTestingController).verify();
     }
+  });
+});
+
+describe('inicioDelMes', () => {
+  it('returns the first local midnight of the month', () => {
+    expect(inicioDelMes(new Date(2026, 10, 13, 9, 30))).toEqual(new Date(2026, 10, 1));
+  });
+});
+
+describe('diasHasta', () => {
+  const AHORA = new Date(2026, 10, 13, 9, 0);
+  const en = (dias: number) => new Date(AHORA.getTime() + dias * 86_400_000).toISOString();
+
+  it('counts a started day as a whole one', () => {
+    expect(diasHasta(en(0.1), AHORA)).toBe(1);
+    expect(diasHasta(en(2.5), AHORA)).toBe(3);
+    expect(diasHasta(en(7), AHORA)).toBe(7);
+  });
+
+  it('never goes below 1, even for a date that already passed', () => {
+    expect(diasHasta(en(-3), AHORA)).toBe(1);
   });
 });

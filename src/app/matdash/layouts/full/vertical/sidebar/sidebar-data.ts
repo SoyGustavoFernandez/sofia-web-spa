@@ -43,6 +43,11 @@ export const navItems: NavItem[] = [
         iconName: 'solar:user-id-line-duotone',
         route: '/cuentas',
       },
+      {
+        displayName: 'nav.configuracionPago',
+        iconName: 'solar:qr-code-line-duotone',
+        route: '/configuracion-pago',
+      },
     ],
   },
   {

@@ -10,7 +10,8 @@ import { SearchStateService } from '@core/services/shared/search-state.service';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
 import { toLocalDayStartIso } from '@shared/utils/date-only.util';
 import { MetodoPago } from '../pos/models/venta.model';
-import { DashboardCaja, DashboardDevoluciones, DashboardInventario, DashboardVentas, VentasDia } from './models/dashboard.model';
+import { EstadoEmpresa } from '../empresa/models/empresa.model';
+import { DashboardCaja, DashboardDevoluciones, DashboardInventario, DashboardPlataforma, DashboardVentas, VentasDia } from './models/dashboard.model';
 import { DashboardComponent } from './dashboard.component';
 
 const BASE = `${environment.api.baseurl}/api/v1/dashboard`;
@@ -61,12 +62,13 @@ const INVENTARIO: DashboardInventario = {
 };
 const DEVOLUCIONES: DashboardDevoluciones = { cantidad: 1, montoReembolsado: 10 };
 
-function setup(permisos: string[]) {
+function setup(permisos: string[], esOperador = false) {
   const auth = {
     currentUser: () => ({ sub: 'cta-1', fullName: 'Carla Caja' }),
     empleadoId: () => 'emp-1',
     loadPermissions: () => of({ roles: [], permisos: [] }),
     hasPermission: (modulo: string, accion = 'Leer') => permisos.includes(`${modulo}:${accion}`),
+    esAdminPlataforma: () => esOperador,
   };
   TestBed.configureTestingModule({
     imports: [DashboardComponent],
@@ -288,5 +290,111 @@ describe('DashboardComponent', () => {
 
     expect(navigate).toHaveBeenCalledWith(['/pos']);
     expect(TestBed.inject(SearchStateService).restore('/pos')?.formValues['estado']).toBe(3);
+  });
+});
+
+describe('DashboardComponent — platform operator', () => {
+  const PLATAFORMA_URL = `${environment.api.baseurl}/api/v1/plataforma/dashboard`;
+  const EN_TRES_DIAS = new Date(Date.now() + 3 * 86_400_000 - 60_000).toISOString();
+
+  function resumen(overrides: Partial<DashboardPlataforma> = {}): DashboardPlataforma {
+    return {
+      total: 46,
+      vigentes: 7,
+      enPrueba: 5,
+      conSuscripcion: 2,
+      porVencer: 1,
+      vencidas: 36,
+      suspendidas: 1,
+      canceladas: 2,
+      registradasEsteMes: 4,
+      diasPorVencer: 7,
+      proximasAVencer: [{ id: 'emp-9', nombre: 'Botica Sol', estado: EstadoEmpresa.Activo, fechaVencimiento: EN_TRES_DIAS }],
+      ...overrides,
+    };
+  }
+
+  afterEach(() => TestBed.inject(HttpTestingController).verify());
+
+  it('asks for the subscription figures from the start of the local month, even without any pharmacy permission', () => {
+    const { fixture, httpMock, element } = setup([], true);
+    const ahora = new Date();
+
+    const req = httpMock.expectOne(r => r.url === PLATAFORMA_URL);
+    expect(req.request.params.get('inicioMes')).toBe(new Date(ahora.getFullYear(), ahora.getMonth(), 1).toISOString());
+    req.flush(resumen());
+    fixture.detectChanges();
+
+    expect(element.textContent).not.toContain('dashboard.header.noSections');
+    expect(texto(element, 'empresas-vigentes')).toContain('7');
+    expect(texto(element, 'empresas-por-vencer')).toContain('1');
+    expect(texto(element, 'empresas-vencidas')).toContain('36');
+    expect(texto(element, 'empresas-suspendidas')).toContain('1');
+    expect(texto(element, 'empresas-canceladas')).toContain('2');
+    expect(texto(element, 'empresas-registradas-mes')).toContain('4');
+    expect(element.querySelectorAll('section').length).toBe(1);
+  });
+
+  it('lists the companies about to expire with a link to each one and the days left', () => {
+    const { fixture, httpMock, element } = setup([], true);
+    httpMock.expectOne(r => r.url === PLATAFORMA_URL).flush(resumen());
+    fixture.detectChanges();
+
+    const fila = element.querySelector('[data-testid="proximas-a-vencer"] tr.mat-mdc-row') as HTMLElement;
+
+    expect(fila.querySelector('a')?.getAttribute('href')).toBe('/empresas/emp-9');
+    expect(fila.textContent).toContain('Botica Sol');
+    expect(fila.textContent).toContain('dashboard.plataforma.statePaid');
+    expect(fila.querySelectorAll('td')[3].textContent?.trim()).toBe('3');
+    expect(element.querySelector('[data-testid="proximas-mas"]')).toBeNull();
+  });
+
+  it('says so when nothing is about to expire, and when the list is only part of the total', () => {
+    const vacio = setup([], true);
+    vacio.httpMock.expectOne(r => r.url === PLATAFORMA_URL).flush(resumen({ porVencer: 0, proximasAVencer: [] }));
+    vacio.fixture.detectChanges();
+    expect(texto(vacio.element, 'proximas-vacio')).toContain('dashboard.plataforma.expiringListEmpty');
+    vacio.httpMock.verify();
+
+    TestBed.resetTestingModule();
+    const parcial = setup([], true);
+    parcial.httpMock.expectOne(r => r.url === PLATAFORMA_URL).flush(resumen({ porVencer: 25 }));
+    parcial.fixture.detectChanges();
+    expect(texto(parcial.element, 'proximas-mas')).toContain('dashboard.plataforma.expiringListMore');
+  });
+
+  it('opens the company search filtered by state from the suspended tile, and unfiltered from the list link', () => {
+    const { fixture, httpMock, element } = setup([], true);
+    httpMock.expectOne(r => r.url === PLATAFORMA_URL).flush(resumen());
+    fixture.detectChanges();
+    const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+    const estadoGuardado = () => TestBed.inject(SearchStateService).restore('/empresas')?.formValues['estado'];
+
+    (element.querySelector('[data-testid="empresas-suspendidas"] button') as HTMLButtonElement).click();
+    expect(navigate).toHaveBeenCalledWith(['/empresas']);
+    expect(estadoGuardado()).toBe(EstadoEmpresa.Suspendido);
+
+    (element.querySelector('[data-testid="ver-empresas"]') as HTMLButtonElement).click();
+    expect(estadoGuardado()).toBeNull();
+  });
+
+  it('offers a retry when the figures fail to load', () => {
+    const { fixture, httpMock, element } = setup([], true);
+    httpMock.expectOne(r => r.url === PLATAFORMA_URL).flush(null, { status: 500, statusText: 'Server Error' });
+    fixture.detectChanges();
+
+    (element.querySelector('[data-seccion="plataforma"] .dash-error button') as HTMLButtonElement).click();
+    httpMock.expectOne(r => r.url === PLATAFORMA_URL).flush(resumen());
+    fixture.detectChanges();
+
+    expect(element.querySelector('[data-seccion="plataforma"] .dash-error')).toBeNull();
+    expect(texto(element, 'empresas-vigentes')).toContain('7');
+  });
+
+  it('never asks for them when the user is not the platform operator', () => {
+    const { httpMock, element } = setup(['Medicamentos:Leer']);
+
+    httpMock.expectNone(r => r.url === PLATAFORMA_URL);
+    expect(element.querySelector('[data-seccion="plataforma"]')).toBeNull();
   });
 });

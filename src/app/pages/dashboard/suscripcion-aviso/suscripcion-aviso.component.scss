@@ -1,0 +1,20 @@
+.suscripcion-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  background: var(--mat-sys-surface);
+}
+
+.suscripcion-aviso__icono {
+  flex: none;
+}
+
+.suscripcion-aviso__texto {
+  flex: 1 1 240px;
+  font-size: 14px;
+}

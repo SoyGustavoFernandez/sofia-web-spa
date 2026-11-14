@@ -1,15 +1,17 @@
 import { NavItem } from '@matdash/layouts/full/vertical/sidebar/nav-item/nav-item';
 import { navItems } from '@matdash/layouts/full/vertical/sidebar/sidebar-data';
 import { visibleNavItems } from '@matdash/layouts/full/vertical/sidebar/visible-nav-items';
-import { ROUTE_PERMISSIONS, grantsPermission, routeModule } from '@core/auth/route-permissions';
+import { ROUTE_PERMISSIONS, grantsPermission, isPlatformRoute, routeModule } from '@core/auth/route-permissions';
 import { appRoutes } from '../../../app.routes';
 import { buildMenuPreview } from './menu-preview';
 
 // Screens every signed-in user may open, so they need no permission mapping
 const OPEN_ROUTES = ['/dashboard'];
 
+// Same rule as the sidebar for a company user, who is never the platform operator
 function canOpenWith(permisos: { modulo: string; accion: string }[]): (route: string) => boolean {
   return route => {
+    if (isPlatformRoute(route)) return false;
     const modulo = routeModule(route);
     return !modulo || grantsPermission(['Cajero'], permisos, modulo);
   };
@@ -59,6 +61,13 @@ describe('menu preview over the real sidebar', () => {
     const unmapped = previewRoutes.filter(route => !OPEN_ROUTES.includes(route) && !ROUTE_PERMISSIONS[route.slice(1)]);
 
     expect(unmapped).toEqual([]);
+  });
+
+  it('leaves out platform screens, which the sidebar lists but no company role can grant', () => {
+    const sidebarRoutes = navItems.flatMap(g => (g.children ?? []).flatMap(c => (c.route ? [c.route] : [])));
+
+    expect(sidebarRoutes).toContain('/configuracion-pago');
+    expect(previewRoutes).not.toContain('/configuracion-pago');
   });
 
   it('gives every group and screen the translation key the sidebar renders', () => {

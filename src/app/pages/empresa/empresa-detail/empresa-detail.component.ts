@@ -1,14 +1,33 @@
-﻿import { Component, OnInit, inject, signal } from '@angular/core';
+﻿import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import { Observable } from 'rxjs';
 import { MaterialModule } from '@shared/material.module';
 import { PageHeaderComponent, BreadcrumbItem } from '@shared/components/page-header/page-header.component';
+import { ConfirmDialogComponent, ConfirmDialogData } from '@shared/components/confirm-dialog/confirm-dialog.component';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
+import { AuthService } from '@core/auth/auth.service';
+import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { EmpresaService } from '../services/empresa.service';
 import { EmpresaDto, EstadoEmpresa } from '../models/empresa.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import {
+  SuscripcionFechaDialogComponent,
+  SuscripcionFechaDialogData,
+} from '../dialogs/suscripcion-fecha-dialog/suscripcion-fecha-dialog.component';
+
+// Subscription rejections of the API that have a specific message
+const SUSCRIPCION_ERROR_KEYS: Record<string, string> = {
+  'Empresa.Suscripcion.NoEstaEnPrueba': 'empresa.suscripcion.errorNoEstaEnPrueba',
+  'Empresa.Suscripcion.PropiaEmpresa': 'empresa.suscripcion.errorPropiaEmpresa',
+  'Empresa.Suscripcion.FechaVencimiento': 'empresa.suscripcion.errorFecha',
+  'ActivarSuscripcionEmpresaCommand.FechaVencimiento': 'empresa.suscripcion.errorFecha',
+  'ExtenderPruebaEmpresaCommand.FechaVencimiento': 'empresa.suscripcion.errorFecha',
+  'Auth.PlataformaAdminRequerido': 'errors.forbidden',
+};
 
 @Component({
   selector: 'app-empresa-detail',
@@ -31,18 +50,21 @@ export class EmpresaDetailComponent implements OnInit {
   private readonly service = inject(EmpresaService);
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
+  private readonly auth = inject(AuthService);
+  private readonly dialog = inject(MatDialog);
 
   readonly isEditMode = signal(false);
   readonly loading = signal(false);
   readonly saving = signal(false);
+  readonly procesando = signal(false);
 
   // Empresa has no /nueva route - only edit of existing records
   readonly isNew = signal(false);
 
   private entityId: string | null = null;
-  private snapshot: EmpresaDto | null = null;
+  private readonly empresa = signal<EmpresaDto | null>(null);
 
-  // Read-only display fields (not in form since they are not updatable)
+  // Read-only display fields (not in form since they are not updatable); estadoDisplay holds the i18n key the template resolves
   readonly estadoDisplay = signal('');
   readonly estaVigenteDisplay = signal(false);
   readonly sucursalesCountDisplay = signal(0);
@@ -50,6 +72,13 @@ export class EmpresaDetailComponent implements OnInit {
   readonly fechaVencimientoDisplay = signal('');
 
   readonly EstadoEmpresa = EstadoEmpresa;
+
+  // Name and RUC are edited by the company itself; the platform operator only manages subscriptions of the others
+  readonly esPropia = computed(() => this.empresa()?.id === this.auth.empresaId());
+  readonly esAdminPlataforma = this.auth.esAdminPlataforma;
+  readonly enPrueba = computed(() => this.empresa()?.estado === EstadoEmpresa.TrialActivo);
+  readonly puedeSuspender = computed(() => !this.esPropia() && this.empresa()?.estado !== EstadoEmpresa.Suspendido);
+  readonly puedeCancelar = computed(() => !this.esPropia() && this.empresa()?.estado !== EstadoEmpresa.Cancelado);
 
   readonly form = this.fb.group({
     nombre: ['', [Validators.required, Validators.maxLength(150)]],
@@ -75,9 +104,9 @@ export class EmpresaDetailComponent implements OnInit {
     this.loading.set(true);
     this.service.getById(this.entityId!).subscribe({
       next: data => {
-        this.snapshot = data;
+        this.empresa.set(data);
         this.form.patchValue({ nombre: data.nombre, ruc: data.ruc });
-        this.estadoDisplay.set(this.transloco.translate(`empresa.estado.${data.estado}`));
+        this.estadoDisplay.set(`estado.${data.estado}`);
         this.estaVigenteDisplay.set(data.estaVigente);
         this.sucursalesCountDisplay.set(data.cantidadSucursales ?? 0);
         this.fechaInicioTrialDisplay.set(data.fechaInicioTrial);
@@ -98,7 +127,7 @@ export class EmpresaDetailComponent implements OnInit {
 
   cancelEdit(): void {
     this.isEditMode.set(false);
-    this.form.patchValue({ nombre: this.snapshot?.nombre ?? '', ruc: this.snapshot?.ruc ?? null });
+    this.form.patchValue({ nombre: this.empresa()?.nombre ?? '', ruc: this.empresa()?.ruc ?? null });
     this.form.disable();
   }
 
@@ -120,6 +149,77 @@ export class EmpresaDetailComponent implements OnInit {
       error: () => {
         this.saving.set(false);
         this.notifier.showError(this.transloco.translate('empresa.detail.save-error'));
+      },
+    });
+  }
+
+  activarSuscripcion(): void {
+    this.pedirFecha('activarTitulo', 'activarMensaje', fecha =>
+      this.ejecutar(this.service.activarSuscripcion(this.entityId!, fecha), 'activarOk'),
+    );
+  }
+
+  extenderPrueba(): void {
+    this.pedirFecha('extenderTitulo', 'extenderMensaje', fecha =>
+      this.ejecutar(this.service.extenderPrueba(this.entityId!, fecha), 'extenderOk'),
+    );
+  }
+
+  suspender(): void {
+    this.confirmar('suspenderTitulo', 'suspenderMensaje', () =>
+      this.ejecutar(this.service.suspender(this.entityId!), 'suspenderOk'),
+    );
+  }
+
+  cancelar(): void {
+    this.confirmar('cancelarTitulo', 'cancelarMensaje', () =>
+      this.ejecutar(this.service.cancelar(this.entityId!), 'cancelarOk'),
+    );
+  }
+
+  private pedirFecha(titleKey: string, messageKey: string, alElegir: (fecha: string) => void): void {
+    const empresa = this.empresa();
+    if (!empresa) return;
+    this.dialog
+      .open<SuscripcionFechaDialogComponent, SuscripcionFechaDialogData, string>(SuscripcionFechaDialogComponent, {
+        width: '480px',
+        data: { titleKey, messageKey, empresa: empresa.nombre, fechaVencimiento: empresa.fechaVencimiento },
+      })
+      .afterClosed()
+      .subscribe(fecha => {
+        if (fecha) alElegir(fecha);
+      });
+  }
+
+  private confirmar(titleKey: string, messageKey: string, alConfirmar: () => void): void {
+    const empresa = this.empresa();
+    if (!empresa) return;
+    this.dialog
+      .open(ConfirmDialogComponent, {
+        width: '420px',
+        data: {
+          title: this.transloco.translate(`empresa.suscripcion.${titleKey}`),
+          message: this.transloco.translate(`empresa.suscripcion.${messageKey}`, { empresa: empresa.nombre }),
+        } as ConfirmDialogData,
+      })
+      .afterClosed()
+      .subscribe((confirmed: boolean) => {
+        if (confirmed) alConfirmar();
+      });
+  }
+
+  private ejecutar(accion: Observable<void>, okKey: string): void {
+    this.procesando.set(true);
+    accion.subscribe({
+      next: () => {
+        this.procesando.set(false);
+        this.notifier.showSuccess(this.transloco.translate(`empresa.suscripcion.${okKey}`));
+        this.load();
+      },
+      error: (err: unknown) => {
+        this.procesando.set(false);
+        const key = saveErrorKey(err, SUSCRIPCION_ERROR_KEYS, 'empresa.suscripcion.error');
+        this.notifier.showServerError(err, this.transloco.translate(key));
       },
     });
   }

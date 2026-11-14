@@ -4,6 +4,7 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { authGuard } from '@core/auth/auth.guard';
 import { permissionGuard } from '@core/auth/permission.guard';
 import { passwordChangeGuard } from '@core/auth/password-change.guard';
+import { platformAdminGuard } from '@core/auth/platform-admin.guard';
 
 export const appRoutes: Route[] = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
@@ -70,6 +71,14 @@ export const appRoutes: Route[] = [
         path: 'cuentas',
         loadChildren: () =>
           import('./pages/seguridad/cuentas.routes').then(m => m.CUENTAS_ROUTES),
+      },
+      {
+        path: 'configuracion-pago',
+        canActivate: [platformAdminGuard],
+        loadComponent: () =>
+          import('./pages/plataforma/configuracion-pago/configuracion-pago.component').then(
+            m => m.ConfiguracionPagoComponent,
+          ),
       },
       // Catálogos
       {

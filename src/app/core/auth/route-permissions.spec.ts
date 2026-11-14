@@ -1,5 +1,6 @@
 import { appRoutes } from '../../app.routes';
-import { CREATE_SEGMENTS, ROUTE_ACTIONS, ROUTE_PERMISSIONS, grantsPermission, routeAction, routeModule } from './route-permissions';
+import { platformAdminGuard } from './platform-admin.guard';
+import { CREATE_SEGMENTS, PLATFORM_ROUTES, ROUTE_ACTIONS, ROUTE_PERMISSIONS, grantsPermission, isPlatformRoute, routeAction, routeModule } from './route-permissions';
 
 // Screens every signed-in user may open: the dashboard and changing their own password
 const OPEN_ROUTES = ['dashboard', 'cambiar-clave'];
@@ -9,10 +10,18 @@ describe('route-permissions', () => {
     const shell = appRoutes.find(r => r.canActivateChild?.length);
     const paths = (shell?.children ?? []).map(r => r.path ?? '').filter(p => !OPEN_ROUTES.includes(p));
 
-    const unmapped = paths.filter(p => !ROUTE_PERMISSIONS[p]);
+    const unmapped = paths.filter(p => !ROUTE_PERMISSIONS[p] && !PLATFORM_ROUTES.includes(p));
 
     expect(paths.length).toBeGreaterThan(0);
     expect(unmapped).toEqual([]);
+  });
+
+  it('guards every platform route with platformAdminGuard, since they have no permission module', () => {
+    const shell = appRoutes.find(r => r.canActivateChild?.length);
+    const platform = (shell?.children ?? []).filter(r => PLATFORM_ROUTES.includes(r.path ?? ''));
+
+    expect(platform.map(r => r.path)).toEqual([...PLATFORM_ROUTES]);
+    expect(platform.every(r => r.canActivate?.includes(platformAdminGuard))).toBeTrue();
   });
 
   it('routeModule() resolves the module from the first segment, ignoring ids and query strings', () => {
@@ -20,6 +29,14 @@ describe('route-permissions', () => {
     expect(routeModule('/lotes/abc-123')).toBe('Inventarios');
     expect(routeModule('/pos/nueva?continuar=9')).toBe('Ventas');
     expect(routeModule('/dashboard')).toBeUndefined();
+  });
+
+  it('isPlatformRoute() flags platform screens, which have no permission module', () => {
+    expect(isPlatformRoute('/configuracion-pago')).toBeTrue();
+    expect(isPlatformRoute('/configuracion-pago;x=1?y=2')).toBeTrue();
+    expect(routeModule('/configuracion-pago')).toBeUndefined();
+    expect(isPlatformRoute('/empresas')).toBeFalse();
+    expect(isPlatformRoute('/dashboard')).toBeFalse();
   });
 
   it('routeModule() ignores matrix parameters, so /roles;x=1 cannot skip the guard', () => {

@@ -11,19 +11,25 @@ import { AuthService } from '@core/auth/auth.service';
 import { SearchStateService } from '@core/services/shared/search-state.service';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 import { toLocalDayStartIso } from '@shared/utils/date-only.util';
+import { EstadoEmpresa } from '../empresa/models/empresa.model';
 import { MetodoPago } from '../pos/models/venta.model';
 import {
   DashboardCaja,
   DashboardCuarentena,
   DashboardDevoluciones,
   DashboardInventario,
+  DashboardPlataforma,
   DashboardVentas,
   SesionAbierta,
 } from './models/dashboard.model';
 import { DashboardService } from './services/dashboard.service';
+import { SuscripcionAvisoComponent } from './suscripcion-aviso/suscripcion-aviso.component';
 import {
   DashboardLink,
+  diasHasta,
+  empresasLink,
   inicioDelDia,
+  inicioDelMes,
   lotesPorVencerLink,
   lotesVencidosLink,
   misVentasDeHoyLink,
@@ -83,6 +89,7 @@ function porcentaje(valor: number, referencia: number): number {
     MatTableModule,
     TranslocoModule,
     PermisoDirective,
+    SuscripcionAvisoComponent,
   ],
 })
 export class DashboardComponent implements OnInit {
@@ -92,14 +99,17 @@ export class DashboardComponent implements OnInit {
   private readonly searchState = inject(SearchStateService);
 
   readonly MetodoPago = MetodoPago;
+  readonly EstadoEmpresa = EstadoEmpresa;
   readonly columnasSucursal = ['nombre', 'comprobantes', 'monto'];
   readonly columnasSesion = ['empleadoNombre', 'sucursalNombre', 'fechaHoraApertura'];
+  readonly columnasPorVencer = ['nombre', 'estado', 'fechaVencimiento', 'dias'];
 
   readonly ventas = signal<Seccion<DashboardVentas>>(SECCION_VACIA);
   readonly caja = signal<Seccion<DashboardCaja>>(SECCION_VACIA);
   readonly inventario = signal<Seccion<DashboardInventario>>(SECCION_VACIA);
   readonly cuarentena = signal<Seccion<DashboardCuarentena>>(SECCION_VACIA);
   readonly devoluciones = signal<Seccion<DashboardDevoluciones>>(SECCION_VACIA);
+  readonly plataforma = signal<Seccion<DashboardPlataforma>>(SECCION_VACIA);
 
   readonly permisosCargando = signal(true);
   readonly permisosError = signal(false);
@@ -115,6 +125,8 @@ export class DashboardComponent implements OnInit {
   readonly puedeInventario = computed(() => this.auth.hasPermission('Inventarios'));
   readonly puedeCuarentena = computed(() => this.auth.hasPermission('DIGEMID'));
   readonly puedeDevoluciones = computed(() => this.auth.hasPermission('Devoluciones'));
+  // Not a permission: the platform operator's figures follow the flag of the account
+  readonly esOperador = computed(() => this.auth.esAdminPlataforma());
   readonly sinSecciones = computed(
     () =>
       !this.permisosCargando() &&
@@ -123,7 +135,8 @@ export class DashboardComponent implements OnInit {
       !this.puedeCaja() &&
       !this.puedeInventario() &&
       !this.puedeCuarentena() &&
-      !this.puedeDevoluciones(),
+      !this.puedeDevoluciones() &&
+      !this.esOperador(),
   );
 
   readonly cargando = computed(
@@ -133,7 +146,8 @@ export class DashboardComponent implements OnInit {
       this.caja().cargando ||
       this.inventario().cargando ||
       this.cuarentena().cargando ||
-      this.devoluciones().cargando,
+      this.devoluciones().cargando ||
+      this.plataforma().cargando,
   );
 
   // Sales lists only cover the user's own branch, so their links are offered in the single-branch view only
@@ -205,6 +219,7 @@ export class DashboardComponent implements OnInit {
     this.cargarInventario();
     this.cargarCuarentena();
     this.cargarDevoluciones();
+    this.cargarPlataforma();
   }
 
   cargarVentas(): void {
@@ -225,6 +240,10 @@ export class DashboardComponent implements OnInit {
 
   cargarDevoluciones(): void {
     this.cargar(this.puedeDevoluciones, this.devoluciones, () => this.service.devoluciones(this.hoyIso()));
+  }
+
+  cargarPlataforma(): void {
+    this.cargar(this.esOperador, this.plataforma, () => this.service.plataforma(inicioDelMes(this.hoy()).toISOString()));
   }
 
   // Saves the filters the target search restores and runs on load, then opens it
@@ -255,6 +274,15 @@ export class DashboardComponent implements OnInit {
 
   lotesPorVencer(desdeDias: number, hastaDias: number): DashboardLink {
     return lotesPorVencerLink(this.hoy(), desdeDias, hastaDias);
+  }
+
+  empresas(estado: EstadoEmpresa | null = null): DashboardLink {
+    return empresasLink(estado);
+  }
+
+  // Measured from the moment the figures were loaded, so the column matches the rest of the screen
+  diasRestantes(fechaVencimiento: string): number {
+    return diasHasta(fechaVencimiento, this.actualizado() ?? new Date());
   }
 
   private hoyIso(): string {

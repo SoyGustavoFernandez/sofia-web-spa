@@ -1,0 +1,71 @@
+<ng-container
+  *transloco="let t; scope: 'suscripcion'; read: 'suscripcion.pago'">
+  @if (cargando()) {
+    <div class="pago pago--centrado">
+      <mat-spinner diameter="32" />
+    </div>
+  } @else if (error()) {
+    <div class="pago" role="alert" data-testid="pago-error">
+      <p class="pago__texto">{{ t('loadError') }}</p>
+      <button mat-stroked-button type="button" (click)="cargar()">
+        {{ t('retry') }}
+      </button>
+    </div>
+  } @else if (configuracion(); as c) {
+    @if (sinConfigurar(c)) {
+      <div class="pago" data-testid="pago-sin-configurar">
+        <p class="pago__texto">{{ t('sinConfigurar') }}</p>
+      </div>
+    } @else {
+      <div class="pago" data-testid="pago">
+        <p class="pago__titulo">{{ t('titulo') }}</p>
+
+        @if (c.qrDataUrl) {
+          <img
+            class="pago__qr"
+            data-testid="pago-qr"
+            [src]="c.qrDataUrl"
+            [alt]="t('qrAlt')" />
+        }
+
+        @if (c.yapeNumero) {
+          <p class="pago__texto" data-testid="pago-yape">
+            {{ t(c.qrDataUrl ? 'yapeNumeroAlternativa' : 'yapeNumero') }}
+            <strong class="pago__numero">{{
+              formatoNumero(c.yapeNumero)
+            }}</strong>
+          </p>
+        }
+
+        @if (c.instrucciones) {
+          <p class="pago__instrucciones" data-testid="pago-instrucciones">
+            {{ c.instrucciones }}
+          </p>
+        }
+
+        @if (c.whatsappNumero) {
+          <p class="pago__texto">{{ t('enviarCapturaAyuda') }}</p>
+          <a
+            mat-flat-button
+            color="primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="pago-whatsapp"
+            [href]="
+              whatsappUrl(
+                c.whatsappNumero,
+                empresa()
+                  ? t('mensajeEmpresa', { empresa: empresa() })
+                  : usuario()
+                    ? t('mensajeUsuario', { usuario: usuario() })
+                    : t('mensaje')
+              )
+            ">
+            <mat-icon>chat</mat-icon>
+            {{ t('enviarCaptura') }}
+          </a>
+        }
+      </div>
+    }
+  }
+</ng-container>

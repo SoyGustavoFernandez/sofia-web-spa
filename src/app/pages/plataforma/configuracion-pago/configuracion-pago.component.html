@@ -1,0 +1,171 @@
+<ng-container
+  *transloco="let t; scope: 'suscripcion'; read: 'suscripcion.config'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('title')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="true"
+      backRoute="/dashboard" />
+
+    @if (loading()) {
+      <div class="d-flex justify-content-center p-4">
+        <mat-spinner diameter="40" />
+      </div>
+    } @else {
+      <div class="sofia-detail-card">
+        <div
+          class="d-flex justify-content-between align-items-center pb-3 border-bottom"
+          style="margin-bottom: 1rem">
+          <div>
+            <h4 class="mb-1">{{ t('title') }}</h4>
+            <div class="search-info-text">{{ t('subtitle') }}</div>
+          </div>
+          @if (!isEditMode()) {
+            <button
+              mat-flat-button
+              color="primary"
+              type="button"
+              data-testid="editar"
+              (click)="enterEditMode()">
+              {{ 'actions.edit' | transloco }}
+            </button>
+          }
+        </div>
+
+        <div class="row g-3">
+          <form [formGroup]="form" class="col-md-7">
+            <div class="row g-3">
+              <div class="col-12">
+                <mat-form-field
+                  appearance="outline"
+                  class="w-100 campo-con-ayuda">
+                  <mat-label>{{ t('whatsappNumero') }}</mat-label>
+                  <input
+                    matInput
+                    formControlName="whatsappNumero"
+                    inputmode="numeric"
+                    maxlength="15" />
+                  <mat-hint>{{ t('whatsappNumeroHint') }}</mat-hint>
+                  @if (form.controls.whatsappNumero.hasError('required')) {
+                    <mat-error>{{
+                      'general.errors.required' | transloco
+                    }}</mat-error>
+                  } @else if (
+                    form.controls.whatsappNumero.hasError('pattern')
+                  ) {
+                    <mat-error>{{ t('whatsappNumeroInvalido') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <div class="col-12">
+                <mat-form-field
+                  appearance="outline"
+                  class="w-100 campo-con-ayuda">
+                  <mat-label>{{ t('yapeNumero') }}</mat-label>
+                  <input
+                    matInput
+                    formControlName="yapeNumero"
+                    inputmode="numeric"
+                    maxlength="9" />
+                  <mat-hint>{{ t('yapeNumeroHint') }}</mat-hint>
+                  @if (form.controls.yapeNumero.hasError('pattern')) {
+                    <mat-error>{{ t('yapeNumeroInvalido') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <div class="col-12">
+                <mat-form-field
+                  appearance="outline"
+                  class="w-100 campo-con-ayuda">
+                  <mat-label>{{ t('instrucciones') }}</mat-label>
+                  <textarea
+                    matInput
+                    formControlName="instrucciones"
+                    rows="4"
+                    maxlength="500"></textarea>
+                  <mat-hint>{{ t('instruccionesHint') }}</mat-hint>
+                  @if (form.controls.instrucciones.hasError('maxlength')) {
+                    <mat-error>{{
+                      'general.errors.maxLength' | transloco: { max: 500 }
+                    }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+            </div>
+          </form>
+
+          <div class="col-md-5">
+            <div class="qr-panel">
+              <span class="qr-panel__titulo">{{ t('qr') }}</span>
+
+              @if (qrVista(); as qr) {
+                <img
+                  class="qr-panel__imagen"
+                  data-testid="qr-vista"
+                  [src]="qr"
+                  [alt]="t('qrAlt')" />
+              } @else {
+                <p class="qr-panel__texto" data-testid="qr-vacio">
+                  {{ t('qrVacio') }}
+                </p>
+              }
+
+              @if (qrPendiente()) {
+                <p class="qr-panel__texto" data-testid="qr-pendiente">
+                  {{ t('qrPendiente') }}
+                </p>
+              }
+
+              @if (isEditMode()) {
+                <input
+                  #qrInput
+                  type="file"
+                  hidden
+                  data-testid="qr-input"
+                  [accept]="acceptedTypes"
+                  (change)="onQrSelected($event)" />
+                <button
+                  mat-stroked-button
+                  type="button"
+                  (click)="qrInput.click()">
+                  <mat-icon>upload</mat-icon>
+                  {{ t(qrVista() ? 'qrCambiar' : 'qrElegir') }}
+                </button>
+                <span class="qr-panel__texto">{{ t('qrAyuda') }}</span>
+              }
+
+              @if (qrError(); as mensaje) {
+                <mat-error role="alert" data-testid="qr-error">{{
+                  mensaje
+                }}</mat-error>
+              }
+            </div>
+          </div>
+        </div>
+
+        @if (isEditMode()) {
+          <div class="d-flex justify-content-end gap-2 mt-3">
+            <button mat-button type="button" (click)="cancelEdit()">
+              {{ 'actions.cancel' | transloco }}
+            </button>
+            <button
+              mat-flat-button
+              color="primary"
+              type="button"
+              data-testid="guardar"
+              (click)="save()"
+              [disabled]="saving()">
+              @if (saving()) {
+                <mat-spinner diameter="18" />
+              } @else {
+                {{ 'actions.save' | transloco }}
+              }
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</ng-container>

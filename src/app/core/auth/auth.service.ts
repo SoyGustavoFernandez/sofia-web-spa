@@ -5,7 +5,7 @@ import { Observable, tap, map, catchError, finalize, shareReplay, EMPTY, of } fr
 import { environment } from '@environment/environment';
 import { SearchStateService } from '@core/services/shared/search-state.service';
 import { clearOtherUsersStorage, clearUserStorage } from './user-storage';
-import { READ_ACTION, grantsPermission } from './route-permissions';
+import { PLATFORM_OPERATOR_GRANTS, READ_ACTION, grantsPermission } from './route-permissions';
 
 interface JwtPayload {
   sub: string;
@@ -18,6 +18,8 @@ interface JwtPayload {
   empleadoId?: string;
   // "true" while the account must change its password before using the app
   pwd_change?: string;
+  // "true" only for the platform operator; the API re-checks it against the database on every request
+  plat_admin?: string;
   exp?: number;
 }
 
@@ -66,6 +68,8 @@ export class AuthService {
   readonly sucursalId = computed(() => this._payload()?.sucursalId ?? null);
   readonly empleadoId = computed(() => this._payload()?.empleadoId ?? null);
   readonly requiresPasswordChange = computed(() => this._payload()?.pwd_change === 'true');
+  readonly esAdminPlataforma = computed(() => this._payload()?.plat_admin === 'true');
+  readonly nombreEmpresa = computed(() => this._payload()?.nombreEmpresa ?? '');
 
   private readonly _profile = signal<UserProfile | null>(null);
   private profileLoad$: Observable<UserProfile> | null = null;
@@ -140,6 +144,8 @@ export class AuthService {
 
   // Denies everything until the profile is loaded; the rule itself is shared with the role menu preview
   hasPermission(modulo: string, accion: string = READ_ACTION): boolean {
+    // Mirrors [HasPermissionOrPlataforma] on the API: the operator reads companies whatever its role in its own company
+    if (this.esAdminPlataforma() && grantsPermission([], PLATFORM_OPERATOR_GRANTS, modulo, accion)) return true;
     const profile = this._profile();
     return !!profile && grantsPermission(profile.roles, profile.permisos, modulo, accion);
   }

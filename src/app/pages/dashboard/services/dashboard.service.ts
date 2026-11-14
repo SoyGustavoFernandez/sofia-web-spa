@@ -7,6 +7,7 @@ import {
   DashboardCuarentena,
   DashboardDevoluciones,
   DashboardInventario,
+  DashboardPlataforma,
   DashboardVentas,
 } from '../models/dashboard.model';
 
@@ -30,6 +31,13 @@ export class DashboardService {
 
   cuarentena(): Observable<DashboardCuarentena> {
     return this.http.get<DashboardCuarentena>(`${this.base}/cuarentena`);
+  }
+
+  // Platform operator only; inicioMes is the instant where the operator's local month starts
+  plataforma(inicioMes: string): Observable<DashboardPlataforma> {
+    return this.http.get<DashboardPlataforma>(`${environment.api.baseurl}/api/v1/plataforma/dashboard`, {
+      params: new HttpParams().set('inicioMes', inicioMes),
+    });
   }
 
   devoluciones(hoy: string): Observable<DashboardDevoluciones> {

@@ -22,14 +22,59 @@
                 {{ 'generic-labels.detail-subtitle' | transloco }}
               </div>
             </div>
-            <div class="d-flex gap-2">
-              <button
-                *appPermiso="'Actualizar'"
-                mat-flat-button
-                color="primary"
-                (click)="enterEditMode()">
-                {{ 'actions.edit' | transloco }}
-              </button>
+            <div class="d-flex flex-wrap justify-content-end gap-2">
+              @if (esAdminPlataforma()) {
+                <button
+                  mat-flat-button
+                  color="primary"
+                  type="button"
+                  data-testid="activar-suscripcion"
+                  [disabled]="procesando()"
+                  (click)="activarSuscripcion()">
+                  {{ t('suscripcion.activar') }}
+                </button>
+                @if (enPrueba()) {
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    data-testid="extender-prueba"
+                    [disabled]="procesando()"
+                    (click)="extenderPrueba()">
+                    {{ t('suscripcion.extender') }}
+                  </button>
+                }
+                @if (puedeSuspender()) {
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    data-testid="suspender"
+                    [disabled]="procesando()"
+                    (click)="suspender()">
+                    {{ t('suscripcion.suspender') }}
+                  </button>
+                }
+                @if (puedeCancelar()) {
+                  <button
+                    mat-flat-button
+                    class="sofia-btn-delete"
+                    type="button"
+                    data-testid="cancelar-suscripcion"
+                    [disabled]="procesando()"
+                    (click)="cancelar()">
+                    {{ t('suscripcion.cancelar') }}
+                  </button>
+                }
+              }
+              @if (esPropia()) {
+                <button
+                  *appPermiso="'Actualizar'"
+                  mat-flat-button
+                  color="primary"
+                  data-testid="editar"
+                  (click)="enterEditMode()">
+                  {{ 'actions.edit' | transloco }}
+                </button>
+              }
             </div>
           </div>
         }
@@ -39,7 +84,10 @@
           <div class="col-md-3">
             <mat-form-field appearance="outline" class="w-100">
               <mat-label>{{ t('fields.estado') }}</mat-label>
-              <input matInput [value]="estadoDisplay()" disabled />
+              <input
+                matInput
+                [value]="estadoDisplay() ? t(estadoDisplay()) : ''"
+                disabled />
             </mat-form-field>
           </div>
 

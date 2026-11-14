@@ -1,0 +1,47 @@
+{
+  "pago": {
+    "titulo": "Pay your subscription with Yape",
+    "qrAlt": "Yape QR code to pay the subscription",
+    "yapeNumero": "Send your Yape payment to",
+    "yapeNumeroAlternativa": "If you cannot scan the code, send your Yape payment to",
+    "enviarCapturaAyuda": "After paying, send us the screenshot on WhatsApp and we will activate your access.",
+    "enviarCaptura": "Send screenshot on WhatsApp",
+    "mensaje": "Hello, I am attaching the payment screenshot for my SOFIA subscription.",
+    "mensajeEmpresa": "Hello, I am attaching the payment screenshot for my SOFIA subscription. Company: {{empresa}}",
+    "mensajeUsuario": "Hello, I am attaching the payment screenshot for my SOFIA subscription. Username: {{usuario}}",
+    "sinConfigurar": "No payment details have been published yet. Contact support to reactivate your subscription.",
+    "loadError": "We could not load the payment details.",
+    "retry": "Retry"
+  },
+  "aviso": {
+    "pruebaUnDia": "Your trial expires in 1 day ({{fecha}}).",
+    "pruebaVariosDias": "Your trial expires in {{dias}} days ({{fecha}}).",
+    "suscripcionUnDia": "Your subscription expires in 1 day ({{fecha}}).",
+    "suscripcionVariosDias": "Your subscription expires in {{dias}} days ({{fecha}}).",
+    "comoPagar": "How to pay"
+  },
+  "config": {
+    "title": "Payment Settings",
+    "subtitle": "These details are shown to companies that must pay their subscription.",
+    "whatsappNumero": "WhatsApp to receive screenshots",
+    "whatsappNumeroHint": "With country code, digits only. E.g. 51987654321",
+    "whatsappNumeroInvalido": "Enter 8 to 15 digits, with country code and no spaces or symbols",
+    "yapeNumero": "Yape number (optional)",
+    "yapeNumeroHint": "9 digits; for payers who cannot scan the code",
+    "yapeNumeroInvalido": "Enter exactly 9 digits",
+    "instrucciones": "Payment instructions (optional)",
+    "instruccionesHint": "For example, the amount and the period it covers",
+    "qr": "Yape QR code",
+    "qrVacio": "You have not uploaded a QR code yet.",
+    "qrAlt": "Published Yape QR code",
+    "qrElegir": "Choose image",
+    "qrCambiar": "Change image",
+    "qrAyuda": "PNG or JPG up to 1 MB.",
+    "qrFormatoInvalido": "The image must be PNG or JPG.",
+    "qrTamanoInvalido": "The image cannot be larger than 1 MB.",
+    "qrPendiente": "New image, it will be published when you save",
+    "loadError": "The payment settings could not be loaded.",
+    "saveSuccess": "Payment settings saved.",
+    "saveError": "The payment settings could not be saved."
+  }
+}

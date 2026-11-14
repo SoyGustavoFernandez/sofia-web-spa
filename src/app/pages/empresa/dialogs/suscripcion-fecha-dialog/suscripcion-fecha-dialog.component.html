@@ -1,0 +1,49 @@
+<ng-container *transloco="let t; scope: 'empresa'; read: 'empresa.suscripcion'">
+  <h2 mat-dialog-title>{{ t(data.titleKey) }}</h2>
+
+  <mat-dialog-content>
+    <p>{{ t(data.messageKey, { empresa: data.empresa }) }}</p>
+
+    <form [formGroup]="form">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('vigenteHasta') }}</mat-label>
+        <input
+          matInput
+          readonly
+          data-testid="fecha"
+          formControlName="fecha"
+          [matDatepicker]="picker"
+          [min]="manana" />
+        <mat-datepicker-toggle matSuffix [for]="picker" />
+        <mat-datepicker #picker />
+        <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+      </mat-form-field>
+    </form>
+
+    <div class="d-flex flex-wrap gap-2">
+      @for (meses of atajos; track meses) {
+        <button
+          mat-stroked-button
+          type="button"
+          [attr.data-testid]="'atajo-' + meses"
+          (click)="aplicarAtajo(meses)">
+          {{ t(meses === 1 ? 'atajoUnMes' : 'atajoMeses', { meses }) }}
+        </button>
+      }
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancelar()">
+      {{ 'actions.cancel' | transloco }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      data-testid="confirmar"
+      (click)="confirmar()">
+      {{ 'actions.confirm' | transloco }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

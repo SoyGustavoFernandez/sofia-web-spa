@@ -119,10 +119,36 @@
     "fechaVencimientoHasta": "Vencimiento hasta",
     "sucursalesCount": "Sucursales"
   },
+  "suscripcion": {
+    "activar": "Activar suscripción",
+    "extender": "Extender prueba",
+    "suspender": "Suspender",
+    "cancelar": "Cancelar suscripción",
+    "vigenteHasta": "Vigente hasta",
+    "atajoUnMes": "1 mes",
+    "atajoMeses": "{{meses}} meses",
+    "activarTitulo": "Activar suscripción",
+    "activarMensaje": "Elige hasta qué día queda activa la suscripción de {{empresa}}. Al llegar esa fecha el acceso se bloquea solo.",
+    "activarOk": "Suscripción activada.",
+    "extenderTitulo": "Extender prueba",
+    "extenderMensaje": "Elige hasta qué día dura el periodo de prueba de {{empresa}}.",
+    "extenderOk": "Periodo de prueba extendido.",
+    "suspenderTitulo": "Suspender empresa",
+    "suspenderMensaje": "{{empresa}} perderá el acceso de inmediato. Puedes devolvérselo activando su suscripción.",
+    "suspenderOk": "Empresa suspendida.",
+    "cancelarTitulo": "Cancelar suscripción",
+    "cancelarMensaje": "{{empresa}} perderá el acceso de inmediato y quedará como cancelada. Puedes devolvérselo activando su suscripción.",
+    "cancelarOk": "Suscripción cancelada.",
+    "error": "No se pudo cambiar la suscripción.",
+    "errorNoEstaEnPrueba": "Solo se puede extender la prueba de una empresa que sigue en periodo de prueba.",
+    "errorPropiaEmpresa": "No puedes suspender ni cancelar tu propia empresa.",
+    "errorFecha": "La fecha de vencimiento debe ser posterior a hoy."
+  },
   "table": {
     "nombre": "Empresa",
     "ruc": "RUC",
     "estado": "Estado",
+    "fechaVencimiento": "Vencimiento",
     "estaVigente": "Vigente"
   }
 }

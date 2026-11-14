@@ -52,6 +52,12 @@
         </div>
       }
 
+      @if (usuarioSinSuscripcion(); as usuario) {
+        <div class="pago-box" data-testid="login-pago">
+          <app-pago-suscripcion [usuario]="usuario" />
+        </div>
+      }
+
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <!-- Usuario -->
         <mat-form-field appearance="outline" class="w-100">

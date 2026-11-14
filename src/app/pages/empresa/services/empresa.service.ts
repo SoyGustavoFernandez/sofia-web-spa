@@ -41,6 +41,23 @@ export class EmpresaService {
     return this.http.post<RegistrarEmpresaResponse>(`${this.base}/registrar`, body, { withCredentials: true });
   }
 
+  // Platform operator only: the API rejects these for every company user, Admin included
+  activarSuscripcion(id: string, fechaVencimiento: string): Observable<void> {
+    return this.http.put<void>(`${this.base}/${id}/suscripcion/activar`, { fechaVencimiento });
+  }
+
+  extenderPrueba(id: string, fechaVencimiento: string): Observable<void> {
+    return this.http.put<void>(`${this.base}/${id}/suscripcion/extender-prueba`, { fechaVencimiento });
+  }
+
+  suspender(id: string): Observable<void> {
+    return this.http.put<void>(`${this.base}/${id}/suscripcion/suspender`, null);
+  }
+
+  cancelar(id: string): Observable<void> {
+    return this.http.put<void>(`${this.base}/${id}/suscripcion/cancelar`, null);
+  }
+
   exportar(request: EmpresaExportRequest): Observable<Blob> {
     return this.http.post(`${this.base}/exportar`, request, { responseType: 'blob' });
   }

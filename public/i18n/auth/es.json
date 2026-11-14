@@ -12,7 +12,7 @@
   "register": "Registrar empresa nueva",
   "system": "Sistema Optimizado Farmacéutico con Inteligencia Artificial",
   "invalidCredentials": "Credenciales inválidas. Verifica tu usuario y contraseña.",
-  "empresaNoVigente": "La suscripción de tu empresa no está activa o ha vencido. Comunícate con soporte para reactivarla.",
+  "empresaNoVigente": "La suscripción de tu empresa no está activa o ha vencido. Realiza el pago para reactivarla.",
   "serviceUnavailable": "No pudimos conectar con el servidor. Verifica tu conexión a internet e inténtalo de nuevo en unos minutos.",
   "errors": {
     "usuarioRequired": "El usuario es obligatorio",

@@ -9,6 +9,28 @@
     "noSections": "Tu usuario no tiene indicadores disponibles aquí. Usa el menú lateral para ir a tus módulos.",
     "permissionsError": "No se pudieron cargar tus permisos."
   },
+  "plataforma": {
+    "title": "Suscripciones",
+    "active": "Empresas vigentes",
+    "activeDetail": "{{prueba}} en prueba · {{suscripcion}} con suscripción",
+    "expiring": "Vencen en {{dias}} días o menos",
+    "expired": "Vencidas sin renovar",
+    "suspended": "Suspendidas",
+    "cancelled": "Canceladas",
+    "registeredThisMonth": "Registradas este mes",
+    "total": "{{total}} empresas en total",
+    "linkList": "Ver lista",
+    "linkAll": "Ver todas las empresas",
+    "expiringListTitle": "Próximas a vencer ({{dias}} días)",
+    "expiringListEmpty": "Ninguna empresa vence en los próximos días.",
+    "expiringListMore": "Se muestran las {{mostradas}} más próximas de {{total}}.",
+    "colCompany": "Empresa",
+    "colState": "Tipo",
+    "colExpiry": "Vence",
+    "colDaysLeft": "Días restantes",
+    "stateTrial": "Prueba",
+    "statePaid": "Suscripción"
+  },
   "error": {
     "section": "No se pudo cargar esta sección.",
     "retry": "Reintentar"

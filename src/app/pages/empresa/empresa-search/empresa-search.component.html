@@ -108,6 +108,15 @@
               </td>
             </ng-container>
 
+            <ng-container matColumnDef="fechaVencimiento">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.fechaVencimiento') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.fechaVencimiento | date: 'dd/MM/yyyy' }}
+              </td>
+            </ng-container>
+
             <ng-container matColumnDef="estaVigente">
               <th mat-header-cell *matHeaderCellDef>
                 {{ t('table.estaVigente') }}

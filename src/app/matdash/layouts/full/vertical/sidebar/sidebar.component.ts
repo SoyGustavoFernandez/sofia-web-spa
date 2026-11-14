@@ -6,7 +6,7 @@ import { NgScrollbarModule } from 'ngx-scrollbar';
 import { RouterModule } from '@angular/router';
 import { take } from 'rxjs';
 import { AuthService } from '@core/auth/auth.service';
-import { routeModule } from '@core/auth/route-permissions';
+import { isPlatformRoute, routeModule } from '@core/auth/route-permissions';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { AppNavItemComponent } from './nav-item/nav-item.component';
 import { BrandingComponent } from './branding.component';
@@ -28,6 +28,7 @@ export class SidebarComponent {
   // Recomputes once permissions arrive; routes without a mapped module (dashboard) are always shown
   readonly navItems = computed(() =>
     visibleNavItems(navItems, route => {
+      if (isPlatformRoute(route)) return this.auth.esAdminPlataforma();
       const modulo = routeModule(route);
       return !modulo || this.auth.hasPermission(modulo);
     }),

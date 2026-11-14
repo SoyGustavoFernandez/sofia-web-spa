@@ -156,6 +156,31 @@ describe('AuthService', () => {
     expect(service.hasPermission('Seguridad', 'GestionarPermisos')).toBeTrue();
   });
 
+  it('hasPermission() lets the platform operator read companies without any role, and nothing else', () => {
+    createService();
+    service.storeToken(buildJwt({ sub: 'u1', plat_admin: 'true', exp: Math.floor(Date.now() / 1000) + 3600 }));
+
+    service.loadPermissions().subscribe();
+    httpMock.expectOne(`${AUTH_BASE}/me`).flush({ roles: [], permisos: [] });
+
+    expect(service.esAdminPlataforma()).toBeTrue();
+    expect(service.hasPermission('Empresas')).toBeTrue();
+    expect(service.hasPermission('empresas', 'leer')).toBeTrue();
+    expect(service.hasPermission('Empresas', 'Actualizar')).toBeFalse();
+    expect(service.hasPermission('Ventas')).toBeFalse();
+  });
+
+  it('hasPermission() gives a company user without roles no access to companies', () => {
+    createService();
+    service.storeToken(buildJwt({ sub: 'u1', exp: Math.floor(Date.now() / 1000) + 3600 }));
+
+    service.loadPermissions().subscribe();
+    httpMock.expectOne(`${AUTH_BASE}/me`).flush({ roles: [], permisos: [] });
+
+    expect(service.esAdminPlataforma()).toBeFalse();
+    expect(service.hasPermission('Empresas')).toBeFalse();
+  });
+
   it('hasPermission() denies everything until permissions are loaded', () => {
     createService();
     service.storeToken(buildJwt({ sub: 'u1', exp: Math.floor(Date.now() / 1000) + 3600 }));

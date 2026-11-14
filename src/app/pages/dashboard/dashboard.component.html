@@ -1,5 +1,7 @@
 <ng-container *transloco="let t; scope: 'dashboard'; read: 'dashboard'">
   <div class="sofia-page dash">
+    <app-suscripcion-aviso />
+
     <!-- Header -->
     <header class="dash-card dash-header">
       <div class="dash-header__text">
@@ -41,6 +43,178 @@
         <p class="dash-header__hint">{{ t('header.noSections') }}</p>
       }
     </header>
+
+    <!-- Platform operator: subscriptions of every company -->
+    @if (esOperador()) {
+      <section class="dash-section" data-seccion="plataforma">
+        <h3 class="dash-section__title">{{ t('plataforma.title') }}</h3>
+        @if (plataforma().error) {
+          <div class="dash-card dash-error" role="alert">
+            <mat-icon>error_outline</mat-icon>
+            <span>{{ t('error.section') }}</span>
+            <button mat-button type="button" (click)="cargarPlataforma()">
+              {{ t('error.retry') }}
+            </button>
+          </div>
+        } @else if (plataforma().datos; as p) {
+          <div class="dash-tiles">
+            <article
+              class="dash-card dash-tile"
+              data-testid="empresas-vigentes">
+              <span class="dash-tile__label">{{ t('plataforma.active') }}</span>
+              <span class="dash-tile__value">{{ p.vigentes }}</span>
+              <span class="dash-tile__detail">
+                {{
+                  t('plataforma.activeDetail', {
+                    prueba: p.enPrueba,
+                    suscripcion: p.conSuscripcion,
+                  })
+                }}
+              </span>
+            </article>
+            <article
+              class="dash-card dash-tile"
+              data-testid="empresas-por-vencer">
+              <span class="dash-tile__label">{{
+                t('plataforma.expiring', { dias: p.diasPorVencer })
+              }}</span>
+              <span class="dash-tile__value">{{ p.porVencer }}</span>
+            </article>
+            <article
+              class="dash-card dash-tile"
+              data-testid="empresas-vencidas">
+              <span class="dash-tile__label">{{
+                t('plataforma.expired')
+              }}</span>
+              <span class="dash-tile__value">{{ p.vencidas }}</span>
+            </article>
+            <article
+              class="dash-card dash-tile"
+              data-testid="empresas-suspendidas">
+              <span class="dash-tile__label">{{
+                t('plataforma.suspended')
+              }}</span>
+              <span class="dash-tile__value">{{ p.suspendidas }}</span>
+              <button
+                mat-button
+                type="button"
+                class="dash-link"
+                (click)="abrir(empresas(EstadoEmpresa.Suspendido))">
+                {{ t('plataforma.linkList') }}
+              </button>
+            </article>
+            <article
+              class="dash-card dash-tile"
+              data-testid="empresas-canceladas">
+              <span class="dash-tile__label">{{
+                t('plataforma.cancelled')
+              }}</span>
+              <span class="dash-tile__value">{{ p.canceladas }}</span>
+              <button
+                mat-button
+                type="button"
+                class="dash-link"
+                (click)="abrir(empresas(EstadoEmpresa.Cancelado))">
+                {{ t('plataforma.linkList') }}
+              </button>
+            </article>
+            <article
+              class="dash-card dash-tile"
+              data-testid="empresas-registradas-mes">
+              <span class="dash-tile__label">{{
+                t('plataforma.registeredThisMonth')
+              }}</span>
+              <span class="dash-tile__value">{{ p.registradasEsteMes }}</span>
+              <span class="dash-tile__detail">{{
+                t('plataforma.total', { total: p.total })
+              }}</span>
+            </article>
+          </div>
+
+          <article class="dash-card" data-testid="proximas-a-vencer">
+            <h4 class="dash-card__title">
+              {{ t('plataforma.expiringListTitle', { dias: p.diasPorVencer }) }}
+            </h4>
+            @if (p.proximasAVencer.length > 0) {
+              <div class="sofia-table-container">
+                <table mat-table [dataSource]="p.proximasAVencer">
+                  <ng-container matColumnDef="nombre">
+                    <th mat-header-cell *matHeaderCellDef>
+                      {{ t('plataforma.colCompany') }}
+                    </th>
+                    <td mat-cell *matCellDef="let fila">
+                      <a [routerLink]="['/empresas', fila.id]">{{
+                        fila.nombre
+                      }}</a>
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="estado">
+                    <th mat-header-cell *matHeaderCellDef>
+                      {{ t('plataforma.colState') }}
+                    </th>
+                    <td mat-cell *matCellDef="let fila">
+                      {{
+                        t(
+                          fila.estado === EstadoEmpresa.TrialActivo
+                            ? 'plataforma.stateTrial'
+                            : 'plataforma.statePaid'
+                        )
+                      }}
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="fechaVencimiento">
+                    <th mat-header-cell *matHeaderCellDef>
+                      {{ t('plataforma.colExpiry') }}
+                    </th>
+                    <td mat-cell *matCellDef="let fila">
+                      {{ fila.fechaVencimiento | date: 'dd/MM/yyyy' }}
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="dias">
+                    <th mat-header-cell *matHeaderCellDef>
+                      {{ t('plataforma.colDaysLeft') }}
+                    </th>
+                    <td mat-cell *matCellDef="let fila">
+                      {{ diasRestantes(fila.fechaVencimiento) }}
+                    </td>
+                  </ng-container>
+                  <tr mat-header-row *matHeaderRowDef="columnasPorVencer"></tr>
+                  <tr
+                    mat-row
+                    *matRowDef="let fila; columns: columnasPorVencer"></tr>
+                </table>
+              </div>
+              @if (p.porVencer > p.proximasAVencer.length) {
+                <p class="dash-muted" data-testid="proximas-mas">
+                  {{
+                    t('plataforma.expiringListMore', {
+                      mostradas: p.proximasAVencer.length,
+                      total: p.porVencer,
+                    })
+                  }}
+                </p>
+              }
+            } @else {
+              <p class="dash-muted" data-testid="proximas-vacio">
+                {{ t('plataforma.expiringListEmpty') }}
+              </p>
+            }
+            <button
+              mat-button
+              type="button"
+              class="dash-link"
+              data-testid="ver-empresas"
+              (click)="abrir(empresas())">
+              {{ t('plataforma.linkAll') }}
+            </button>
+          </article>
+        } @else {
+          <div class="dash-card dash-loading">
+            <mat-spinner diameter="28" [attr.aria-label]="t('loading')" />
+          </div>
+        }
+      </section>
+    }
 
     <!-- Sales today -->
     @if (puedeVentas()) {

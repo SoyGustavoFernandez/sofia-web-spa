@@ -1,0 +1,31 @@
+<ng-container
+  *transloco="let t; scope: 'suscripcion'; read: 'suscripcion.aviso'">
+  @if (aviso(); as a) {
+    <div
+      class="suscripcion-aviso"
+      role="status"
+      data-testid="suscripcion-aviso">
+      <mat-icon class="suscripcion-aviso__icono">schedule</mat-icon>
+      <span class="suscripcion-aviso__texto">
+        {{
+          t(
+            (a.enPrueba ? 'prueba' : 'suscripcion') +
+              (a.dias === 1 ? 'UnDia' : 'VariosDias'),
+            {
+              dias: a.dias,
+              fecha: (a.fecha | date: 'dd/MM/yyyy'),
+            }
+          )
+        }}
+      </span>
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        data-testid="como-pagar"
+        (click)="verComoPagar()">
+        {{ t('comoPagar') }}
+      </button>
+    </div>
+  }
+</ng-container>

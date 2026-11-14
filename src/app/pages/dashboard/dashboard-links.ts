@@ -1,4 +1,5 @@
 import { SearchPageState } from '@core/services/shared/search-state.service';
+import { EstadoEmpresa } from '../empresa/models/empresa.model';
 import { EstadoVenta } from '../pos/models/venta.model';
 import { EstadoSesion } from '../sesiones-caja/models/sesion-caja.model';
 
@@ -48,6 +49,26 @@ export function lotesVencidosLink(hoy: Date): DashboardLink {
 // Lots with stock expiring between the two day offsets from today, both included
 export function lotesPorVencerLink(hoy: Date, desdeDias: number, hastaDias: number): DashboardLink {
   return stockLink(sumarDias(hoy, desdeDias), sumarDias(hoy, hastaDias));
+}
+
+// Companies in the given state, or every company when no state is given (platform operator)
+export function empresasLink(estado: EstadoEmpresa | null): DashboardLink {
+  return {
+    path: '/empresas',
+    state: {
+      formValues: { estado, nombre: '', fechaVencimientoDesde: null, fechaVencimientoHasta: null },
+      ...PRIMERA_PAGINA,
+    },
+  };
+}
+
+export function inicioDelMes(fecha: Date): Date {
+  return new Date(fecha.getFullYear(), fecha.getMonth(), 1);
+}
+
+// Days left until the given instant, counting a started day as a whole one and never less than 1
+export function diasHasta(fecha: string, ahora: Date): number {
+  return Math.max(1, Math.ceil((new Date(fecha).getTime() - ahora.getTime()) / 86_400_000));
 }
 
 function ventasLink(filtros: Record<string, unknown>): DashboardLink {

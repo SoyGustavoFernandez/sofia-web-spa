@@ -1,0 +1,47 @@
+{
+  "pago": {
+    "titulo": "Paga tu suscripción con Yape",
+    "qrAlt": "Código QR de Yape para pagar la suscripción",
+    "yapeNumero": "Yapea al número",
+    "yapeNumeroAlternativa": "Si no puedes escanear el código, yapea al número",
+    "enviarCapturaAyuda": "Después de pagar, envíanos la captura por WhatsApp y activaremos tu acceso.",
+    "enviarCaptura": "Enviar captura por WhatsApp",
+    "mensaje": "Hola, adjunto la captura del pago de mi suscripción de SOFIA.",
+    "mensajeEmpresa": "Hola, adjunto la captura del pago de mi suscripción de SOFIA. Empresa: {{empresa}}",
+    "mensajeUsuario": "Hola, adjunto la captura del pago de mi suscripción de SOFIA. Usuario: {{usuario}}",
+    "sinConfigurar": "Todavía no hay datos de pago publicados. Comunícate con soporte para reactivar tu suscripción.",
+    "loadError": "No pudimos cargar los datos de pago.",
+    "retry": "Reintentar"
+  },
+  "aviso": {
+    "pruebaUnDia": "Tu periodo de prueba vence en 1 día ({{fecha}}).",
+    "pruebaVariosDias": "Tu periodo de prueba vence en {{dias}} días ({{fecha}}).",
+    "suscripcionUnDia": "Tu suscripción vence en 1 día ({{fecha}}).",
+    "suscripcionVariosDias": "Tu suscripción vence en {{dias}} días ({{fecha}}).",
+    "comoPagar": "Cómo pagar"
+  },
+  "config": {
+    "title": "Configuración de Pago",
+    "subtitle": "Estos datos se muestran a las empresas que deben pagar su suscripción.",
+    "whatsappNumero": "WhatsApp para recibir capturas",
+    "whatsappNumeroHint": "Con código de país, solo dígitos. Ej. 51987654321",
+    "whatsappNumeroInvalido": "Ingresa de 8 a 15 dígitos, con código de país y sin espacios ni signos",
+    "yapeNumero": "Número de Yape (opcional)",
+    "yapeNumeroHint": "9 dígitos; para quien no pueda escanear el código",
+    "yapeNumeroInvalido": "Ingresa exactamente 9 dígitos",
+    "instrucciones": "Indicaciones de pago (opcional)",
+    "instruccionesHint": "Por ejemplo, el monto y el periodo que cubre",
+    "qr": "Código QR de Yape",
+    "qrVacio": "Aún no has subido un código QR.",
+    "qrAlt": "Código QR de Yape publicado",
+    "qrElegir": "Elegir imagen",
+    "qrCambiar": "Cambiar imagen",
+    "qrAyuda": "PNG o JPG de hasta 1 MB.",
+    "qrFormatoInvalido": "La imagen debe ser PNG o JPG.",
+    "qrTamanoInvalido": "La imagen no puede pesar más de 1 MB.",
+    "qrPendiente": "Imagen nueva, se publicará al guardar",
+    "loadError": "No se pudo cargar la configuración de pago.",
+    "saveSuccess": "Configuración de pago guardada.",
+    "saveError": "No se pudo guardar la configuración de pago."
+  }
+}

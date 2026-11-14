@@ -1,0 +1,42 @@
+.pago {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+
+  &--centrado {
+    padding: 16px 0;
+  }
+}
+
+.pago__titulo {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pago__texto {
+  margin: 0;
+  font-size: 14px;
+}
+
+.pago__qr {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.pago__numero {
+  display: block;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+// Line breaks typed by the platform operator are part of the message
+.pago__instrucciones {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-line;
+}

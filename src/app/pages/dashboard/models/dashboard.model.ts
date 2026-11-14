@@ -1,3 +1,4 @@
+import { EstadoEmpresa } from '../../empresa/models/empresa.model';
 import { MetodoPago } from '../../pos/models/venta.model';
 
 // Amount sold and receipts issued on one local day; desde is the instant where that day starts
@@ -84,4 +85,26 @@ export interface DashboardCuarentena {
 export interface DashboardDevoluciones {
   cantidad: number;
   montoReembolsado: number;
+}
+
+export interface EmpresaPorVencer {
+  id: string;
+  nombre: string;
+  estado: EstadoEmpresa;
+  fechaVencimiento: string;
+}
+
+// Subscription figures across every company, served only to the platform operator; vigentes is enPrueba plus conSuscripcion
+export interface DashboardPlataforma {
+  total: number;
+  vigentes: number;
+  enPrueba: number;
+  conSuscripcion: number;
+  porVencer: number;
+  vencidas: number;
+  suspendidas: number;
+  canceladas: number;
+  registradasEsteMes: number;
+  diasPorVencer: number;
+  proximasAVencer: EmpresaPorVencer[];
 }
