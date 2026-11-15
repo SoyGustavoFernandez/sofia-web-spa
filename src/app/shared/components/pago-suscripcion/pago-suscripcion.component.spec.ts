@@ -38,7 +38,7 @@ describe('PagoSuscripcionComponent', () => {
     expect(query('pago-qr')?.getAttribute('src')).toBe(QR);
     expect(query('pago-yape')?.textContent).toContain('987 654 321');
     expect(query('pago-yape')?.textContent).toContain('suscripcion.pago.yapeNumeroAlternativa');
-    expect(query('pago-instrucciones')?.textContent).toBe('Plan mensual');
+    expect(query('pago-instrucciones')?.textContent?.trim()).toBe('Plan mensual');
     const link = query('pago-whatsapp') as HTMLAnchorElement;
     expect(link.getAttribute('href')).toBe(`https://wa.me/51987654321?text=${encodeURIComponent('suscripcion.pago.mensajeEmpresa')}`);
     expect(link.target).toBe('_blank');
