@@ -39,3 +39,34 @@ jobs:
             ghcr.io/soygustavofernandez/sofia-web:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to UAT
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: deploy-uat
+      cancel-in-progress: false
+    env:
+      RESOURCE_GROUP: rg-sofia-uat
+    steps:
+      - name: Log in to Azure
+        uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Container Apps extension
+        run: az extension add --name containerapp --yes --only-show-errors
+
+      - name: Deploy sofia-web
+        run: az containerapp update --resource-group "$RESOURCE_GROUP" --name ca-sofia-web --image "ghcr.io/soygustavofernandez/sofia-web:${{ github.sha }}" --output none
+
+      - name: Check health
+        run: |
+          fqdn=$(az containerapp show --resource-group "$RESOURCE_GROUP" --name ca-sofia-web --query properties.configuration.ingress.fqdn --output tsv)
+          curl --fail --silent --show-error --retry 12 --retry-delay 10 --retry-all-errors "https://$fqdn/healthz"
