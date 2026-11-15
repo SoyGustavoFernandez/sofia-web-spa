@@ -1,0 +1,64 @@
+{
+  "search": {
+    "title": "Devoluciones",
+    "subtitle": "Consulta las devoluciones de tus ventas y sus notas de crédito.",
+    "searchError": "No se pudieron cargar las devoluciones.",
+    "exportError": "No se pudo exportar las devoluciones.",
+    "exportFilename": "devoluciones.xlsx",
+    "autocompleteNoResults": "Sin resultados"
+  },
+  "fields": {
+    "numeroNotaCredito": "Nota de crédito",
+    "empleadoAutoriza": "Autorizó",
+    "motivo": "Motivo",
+    "fechaInicio": "Fecha desde",
+    "fechaFin": "Fecha hasta",
+    "metodoReembolso": "Método de reembolso",
+    "destino": "Destino",
+    "montoReembolsado": "Monto reembolsado (S/)"
+  },
+  "table": {
+    "colNotaCredito": "Nota de crédito",
+    "colVenta": "Venta",
+    "colFecha": "Fecha",
+    "colCliente": "Cliente",
+    "colAutoriza": "Autorizó",
+    "colSucursal": "Sucursal",
+    "colMotivo": "Motivo",
+    "colMontoNotaCredito": "Monto de la nota (S/)",
+    "colMontoReembolsado": "Reembolsado (S/)",
+    "colMetodo": "Método de reembolso"
+  },
+  "motivo": {
+    "06": "Devolución total",
+    "07": "Devolución por ítem"
+  },
+  "metodo": {
+    "Efectivo": "Efectivo",
+    "YapePlin": "Yape / Plin",
+    "Tarjeta": "Tarjeta",
+    "Transferencia": "Transferencia"
+  },
+  "destino": {
+    "Reingreso_Venta": "Reingreso a venta",
+    "Cuarentena_DIGEMID": "Cuarentena DIGEMID"
+  },
+  "detail": {
+    "title": "Detalle de devolución",
+    "loadError": "No se pudo cargar la devolución.",
+    "sinNotaCredito": "Sin nota de crédito",
+    "verVenta": "Ver venta",
+    "sustento": "Sustento",
+    "lineasTitle": "Productos devueltos",
+    "totalDevuelto": "Total devuelto:"
+  },
+  "lineas": {
+    "colProducto": "Producto",
+    "colLote": "Lote",
+    "colPresentacion": "Presentación",
+    "colCantidad": "Cantidad devuelta",
+    "colPrecio": "Precio unitario (S/)",
+    "colSubtotal": "Subtotal (S/)",
+    "colDestino": "Destino"
+  }
+}

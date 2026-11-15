@@ -87,6 +87,11 @@ export class VentaDetailComponent implements OnInit {
     return this.transloco.translate(`pos.checkout.${key}`);
   }
 
+  // The returns screen has its own module, so the credit note number is a plain text for anyone who cannot open it
+  puedeVerDevoluciones(): boolean {
+    return this.auth.hasPermission('Devoluciones', 'Leer');
+  }
+
   puedeAnular(): boolean {
     const estado = this.venta()?.estado;
     const anulable = estado === EstadoVenta[EstadoVenta.Completada] || estado === EstadoVenta[EstadoVenta.Pendiente];

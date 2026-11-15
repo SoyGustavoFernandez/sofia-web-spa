@@ -23,6 +23,7 @@ export const ROUTE_PERMISSIONS: Readonly<Record<string, string>> = {
   'recetas-medicas': 'Recetas',
   'digemid-catalogo': 'DIGEMID',
   'series-fiscales': 'SeriesFiscales',
+  devoluciones: 'Devoluciones',
 };
 
 // Nested routes whose extra action is not the create rule below; keyed by their first two segments

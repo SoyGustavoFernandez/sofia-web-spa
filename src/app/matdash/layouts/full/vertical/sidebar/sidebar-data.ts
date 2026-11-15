@@ -134,6 +134,11 @@ export const navItems: NavItem[] = [
         iconName: 'solar:bill-list-line-duotone',
         route: '/pos',
       },
+      {
+        displayName: 'nav.devoluciones',
+        iconName: 'solar:undo-left-round-line-duotone',
+        route: '/devoluciones',
+      },
     ],
   },
   {

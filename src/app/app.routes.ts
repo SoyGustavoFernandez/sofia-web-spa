@@ -153,6 +153,11 @@ export const appRoutes: Route[] = [
         loadChildren: () =>
           import('./pages/pos/pos.routes').then(m => m.POS_ROUTES),
       },
+      {
+        path: 'devoluciones',
+        loadChildren: () =>
+          import('./pages/devoluciones/devoluciones.routes').then(m => m.DEVOLUCIONES_ROUTES),
+      },
       // Pacientes & Atención
       {
         path: 'pacientes',

@@ -24,6 +24,7 @@
     "stockPorSucursal": "Stock by Branch",
     "sesionesCaja": "Cash Register Sessions",
     "ventas": "Sales",
+    "devoluciones": "Returns",
     "recetasMedicas": "Medical Prescriptions",
     "seriesFiscales": "Fiscal Series"
   },
@@ -58,6 +59,7 @@
     "puntoVenta": "Point of Sale",
     "sesionesCaja": "Cash Register Sessions",
     "ventas": "Sales",
+    "devoluciones": "Returns",
     "pacientesAtencion": "Patients & Care",
     "recetasMedicas": "Medical Prescriptions",
     "sunat": "SUNAT",

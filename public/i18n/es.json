@@ -24,6 +24,7 @@
     "stockPorSucursal": "Stock por Sucursal",
     "sesionesCaja": "Sesiones de Caja",
     "ventas": "Ventas",
+    "devoluciones": "Devoluciones",
     "recetasMedicas": "Recetas Médicas",
     "seriesFiscales": "Series Fiscales"
   },
@@ -58,6 +59,7 @@
     "puntoVenta": "Punto de Venta",
     "sesionesCaja": "Sesiones de Caja",
     "ventas": "Ventas",
+    "devoluciones": "Devoluciones",
     "pacientesAtencion": "Pacientes & Atención",
     "recetasMedicas": "Recetas Médicas",
     "sunat": "SUNAT",

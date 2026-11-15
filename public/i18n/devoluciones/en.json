@@ -1,0 +1,64 @@
+{
+  "search": {
+    "title": "Returns",
+    "subtitle": "Look up the returns of your sales and their credit notes.",
+    "searchError": "The returns could not be loaded.",
+    "exportError": "The returns could not be exported.",
+    "exportFilename": "returns.xlsx",
+    "autocompleteNoResults": "No results"
+  },
+  "fields": {
+    "numeroNotaCredito": "Credit note",
+    "empleadoAutoriza": "Authorized by",
+    "motivo": "Reason",
+    "fechaInicio": "Date from",
+    "fechaFin": "Date to",
+    "metodoReembolso": "Refund method",
+    "destino": "Destination",
+    "montoReembolsado": "Refunded amount (S/)"
+  },
+  "table": {
+    "colNotaCredito": "Credit note",
+    "colVenta": "Sale",
+    "colFecha": "Date",
+    "colCliente": "Customer",
+    "colAutoriza": "Authorized by",
+    "colSucursal": "Branch",
+    "colMotivo": "Reason",
+    "colMontoNotaCredito": "Credit note amount (S/)",
+    "colMontoReembolsado": "Refunded (S/)",
+    "colMetodo": "Refund method"
+  },
+  "motivo": {
+    "06": "Total return",
+    "07": "Return by item"
+  },
+  "metodo": {
+    "Efectivo": "Cash",
+    "YapePlin": "Yape / Plin",
+    "Tarjeta": "Card",
+    "Transferencia": "Transfer"
+  },
+  "destino": {
+    "Reingreso_Venta": "Back to sale stock",
+    "Cuarentena_DIGEMID": "DIGEMID quarantine"
+  },
+  "detail": {
+    "title": "Return detail",
+    "loadError": "The return could not be loaded.",
+    "sinNotaCredito": "No credit note",
+    "verVenta": "View sale",
+    "sustento": "Justification",
+    "lineasTitle": "Returned products",
+    "totalDevuelto": "Total returned:"
+  },
+  "lineas": {
+    "colProducto": "Product",
+    "colLote": "Batch",
+    "colPresentacion": "Presentation",
+    "colCantidad": "Quantity returned",
+    "colPrecio": "Unit price (S/)",
+    "colSubtotal": "Subtotal (S/)",
+    "colDestino": "Destination"
+  }
+}

@@ -1,0 +1,285 @@
+<ng-container *transloco="let t; scope: 'devoluciones'; read: 'devoluciones'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('search.title')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="false" />
+
+    <div class="sofia-filter-card">
+      <div class="sofia-filter-header">
+        <h4 class="mb-1">{{ t('search.title') }}</h4>
+        <div class="search-info-text">{{ t('search.subtitle') }}</div>
+      </div>
+
+      <form [formGroup]="searchForm" class="row g-3 mt-1">
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.numeroNotaCredito') }}</mat-label>
+            <input
+              matInput
+              formControlName="numeroNotaCredito"
+              maxlength="20"
+              (keyup.enter)="search()" />
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.empleadoAutoriza') }}</mat-label>
+            <input
+              matInput
+              formControlName="empleadoNombre"
+              [matAutocomplete]="empleadoAuto"
+              (keyup.enter)="search()" />
+            <mat-icon matSuffix>search</mat-icon>
+            <mat-autocomplete
+              #empleadoAuto="matAutocomplete"
+              [displayWith]="displayEmpleado"
+              (optionSelected)="onEmpleadoSelected($event)">
+              @for (emp of empleadoOptions(); track emp.id) {
+                <mat-option [value]="emp">{{ emp.nombre_Completo }}</mat-option>
+              }
+              @if (
+                empleadoOptions().length === 0 &&
+                searchForm.controls.empleadoNombre.value
+              ) {
+                <mat-option disabled>{{
+                  t('search.autocompleteNoResults')
+                }}</mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.motivo') }}</mat-label>
+            <mat-select formControlName="motivo">
+              <mat-option [value]="null"
+                >— {{ 'generic-labels.all' | transloco }} —</mat-option
+              >
+              @for (m of motivoOpciones; track m) {
+                <mat-option [value]="m">{{ t('motivo.' + m) }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.fechaInicio') }}</mat-label>
+            <input
+              matInput
+              [matDatepicker]="pickerFechaInicio"
+              formControlName="fechaInicio" />
+            <mat-datepicker-toggle matIconSuffix [for]="pickerFechaInicio" />
+            <mat-datepicker #pickerFechaInicio />
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.fechaFin') }}</mat-label>
+            <input
+              matInput
+              [matDatepicker]="pickerFechaFin"
+              formControlName="fechaFin" />
+            <mat-datepicker-toggle matIconSuffix [for]="pickerFechaFin" />
+            <mat-datepicker #pickerFechaFin />
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.metodoReembolso') }}</mat-label>
+            <mat-select formControlName="metodoReembolso">
+              <mat-option [value]="null"
+                >— {{ 'generic-labels.all' | transloco }} —</mat-option
+              >
+              @for (m of metodoOpciones; track m) {
+                <mat-option [value]="m">{{
+                  t('metodo.' + MetodoPago[m])
+                }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.destino') }}</mat-label>
+            <mat-select formControlName="destino">
+              <mat-option [value]="null"
+                >— {{ 'generic-labels.all' | transloco }} —</mat-option
+              >
+              @for (d of destinoOpciones; track d) {
+                <mat-option [value]="d">{{
+                  t('destino.' + DestinoDevolucion[d])
+                }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12">
+          <app-range-slider-field
+            [label]="t('fields.montoReembolsado')"
+            [min]="MONTO_MIN"
+            [max]="MONTO_MAX"
+            [step]="MONTO_STEP"
+            [(startValue)]="montoMin"
+            [(endValue)]="montoMax" />
+        </div>
+      </form>
+
+      <div class="d-flex justify-content-end gap-2 mt-3">
+        <button mat-button (click)="clear()">
+          {{ 'actions.clear' | transloco }}
+        </button>
+        <button
+          mat-flat-button
+          color="primary"
+          data-testid="buscar"
+          (click)="search()"
+          [disabled]="loading()">
+          @if (loading()) {
+            <mat-spinner diameter="18" />
+          } @else {
+            {{ 'actions.search' | transloco }}
+          }
+        </button>
+      </div>
+    </div>
+
+    @if (showResults()) {
+      <div class="sofia-results-card">
+        <div class="sofia-results-header">
+          {{ 'generic-labels.results' | transloco }} ({{ totalCount() }})
+        </div>
+        <div class="sofia-table-container">
+          <table mat-table [dataSource]="items()">
+            <ng-container matColumnDef="numeroNotaCredito">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.colNotaCredito') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                <a
+                  [routerLink]="['/devoluciones', row.id]"
+                  class="link-no-underline"
+                  >{{ row.numeroNotaCredito ?? '—' }}</a
+                >
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="codigoVenta">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.colVenta') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                @if (row.ventaId && puedeVerVentas()) {
+                  <a
+                    [routerLink]="['/pos', row.ventaId]"
+                    class="link-no-underline"
+                    >{{ row.codigoVenta }}</a
+                  >
+                } @else {
+                  {{ row.codigoVenta ?? '—' }}
+                }
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="fechaDevolucion">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.colFecha') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.fechaDevolucion | date: 'dd/MM/yyyy HH:mm' }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="clienteNombre">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.colCliente') }}
+              </th>
+              <td mat-cell *matCellDef="let row">{{ row.clienteNombre }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="empleadoAutorizaNombre">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.colAutoriza') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.empleadoAutorizaNombre }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="sucursalNombre">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.colSucursal') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.sucursalNombre ?? '—' }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="motivo">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.colMotivo') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ t('motivo.' + row.motivoSunatCatalogo) }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="montoReembolsado">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.colMontoReembolsado') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.montoReembolsado ?? 0 | number: '1.2-2' }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="metodoReembolso">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('table.colMetodo') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ metodoLabel(row.metodoReembolso) }}
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            <tr class="mat-row" *matNoDataRow>
+              <td
+                class="mat-cell"
+                [attr.colspan]="displayedColumns.length"
+                style="text-align: center; padding: 2rem">
+                {{ 'generic-labels.no-results' | transloco }}
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <button
+            mat-stroked-button
+            data-testid="exportar"
+            (click)="exportar()">
+            <mat-icon>download</mat-icon>
+            {{ 'actions.export' | transloco }}
+          </button>
+          <mat-paginator
+            [length]="totalCount()"
+            [pageIndex]="pageIndex()"
+            [pageSize]="pageSize()"
+            [pageSizeOptions]="[10, 25, 50]"
+            [showFirstLastButtons]="true"
+            (page)="onPageChange($event)" />
+        </div>
+      </div>
+    }
+  </div>
+</ng-container>

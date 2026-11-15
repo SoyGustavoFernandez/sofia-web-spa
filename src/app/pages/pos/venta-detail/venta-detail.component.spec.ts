@@ -101,6 +101,22 @@ describe('VentaDetailComponent — returns', () => {
     expect(component.puedeAnular()).toBeFalse();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('BC01-00000001');
   });
+
+  it('links each credit note to the return only when the user can read returns', () => {
+    const conDevolucion = venta({
+      devoluciones: [{ id: 'dev-1', fecha: '2026-09-30T11:00:00Z', numeroNotaCredito: 'BC01-00000001', montoReembolsado: 10, metodoReembolso: 'Efectivo' }],
+    });
+    const puede = setup(conDevolucion, ['Devoluciones:Leer']);
+    const enlace = (puede.fixture.nativeElement as HTMLElement).querySelector('[data-testid="ver-devolucion"]');
+    expect(enlace?.getAttribute('href')).toBe('/devoluciones/dev-1');
+    expect(enlace?.textContent?.trim()).toBe('BC01-00000001');
+    TestBed.resetTestingModule();
+
+    const noPuede = setup(conDevolucion, []);
+    const html = noPuede.fixture.nativeElement as HTMLElement;
+    expect(html.querySelector('[data-testid="ver-devolucion"]')).toBeNull();
+    expect(html.textContent).toContain('BC01-00000001');
+  });
 });
 
 describe('VentaDetailComponent — pending sale checkout', () => {

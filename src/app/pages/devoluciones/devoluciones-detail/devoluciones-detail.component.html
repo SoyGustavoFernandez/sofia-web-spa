@@ -1,0 +1,153 @@
+<ng-container *transloco="let t; scope: 'devoluciones'; read: 'devoluciones'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('detail.title')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="true"
+      backRoute="/devoluciones" />
+
+    @if (loading()) {
+      <div class="d-flex justify-content-center p-4">
+        <mat-spinner diameter="40" />
+      </div>
+    } @else if (devolucion()) {
+      @let d = devolucion()!;
+      <div class="sofia-detail-card">
+        <div
+          class="d-flex justify-content-between align-items-center pb-3 border-bottom"
+          style="margin-bottom: 1rem">
+          <div>
+            <h4 class="mb-1" data-testid="nota-credito">
+              {{ d.numeroNotaCredito ?? t('detail.sinNotaCredito') }}
+            </h4>
+            <div class="search-info-text">
+              {{ d.fechaDevolucion | date: 'dd/MM/yyyy HH:mm' }}
+            </div>
+          </div>
+          @if (d.ventaId && puedeVerVentas()) {
+            <a
+              mat-stroked-button
+              color="primary"
+              data-testid="ver-venta"
+              [routerLink]="['/pos', d.ventaId]">
+              {{ t('detail.verVenta') }}
+            </a>
+          }
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <div class="search-info-text">{{ t('table.colVenta') }}</div>
+            <div data-testid="codigo-venta">{{ d.codigoVenta ?? '—' }}</div>
+          </div>
+          <div class="col-md-4">
+            <div class="search-info-text">{{ t('table.colCliente') }}</div>
+            <div>{{ d.clienteNombre }}</div>
+          </div>
+          <div class="col-md-4">
+            <div class="search-info-text">{{ t('table.colAutoriza') }}</div>
+            <div>{{ d.empleadoAutorizaNombre }}</div>
+          </div>
+          <div class="col-md-4">
+            <div class="search-info-text">{{ t('table.colSucursal') }}</div>
+            <div>{{ d.sucursalNombre ?? '—' }}</div>
+          </div>
+          <div class="col-md-4">
+            <div class="search-info-text">{{ t('table.colMotivo') }}</div>
+            <div>{{ t('motivo.' + d.motivoSunatCatalogo) }}</div>
+          </div>
+          <div class="col-md-4">
+            <div class="search-info-text">{{ t('table.colMetodo') }}</div>
+            <div>{{ metodoLabel(d.metodoReembolso) }}</div>
+          </div>
+          <div class="col-md-4">
+            <div class="search-info-text">
+              {{ t('table.colMontoNotaCredito') }}
+            </div>
+            <div data-testid="monto-nota-credito">
+              {{ d.montoNotaCredito ?? 0 | number: '1.2-2' }}
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="search-info-text">
+              {{ t('table.colMontoReembolsado') }}
+            </div>
+            <div data-testid="monto-reembolsado">
+              {{ d.montoReembolsado ?? 0 | number: '1.2-2' }}
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="search-info-text">{{ t('detail.sustento') }}</div>
+            <div class="pre-line" data-testid="sustento">
+              {{ d.sustentoDescriptivo }}
+            </div>
+          </div>
+        </div>
+
+        <h5 class="mb-2 mt-4">{{ t('detail.lineasTitle') }}</h5>
+        <div class="sofia-table-container">
+          <table mat-table [dataSource]="d.lineas" data-testid="lineas">
+            <ng-container matColumnDef="productoNombre">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('lineas.colProducto') }}
+              </th>
+              <td mat-cell *matCellDef="let row">{{ row.productoNombre }}</td>
+            </ng-container>
+            <ng-container matColumnDef="numeroLote">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('lineas.colLote') }}
+              </th>
+              <td mat-cell *matCellDef="let row">{{ row.numeroLote }}</td>
+            </ng-container>
+            <ng-container matColumnDef="presentacion">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('lineas.colPresentacion') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.presentacion ?? '—' }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="cantidadDevuelta">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('lineas.colCantidad') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.cantidadDevuelta | number: '1.0-4' }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="precioUnitario">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('lineas.colPrecio') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.precioUnitario | number: '1.2-2' }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="subtotal">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('lineas.colSubtotal') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.subtotal | number: '1.2-2' }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="destino">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('lineas.colDestino') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                {{ t('destino.' + row.destino) }}
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="lineasColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: lineasColumns"></tr>
+          </table>
+        </div>
+        <p class="text-end mt-2 mb-0" data-testid="total-devuelto">
+          <strong>{{ t('detail.totalDevuelto') }}</strong>
+          S/ {{ totalDevuelto() | number: '1.2-2' }}
+        </p>
+      </div>
+    }
+  </div>
+</ng-container>

@@ -227,7 +227,16 @@
                   {{ t('devolucion.colNotaCredito') }}
                 </th>
                 <td mat-cell *matCellDef="let row">
-                  {{ row.numeroNotaCredito ?? '—' }}
+                  @if (puedeVerDevoluciones()) {
+                    <a
+                      class="link-no-underline"
+                      data-testid="ver-devolucion"
+                      [routerLink]="['/devoluciones', row.id]"
+                      >{{ row.numeroNotaCredito ?? '—' }}</a
+                    >
+                  } @else {
+                    {{ row.numeroNotaCredito ?? '—' }}
+                  }
                 </td>
               </ng-container>
               <ng-container matColumnDef="fecha">
