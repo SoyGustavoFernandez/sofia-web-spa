@@ -16,7 +16,7 @@
     "delete-in-use": "No se puede eliminar una serie que ya emitió comprobantes. Puedes desactivarla.",
     "delete-confirm-title": "Confirmar eliminación",
     "delete-confirm-message": "¿Estás seguro de que deseas eliminar esta serie fiscal?",
-    "prefijo-hint": "4 caracteres en mayúsculas. Boleta empieza con B, Factura con F, Nota de Crédito con B o F.",
+    "prefijo-hint": "4 caracteres en mayúsculas. Boletas: empiezan con B. Facturas: con F. Notas de crédito: B si anulan boletas, F si anulan facturas.",
     "correlativo-hint": "Último número emitido; el siguiente comprobante usará este valor + 1.",
     "locked-hint": "Esta serie ya emitió comprobantes: solo puedes cambiar su estado."
   },

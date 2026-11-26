@@ -53,6 +53,7 @@ const prefijoPorTipoValidator: ValidatorFn = (group: AbstractControl): Validatio
   selector: 'app-series-fiscales-detail',
   standalone: true,
   templateUrl: './series-fiscales-detail.component.html',
+  styleUrl: './series-fiscales-detail.component.scss',
   providers: [provideTranslocoScope('series-fiscales')],
   imports: [
     CommonModule,

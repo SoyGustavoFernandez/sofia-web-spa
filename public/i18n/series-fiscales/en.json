@@ -16,7 +16,7 @@
     "delete-in-use": "A series that already issued documents cannot be deleted. You can deactivate it.",
     "delete-confirm-title": "Confirm deletion",
     "delete-confirm-message": "Are you sure you want to delete this fiscal series?",
-    "prefijo-hint": "4 uppercase characters. Receipts start with B, invoices with F, credit notes with B or F.",
+    "prefijo-hint": "4 uppercase characters. Receipts: start with B. Invoices: with F. Credit notes: B if they cancel receipts, F if they cancel invoices.",
     "correlativo-hint": "Last issued number; the next document will use this value + 1.",
     "locked-hint": "This series already issued documents: only its status can change."
   },
