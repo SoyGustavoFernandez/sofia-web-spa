@@ -26,7 +26,11 @@ function setup(permisos: string[]) {
   stubRouterUrl('/laboratorios');
   const fixture = TestBed.createComponent(LaboratoriosSearchComponent);
   fixture.detectChanges();
-  return { fixture, component: fixture.componentInstance, httpMock: TestBed.inject(HttpTestingController) };
+  const httpMock = TestBed.inject(HttpTestingController);
+  // The company already has laboratories, so the screen shows no invitation to create the first one
+  httpMock.expectOne(r => r.url === BASE).flush({ items: [], pageNumber: 1, totalPages: 1, totalCount: 1 });
+  fixture.detectChanges();
+  return { fixture, component: fixture.componentInstance, httpMock };
 }
 
 function buttonLabels(host: HTMLElement): string[] {

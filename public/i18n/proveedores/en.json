@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no suppliers yet",
+    "text": "Suppliers are who you buy your goods from.",
+    "action": "Create your first supplier",
+    "noMatchTitle": "No supplier matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Suppliers",
   "searchPlaceholder": "Search by business name or tax ID...",
   "add": "Add Supplier",
@@ -79,6 +87,7 @@
     "title-edit": "Edit Supplier",
     "save-success": "Supplier saved successfully",
     "save-error": "Error saving supplier",
+    "invalid-ruc": "The RUC must have 11 digits.",
     "duplicate-tax-id": "A supplier with that tax ID already exists.",
     "duplicate-razon-social": "A supplier with that business name already exists.",
     "delete-success": "Supplier deleted successfully",

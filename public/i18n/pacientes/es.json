@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes pacientes registrados",
+    "text": "Regístralos para asociarles sus recetas y emitir comprobantes a su nombre.",
+    "action": "Crear primer paciente",
+    "noMatchTitle": "Ningún paciente coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Pacientes",
   "searchPlaceholder": "Buscar por nombre o documento de identidad...",
   "add": "Agregar Paciente",

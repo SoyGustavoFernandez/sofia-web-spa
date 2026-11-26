@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no health professionals yet",
+    "text": "They sign prescriptions. You need them to register a prescription.",
+    "action": "Create your first professional",
+    "noMatchTitle": "No professional matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Health Professionals",
   "search": {
     "title": "Search Health Professionals",

@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes profesionales de salud registrados",
+    "text": "Son quienes firman las recetas. Los necesitas para registrar una receta.",
+    "action": "Crear primer profesional",
+    "noMatchTitle": "Ningún profesional coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Profesionales de Salud",
   "search": {
     "title": "Búsqueda de Profesionales de Salud",

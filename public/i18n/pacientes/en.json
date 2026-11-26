@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no patients yet",
+    "text": "Register them to link their prescriptions and issue receipts in their name.",
+    "action": "Create your first patient",
+    "noMatchTitle": "No patient matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Patients",
   "searchPlaceholder": "Search by name or identity document...",
   "add": "Add Patient",

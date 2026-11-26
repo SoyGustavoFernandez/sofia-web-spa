@@ -139,12 +139,44 @@
       </div>
     </div>
 
-    @if (showResults()) {
+    @if (sinRegistros()) {
+      <div class="sofia-results-card" data-testid="sin-registros">
+        <app-empty-state
+          icon="inventory_2"
+          [title]="t('empty.title')"
+          [text]="t('empty.text')">
+          <button
+            *appPermiso="'Crear'"
+            mat-flat-button
+            color="primary"
+            data-testid="crear-primero"
+            (click)="goToNew()">
+            <mat-icon>add</mat-icon>
+            {{ t('empty.action') }}
+          </button>
+        </app-empty-state>
+      </div>
+    } @else if (showResults()) {
       <div class="sofia-results-card">
         <div class="sofia-results-header">
           {{ 'generic-labels.results' | transloco }} ({{ totalCount() }})
         </div>
-        <div class="sofia-table-container">
+        @if (totalCount() === 0) {
+          <app-empty-state
+            data-testid="sin-coincidencias"
+            icon="search_off"
+            [title]="t('empty.noMatchTitle')"
+            [text]="t('empty.noMatchText')">
+            <button
+              mat-stroked-button
+              type="button"
+              data-testid="limpiar-filtros"
+              (click)="clear()">
+              {{ t('empty.clearFilters') }}
+            </button>
+          </app-empty-state>
+        }
+        <div class="sofia-table-container" [hidden]="totalCount() === 0">
           <table mat-table [dataSource]="items()">
             <ng-container matColumnDef="nombreProducto">
               <th mat-header-cell *matHeaderCellDef>
@@ -189,18 +221,13 @@
 
             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
             <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-            <tr class="mat-row" *matNoDataRow>
-              <td
-                class="mat-cell"
-                [attr.colspan]="displayedColumns.length"
-                style="text-align: center; padding: 2rem">
-                {{ 'generic-labels.no-results' | transloco }}
-              </td>
-            </tr>
           </table>
         </div>
 
-        <div class="d-flex justify-content-between align-items-center mt-2">
+        <div
+          class="justify-content-between align-items-center mt-2"
+          [class.d-flex]="totalCount() > 0"
+          [class.d-none]="totalCount() === 0">
           <button mat-stroked-button (click)="exportar()">
             <mat-icon>download</mat-icon>
             {{ 'actions.export' | transloco }}

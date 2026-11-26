@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes medicamentos registrados",
+    "text": "Aquí van los productos que vendes, con su laboratorio y su precio.",
+    "action": "Crear primer medicamento",
+    "noMatchTitle": "Ningún medicamento coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Medicamentos",
   "search": {
     "title": "Búsqueda de Medicamentos",

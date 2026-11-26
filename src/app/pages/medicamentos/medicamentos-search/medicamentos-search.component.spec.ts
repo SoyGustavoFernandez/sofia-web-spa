@@ -28,10 +28,16 @@ describe('MedicamentosSearchComponent', () => {
 
   afterEach(() => httpMock.verify());
 
+  // The screen asks on init whether the company has any medicine
+  function responderSiHayRegistros(): void {
+    httpMock.expectOne(r => r.url === BASE).flush({ items: [], pageNumber: 1, totalPages: 1, totalCount: 1 });
+  }
+
   it('creates, loads condiciones-venta on init, and starts with results hidden', () => {
     const fixture = TestBed.createComponent(MedicamentosSearchComponent);
     const component = fixture.componentInstance;
     fixture.detectChanges();
+    responderSiHayRegistros();
 
     httpMock.expectOne(`${BASE}/condiciones-venta`).flush(['Venta libre', 'Receta médica']);
 
@@ -45,6 +51,7 @@ describe('MedicamentosSearchComponent', () => {
     const component = fixture.componentInstance;
     fixture.detectChanges();
     httpMock.expectOne(`${BASE}/condiciones-venta`).flush([]);
+    responderSiHayRegistros();
 
     component.search();
     const req = httpMock.expectOne(r => r.url === BASE);

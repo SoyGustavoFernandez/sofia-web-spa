@@ -10,6 +10,7 @@ import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { MaterialModule } from '@shared/material.module';
 import { toLocalMidnightIso } from '@shared/utils/date-only.util';
 import { PageHeaderComponent, BreadcrumbItem } from '@shared/components/page-header/page-header.component';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { SearchStateService } from '@core/services/shared/search-state.service';
 import { LoteService } from '../services/lote.service';
@@ -31,6 +32,7 @@ import { PermisoDirective } from '@shared/directives/permiso.directive';
     MaterialModule,
     PageHeaderComponent,
     PermisoDirective,
+    EmptyStateComponent,
   ],
 })
 export class LotesSearchComponent implements OnInit {
@@ -43,6 +45,8 @@ export class LotesSearchComponent implements OnInit {
   private readonly searchState = inject(SearchStateService);
 
   readonly showResults = signal(false);
+  // True only when the company has no batch at all, which is different from a search without matches
+  readonly sinRegistros = signal(false);
   readonly loading = signal(false);
   readonly items = signal<Lote[]>([]);
   readonly totalCount = signal(0);
@@ -86,6 +90,7 @@ export class LotesSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.comprobarSiHayRegistros();
     const saved = this.searchState.restore(this.stateKey);
     if (saved) {
       this.searchForm.patchValue(saved.formValues, { emitEvent: false });
@@ -93,6 +98,14 @@ export class LotesSearchComponent implements OnInit {
       this.pageSize.set(saved.pageSize);
       this.search();
     }
+  }
+
+  // A failed check only hides the invitation: searching still reports its own errors
+  private comprobarSiHayRegistros(): void {
+    this.service.search({ pageNumber: 1, pageSize: 1 }).subscribe({
+      next: result => this.sinRegistros.set(result.totalCount === 0),
+      error: () => undefined,
+    });
   }
 
   selectProducto(producto: MedicamentoListItem): void {
@@ -130,6 +143,7 @@ export class LotesSearchComponent implements OnInit {
         next: result => {
           this.items.set(result.items);
           this.totalCount.set(result.totalCount);
+          if (result.totalCount > 0) this.sinRegistros.set(false);
           this.showResults.set(true);
           this.loading.set(false);
           this.searchState.save(this.stateKey, {

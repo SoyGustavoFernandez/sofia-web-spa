@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no medicines yet",
+    "text": "These are the products you sell, with their laboratory and price.",
+    "action": "Create your first medicine",
+    "noMatchTitle": "No medicine matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Medications",
   "search": {
     "title": "Medication Search",

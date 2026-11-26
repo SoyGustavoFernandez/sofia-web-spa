@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no laboratories yet",
+    "text": "A laboratory is the manufacturer of each product you sell.",
+    "action": "Create your first laboratory",
+    "noMatchTitle": "No laboratory matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Laboratories",
   "searchPlaceholder": "Search by name or code...",
   "add": "Add Laboratory",

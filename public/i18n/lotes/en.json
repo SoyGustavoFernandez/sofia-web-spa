@@ -1,5 +1,13 @@
 {
   "title": "Batches",
+  "empty": {
+    "title": "You have no batches yet",
+    "text": "A batch tells how many units of a product you have and when they expire.",
+    "action": "Create your first batch",
+    "noMatchTitle": "No batch matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "search": {
     "title": "Batch Search",
     "search-error": "Error searching batches",

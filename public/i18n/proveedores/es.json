@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes proveedores registrados",
+    "text": "Los proveedores son a quienes les compras tu mercadería.",
+    "action": "Crear primer proveedor",
+    "noMatchTitle": "Ningún proveedor coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Proveedores",
   "searchPlaceholder": "Buscar por razón social o RUC...",
   "add": "Agregar Proveedor",
@@ -79,6 +87,7 @@
     "title-edit": "Editar Proveedor",
     "save-success": "Proveedor guardado correctamente",
     "save-error": "Error al guardar el proveedor",
+    "invalid-ruc": "El RUC debe tener 11 dígitos.",
     "duplicate-tax-id": "Ya existe un proveedor con ese identificador tributario.",
     "duplicate-razon-social": "Ya existe un proveedor con esa razón social.",
     "delete-success": "Proveedor eliminado correctamente",

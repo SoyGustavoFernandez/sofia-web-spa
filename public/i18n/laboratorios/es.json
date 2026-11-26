@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes laboratorios registrados",
+    "text": "El laboratorio es el fabricante de cada producto que vendes.",
+    "action": "Crear primer laboratorio",
+    "noMatchTitle": "Ningún laboratorio coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Laboratorios",
   "searchPlaceholder": "Buscar por nombre o código...",
   "add": "Agregar Laboratorio",

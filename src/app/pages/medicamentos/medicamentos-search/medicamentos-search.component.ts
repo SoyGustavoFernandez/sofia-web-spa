@@ -18,6 +18,7 @@ import { LaboratorioListItem } from '../../laboratorios/models/laboratorio.model
 import { UnidadMedidaService } from '../../unidades-medida/services/unidad-medida.service';
 import { UnidadMedidaListItem } from '../../unidades-medida/models/unidad-medida.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-medicamentos-search',
@@ -32,6 +33,7 @@ import { PermisoDirective } from '@shared/directives/permiso.directive';
     MaterialModule,
     PageHeaderComponent,
     PermisoDirective,
+    EmptyStateComponent,
   ],
 })
 export class MedicamentosSearchComponent implements OnInit {
@@ -45,6 +47,8 @@ export class MedicamentosSearchComponent implements OnInit {
   private readonly searchState = inject(SearchStateService);
 
   readonly showResults = signal(false);
+  // True only when the company has no record at all, which is different from a search without matches
+  readonly sinRegistros = signal(false);
   readonly loading = signal(false);
   readonly items = signal<MedicamentoListItem[]>([]);
   readonly totalCount = signal(0);
@@ -97,6 +101,7 @@ export class MedicamentosSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.comprobarSiHayRegistros();
     this.service.getCondicionesVenta().subscribe({
       next: labels => this.condicionLabels.set(labels),
     });
@@ -112,6 +117,14 @@ export class MedicamentosSearchComponent implements OnInit {
   getCondicionLabel(value: number): string {
     return this.condicionLabels()[value] ?? String(value);
   }
+  // A failed check only hides the invitation: searching still reports its own errors
+  private comprobarSiHayRegistros(): void {
+    this.service.search({ pageNumber: 1, pageSize: 1 }).subscribe({
+      next: result => this.sinRegistros.set(result.totalCount === 0),
+      error: () => undefined,
+    });
+  }
+
 
   search(): void {
     this.loading.set(true);
@@ -130,6 +143,7 @@ export class MedicamentosSearchComponent implements OnInit {
         next: result => {
           this.items.set(result.items);
           this.totalCount.set(result.totalCount);
+          if (result.totalCount > 0) this.sinRegistros.set(false);
           this.showResults.set(true);
           this.loading.set(false);
           this.searchState.save(this.stateKey, {

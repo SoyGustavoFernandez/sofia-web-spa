@@ -1,5 +1,13 @@
 {
   "title": "Lotes",
+  "empty": {
+    "title": "Aún no tienes lotes registrados",
+    "text": "Un lote indica cuántas unidades tienes de un producto y cuándo vencen.",
+    "action": "Crear primer lote",
+    "noMatchTitle": "Ningún lote coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "search": {
     "title": "Búsqueda de Lotes",
     "search-error": "Error al buscar lotes",
