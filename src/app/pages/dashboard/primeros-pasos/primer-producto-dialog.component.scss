@@ -1,0 +1,4 @@
+// Hints are taller than the space the theme reserves under a field, so each row keeps room for them
+.row > div {
+  margin-bottom: 12px;
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Getting started",
+  "progreso": "{{hechos}} of {{total}} completed",
+  "ocultar": "Hide",
+  "mostrar": "Show getting started",
+  "revisar": "Review",
+  "guardar": "Save",
+  "pasos": {
+    "local": {
+      "nombre": "Your store and your user",
+      "detalle": "Created when you registered your company."
+    },
+    "serie": {
+      "nombre": "Receipt series",
+      "detalle": "The numbering of the receipts you will issue.",
+      "accion": "Set up"
+    },
+    "producto": {
+      "nombre": "Your first product in stock",
+      "detalle": "With its price, batch, expiry date and quantity.",
+      "accion": "Add"
+    },
+    "caja": {
+      "nombre": "Open the cash register",
+      "detalle": "Enter the cash you start the shift with.",
+      "accion": "Open register"
+    },
+    "venta": {
+      "nombre": "First sale",
+      "detalle": "All set: you can sell now.",
+      "bloqueado": "Complete the previous steps first.",
+      "accion": "Sell"
+    }
+  },
+  "equipo": {
+    "texto": "Optional: if you work with more people,",
+    "accion": "add your team."
+  },
+  "serie": {
+    "title": "Receipt series",
+    "subtitle": "If you already issued receipts with another system, use your series and the last number you issued. If you are just starting, keep the suggested values.",
+    "prefijo": "Series",
+    "prefijoError": "4 characters, starting with B (for example B001).",
+    "correlativo": "Last number issued",
+    "correlativoHint": "Keep 0 if you have not issued any yet.",
+    "correlativoError": "Enter a whole number equal to or greater than 0.",
+    "success": "Receipt series configured.",
+    "errors": {
+      "prefijoDuplicado": "A receipt series with that code already exists.",
+      "activaDuplicada": "This branch already has an active receipt series.",
+      "guardar": "The series could not be saved. Try again."
+    }
+  },
+  "producto": {
+    "title": "Your first product",
+    "subtitle": "With these details the product is ready to sell in your store.",
+    "nombre": "Product name",
+    "codigo": "Code",
+    "codigoHint": "The barcode or one of your own.",
+    "laboratorio": "Laboratory",
+    "unidad": "Sale unit",
+    "condicion": "Sale condition",
+    "precio": "Sale price (S/)",
+    "precioHint": "Per unit, VAT included.",
+    "cantidad": "Quantity in stock",
+    "lote": "Batch number",
+    "loteHint": "Printed on the package.",
+    "caducidad": "Expiry date",
+    "caducidadError": "Enter a date that has not passed.",
+    "mayorQueCero": "Must be greater than 0.",
+    "success": "Product added with its stock.",
+    "errors": {
+      "codigoDuplicado": "You already have a product with that code.",
+      "unidadNoExiste": "The selected unit no longer exists. Reopen the form.",
+      "caducidadPasada": "The expiry date has already passed.",
+      "soloAdministrador": "Only the administrator can complete this step.",
+      "cargar": "The form lists could not be loaded.",
+      "guardar": "The product could not be saved. Try again."
+    }
+  }
+}

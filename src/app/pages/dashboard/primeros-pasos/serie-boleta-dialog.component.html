@@ -1,0 +1,40 @@
+<ng-container *transloco="let t; scope: 'primerosPasos'; read: 'primerosPasos'">
+  <h2 mat-dialog-title>{{ t('serie.title') }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <mat-dialog-content>
+      <p>{{ t('serie.subtitle') }}</p>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('serie.prefijo') }}</mat-label>
+        <input matInput maxlength="4" formControlName="prefijoSerie" />
+        <mat-error>{{ t('serie.prefijoError') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('serie.correlativo') }}</mat-label>
+        <input
+          matInput
+          type="number"
+          min="0"
+          step="1"
+          formControlName="correlativoActual" />
+        <mat-hint>{{ t('serie.correlativoHint') }}</mat-hint>
+        <mat-error>{{ t('serie.correlativoError') }}</mat-error>
+      </mat-form-field>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+      <button mat-button type="button" (click)="dialogRef.close(false)">
+        {{ 'actions.cancel' | transloco }}
+      </button>
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        [disabled]="saving()">
+        {{ t('guardar') }}
+      </button>
+    </mat-dialog-actions>
+  </form>
+</ng-container>

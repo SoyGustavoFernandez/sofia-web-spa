@@ -1,0 +1,77 @@
+.primeros-pasos {
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  background: var(--mat-sys-surface);
+}
+
+.primeros-pasos__mostrar {
+  margin-bottom: 8px;
+}
+
+.primeros-pasos__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.primeros-pasos__titulo {
+  margin: 0;
+}
+
+.primeros-pasos__subtitulo,
+.primeros-pasos__detalle,
+.primeros-pasos__equipo {
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant, #5f6b7a);
+}
+
+.primeros-pasos__subtitulo {
+  margin: 2px 0 8px;
+}
+
+.primeros-pasos__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.primeros-pasos__paso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+.primeros-pasos__icono {
+  flex: none;
+  color: var(--mat-sys-on-surface-variant, #5f6b7a);
+}
+
+.primeros-pasos__icono--hecho {
+  color: var(--mat-sys-primary, #1e88e5);
+}
+
+.primeros-pasos__texto {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+}
+
+.primeros-pasos__nombre {
+  font-weight: 600;
+}
+
+.primeros-pasos__equipo {
+  margin: 8px 0 0;
+}
+
+// The next thing to do stands out from the rest of the actions
+.primeros-pasos__accion--actual {
+  background: var(--mat-sys-primary, #1e88e5) !important;
+  color: var(--mat-sys-on-primary, #fff) !important;
+}

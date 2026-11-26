@@ -1,0 +1,127 @@
+<ng-container *transloco="let t; scope: 'primerosPasos'; read: 'primerosPasos'">
+  <h2 mat-dialog-title>{{ t('producto.title') }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <mat-dialog-content>
+      <p>{{ t('producto.subtitle') }}</p>
+
+      <div class="row">
+        <div class="col-12">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('producto.nombre') }}</mat-label>
+            <input matInput formControlName="nombreComercial" maxlength="150" />
+            <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('producto.codigo') }}</mat-label>
+            <input matInput formControlName="codigoNacional" maxlength="50" />
+            <mat-hint>{{ t('producto.codigoHint') }}</mat-hint>
+            <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('producto.laboratorio') }}</mat-label>
+            <input
+              matInput
+              formControlName="laboratorioNombre"
+              maxlength="150" />
+            <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('producto.unidad') }}</mat-label>
+            <mat-select formControlName="unidadBaseId">
+              @for (unidad of unidades(); track unidad.id) {
+                <mat-option [value]="unidad.id">{{
+                  unidad.descripcion
+                }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('producto.condicion') }}</mat-label>
+            <mat-select formControlName="condicionVenta">
+              @for (label of condiciones(); track $index) {
+                <mat-option [value]="$index">{{ label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('producto.precio') }}</mat-label>
+            <input
+              matInput
+              type="number"
+              min="0.01"
+              step="0.01"
+              formControlName="precioVentaBase" />
+            <mat-hint>{{ t('producto.precioHint') }}</mat-hint>
+            <mat-error>{{ t('producto.mayorQueCero') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('producto.cantidad') }}</mat-label>
+            <input
+              matInput
+              type="number"
+              min="0.01"
+              step="1"
+              formControlName="cantidad" />
+            <mat-error>{{ t('producto.mayorQueCero') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('producto.lote') }}</mat-label>
+            <input matInput formControlName="numeroLote" maxlength="100" />
+            <mat-hint>{{ t('producto.loteHint') }}</mat-hint>
+            <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('producto.caducidad') }}</mat-label>
+            <input
+              matInput
+              [matDatepicker]="caducidad"
+              [min]="hoy"
+              formControlName="fechaCaducidad" />
+            <mat-datepicker-toggle matIconSuffix [for]="caducidad" />
+            <mat-datepicker #caducidad />
+            <mat-error>{{ t('producto.caducidadError') }}</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+      <button mat-button type="button" (click)="dialogRef.close(false)">
+        {{ 'actions.cancel' | transloco }}
+      </button>
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        [disabled]="saving()">
+        {{ t('guardar') }}
+      </button>
+    </mat-dialog-actions>
+  </form>
+</ng-container>

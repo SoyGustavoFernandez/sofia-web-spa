@@ -23,6 +23,7 @@ import {
   SesionAbierta,
 } from './models/dashboard.model';
 import { DashboardService } from './services/dashboard.service';
+import { PrimerosPasosComponent } from './primeros-pasos/primeros-pasos.component';
 import { SuscripcionAvisoComponent } from './suscripcion-aviso/suscripcion-aviso.component';
 import {
   DashboardLink,
@@ -89,6 +90,7 @@ function porcentaje(valor: number, referencia: number): number {
     MatTableModule,
     TranslocoModule,
     PermisoDirective,
+    PrimerosPasosComponent,
     SuscripcionAvisoComponent,
   ],
 })

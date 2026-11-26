@@ -1,0 +1,147 @@
+<ng-container *transloco="let t; scope: 'primerosPasos'; read: 'primerosPasos'">
+  @if (pasos().length) {
+    @if (oculto()) {
+      <button
+        mat-button
+        type="button"
+        class="primeros-pasos__mostrar"
+        data-testid="mostrar-guia"
+        (click)="ocultar(false)">
+        <mat-icon>checklist</mat-icon>
+        {{ t('mostrar') }}
+      </button>
+    } @else {
+      <section class="primeros-pasos" data-testid="primeros-pasos">
+        <header class="primeros-pasos__cabecera">
+          <div>
+            <h3 class="primeros-pasos__titulo">{{ t('title') }}</h3>
+            <p class="primeros-pasos__subtitulo">
+              {{
+                t('progreso', { hechos: completados(), total: pasos().length })
+              }}
+            </p>
+          </div>
+          <button
+            mat-button
+            type="button"
+            data-testid="ocultar-guia"
+            (click)="ocultar(true)">
+            {{ t('ocultar') }}
+          </button>
+        </header>
+
+        <ol class="primeros-pasos__lista">
+          @for (paso of pasos(); track paso.id) {
+            <li
+              class="primeros-pasos__paso"
+              [attr.data-paso]="paso.id"
+              [attr.data-hecho]="paso.hecho">
+              <mat-icon
+                class="primeros-pasos__icono"
+                [class.primeros-pasos__icono--hecho]="paso.hecho">
+                {{
+                  paso.hecho
+                    ? 'check_circle'
+                    : paso.actual
+                      ? 'arrow_circle_right'
+                      : 'radio_button_unchecked'
+                }}
+              </mat-icon>
+              <div class="primeros-pasos__texto">
+                <span class="primeros-pasos__nombre">{{
+                  t('pasos.' + paso.id + '.nombre')
+                }}</span>
+                <span class="primeros-pasos__detalle">{{
+                  t(
+                    'pasos.' +
+                      paso.id +
+                      (paso.bloqueado ? '.bloqueado' : '.detalle')
+                  )
+                }}</span>
+              </div>
+
+              @switch (paso.id) {
+                @case ('local') {
+                  <a mat-button routerLink="/sucursales">{{ t('revisar') }}</a>
+                }
+                @case ('serie') {
+                  @if (paso.hecho) {
+                    <a mat-button routerLink="/series-fiscales">{{
+                      t('revisar')
+                    }}</a>
+                  } @else {
+                    <button
+                      mat-stroked-button
+                      color="primary"
+                      type="button"
+                      data-testid="configurar-serie"
+                      [class.primeros-pasos__accion--actual]="paso.actual"
+                      (click)="configurarSerie()">
+                      {{ t('pasos.serie.accion') }}
+                    </button>
+                  }
+                }
+                @case ('producto') {
+                  @if (paso.hecho) {
+                    <a mat-button routerLink="/medicamentos">{{
+                      t('revisar')
+                    }}</a>
+                  } @else {
+                    <button
+                      mat-stroked-button
+                      color="primary"
+                      type="button"
+                      data-testid="agregar-producto"
+                      [class.primeros-pasos__accion--actual]="paso.actual"
+                      (click)="agregarProducto()">
+                      {{ t('pasos.producto.accion') }}
+                    </button>
+                  }
+                }
+                @case ('caja') {
+                  @if (!paso.hecho) {
+                    <button
+                      mat-stroked-button
+                      color="primary"
+                      type="button"
+                      data-testid="abrir-caja"
+                      [class.primeros-pasos__accion--actual]="paso.actual"
+                      (click)="abrirCaja()">
+                      {{ t('pasos.caja.accion') }}
+                    </button>
+                  }
+                }
+                @case ('venta') {
+                  @if (paso.bloqueado) {
+                    <button
+                      mat-stroked-button
+                      type="button"
+                      data-testid="vender"
+                      disabled>
+                      {{ t('pasos.venta.accion') }}
+                    </button>
+                  } @else {
+                    <a
+                      mat-flat-button
+                      color="primary"
+                      data-testid="vender"
+                      routerLink="/pos/nueva"
+                      >{{ t('pasos.venta.accion') }}</a
+                    >
+                  }
+                }
+              }
+            </li>
+          }
+        </ol>
+
+        @if (!estado()!.equipoAgregado) {
+          <p class="primeros-pasos__equipo" data-testid="equipo">
+            {{ t('equipo.texto') }}
+            <a routerLink="/empleados">{{ t('equipo.accion') }}</a>
+          </p>
+        }
+      </section>
+    }
+  }
+</ng-container>
