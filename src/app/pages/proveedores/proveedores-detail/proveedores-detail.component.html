@@ -46,8 +46,18 @@
           <div class="col-md-4">
             <mat-form-field appearance="outline" class="w-100">
               <mat-label>{{ t('fields.taxId') }}</mat-label>
-              <input matInput formControlName="taxId" maxlength="30" />
-              <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+              <input
+                matInput
+                formControlName="taxId"
+                maxlength="11"
+                inputmode="numeric" />
+              @if (form.controls.taxId.hasError('required')) {
+                <mat-error>{{
+                  'general.errors.required' | transloco
+                }}</mat-error>
+              } @else {
+                <mat-error>{{ t('detail.invalid-ruc') }}</mat-error>
+              }
             </mat-form-field>
           </div>
 
@@ -83,7 +93,7 @@
                 matInput
                 formControlName="terminosFinancieros"
                 rows="3"
-                maxlength="500"></textarea>
+                maxlength="100"></textarea>
             </mat-form-field>
           </div>
         </form>

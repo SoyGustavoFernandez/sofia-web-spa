@@ -63,8 +63,8 @@ export class ProveedoresDetailComponent implements OnInit {
 
   readonly form = this.fb.group({
     razonSocial: ['', [Validators.required, Validators.maxLength(200)]],
-    taxId: ['', [Validators.required, Validators.maxLength(30)]],
-    terminosFinancieros: [null as string | null, [Validators.maxLength(500)]],
+    taxId: ['', [Validators.required, Validators.pattern(/^\d{11}$/)]],
+    terminosFinancieros: [null as string | null, [Validators.maxLength(100)]],
     calificacionEsg: [null as number | null, [Validators.min(0), Validators.max(100)]],
     tasaCumplimiento: [100 as number, [Validators.required, Validators.min(0), Validators.max(100)]],
   });

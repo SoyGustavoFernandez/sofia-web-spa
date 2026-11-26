@@ -10,6 +10,7 @@
     "title-edit": "Edit Medical Insurer",
     "save-success": "Medical insurer saved successfully",
     "save-error": "Error saving medical insurer",
+    "duplicate-code": "An insurer with that code already exists.",
     "delete-success": "Medical insurer deleted successfully",
     "delete-error": "Error deleting medical insurer",
     "delete-confirm-title": "Confirm deletion",

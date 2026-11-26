@@ -10,6 +10,7 @@
     "title-edit": "Editar Aseguradora",
     "save-success": "Aseguradora guardada correctamente",
     "save-error": "Error al guardar la aseguradora",
+    "duplicate-code": "Ya existe una aseguradora con ese código.",
     "delete-success": "Aseguradora eliminada correctamente",
     "delete-error": "Error al eliminar la aseguradora",
     "delete-confirm-title": "Confirmar eliminación",

@@ -11,6 +11,11 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { AseguradoraService } from '../services/aseguradora.service';
 import { AseguradoraDetail } from '../models/aseguradora.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { saveErrorKey } from '@shared/utils/save-error-key.util';
+
+const SAVE_ERROR_KEYS: Record<string, string> = {
+  'Aseguradora.Codigo.Duplicado': 'aseguradoras.detail.duplicate-code',
+};
 
 @Component({
   selector: 'app-aseguradoras-detail',
@@ -120,9 +125,9 @@ export class AseguradorasDetailComponent implements OnInit {
           this.notifier.showSuccess(this.transloco.translate('aseguradoras.detail.save-success'));
           this.router.navigate(['/aseguradoras']);
         },
-        error: () => {
+        error: (err: unknown) => {
           this.saving.set(false);
-          this.notifier.showError(this.transloco.translate('aseguradoras.detail.save-error'));
+          this.notifier.showError(this.transloco.translate(saveErrorKey(err, SAVE_ERROR_KEYS, 'aseguradoras.detail.save-error')));
         },
       });
     } else {
@@ -139,9 +144,9 @@ export class AseguradorasDetailComponent implements OnInit {
           this.form.disable();
           this.load();
         },
-        error: () => {
+        error: (err: unknown) => {
           this.saving.set(false);
-          this.notifier.showError(this.transloco.translate('aseguradoras.detail.save-error'));
+          this.notifier.showError(this.transloco.translate(saveErrorKey(err, SAVE_ERROR_KEYS, 'aseguradoras.detail.save-error')));
         },
       });
     }
