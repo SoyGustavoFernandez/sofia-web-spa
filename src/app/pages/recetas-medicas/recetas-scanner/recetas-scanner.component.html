@@ -55,6 +55,9 @@
             </div>
             <p class="scanner-zone-title">{{ t('scanner.interpreting') }}</p>
             <p class="scanner-zone-hint">{{ t('scanner.ai-label') }}</p>
+            <p class="scanner-zone-hint" data-testid="lector-preparando">
+              {{ t('scanner.preparing-hint') }}
+            </p>
           </div>
         } @else if (imagenPreview()) {
           <div class="scanner-preview-content">

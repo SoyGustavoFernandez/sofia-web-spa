@@ -61,6 +61,7 @@
     "btn-clear": "Clear",
     "btn-interpret": "Interpret prescription",
     "interpreting": "Interpreting...",
+    "preparing-hint": "If the reader is warming up, this can take a minute.",
     "empty-hint": "Capture or select an image to get started",
     "detected-as": "Detected as",
     "confidence": "Confidence",

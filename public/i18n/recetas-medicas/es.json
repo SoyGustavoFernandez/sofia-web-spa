@@ -61,6 +61,7 @@
     "btn-clear": "Limpiar",
     "btn-interpret": "Interpretar receta",
     "interpreting": "Interpretando...",
+    "preparing-hint": "Si el lector se está preparando, puede tardar un minuto.",
     "empty-hint": "Captura o selecciona una imagen para comenzar",
     "detected-as": "Detectado como",
     "confidence": "Confianza",

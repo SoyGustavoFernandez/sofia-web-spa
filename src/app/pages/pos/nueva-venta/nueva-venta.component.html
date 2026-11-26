@@ -262,6 +262,9 @@
                     <div class="pos3-scan-hint">
                       {{ 'recetasMedicas.scanner.interpreting' | transloco }}
                     </div>
+                    <div class="pos3-hint-sm" data-testid="lector-preparando">
+                      {{ 'recetasMedicas.scanner.preparing-hint' | transloco }}
+                    </div>
                   } @else if (recetaPreview()) {
                     <img
                       [src]="recetaPreview()"
