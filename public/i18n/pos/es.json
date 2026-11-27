@@ -100,7 +100,8 @@
     "anularSuccess": "Venta anulada correctamente.",
     "anularError": "Error al anular la venta.",
     "anularConDevoluciones": "Esta venta tiene devoluciones registradas y ya no puede anularse. Gestiona los cambios desde Devoluciones.",
-    "anularSinSesionAbierta": "Necesitas tener tu propia caja abierta en esta sucursal para anular una venta cobrada."
+    "anularSinSesionAbierta": "Necesitas tener tu propia caja abierta en esta sucursal para anular una venta cobrada.",
+    "serviciosTitle": "Servicios"
   },
   "devolucion": {
     "btnDevolver": "Devolver",
@@ -221,7 +222,11 @@
     "vueltoCortoLabel": "Vuelto:",
     "dividirPagoBtn": "+ Dividir en varios métodos de pago",
     "volverPagoSimpleBtn": "Volver a pago simple",
-    "cajaYaAbierta": "Ya tienes una caja abierta. Ciérrala antes de abrir otra."
+    "cajaYaAbierta": "Ya tienes una caja abierta. Ciérrala antes de abrir otra.",
+    "servicioTitle": "Servicio",
+    "descartarAtencion": "Descartar",
+    "medicamentoAplicado": "Medicamento que se aplica",
+    "agregaMedicamento": "Agrega el medicamento al carrito."
   },
   "transferDialog": {
     "title": "Solicitar Transferencia entre Sedes",
@@ -352,7 +357,10 @@
     "recetaNumeroRequerido": "La receta seleccionada no tiene número de receta. Agrégalo en la receta para vender productos de receta retenida o estupefacientes.",
     "recetaVerificacionRequerida": "Marca \"Receta verificada\" para confirmar que revisaste la receta del cliente antes de cobrar.",
     "loteVencido": "Uno de los lotes está vencido y no se puede vender. Retíralo del carrito.",
-    "empresaSinRuc": "Tu empresa no tiene RUC registrado, por lo que no puede emitir comprobantes. Complétalo en Administración > Empresa para poder cobrar."
+    "empresaSinRuc": "Tu empresa no tiene RUC registrado, por lo que no puede emitir comprobantes. Complétalo en Administración > Empresa para poder cobrar.",
+    "atencionLote": "El medicamento aplicado debe estar en esta venta.",
+    "atencionVentaPrevia": "Esa compra anterior no tiene el medicamento de este paciente.",
+    "atencionCerrada": "Esta cita ya no se puede cobrar."
   },
   "estadoComprobante": {
     "NoEnviado": "Pendiente de envío a SUNAT",

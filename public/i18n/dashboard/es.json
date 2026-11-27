@@ -109,5 +109,28 @@
     "title": "Devoluciones de hoy",
     "count": "Devoluciones",
     "refunded": "Monto reembolsado"
+  },
+  "serviciosHoy": {
+    "title": "Servicios de hoy",
+    "empty": "No hay servicios programados para hoy.",
+    "agenda": "Ver agenda",
+    "sinPaciente": "Sin paciente",
+    "pronto": "En menos de 1 hora",
+    "recordar": "Recordar",
+    "atender": "Atender",
+    "noAcepta": "No acepta recordatorios",
+    "sinTelefono": "Sin celular válido",
+    "estados": {
+      "0": "Programada",
+      "1": "Atendida",
+      "2": "Cancelada",
+      "3": "No asistió"
+    },
+    "mensaje": "Hola {{paciente}}, te recordamos tu cita de {{servicio}} hoy a las {{hora}} en {{botica}}. ¡Te esperamos!",
+    "atrasada": "Atrasada · hace {{tiempo}}",
+    "noAsistio": "No asistió",
+    "confirmarTitulo": "Marcar que no asistió",
+    "confirmarMensaje": "La cita de {{paciente}} ya no se podrá cambiar. ¿Continuar?",
+    "errorCerrar": "No se pudo cerrar la cita."
   }
 }

@@ -1,24 +1,48 @@
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  provideRouter,
+} from '@angular/router';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { MatDialog } from '@angular/material/dialog';
 import { EMPTY, of, throwError } from 'rxjs';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
 import { AuthService } from '@core/auth/auth.service';
-import { POS_DRAFT_PREFIX, clearUserStorage, userStorageKey } from '@core/auth/user-storage';
+import {
+  POS_DRAFT_PREFIX,
+  clearUserStorage,
+  userStorageKey,
+} from '@core/auth/user-storage';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { MedicamentoService } from '../../medicamentos/services/medicamento.service';
 import { MedicamentoListItem } from '../../medicamentos/models/medicamento.model';
-import { ItemSugerido, RecetaListItem } from '../../recetas-medicas/models/receta-medica.model';
-import { CondicionVenta, EstadoVenta, LoteDisponibleVenta, MetodoPago, PresentacionProductoVenta, VentaConDetalle } from '../models/venta.model';
+import {
+  ItemSugerido,
+  RecetaListItem,
+} from '../../recetas-medicas/models/receta-medica.model';
+import {
+  CondicionVenta,
+  EstadoVenta,
+  LoteDisponibleVenta,
+  MetodoPago,
+  PresentacionProductoVenta,
+  VentaConDetalle,
+} from '../models/venta.model';
 import { VentaService } from '../services/venta.service';
 import { ComprobanteDialogData } from '../dialogs/comprobante-dialog/comprobante-dialog.component';
 import { NuevaVentaComponent } from './nueva-venta.component';
 import { parsePosDraft, serializePosDraft } from './pos-draft';
+import { OrigenMedicamento } from '../../citas/models/atencion.model';
+import { AtencionPendienteService } from '../../citas/services/atencion-pendiente.service';
 
-const MEDICAMENTO = { id: 'med-1', nombreComercial: 'Paracetamol', stockTotal: 8 } as MedicamentoListItem;
+const MEDICAMENTO = {
+  id: 'med-1',
+  nombreComercial: 'Paracetamol',
+  stockTotal: 8,
+} as MedicamentoListItem;
 
 const LOTE: LoteDisponibleVenta = {
   id: 'inv-1',
@@ -44,17 +68,39 @@ const LOTE_RX: LoteDisponibleVenta = {
   condicionVenta: CondicionVenta.RecetaSimple,
 };
 
-const PRESENTACION: PresentacionProductoVenta = { id: 'pres-1', descripcion: 'Caja x10', cantidadUnidadesBase: 10, precioVenta: 20 };
+const PRESENTACION: PresentacionProductoVenta = {
+  id: 'pres-1',
+  descripcion: 'Caja x10',
+  cantidadUnidadesBase: 10,
+  precioVenta: 20,
+};
 
 const DRAFT_KEY = userStorageKey(POS_DRAFT_PREFIX, 'cajero-spec');
-const PAGO_INICIAL = { metodoPago: MetodoPago.Efectivo, monto: 0, referencia: '' };
+const PAGO_INICIAL = {
+  metodoPago: MetodoPago.Efectivo,
+  monto: 0,
+  referencia: '',
+};
 
 function apiError(status: number, code?: string): HttpErrorResponse {
   return new HttpErrorResponse({ status, error: code ? { code } : null });
 }
 
-function cartLine(cantidad: number, precioUnitario: number, loteId = 'lote-1', condicionVenta?: CondicionVenta) {
-  return { loteId, productoNombre: 'Paracetamol', numeroLote: 'L-001', cantidadDisponible: 50, cantidad, precioUnitario, condicionVenta };
+function cartLine(
+  cantidad: number,
+  precioUnitario: number,
+  loteId = 'lote-1',
+  condicionVenta?: CondicionVenta
+) {
+  return {
+    loteId,
+    productoNombre: 'Paracetamol',
+    numeroLote: 'L-001',
+    cantidadDisponible: 50,
+    cantidad,
+    precioUnitario,
+    condicionVenta,
+  };
 }
 
 function setup(continuar?: string, permisos: string[] = []) {
@@ -67,14 +113,27 @@ function setup(continuar?: string, permisos: string[] = []) {
     'getById',
     'configuracion',
   ]);
-  ventaService.configuracion.and.returnValue(of({ exigirRegistroReceta: false }));
+  ventaService.configuracion.and.returnValue(
+    of({ exigirRegistroReceta: false })
+  );
   // The confirmation dialog is accepted; the receipt dialog that follows a charged sale never closes
   const dialog = jasmine.createSpyObj<MatDialog>('MatDialog', ['open']);
-  dialog.open.and.returnValues({ afterClosed: () => of(true) } as never, { afterClosed: () => EMPTY } as never);
-  const medicamentoService = jasmine.createSpyObj<MedicamentoService>('MedicamentoService', ['search', 'getCondicionesVenta']);
-  const notifier = jasmine.createSpyObj<ErrorNotifierService>('ErrorNotifierService', ['showError', 'showSuccess']);
+  dialog.open.and.returnValues(
+    { afterClosed: () => of(true) } as never,
+    { afterClosed: () => EMPTY } as never
+  );
+  const medicamentoService = jasmine.createSpyObj<MedicamentoService>(
+    'MedicamentoService',
+    ['search', 'getCondicionesVenta']
+  );
+  const notifier = jasmine.createSpyObj<ErrorNotifierService>(
+    'ErrorNotifierService',
+    ['showError', 'showSuccess']
+  );
   medicamentoService.getCondicionesVenta.and.returnValue(of([]));
-  medicamentoService.search.and.returnValue(of({ items: [MEDICAMENTO], pageNumber: 1, totalPages: 1, totalCount: 1 }));
+  medicamentoService.search.and.returnValue(
+    of({ items: [MEDICAMENTO], pageNumber: 1, totalPages: 1, totalCount: 1 })
+  );
 
   TestBed.configureTestingModule({
     imports: [NuevaVentaComponent],
@@ -91,18 +150,35 @@ function setup(continuar?: string, permisos: string[] = []) {
           empleadoId: () => null,
           userId: () => 'cajero-spec',
           currentUser: () => null,
-          hasPermission: (modulo: string, accion: string) => permisos.includes(`${modulo}:${accion}`),
+          hasPermission: (modulo: string, accion: string) =>
+            permisos.includes(`${modulo}:${accion}`),
         },
       },
       { provide: VentaService, useValue: ventaService },
       { provide: MedicamentoService, useValue: medicamentoService },
       { provide: ErrorNotifierService, useValue: notifier },
-      { provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: convertToParamMap(continuar ? { continuar } : {}) } } },
+      {
+        provide: ActivatedRoute,
+        useValue: {
+          snapshot: {
+            queryParamMap: convertToParamMap(continuar ? { continuar } : {}),
+          },
+        },
+      },
     ],
   });
-  TestBed.overrideComponent(NuevaVentaComponent, { add: { providers: [{ provide: MatDialog, useValue: dialog }] } });
+  TestBed.overrideComponent(NuevaVentaComponent, {
+    add: { providers: [{ provide: MatDialog, useValue: dialog }] },
+  });
   const fixture = TestBed.createComponent(NuevaVentaComponent);
-  return { fixture, component: fixture.componentInstance, ventaService, medicamentoService, notifier, dialog };
+  return {
+    fixture,
+    component: fixture.componentInstance,
+    ventaService,
+    medicamentoService,
+    notifier,
+    dialog,
+  };
 }
 
 afterEach(() => clearUserStorage());
@@ -115,7 +191,12 @@ describe('NuevaVentaComponent — POS lookups', () => {
     tick(300);
 
     expect(medicamentoService.search).toHaveBeenCalledOnceWith(
-      jasmine.objectContaining({ incluirStock: true, soloStockVendibleEnMiSucursal: true, ordenarPorMasVendidos: true, pageSize: 12 }),
+      jasmine.objectContaining({
+        incluirStock: true,
+        soloStockVendibleEnMiSucursal: true,
+        ordenarPorMasVendidos: true,
+        pageSize: 12,
+      })
     );
     expect(component.medicamentoOptions()).toEqual([MEDICAMENTO]);
   }));
@@ -127,10 +208,14 @@ describe('NuevaVentaComponent — POS lookups', () => {
     component.ngOnInit();
     tick(300);
 
-    expect(notifier.showError).toHaveBeenCalledOnceWith('pos.messages.catalogoError');
+    expect(notifier.showError).toHaveBeenCalledOnceWith(
+      'pos.messages.catalogoError'
+    );
     expect(component.medicamentoOptions()).toEqual([]);
 
-    medicamentoService.search.and.returnValue(of({ items: [MEDICAMENTO], pageNumber: 1, totalPages: 1, totalCount: 1 }));
+    medicamentoService.search.and.returnValue(
+      of({ items: [MEDICAMENTO], pageNumber: 1, totalPages: 1, totalCount: 1 })
+    );
     component.setCondicionFiltro(1);
     tick(300);
 
@@ -143,7 +228,9 @@ describe('NuevaVentaComponent — POS lookups', () => {
 
     component.selectMedicamento(MEDICAMENTO);
 
-    expect(ventaService.lotesDisponibles).toHaveBeenCalledOnceWith({ productoId: 'med-1' });
+    expect(ventaService.lotesDisponibles).toHaveBeenCalledOnceWith({
+      productoId: 'med-1',
+    });
     expect(component.loteOptions()).toEqual([LOTE]);
     expect(notifier.showError).not.toHaveBeenCalled();
   });
@@ -151,21 +238,29 @@ describe('NuevaVentaComponent — POS lookups', () => {
   it('clears the lots and shows the error when the lot lookup fails', () => {
     const { component, ventaService, notifier } = setup();
     component.loteOptions.set([LOTE]);
-    ventaService.lotesDisponibles.and.returnValue(throwError(() => apiError(403)));
+    ventaService.lotesDisponibles.and.returnValue(
+      throwError(() => apiError(403))
+    );
 
     component.selectMedicamento(MEDICAMENTO);
 
     expect(component.loteOptions()).toEqual([]);
-    expect(notifier.showError).toHaveBeenCalledOnceWith('pos.messages.lotesError');
+    expect(notifier.showError).toHaveBeenCalledOnceWith(
+      'pos.messages.lotesError'
+    );
   });
 
   it('shows the specific message when the backend reports a known code', () => {
     const { component, ventaService, notifier } = setup();
-    ventaService.lotesDisponibles.and.returnValue(throwError(() => apiError(401, 'Auth.Sucursal')));
+    ventaService.lotesDisponibles.and.returnValue(
+      throwError(() => apiError(401, 'Auth.Sucursal'))
+    );
 
     component.selectMedicamento(MEDICAMENTO);
 
-    expect(notifier.showError).toHaveBeenCalledOnceWith('pos.messages.contextError');
+    expect(notifier.showError).toHaveBeenCalledOnceWith(
+      'pos.messages.contextError'
+    );
   });
 
   it('loads the presentations of the lot product through the POS endpoint', () => {
@@ -174,19 +269,25 @@ describe('NuevaVentaComponent — POS lookups', () => {
 
     component.selectLote(LOTE);
 
-    expect(ventaService.presentacionesProducto).toHaveBeenCalledOnceWith('med-1');
+    expect(ventaService.presentacionesProducto).toHaveBeenCalledOnceWith(
+      'med-1'
+    );
     expect(component.presentacionOptions()).toEqual([PRESENTACION]);
   });
 
   it('clears the presentations and shows the error when their lookup fails', () => {
     const { component, ventaService, notifier } = setup();
     component.presentacionOptions.set([PRESENTACION]);
-    ventaService.presentacionesProducto.and.returnValue(throwError(() => apiError(500)));
+    ventaService.presentacionesProducto.and.returnValue(
+      throwError(() => apiError(500))
+    );
 
     component.selectLote(LOTE);
 
     expect(component.presentacionOptions()).toEqual([]);
-    expect(notifier.showError).toHaveBeenCalledOnceWith('pos.messages.presentacionesError');
+    expect(notifier.showError).toHaveBeenCalledOnceWith(
+      'pos.messages.presentacionesError'
+    );
   });
 });
 
@@ -197,11 +298,16 @@ describe('NuevaVentaComponent — prescription scan tab', () => {
     fixture.detectChanges();
     tick(300);
     fixture.detectChanges();
-    return (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.pos3-toggle');
+    return (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
+      '.pos3-toggle'
+    );
   }
 
   it('hides the scan tab from a cashier without Recetas:Analizar and keeps the catalog search', fakeAsync(() => {
-    const { fixture, component } = setup(undefined, ['Recetas:Leer', 'Recetas:Crear']);
+    const { fixture, component } = setup(undefined, [
+      'Recetas:Leer',
+      'Recetas:Crear',
+    ]);
     component.sesionId.set('sesion-1');
     fixture.detectChanges();
     tick(300);
@@ -232,7 +338,14 @@ describe('NuevaVentaComponent — cross-module actions', () => {
   function renderConCliente(permisos: string[]): string {
     const { fixture, component } = setup(undefined, permisos);
     component.sesionId.set('sesion-1');
-    component.selectedCliente.set({ id: 'pac-1', tipoDocumento: '1', nombreApellidos: 'Cliente QA', docIdentidadGub: '12345678', fechaNacimiento: '', contactoPrimario: null });
+    component.selectedCliente.set({
+      id: 'pac-1',
+      tipoDocumento: '1',
+      nombreApellidos: 'Cliente QA',
+      docIdentidadGub: '12345678',
+      fechaNacimiento: '',
+      contactoPrimario: null,
+    });
     fixture.detectChanges();
     return (fixture.nativeElement as HTMLElement).textContent ?? '';
   }
@@ -249,32 +362,61 @@ describe('NuevaVentaComponent — cross-module actions', () => {
   });
 
   it('links to registering a prescription only with Recetas:Crear', () => {
-    expect(renderConCliente(['Recetas:Leer', 'Recetas:Crear'])).toContain('pos.checkout.registrarReceta');
+    expect(renderConCliente(['Recetas:Leer', 'Recetas:Crear'])).toContain(
+      'pos.checkout.registrarReceta'
+    );
     TestBed.resetTestingModule();
 
-    expect(renderConCliente(['Recetas:Leer'])).not.toContain('pos.checkout.registrarReceta');
+    expect(renderConCliente(['Recetas:Leer'])).not.toContain(
+      'pos.checkout.registrarReceta'
+    );
   });
 });
 
 describe('NuevaVentaComponent — product cards', () => {
-  const OTC = { id: 'med-1', nombreComercial: 'Paracetamol', condicionVenta: 0, precioVentaBase: 2.5, stockTotal: 8 } as MedicamentoListItem;
-  const CON_RECETA = { id: 'med-2', nombreComercial: 'Amoxicilina', condicionVenta: 1, precioVentaBase: null, stockTotal: 8 } as MedicamentoListItem;
+  const OTC = {
+    id: 'med-1',
+    nombreComercial: 'Paracetamol',
+    condicionVenta: 0,
+    precioVentaBase: 2.5,
+    stockTotal: 8,
+  } as MedicamentoListItem;
+  const CON_RECETA = {
+    id: 'med-2',
+    nombreComercial: 'Amoxicilina',
+    condicionVenta: 1,
+    precioVentaBase: null,
+    stockTotal: 8,
+  } as MedicamentoListItem;
 
   function renderCards(): HTMLElement[] {
     const { fixture, component, medicamentoService } = setup();
-    medicamentoService.search.and.returnValue(of({ items: [OTC, CON_RECETA], pageNumber: 1, totalPages: 1, totalCount: 2 }));
+    medicamentoService.search.and.returnValue(
+      of({
+        items: [OTC, CON_RECETA],
+        pageNumber: 1,
+        totalPages: 1,
+        totalCount: 2,
+      })
+    );
     component.sesionId.set('sesion-1');
     fixture.detectChanges();
     tick(300);
     fixture.detectChanges();
-    return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.pos3-product-card'));
+    return Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(
+        '.pos3-product-card'
+      )
+    );
   }
 
   it('flags only the products that are not over-the-counter as requiring a prescription', fakeAsync(() => {
     const [otc, conReceta] = renderCards();
 
     expect(otc.querySelector('.pos3-product-rx')).toBeNull();
-    expect(conReceta.querySelector('.pos3-product-rx')?.textContent).toContain('pos.checkout.requiereReceta');
+    expect(conReceta.querySelector('.pos3-product-rx')?.textContent).toContain(
+      'pos.checkout.requiereReceta'
+    );
   }));
 
   it('shows the unit price, or a translated notice when the catalog has none', fakeAsync(() => {
@@ -283,7 +425,9 @@ describe('NuevaVentaComponent — product cards', () => {
     const precio = otc.querySelector('.pos3-product-price')?.textContent;
     expect(precio).toContain('S/ 2.50');
     expect(precio).toContain('pos.checkout.precioCadaUno');
-    expect(conReceta.querySelector('.pos3-product-price')?.textContent?.trim()).toBe('pos.checkout.sinPrecioCatalogo');
+    expect(
+      conReceta.querySelector('.pos3-product-price')?.textContent?.trim()
+    ).toBe('pos.checkout.sinPrecioCatalogo');
   }));
 
   it('warns in the cart of a strict company while a prescription product has no prescription selected', () => {
@@ -295,7 +439,9 @@ describe('NuevaVentaComponent — product cards', () => {
     component.selectLote(LOTE_RX);
     component.agregarAlCarrito();
 
-    expect(component.cart()[0].condicionVenta).toBe(CondicionVenta.RecetaSimple);
+    expect(component.cart()[0].condicionVenta).toBe(
+      CondicionVenta.RecetaSimple
+    );
     expect(component.exigirRegistroReceta()).toBeTrue();
     expect(component.recetaAvisoKey()).toBe('checkout.recetaPendienteHint');
     expect(component.requiereVerificacionReceta()).toBeFalse();
@@ -321,8 +467,17 @@ describe('NuevaVentaComponent — product cards', () => {
 });
 
 describe('NuevaVentaComponent — prescription verification', () => {
-  const RECETA = { id: 'receta-1', medicoNombre: 'Dra. Rosa Díaz', fechaExpedicion: '2026-09-05', numeroReceta: null } as RecetaListItem;
-  const ITEM = { nombreOficial: 'Amoxicilina', tieneStock: true, cantidadSugerida: 2 } as ItemSugerido;
+  const RECETA = {
+    id: 'receta-1',
+    medicoNombre: 'Dra. Rosa Díaz',
+    fechaExpedicion: '2026-09-05',
+    numeroReceta: null,
+  } as RecetaListItem;
+  const ITEM = {
+    nombreOficial: 'Amoxicilina',
+    tieneStock: true,
+    cantidadSugerida: 2,
+  } as ItemSugerido;
 
   function render(ctx: ReturnType<typeof setup>): HTMLElement {
     ctx.component.sesionId.set('sesion-1');
@@ -333,7 +488,10 @@ describe('NuevaVentaComponent — prescription verification', () => {
   }
 
   // Cart ready to be charged in cash: one line of the given sale condition and its exact amount
-  function conLinea(ctx: ReturnType<typeof setup>, condicion?: CondicionVenta): void {
+  function conLinea(
+    ctx: ReturnType<typeof setup>,
+    condicion?: CondicionVenta
+  ): void {
     ctx.component.sesionId.set('sesion-1');
     ctx.component.cart.set([cartLine(1, 12, 'lote-rx', condicion)]);
     ctx.component.updatePago(0, { monto: 12 });
@@ -365,17 +523,25 @@ describe('NuevaVentaComponent — prescription verification', () => {
     ctx.fixture.detectChanges();
 
     const checkbox = host.querySelector('.pos3-rx-check mat-checkbox');
-    expect(checkbox?.textContent).toContain('pos.checkout.recetaVerificadaLabel');
-    expect(host.querySelector('.pos3-rx-check')?.textContent).toContain('pos.checkout.recetaVerificadaHint');
+    expect(checkbox?.textContent).toContain(
+      'pos.checkout.recetaVerificadaLabel'
+    );
+    expect(host.querySelector('.pos3-rx-check')?.textContent).toContain(
+      'pos.checkout.recetaVerificadaHint'
+    );
     expect(host.querySelector('.pos3-cart-hint')).toBeNull();
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled).toBeTrue();
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled
+    ).toBeTrue();
     expect(ctx.component.puedeGuardarPendiente()).toBeTrue();
 
     checkbox?.querySelector<HTMLInputElement>('input')?.click();
     ctx.fixture.detectChanges();
 
     expect(ctx.component.recetaVerificada()).toBeTrue();
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled).toBeFalse();
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled
+    ).toBeFalse();
   }));
 
   it('offers no checkbox for over-the-counter lines or when a prescription is selected', fakeAsync(() => {
@@ -396,22 +562,32 @@ describe('NuevaVentaComponent — prescription verification', () => {
     expect(ctx.component.puedeProcesar()).toBeTrue();
   }));
 
-  for (const condicion of [CondicionVenta.RecetaRetenida, CondicionVenta.Estupefaciente]) {
+  for (const condicion of [
+    CondicionVenta.RecetaRetenida,
+    CondicionVenta.Estupefaciente,
+  ]) {
     it(`shows a hint instead of the checkbox for a controlled line (${CondicionVenta[condicion]})`, fakeAsync(() => {
       const ctx = setup();
       const host = render(ctx);
-      ctx.component.cart.set([cartLine(1, 12, 'lote-rx', CondicionVenta.RecetaSimple), cartLine(1, 30, 'lote-ctrl', condicion)]);
+      ctx.component.cart.set([
+        cartLine(1, 12, 'lote-rx', CondicionVenta.RecetaSimple),
+        cartLine(1, 30, 'lote-ctrl', condicion),
+      ]);
       ctx.fixture.detectChanges();
 
       expect(host.querySelector('.pos3-rx-check')).toBeNull();
-      expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain('pos.checkout.recetaControladaHint');
+      expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain(
+        'pos.checkout.recetaControladaHint'
+      );
     }));
   }
 
   it('warns that a controlled line needs the prescription number when the selected prescription has none', () => {
     const { component } = setup();
     component.exigirRegistroReceta.set(false);
-    component.cart.set([cartLine(1, 30, 'lote-ctrl', CondicionVenta.RecetaRetenida)]);
+    component.cart.set([
+      cartLine(1, 30, 'lote-ctrl', CondicionVenta.RecetaRetenida),
+    ]);
     component.recetaOptions.set([RECETA]);
     component.selectedRecetaId.set('receta-1');
 
@@ -424,25 +600,38 @@ describe('NuevaVentaComponent — prescription verification', () => {
 
   it('shows the hint instead of the checkbox in a strict company', fakeAsync(() => {
     const ctx = setup();
-    ctx.ventaService.configuracion.and.returnValue(of({ exigirRegistroReceta: true }));
+    ctx.ventaService.configuracion.and.returnValue(
+      of({ exigirRegistroReceta: true })
+    );
     const host = render(ctx);
     conLinea(ctx, CondicionVenta.RecetaSimple);
     ctx.fixture.detectChanges();
 
     expect(host.querySelector('.pos3-rx-check')).toBeNull();
-    expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain('pos.checkout.recetaPendienteHint');
+    expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain(
+      'pos.checkout.recetaPendienteHint'
+    );
   }));
 
-  for (const condicion of [CondicionVenta.RecetaRetenida, CondicionVenta.Estupefaciente]) {
+  for (const condicion of [
+    CondicionVenta.RecetaRetenida,
+    CondicionVenta.Estupefaciente,
+  ]) {
     it(`blocks checkout but not parking while a controlled line has no prescription (${CondicionVenta[condicion]})`, fakeAsync(() => {
       const ctx = setup();
       const host = render(ctx);
       conLinea(ctx, condicion);
       ctx.fixture.detectChanges();
 
-      expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain('pos.checkout.recetaControladaHint');
-      expect(host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled).toBeTrue();
-      expect(host.querySelector<HTMLButtonElement>('.pos3-btn-secondary')?.disabled).toBeFalse();
+      expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain(
+        'pos.checkout.recetaControladaHint'
+      );
+      expect(
+        host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled
+      ).toBeTrue();
+      expect(
+        host.querySelector<HTMLButtonElement>('.pos3-btn-secondary')?.disabled
+      ).toBeFalse();
 
       ctx.component.procesarVenta();
 
@@ -454,50 +643,75 @@ describe('NuevaVentaComponent — prescription verification', () => {
     const ctx = setup();
     const host = render(ctx);
     conLinea(ctx, CondicionVenta.RecetaRetenida);
-    ctx.component.recetaOptions.set([RECETA, { ...RECETA, id: 'receta-2', numeroReceta: 'RE-778899' }]);
+    ctx.component.recetaOptions.set([
+      RECETA,
+      { ...RECETA, id: 'receta-2', numeroReceta: 'RE-778899' },
+    ]);
     ctx.component.selectedRecetaId.set('receta-1');
     ctx.fixture.detectChanges();
 
-    expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain('pos.checkout.recetaSinNumeroHint');
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled).toBeTrue();
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-secondary')?.disabled).toBeFalse();
+    expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain(
+      'pos.checkout.recetaSinNumeroHint'
+    );
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled
+    ).toBeTrue();
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-secondary')?.disabled
+    ).toBeFalse();
 
     ctx.component.selectedRecetaId.set('receta-2');
     ctx.fixture.detectChanges();
 
     expect(host.querySelector('.pos3-cart-hint')).toBeNull();
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled).toBeFalse();
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled
+    ).toBeFalse();
   }));
 
   it('blocks checkout but not parking in a strict company until a prescription is selected', fakeAsync(() => {
     const ctx = setup();
-    ctx.ventaService.configuracion.and.returnValue(of({ exigirRegistroReceta: true }));
+    ctx.ventaService.configuracion.and.returnValue(
+      of({ exigirRegistroReceta: true })
+    );
     const host = render(ctx);
     conLinea(ctx, CondicionVenta.RecetaSimple);
     ctx.fixture.detectChanges();
 
-    expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain('pos.checkout.recetaPendienteHint');
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled).toBeTrue();
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-secondary')?.disabled).toBeFalse();
+    expect(host.querySelector('.pos3-cart-hint')?.textContent).toContain(
+      'pos.checkout.recetaPendienteHint'
+    );
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled
+    ).toBeTrue();
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-secondary')?.disabled
+    ).toBeFalse();
 
     ctx.component.selectedRecetaId.set('receta-1');
     ctx.fixture.detectChanges();
 
     expect(host.querySelector('.pos3-cart-hint')).toBeNull();
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled).toBeFalse();
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled
+    ).toBeFalse();
   }));
 
   it('still parks a sale whose checkout is blocked by a missing prescription', () => {
     const ctx = setup();
     conLinea(ctx, CondicionVenta.Estupefaciente);
-    ctx.ventaService.crear.and.returnValue(of({ ventaId: 'venta-9', comprobante: null }));
+    ctx.ventaService.crear.and.returnValue(
+      of({ ventaId: 'venta-9', comprobante: null })
+    );
 
     expect(ctx.component.puedeProcesar()).toBeFalse();
     expect(ctx.component.puedeGuardarPendiente()).toBeTrue();
 
     ctx.component.guardarPendiente();
 
-    expect(ctx.ventaService.crear).toHaveBeenCalledOnceWith(jasmine.objectContaining({ estado: EstadoVenta.Pendiente, pagos: [] }));
+    expect(ctx.ventaService.crear).toHaveBeenCalledOnceWith(
+      jasmine.objectContaining({ estado: EstadoVenta.Pendiente, pagos: [] })
+    );
   });
 
   it('does not block checkout for lines of an old draft that carry no sale condition, even in a strict company', () => {
@@ -516,7 +730,10 @@ describe('NuevaVentaComponent — prescription verification', () => {
     ctx.component.recetaVerificada.set(true);
     ctx.fixture.detectChanges();
 
-    ctx.component.cart.update(lines => [...lines, cartLine(1, 12, 'lote-rx-2', CondicionVenta.RecetaSimple)]);
+    ctx.component.cart.update(lines => [
+      ...lines,
+      cartLine(1, 12, 'lote-rx-2', CondicionVenta.RecetaSimple),
+    ]);
     ctx.component.updatePago(0, { monto: 24 });
     ctx.fixture.detectChanges();
 
@@ -529,12 +746,23 @@ describe('NuevaVentaComponent — prescription verification', () => {
     ctx.component.exigirRegistroReceta.set(false);
     conLinea(ctx, CondicionVenta.RecetaSimple);
     ctx.component.recetaVerificada.set(true);
-    ctx.ventaService.crear.and.returnValue(of({ ventaId: 'venta-1', comprobante: null }));
+    ctx.ventaService.crear.and.returnValue(
+      of({ ventaId: 'venta-1', comprobante: null })
+    );
 
     ctx.component.procesarVenta();
 
     expect(ctx.ventaService.crear).toHaveBeenCalledOnceWith(
-      jasmine.objectContaining({ recetaVerificada: true, pagos: [{ metodoPago: MetodoPago.Efectivo, montoPagado: 12, referenciaOperacion: undefined }] }),
+      jasmine.objectContaining({
+        recetaVerificada: true,
+        pagos: [
+          {
+            metodoPago: MetodoPago.Efectivo,
+            montoPagado: 12,
+            referenciaOperacion: undefined,
+          },
+        ],
+      })
     );
   });
 
@@ -543,11 +771,15 @@ describe('NuevaVentaComponent — prescription verification', () => {
     ctx.component.exigirRegistroReceta.set(false);
     conLinea(ctx, CondicionVenta.VentaLibreOTC);
     ctx.component.recetaVerificada.set(true);
-    ctx.ventaService.crear.and.returnValue(of({ ventaId: 'venta-1', comprobante: null }));
+    ctx.ventaService.crear.and.returnValue(
+      of({ ventaId: 'venta-1', comprobante: null })
+    );
 
     ctx.component.procesarVenta();
 
-    expect(ctx.ventaService.crear).toHaveBeenCalledOnceWith(jasmine.objectContaining({ recetaVerificada: false }));
+    expect(ctx.ventaService.crear).toHaveBeenCalledOnceWith(
+      jasmine.objectContaining({ recetaVerificada: false })
+    );
   });
 
   it('does not send recetaVerificada when the sale is parked', () => {
@@ -555,7 +787,9 @@ describe('NuevaVentaComponent — prescription verification', () => {
     ctx.component.exigirRegistroReceta.set(false);
     conLinea(ctx, CondicionVenta.RecetaSimple);
     ctx.component.recetaVerificada.set(true);
-    ctx.ventaService.crear.and.returnValue(of({ ventaId: 'venta-9', comprobante: null }));
+    ctx.ventaService.crear.and.returnValue(
+      of({ ventaId: 'venta-9', comprobante: null })
+    );
 
     ctx.component.guardarPendiente();
 
@@ -567,23 +801,47 @@ describe('NuevaVentaComponent — prescription verification', () => {
 
   it('knows the sale condition of a resumed parked sale and sends recetaVerificada only when it is collected', () => {
     const ctx = setup('venta-9');
-    const detalle = { id: 'det-1', loteId: 'lote-rx', productoNombre: 'Amoxicilina', numeroLote: 'L-RX', cantidad: 1, precioUnitario: 12, subtotal: 12, cantidadDevuelta: 0, condicionVenta: CondicionVenta.RecetaSimple };
-    ctx.ventaService.getById.and.returnValue(of({ id: 'venta-9', estado: 'Pendiente', detalles: [detalle], clienteId: null } as unknown as VentaConDetalle));
+    const detalle = {
+      id: 'det-1',
+      loteId: 'lote-rx',
+      productoNombre: 'Amoxicilina',
+      numeroLote: 'L-RX',
+      cantidad: 1,
+      precioUnitario: 12,
+      subtotal: 12,
+      cantidadDevuelta: 0,
+      condicionVenta: CondicionVenta.RecetaSimple,
+    };
+    ctx.ventaService.getById.and.returnValue(
+      of({
+        id: 'venta-9',
+        estado: 'Pendiente',
+        detalles: [detalle],
+        clienteId: null,
+      } as unknown as VentaConDetalle)
+    );
     ctx.ventaService.lotesDisponibles.and.returnValue(of([LOTE_RX]));
-    ctx.ventaService.completar.and.returnValue(of({ ventaId: 'venta-9', comprobante: null }));
+    ctx.ventaService.completar.and.returnValue(
+      of({ ventaId: 'venta-9', comprobante: null })
+    );
     ctx.ventaService.actualizarDetalles.and.returnValue(of(undefined));
 
     ctx.component.ngOnInit();
     ctx.component.sesionId.set('sesion-1');
     ctx.component.updatePago(0, { monto: 12 });
 
-    expect(ctx.component.cart()[0].condicionVenta).toBe(CondicionVenta.RecetaSimple);
+    expect(ctx.component.cart()[0].condicionVenta).toBe(
+      CondicionVenta.RecetaSimple
+    );
     expect(ctx.component.requiereVerificacionReceta()).toBeTrue();
     expect(ctx.component.puedeProcesar()).toBeFalse();
 
     ctx.component.guardarPendiente();
 
-    expect('recetaVerificada' in ctx.ventaService.actualizarDetalles.calls.mostRecent().args[1]).toBeFalse();
+    expect(
+      'recetaVerificada' in
+        ctx.ventaService.actualizarDetalles.calls.mostRecent().args[1]
+    ).toBeFalse();
 
     ctx.component.ngOnInit();
     ctx.component.sesionId.set('sesion-1');
@@ -591,7 +849,10 @@ describe('NuevaVentaComponent — prescription verification', () => {
     ctx.component.recetaVerificada.set(true);
     ctx.component.procesarVenta();
 
-    expect(ctx.ventaService.completar).toHaveBeenCalledOnceWith('venta-9', jasmine.objectContaining({ recetaVerificada: true }));
+    expect(ctx.ventaService.completar).toHaveBeenCalledOnceWith(
+      'venta-9',
+      jasmine.objectContaining({ recetaVerificada: true })
+    );
   });
 
   it('adds a scanned line with the lot price and its sale condition', () => {
@@ -601,8 +862,17 @@ describe('NuevaVentaComponent — prescription verification', () => {
 
     component.agregarItemDesdeReceta(ITEM);
 
-    expect(ventaService.lotesDisponibles).toHaveBeenCalledOnceWith({ productoNombre: 'Amoxicilina' });
-    expect(component.cart()).toEqual([jasmine.objectContaining({ loteId: 'lote-rx', cantidad: 2, precioUnitario: 12, condicionVenta: CondicionVenta.RecetaSimple })]);
+    expect(ventaService.lotesDisponibles).toHaveBeenCalledOnceWith({
+      productoNombre: 'Amoxicilina',
+    });
+    expect(component.cart()).toEqual([
+      jasmine.objectContaining({
+        loteId: 'lote-rx',
+        cantidad: 2,
+        precioUnitario: 12,
+        condicionVenta: CondicionVenta.RecetaSimple,
+      }),
+    ]);
     expect(component.subtotalBruto()).toBe(24);
     expect(component.requiereVerificacionReceta()).toBeTrue();
     expect(notifier.showError).not.toHaveBeenCalled();
@@ -610,13 +880,17 @@ describe('NuevaVentaComponent — prescription verification', () => {
 
   it('does not add a scanned line whose lot has no price', () => {
     const { component, ventaService, notifier } = setup();
-    ventaService.lotesDisponibles.and.returnValue(of([{ ...LOTE_RX, precioVentaBase: null }]));
+    ventaService.lotesDisponibles.and.returnValue(
+      of([{ ...LOTE_RX, precioVentaBase: null }])
+    );
 
     component.agregarItemDesdeReceta(ITEM);
 
     expect(component.cart()).toEqual([]);
     expect(component.itemAgregado(ITEM)).toBeFalse();
-    expect(notifier.showError).toHaveBeenCalledOnceWith('pos.messages.sinPrecio');
+    expect(notifier.showError).toHaveBeenCalledOnceWith(
+      'pos.messages.sinPrecio'
+    );
   });
 
   it('offers no checkbox for lines of an old draft that carry no sale condition', () => {
@@ -632,18 +906,25 @@ describe('NuevaVentaComponent — prescription verification', () => {
   it('offers the checkbox when the backend asks for the confirmation the POS did not offer', () => {
     const ctx = setup();
     conLinea(ctx);
-    ctx.ventaService.crear.and.returnValue(throwError(() => apiError(400, 'Venta.Receta.VerificacionRequerida')));
+    ctx.ventaService.crear.and.returnValue(
+      throwError(() => apiError(400, 'Venta.Receta.VerificacionRequerida'))
+    );
 
     ctx.component.procesarVenta();
 
-    expect(ctx.notifier.showError).toHaveBeenCalledOnceWith('pos.messages.recetaVerificacionRequerida');
+    expect(ctx.notifier.showError).toHaveBeenCalledOnceWith(
+      'pos.messages.recetaVerificacionRequerida'
+    );
     expect(ctx.component.requiereVerificacionReceta()).toBeTrue();
     expect(ctx.component.puedeProcesar()).toBeFalse();
   });
 
   for (const [code, key] of [
     ['Venta.Receta.NumeroRequerido', 'pos.messages.recetaNumeroRequerido'],
-    ['Venta.Receta.VerificacionRequerida', 'pos.messages.recetaVerificacionRequerida'],
+    [
+      'Venta.Receta.VerificacionRequerida',
+      'pos.messages.recetaVerificacionRequerida',
+    ],
   ]) {
     it(`maps the backend code ${code} to its own message`, () => {
       const { component, ventaService, notifier } = setup();
@@ -688,7 +969,11 @@ describe('NuevaVentaComponent — payments', () => {
 
     component.agregarPago();
 
-    expect(component.pagos()[1]).toEqual({ metodoPago: MetodoPago.YapePlin, monto: 6, referencia: '' });
+    expect(component.pagos()[1]).toEqual({
+      metodoPago: MetodoPago.YapePlin,
+      monto: 6,
+      referencia: '',
+    });
     expect(component.montoPendiente()).toBe(0);
   });
 
@@ -749,17 +1034,27 @@ describe('NuevaVentaComponent — payments', () => {
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
-    expect(host.querySelector('mat-error')?.textContent).toContain('pos.checkout.referenciaRequerida');
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled).toBeTrue();
+    expect(host.querySelector('mat-error')?.textContent).toContain(
+      'pos.checkout.referenciaRequerida'
+    );
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled
+    ).toBeTrue();
 
     component.updatePago(0, { referencia: 'OP-123' });
     fixture.detectChanges();
 
     expect(host.querySelector('mat-error')).toBeNull();
-    expect(host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled).toBeFalse();
+    expect(
+      host.querySelector<HTMLButtonElement>('.pos3-btn-confirm')?.disabled
+    ).toBeFalse();
   }));
 
-  for (const code of ['Venta.Pagos.ReferenciaRequerida', 'CreateVentaCommand.Pagos.ReferenciaRequerida', 'CompletarVentaCommand.Pagos.ReferenciaRequerida']) {
+  for (const code of [
+    'Venta.Pagos.ReferenciaRequerida',
+    'CreateVentaCommand.Pagos.ReferenciaRequerida',
+    'CompletarVentaCommand.Pagos.ReferenciaRequerida',
+  ]) {
     it(`maps the backend code ${code} to the required-reference message`, () => {
       const { component, ventaService, notifier } = setup();
       component.sesionId.set('sesion-1');
@@ -768,7 +1063,9 @@ describe('NuevaVentaComponent — payments', () => {
 
       component.guardarPendiente();
 
-      expect(notifier.showError).toHaveBeenCalledOnceWith('pos.messages.referenciaRequerida');
+      expect(notifier.showError).toHaveBeenCalledOnceWith(
+        'pos.messages.referenciaRequerida'
+      );
     });
   }
 });
@@ -811,11 +1108,15 @@ describe('NuevaVentaComponent — stale payments', () => {
     component.sesionId.set('sesion-1');
     component.cart.set([cartLine(1, 2.5)]);
     component.updatePago(0, { monto: 12 });
-    ventaService.crear.and.returnValue(of({ ventaId: 'venta-9', comprobante: null }));
+    ventaService.crear.and.returnValue(
+      of({ ventaId: 'venta-9', comprobante: null })
+    );
 
     component.guardarPendiente();
 
-    expect(ventaService.crear).toHaveBeenCalledOnceWith(jasmine.objectContaining({ pagos: [] }));
+    expect(ventaService.crear).toHaveBeenCalledOnceWith(
+      jasmine.objectContaining({ pagos: [] })
+    );
     expect(localStorage.getItem(`${DRAFT_KEY}-venta-9`)).toBeNull();
     expect(component.pagos()).toEqual([PAGO_INICIAL]);
   });
@@ -831,22 +1132,43 @@ describe('NuevaVentaComponent — stale payments', () => {
       { metodoPago: MetodoPago.Tarjeta, monto: 3, referencia: 'OP-123' },
       { metodoPago: MetodoPago.YapePlin, monto: 2, referencia: '' },
     ]);
-    ventaService.crear.and.returnValue(of({ ventaId: 'venta-9', comprobante: null }));
+    ventaService.crear.and.returnValue(
+      of({ ventaId: 'venta-9', comprobante: null })
+    );
 
     component.guardarPendiente();
 
     const draft = parsePosDraft(localStorage.getItem(`${DRAFT_KEY}-venta-9`));
-    expect(draft?.pagos).toEqual([{ metodoPago: MetodoPago.Tarjeta, monto: 3, referencia: 'OP-123' }]);
+    expect(draft?.pagos).toEqual([
+      { metodoPago: MetodoPago.Tarjeta, monto: 3, referencia: 'OP-123' },
+    ]);
   });
 
   it('ignores cash left by an older draft when a parked sale is resumed', () => {
-    const pagos = [{ metodoPago: MetodoPago.Efectivo, monto: 12, referencia: '' }];
+    const pagos = [
+      { metodoPago: MetodoPago.Efectivo, monto: 12, referencia: '' },
+    ];
     localStorage.setItem(
       `${DRAFT_KEY}-venta-9`,
-      serializePosDraft({ cart: [], pagos, clienteId: null, recetaId: '', aseguradora: null, montoCubierto: null, seguroExpanded: false }),
+      serializePosDraft({
+        cart: [],
+        pagos,
+        clienteId: null,
+        recetaId: '',
+        aseguradora: null,
+        montoCubierto: null,
+        seguroExpanded: false,
+      })
     );
     const { component, ventaService } = setup('venta-9');
-    ventaService.getById.and.returnValue(of({ id: 'venta-9', estado: 'Pendiente', detalles: [], clienteId: null } as unknown as VentaConDetalle));
+    ventaService.getById.and.returnValue(
+      of({
+        id: 'venta-9',
+        estado: 'Pendiente',
+        detalles: [],
+        clienteId: null,
+      } as unknown as VentaConDetalle)
+    );
 
     component.ngOnInit();
 
@@ -861,21 +1183,52 @@ describe('NuevaVentaComponent — receipt data', () => {
     const ctx = setup();
     ctx.component.sesionId.set('sesion-1');
     ctx.component.cart.set([
-      { ...cartLine(10, 2.2), productoNombre: 'Paracetamol E2E2', numeroLote: 'L-A', presentacionVentaId: 'pres-1', presentacionDescripcion: 'Caja', cantidadEnPresentacion: 1, presentacionCantidadUnidadesBase: 10 },
-      { ...cartLine(2, 2.5), productoNombre: 'Paracetamol E2E2', numeroLote: 'L-A' },
+      {
+        ...cartLine(10, 2.2),
+        productoNombre: 'Paracetamol E2E2',
+        numeroLote: 'L-A',
+        presentacionVentaId: 'pres-1',
+        presentacionDescripcion: 'Caja',
+        cantidadEnPresentacion: 1,
+        presentacionCantidadUnidadesBase: 10,
+      },
+      {
+        ...cartLine(2, 2.5),
+        productoNombre: 'Paracetamol E2E2',
+        numeroLote: 'L-A',
+      },
     ]);
     ctx.component.updatePago(0, { monto: 30 });
-    ctx.ventaService.crear.and.returnValue(of({ ventaId: 'venta-1', comprobante: null }));
+    ctx.ventaService.crear.and.returnValue(
+      of({ ventaId: 'venta-1', comprobante: null })
+    );
 
     ctx.component.procesarVenta();
 
-    const data = ctx.dialog.open.calls.mostRecent().args[1]!.data as ComprobanteDialogData;
+    const data = ctx.dialog.open.calls.mostRecent().args[1]!
+      .data as ComprobanteDialogData;
     expect(data.total).toBe(27);
     expect(data.vuelto).toBe(3);
-    expect(data.pagos).toEqual([{ metodo: 'pos.checkout.efectivo', monto: 30 }]);
+    expect(data.pagos).toEqual([
+      { metodo: 'pos.checkout.efectivo', monto: 30 },
+    ]);
     expect(data.detalles).toEqual([
-      { productoNombre: 'Paracetamol E2E2', numeroLote: 'L-A', cantidad: 10, precioUnitario: 2.2, presentacionDescripcion: 'Caja', cantidadEnPresentacion: 1 },
-      { productoNombre: 'Paracetamol E2E2', numeroLote: 'L-A', cantidad: 2, precioUnitario: 2.5, presentacionDescripcion: undefined, cantidadEnPresentacion: undefined },
+      {
+        productoNombre: 'Paracetamol E2E2',
+        numeroLote: 'L-A',
+        cantidad: 10,
+        precioUnitario: 2.2,
+        presentacionDescripcion: 'Caja',
+        cantidadEnPresentacion: 1,
+      },
+      {
+        productoNombre: 'Paracetamol E2E2',
+        numeroLote: 'L-A',
+        cantidad: 2,
+        precioUnitario: 2.5,
+        presentacionDescripcion: undefined,
+        cantidadEnPresentacion: undefined,
+      },
     ]);
   });
 
@@ -884,11 +1237,18 @@ describe('NuevaVentaComponent — receipt data', () => {
     ctx.component.sesionId.set('sesion-1');
     ctx.component.cart.set([cartLine(3, 2.5)]);
     ctx.component.updatePago(0, { monto: 7.5 });
-    ctx.ventaService.crear.and.returnValue(of({ ventaId: 'venta-1', comprobante: null }));
+    ctx.ventaService.crear.and.returnValue(
+      of({ ventaId: 'venta-1', comprobante: null })
+    );
 
     ctx.component.procesarVenta();
 
-    expect((ctx.dialog.open.calls.mostRecent().args[1]!.data as ComprobanteDialogData).vuelto).toBe(0);
+    expect(
+      (
+        ctx.dialog.open.calls.mostRecent().args[1]!
+          .data as ComprobanteDialogData
+      ).vuelto
+    ).toBe(0);
   });
 
   it('shows the change to hand back through the shared calculation', () => {
@@ -897,5 +1257,37 @@ describe('NuevaVentaComponent — receipt data', () => {
     component.updatePago(0, { monto: 10 });
 
     expect(component.cambioAEntregar()).toBe(2.5);
+  });
+});
+
+describe('NuevaVentaComponent — charging a service', () => {
+  const atencion = {
+    datos: {
+      servicioId: 'srv-1',
+      origen: OrigenMedicamento.CompradoAhora,
+      dosis: '1',
+    },
+    servicioNombre: 'Inyectable',
+    precio: 5,
+    paciente: null,
+  };
+
+  it('adds the service price, forbids parking and waits for the applied medicine before charging', () => {
+    const { component } = setup();
+    TestBed.inject(AtencionPendienteService).guardar(atencion);
+
+    component.ngOnInit();
+    component.sesionId.set('ses-1');
+    component.pagos.set([
+      { metodoPago: MetodoPago.Efectivo, monto: 100, referencia: '' },
+    ]);
+    const sinMedicamento = component.puedeProcesar();
+    component.cart.set([cartLine(2, 2.5)]);
+
+    expect(sinMedicamento).toBeFalse();
+    expect(component.subtotalBruto()).toBe(10);
+    expect(component.puedeProcesar()).toBeTrue();
+    expect(component.puedeGuardarPendiente()).toBeFalse();
+    expect(component.loteSeleccionado()).toBe('lote-1');
   });
 });

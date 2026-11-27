@@ -1,0 +1,35 @@
+{
+  "title": "Service Catalog",
+  "empty": {
+    "title": "You have no services yet",
+    "text": "The services you charge for, such as giving an injection or taking blood pressure.",
+    "action": "Create your first service",
+    "noMatchTitle": "No service matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
+  "search": {
+    "title": "Service Search",
+    "search-error": "Error searching services",
+    "export-filename": "services.xlsx"
+  },
+  "fields": {
+    "nombre": "Service",
+    "precio": "Price",
+    "aplicaMedicamento": "Applies a medicine",
+    "registraResultado": "Records a result"
+  },
+  "detail": {
+    "precio-invalido": "Must be greater than 0.",
+    "duplicate-nombre": "You already have a service with that name.",
+    "load-error": "Error loading the service",
+    "save-success": "Service saved",
+    "save-error": "Error saving the service",
+    "delete-success": "Service deleted",
+    "delete-error": "Error deleting the service",
+    "delete-confirm-title": "Confirm deletion",
+    "delete-confirm-message": "Are you sure you want to delete this service?",
+    "aplica-hint": "The product, batch and dose are asked when performing it.",
+    "resultado-hint": "The result is noted when performing it, such as pressure or glucose."
+  }
+}

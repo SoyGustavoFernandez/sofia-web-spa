@@ -1,0 +1,199 @@
+<ng-container *transloco="let t; scope: 'citas'; read: 'citas'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('title')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="false" />
+
+    <div class="sofia-filter-card">
+      <div
+        class="sofia-filter-header d-flex justify-content-between align-items-center">
+        <div>
+          <h4 class="mb-1">{{ t('search.title') }}</h4>
+          <div class="search-info-text">
+            {{ 'generic-labels.search-subtitle' | transloco }}
+          </div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a
+            *appPermiso="'Crear'"
+            mat-stroked-button
+            routerLink="atender"
+            data-testid="atender-sin-cita"
+            >{{ t('search.sin-cita') }}</a
+          >
+          <button
+            *appPermiso="'Crear'"
+            mat-flat-button
+            color="primary"
+            (click)="goToNew()">
+            <mat-icon>add</mat-icon>
+            {{ 'actions.new' | transloco }}
+          </button>
+        </div>
+      </div>
+
+      <form [formGroup]="searchForm" class="row g-3 mt-1">
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.desde') }}</mat-label>
+            <input matInput [matDatepicker]="desde" formControlName="desde" />
+            <mat-datepicker-toggle matIconSuffix [for]="desde" />
+            <mat-datepicker #desde />
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.hasta') }}</mat-label>
+            <input matInput [matDatepicker]="hasta" formControlName="hasta" />
+            <mat-datepicker-toggle matIconSuffix [for]="hasta" />
+            <mat-datepicker #hasta />
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.estado') }}</mat-label>
+            <mat-select formControlName="estado">
+              <mat-option [value]="null">{{ t('search.todos') }}</mat-option>
+              @for (estado of estados; track estado) {
+                <mat-option [value]="estado">{{
+                  t('estados.' + estado)
+                }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.paciente') }}</mat-label>
+            <input
+              matInput
+              formControlName="pacienteNombre"
+              (keyup.enter)="search()" />
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+        </div>
+      </form>
+
+      <div class="d-flex justify-content-end gap-2 mt-3">
+        <button mat-button (click)="clear()">
+          {{ 'actions.clear' | transloco }}
+        </button>
+        <button
+          mat-flat-button
+          color="primary"
+          (click)="search()"
+          [disabled]="loading()">
+          @if (loading()) {
+            <mat-spinner diameter="18" />
+          } @else {
+            {{ 'actions.search' | transloco }}
+          }
+        </button>
+      </div>
+    </div>
+
+    @if (sinRegistros()) {
+      <div class="sofia-results-card" data-testid="sin-registros">
+        <app-empty-state
+          menuRoute="/citas"
+          [title]="t('empty.title')"
+          [text]="t('empty.text')">
+          <button
+            *appPermiso="'Crear'"
+            mat-flat-button
+            color="primary"
+            data-testid="crear-primero"
+            (click)="goToNew()">
+            <mat-icon>add</mat-icon>
+            {{ t('empty.action') }}
+          </button>
+        </app-empty-state>
+      </div>
+    } @else if (showResults()) {
+      <div class="sofia-results-card">
+        <div class="sofia-results-header">
+          {{ 'generic-labels.results' | transloco }} ({{ totalCount() }})
+        </div>
+        @if (totalCount() === 0) {
+          <app-empty-state
+            data-testid="sin-coincidencias"
+            menuRoute="/citas"
+            [title]="t('empty.noMatchTitle')"
+            [text]="t('empty.noMatchText')">
+            <button
+              mat-stroked-button
+              type="button"
+              data-testid="limpiar-filtros"
+              (click)="clear()">
+              {{ t('empty.clearFilters') }}
+            </button>
+          </app-empty-state>
+        }
+        <div class="sofia-table-container" [hidden]="totalCount() === 0">
+          <table mat-table [dataSource]="items()">
+            <ng-container matColumnDef="fechaHora">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('fields.fechaHora') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                <a [routerLink]="[row.id]" class="link-no-underline">{{
+                  row.fechaHora | date: 'dd/MM/yyyy HH:mm'
+                }}</a>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="paciente">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('fields.paciente') }}
+              </th>
+              <td mat-cell *matCellDef="let row">{{ row.pacienteNombre }}</td>
+            </ng-container>
+            <ng-container matColumnDef="servicio">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('fields.servicio') }}
+              </th>
+              <td mat-cell *matCellDef="let row">{{ row.servicioNombre }}</td>
+            </ng-container>
+            <ng-container matColumnDef="estado">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('fields.estado') }}
+              </th>
+              <td mat-cell *matCellDef="let row">
+                @if (atraso(row); as tiempo) {
+                  <mat-icon
+                    class="align-middle me-1"
+                    style="color: var(--mat-sys-error, #ba1a1a)"
+                    >warning</mat-icon
+                  >
+                  <strong style="color: var(--mat-sys-error, #ba1a1a)">{{
+                    t('atrasada', { tiempo: tiempo })
+                  }}</strong>
+                } @else {
+                  <mat-icon class="align-middle me-1">{{
+                    icono(row.estado)
+                  }}</mat-icon>
+                  {{ t('estados.' + row.estado) }}
+                }
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+
+        <div
+          class="justify-content-end mt-2"
+          [class.d-flex]="totalCount() > 0"
+          [class.d-none]="totalCount() === 0">
+          <mat-paginator
+            [length]="totalCount()"
+            [pageIndex]="pageIndex()"
+            [pageSize]="pageSize()"
+            [pageSizeOptions]="[10, 25, 50]"
+            [showFirstLastButtons]="true"
+            (page)="onPageChange($event)" />
+        </div>
+      </div>
+    }
+  </div>
+</ng-container>

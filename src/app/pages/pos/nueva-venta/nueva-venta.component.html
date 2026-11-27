@@ -456,7 +456,7 @@
                 </div>
               }
 
-              @if (mostrarAseguradora) {
+              @if (mostrarAseguradora && !atencion()) {
                 <div class="pos3-insurance-block">
                   <div class="pos3-card-subheader">
                     {{ t('checkout.aseguradoraTitle') }}
@@ -514,6 +514,43 @@
                 </div>
               }
             </div>
+
+            @if (atencion(); as servicio) {
+              <div class="pos3-panel" data-testid="panel-atencion">
+                <div class="pos3-card-header">
+                  <mat-icon>vaccines</mat-icon>
+                  <span>{{ t('checkout.servicioTitle') }}</span>
+                  <button class="pos3-link-clear" (click)="descartarAtencion()">
+                    {{ t('checkout.descartarAtencion') }}
+                  </button>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>{{ servicio.servicioNombre }}</span>
+                  <strong>S/ {{ servicio.precio | number: '1.2-2' }}</strong>
+                </div>
+                @if (aplicaCompraAhora()) {
+                  <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>{{
+                      t('checkout.medicamentoAplicado')
+                    }}</mat-label>
+                    <mat-select
+                      [value]="loteSeleccionado()"
+                      (selectionChange)="loteAplicado.set($event.value)">
+                      @for (line of cart(); track $index) {
+                        <mat-option [value]="line.loteId"
+                          >{{ line.productoNombre }} ({{
+                            line.numeroLote
+                          }})</mat-option
+                        >
+                      }
+                    </mat-select>
+                    @if (cart().length === 0) {
+                      <mat-hint>{{ t('checkout.agregaMedicamento') }}</mat-hint>
+                    }
+                  </mat-form-field>
+                }
+              </div>
+            }
 
             <div class="pos3-panel">
               <div class="pos3-card-header">

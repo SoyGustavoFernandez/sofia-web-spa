@@ -9,6 +9,8 @@ import { provideSofiaDates } from '@shared/date/provide-sofia-dates';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
 import { menuIcon } from './menu-icon.util';
 import { AseguradorasSearchComponent } from '../../../pages/aseguradoras/aseguradoras-search/aseguradoras-search.component';
+import { CatalogoServiciosSearchComponent } from '../../../pages/catalogo-servicios/catalogo-servicios-search/catalogo-servicios-search.component';
+import { CitasSearchComponent } from '../../../pages/citas/citas-search/citas-search.component';
 import { EmpleadosSearchComponent } from '../../../pages/empleados/empleados-search/empleados-search.component';
 import { FormulacionesClinicasSearchComponent } from '../../../pages/formulaciones-clinicas/formulaciones-clinicas-search/formulaciones-clinicas-search.component';
 import { IngredientesActivosSearchComponent } from '../../../pages/ingredientes-activos/ingredientes-activos-search/ingredientes-activos-search.component';
@@ -40,6 +42,8 @@ const API = `${environment.api.baseurl}/api/v1`;
 // Menu route, screen and list endpoint
 const PANTALLAS: [string, Type<unknown>, string][] = [
   ['/aseguradoras', AseguradorasSearchComponent, 'seguros'],
+  ['/catalogo-servicios', CatalogoServiciosSearchComponent, 'catalogoservicios'],
+  ['/citas', CitasSearchComponent, 'citas'],
   ['/empleados', EmpleadosSearchComponent, 'empleados'],
   ['/formulaciones-clinicas', FormulacionesClinicasSearchComponent, 'formulacionesclinicas'],
   ['/ingredientes-activos', IngredientesActivosSearchComponent, 'ingredientesactivos'],

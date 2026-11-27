@@ -1,0 +1,77 @@
+{
+  "title": "Service Schedule",
+  "empty": {
+    "title": "You have no appointments yet",
+    "text": "Schedule a patient for a service, such as an injection or a blood pressure check.",
+    "action": "Schedule your first appointment",
+    "noMatchTitle": "No appointments match those filters",
+    "noMatchText": "Try other dates or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
+  "search": {
+    "title": "Appointment Search",
+    "todos": "All",
+    "search-error": "Error searching appointments",
+    "sin-cita": "Walk-in"
+  },
+  "fields": {
+    "desde": "From",
+    "hasta": "To",
+    "estado": "Status",
+    "paciente": "Patient",
+    "servicio": "Service",
+    "fecha": "Date",
+    "hora": "Time",
+    "fechaHora": "Date and time",
+    "aceptaRecordatorio": "The patient agrees to receive reminders"
+  },
+  "estados": {
+    "0": "Scheduled",
+    "1": "Attended",
+    "2": "Cancelled",
+    "3": "Missed"
+  },
+  "detail": {
+    "reprogramar": "Reschedule",
+    "no-asistio": "Missed",
+    "cancelar-cita": "Cancel appointment",
+    "confirmar-2": "Cancel appointment",
+    "confirmar-3": "Mark as missed",
+    "confirmar-mensaje": "The appointment can no longer change. Continue?",
+    "nuevo-paciente": "Patient not in the list? Register them",
+    "elige-paciente": "Pick a patient from the list.",
+    "fecha-pasada": "The appointment cannot be in the past.",
+    "ya-cerrada": "This appointment can no longer change.",
+    "load-error": "Error loading the appointment",
+    "save-success": "Appointment saved",
+    "save-error": "Error saving the appointment",
+    "atender": "Attend",
+    "hora-invalida": "Type a time such as 15:30.",
+    "abrir-horas": "Show times"
+  },
+  "atender": {
+    "title": "Attend",
+    "paciente-opcional": "Patient (optional)",
+    "origen": "Where does the medicine come from?",
+    "origenes": {
+      "0": "Buys it now",
+      "1": "Bought it earlier",
+      "2": "Patient brings it"
+    },
+    "ahora-hint": "Add the medicine on the checkout screen.",
+    "compra": "Earlier purchase",
+    "sin-compras": "This patient has no recorded purchases.",
+    "medicamento-traido": "Medicine brought",
+    "dosis": "Dose",
+    "resultado": "Result",
+    "resultado-hint": "For example 120/80 or 95 mg/dL",
+    "continuar": "Continue to checkout",
+    "elige-servicio": "Pick a service.",
+    "elige-origen": "State where the medicine comes from.",
+    "elige-compra": "Pick the earlier purchase.",
+    "falta-medicamento": "Type the medicine brought.",
+    "falta-dosis": "Type the dose.",
+    "falta-resultado": "Type the result."
+  },
+  "atrasada": "Overdue · {{tiempo}} ago"
+}

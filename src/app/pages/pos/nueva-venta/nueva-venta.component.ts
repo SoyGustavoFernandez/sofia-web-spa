@@ -1,16 +1,36 @@
-import { Component, HostListener, OnInit, inject, signal, computed, effect } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  OnInit,
+  inject,
+  signal,
+  computed,
+  effect,
+} from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import {
+  TranslocoModule,
+  TranslocoService,
+  provideTranslocoScope,
+} from '@jsverse/transloco';
 import { MatDialog } from '@angular/material/dialog';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin, of, Subject } from 'rxjs';
-import { catchError, debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
+import {
+  catchError,
+  debounceTime,
+  distinctUntilChanged,
+  switchMap,
+} from 'rxjs/operators';
 import { MaterialModule } from '@shared/material.module';
-import { PageHeaderComponent, BreadcrumbItem } from '@shared/components/page-header/page-header.component';
+import {
+  PageHeaderComponent,
+  BreadcrumbItem,
+} from '@shared/components/page-header/page-header.component';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { AuthService } from '@core/auth/auth.service';
 import { POS_DRAFT_PREFIX, userStorageKey } from '@core/auth/user-storage';
@@ -35,11 +55,30 @@ import { tipoDocumentoKey } from '@shared/utils/tipo-documento.util';
 import { AseguradoraService } from '../../aseguradoras/services/aseguradora.service';
 import { AseguradoraListItem } from '../../aseguradoras/models/aseguradora.model';
 import { RecetaMedicaService } from '../../recetas-medicas/services/receta-medica.service';
-import { ItemSugerido, RecetaListItem } from '../../recetas-medicas/models/receta-medica.model';
-import { ConfirmarVentaDialogComponent, ConfirmarVentaDialogData } from '../dialogs/confirmar-venta-dialog/confirmar-venta-dialog.component';
-import { ComprobanteDialogComponent, ComprobanteDialogData } from '../dialogs/comprobante-dialog/comprobante-dialog.component';
+import {
+  ItemSugerido,
+  RecetaListItem,
+} from '../../recetas-medicas/models/receta-medica.model';
+import {
+  ConfirmarVentaDialogComponent,
+  ConfirmarVentaDialogData,
+} from '../dialogs/confirmar-venta-dialog/confirmar-venta-dialog.component';
+import {
+  ComprobanteDialogComponent,
+  ComprobanteDialogData,
+} from '../dialogs/comprobante-dialog/comprobante-dialog.component';
 import { AperturarCajaDialogComponent } from '../dialogs/aperturar-caja-dialog/aperturar-caja-dialog.component';
-import { PosDraft, isEmptyPosDraft, parsePosDraft, serializePosDraft } from './pos-draft';
+import { OrigenMedicamento } from '../../citas/models/atencion.model';
+import {
+  AtencionPendiente,
+  AtencionPendienteService,
+} from '../../citas/services/atencion-pendiente.service';
+import {
+  PosDraft,
+  isEmptyPosDraft,
+  parsePosDraft,
+  serializePosDraft,
+} from './pos-draft';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 
 interface CartLine {
@@ -73,7 +112,8 @@ const VENTA_ERROR_KEYS: Record<string, string> = {
   'Venta.SinPrecio': 'pos.messages.sinPrecio',
   'Venta.Seguro.MontoInvalido': 'pos.messages.seguroMontoInvalido',
   'CreateVentaCommand.MontoCubiertoSeguro': 'pos.messages.seguroMontoInvalido',
-  'CompletarVentaCommand.MontoCubiertoSeguro': 'pos.messages.seguroMontoInvalido',
+  'CompletarVentaCommand.MontoCubiertoSeguro':
+    'pos.messages.seguroMontoInvalido',
   'CreateVentaCommand.AseguradoraId': 'pos.messages.seguroSinAseguradora',
   'CompletarVentaCommand.AseguradoraId': 'pos.messages.seguroSinAseguradora',
   'Aseguradora.NotFound': 'pos.messages.aseguradoraNoEncontrada',
@@ -81,14 +121,19 @@ const VENTA_ERROR_KEYS: Record<string, string> = {
   'Venta.Caja.SinSesionAbierta': 'pos.messages.cajaSinSesionAbierta',
   'Venta.Pagos.VueltoExcedeEfectivo': 'pos.messages.vueltoExcedeEfectivo',
   'Venta.Pagos.ReferenciaRequerida': 'pos.messages.referenciaRequerida',
-  'CreateVentaCommand.Pagos.ReferenciaRequerida': 'pos.messages.referenciaRequerida',
-  'CompletarVentaCommand.Pagos.ReferenciaRequerida': 'pos.messages.referenciaRequerida',
+  'CreateVentaCommand.Pagos.ReferenciaRequerida':
+    'pos.messages.referenciaRequerida',
+  'CompletarVentaCommand.Pagos.ReferenciaRequerida':
+    'pos.messages.referenciaRequerida',
   'Venta.Receta.Requerida': 'pos.messages.recetaRequerida',
   'Venta.Receta.NoEncontrada': 'pos.messages.recetaNoEncontrada',
   'Venta.Receta.OtroPaciente': 'pos.messages.recetaOtroPaciente',
   'Venta.Receta.Agotada': 'pos.messages.recetaAgotada',
   'Venta.Receta.NumeroRequerido': 'pos.messages.recetaNumeroRequerido',
   [VERIFICACION_RECETA_REQUERIDA]: 'pos.messages.recetaVerificacionRequerida',
+  'Atencion.LoteNoVendido': 'pos.messages.atencionLote',
+  'Atencion.VentaPrevia': 'pos.messages.atencionVentaPrevia',
+  'CitaServicio.YaCerrada': 'pos.messages.atencionCerrada',
   'Venta.Lote.Vencido': 'pos.messages.loteVencido',
   'Venta.SerieBoleta.NoConfigurada': 'pos.messages.serieBoletaNoConfigurada',
   'Venta.Empresa.SinRuc': 'pos.messages.empresaSinRuc',
@@ -101,8 +146,19 @@ const VENTA_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './nueva-venta.component.html',
   styleUrl: './nueva-venta.component.scss',
-  providers: [provideTranslocoScope('pos'), provideTranslocoScope('recetas-medicas')],
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective],
+  providers: [
+    provideTranslocoScope('pos'),
+    provideTranslocoScope('recetas-medicas'),
+  ],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterModule,
+    TranslocoModule,
+    MaterialModule,
+    PageHeaderComponent,
+    PermisoDirective,
+  ],
 })
 export class NuevaVentaComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
@@ -118,9 +174,28 @@ export class NuevaVentaComponent implements OnInit {
   private readonly aseguradoraService = inject(AseguradoraService);
   private readonly ventaService = inject(VentaService);
   private readonly recetaMedicaService = inject(RecetaMedicaService);
+  private readonly atencionPendiente = inject(AtencionPendienteService);
+
+  // A service being charged: it travels with this sale and never goes into the saved draft
+  readonly atencion = signal<AtencionPendiente | null>(null);
+  readonly loteAplicado = signal('');
+  readonly aplicaCompraAhora = computed(
+    () => this.atencion()?.datos.origen === OrigenMedicamento.CompradoAhora
+  );
+  private readonly loteAplicadoElegido = computed(() => {
+    const lotes = [...new Set(this.cart().map(l => l.loteId))];
+    if (lotes.length === 1) return lotes[0];
+    return lotes.includes(this.loteAplicado()) ? this.loteAplicado() : '';
+  });
+  readonly loteSeleccionado = this.loteAplicadoElegido;
 
   readonly MetodoPago = MetodoPago;
-  readonly metodoPagoOpciones = [MetodoPago.Efectivo, MetodoPago.YapePlin, MetodoPago.Tarjeta, MetodoPago.Transferencia];
+  readonly metodoPagoOpciones = [
+    MetodoPago.Efectivo,
+    MetodoPago.YapePlin,
+    MetodoPago.Tarjeta,
+    MetodoPago.Transferencia,
+  ];
 
   readonly breadcrumbs: BreadcrumbItem[] = [
     { label: 'breadcrumbs.home', route: '/dashboard' },
@@ -147,7 +222,9 @@ export class NuevaVentaComponent implements OnInit {
   // ── Column A: catalog tabs ────────────────────────────
   readonly activeTab = signal<CatalogTab>('buscar');
   // Without Recetas:Analizar the scan tab is hidden and only the catalog search remains
-  readonly puedeEscanearReceta = computed(() => this.authService.hasPermission('Recetas', 'Analizar'));
+  readonly puedeEscanearReceta = computed(() =>
+    this.authService.hasPermission('Recetas', 'Analizar')
+  );
 
   readonly catalogoForm = this.fb.group({ productoNombre: [''] });
   readonly medicamentoOptions = signal<MedicamentoListItem[]>([]);
@@ -163,7 +240,10 @@ export class NuevaVentaComponent implements OnInit {
   // so a mat-option [value]="null" can never render as the selected trigger text.
   readonly selectedPresentacionId = signal<string>('');
   readonly selectedPresentacion = computed(
-    () => this.presentacionOptions().find(p => p.id === this.selectedPresentacionId()) ?? null,
+    () =>
+      this.presentacionOptions().find(
+        p => p.id === this.selectedPresentacionId()
+      ) ?? null
   );
 
   // Scan prescription
@@ -190,66 +270,115 @@ export class NuevaVentaComponent implements OnInit {
   // The backend asked for the confirmation on lines the POS could not classify (old drafts)
   private readonly verificacionPedidaPorServidor = signal(false);
   private readonly lineasConReceta = computed(() =>
-    this.cart().filter(l => l.condicionVenta !== undefined && l.condicionVenta !== CondicionVenta.VentaLibreOTC),
+    this.cart().filter(
+      l =>
+        l.condicionVenta !== undefined &&
+        l.condicionVenta !== CondicionVenta.VentaLibreOTC
+    )
   );
-  private readonly tieneLineaControlada = computed(() => this.lineasConReceta().some(l => l.condicionVenta !== CondicionVenta.RecetaSimple));
+  private readonly tieneLineaControlada = computed(() =>
+    this.lineasConReceta().some(
+      l => l.condicionVenta !== CondicionVenta.RecetaSimple
+    )
+  );
   // Flexible companies sell simple-prescription products without a registered prescription once the cashier vouches for the paper one
   readonly requiereVerificacionReceta = computed(
     () =>
       !this.exigirRegistroReceta() &&
       !this.selectedRecetaId() &&
       !this.tieneLineaControlada() &&
-      (this.lineasConReceta().length > 0 || (this.verificacionPedidaPorServidor() && this.cart().length > 0)),
+      (this.lineasConReceta().length > 0 ||
+        (this.verificacionPedidaPorServidor() && this.cart().length > 0))
   );
   // Reason shown while checkout is blocked; the backend still enforces the prescription per product
   readonly recetaAvisoKey = computed<string | null>(() => {
-    const receta = this.recetaOptions().find(r => r.id === this.selectedRecetaId());
+    const receta = this.recetaOptions().find(
+      r => r.id === this.selectedRecetaId()
+    );
     if (this.tieneLineaControlada()) {
       if (!this.selectedRecetaId()) return 'checkout.recetaControladaHint';
-      return receta && !receta.numeroReceta ? 'checkout.recetaSinNumeroHint' : null;
+      return receta && !receta.numeroReceta
+        ? 'checkout.recetaSinNumeroHint'
+        : null;
     }
-    return this.exigirRegistroReceta() && !this.selectedRecetaId() && this.lineasConReceta().length > 0 ? 'checkout.recetaPendienteHint' : null;
+    return this.exigirRegistroReceta() &&
+      !this.selectedRecetaId() &&
+      this.lineasConReceta().length > 0
+      ? 'checkout.recetaPendienteHint'
+      : null;
   });
 
   // Insurance coverage is built but hidden from the UI until the pharmacy starts working with aseguradoras.
   readonly mostrarAseguradora = false;
   readonly seguroExpanded = signal(false);
-  readonly seguroForm = this.fb.group({ aseguradoraNombre: [''], montoCubierto: [null as number | null, [Validators.min(0)]] });
+  readonly seguroForm = this.fb.group({
+    aseguradoraNombre: [''],
+    montoCubierto: [null as number | null, [Validators.min(0)]],
+  });
   private readonly montoCubiertoValue = signal<number | null>(null);
   readonly aseguradoraOptions = signal<AseguradoraListItem[]>([]);
   readonly selectedAseguradora = signal<AseguradoraListItem | null>(null);
 
-  readonly pagos = signal<PagoLine[]>([{ metodoPago: MetodoPago.Efectivo, monto: 0, referencia: '' }]);
+  readonly pagos = signal<PagoLine[]>([
+    { metodoPago: MetodoPago.Efectivo, monto: 0, referencia: '' },
+  ]);
   readonly modoPagoAvanzado = signal(false);
-  readonly metodoPagoSimpleSeleccionado = computed(() => (this.pagos().length === 1 ? this.pagos()[0].metodoPago : null));
+  readonly metodoPagoSimpleSeleccionado = computed(() =>
+    this.pagos().length === 1 ? this.pagos()[0].metodoPago : null
+  );
 
-  readonly subtotalBruto = computed(() => this.cart().reduce((s, l) => s + l.cantidad * l.precioUnitario, 0));
+  readonly subtotalBruto = computed(
+    () =>
+      this.cart().reduce((s, l) => s + l.cantidad * l.precioUnitario, 0) +
+      (this.atencion()?.precio ?? 0)
+  );
   // Coverage only counts when an insurer is selected; the backend ignores it otherwise
-  readonly montoCubiertoSeguro = computed(() => (this.selectedAseguradora() ? (this.montoCubiertoValue() ?? 0) : 0));
+  readonly montoCubiertoSeguro = computed(() =>
+    this.selectedAseguradora() ? (this.montoCubiertoValue() ?? 0) : 0
+  );
   readonly montoCubiertoValido = computed(() => {
     const monto = this.montoCubiertoValue();
     return monto == null || (monto >= 0 && monto <= this.subtotalBruto());
   });
-  readonly montoAPagar = computed(() => this.subtotalBruto() - this.montoCubiertoSeguro());
-  readonly totalPagado = computed(() => this.pagos().reduce((s, p) => s + (p.monto || 0), 0));
+  readonly montoAPagar = computed(
+    () => this.subtotalBruto() - this.montoCubiertoSeguro()
+  );
+  readonly totalPagado = computed(() =>
+    this.pagos().reduce((s, p) => s + (p.monto || 0), 0)
+  );
   // Rounded to cents so split payments that add up to the total leave exactly 0 pending
-  readonly montoPendiente = computed(() => roundMoney(this.montoAPagar() - this.totalPagado()));
+  readonly montoPendiente = computed(() =>
+    roundMoney(this.montoAPagar() - this.totalPagado())
+  );
   // Non-cash payments must carry their operation number (mirrors Venta.Pagos.ReferenciaRequerida)
-  readonly referenciasCompletas = computed(() => this.pagos().every(p => !this.referenciaFaltante(p)));
+  readonly referenciasCompletas = computed(() =>
+    this.pagos().every(p => !this.referenciaFaltante(p))
+  );
   readonly efectivoRecibido = computed(() =>
-    this.pagos().filter(p => p.metodoPago === MetodoPago.Efectivo).reduce((s, p) => s + (p.monto || 0), 0),
+    this.pagos()
+      .filter(p => p.metodoPago === MetodoPago.Efectivo)
+      .reduce((s, p) => s + (p.monto || 0), 0)
   );
   readonly subtotalSinIgv = computed(() => this.subtotalBruto() / 1.18);
   readonly igv = computed(() => this.subtotalBruto() - this.subtotalSinIgv());
-  readonly cambioAEntregar = computed(() => calcularVuelto(this.montoAPagar(), this.pagos().map(p => p.monto)));
+  readonly cambioAEntregar = computed(() =>
+    calcularVuelto(
+      this.montoAPagar(),
+      this.pagos().map(p => p.monto)
+    )
+  );
 
   readonly puedeProcesar = computed(() => {
     const pendiente = this.montoPendiente();
     // Change leaves the drawer, so it must be covered by the cash handed over (mirrors Venta.Pagos.VueltoExcedeEfectivo)
-    const cubierto = pendiente === 0 || (pendiente < 0 && this.cambioAEntregar() <= this.efectivoRecibido());
-    const recetaConfirmada = !this.requiereVerificacionReceta() || this.recetaVerificada();
+    const cubierto =
+      pendiente === 0 ||
+      (pendiente < 0 && this.cambioAEntregar() <= this.efectivoRecibido());
+    const recetaConfirmada =
+      !this.requiereVerificacionReceta() || this.recetaVerificada();
     return (
-      this.cart().length > 0 &&
+      (this.cart().length > 0 || !!this.atencion()) &&
+      (!this.aplicaCompraAhora() || !!this.loteAplicadoElegido()) &&
       !!this.sesionId() &&
       cubierto &&
       this.referenciasCompletas() &&
@@ -261,15 +390,26 @@ export class NuevaVentaComponent implements OnInit {
   });
 
   readonly puedeGuardarPendiente = computed(
-    () => this.cart().length > 0 && !!this.sesionId() && !this.procesando() && !this.guardandoPendiente(),
+    () =>
+      !this.atencion() &&
+      this.cart().length > 0 &&
+      !!this.sesionId() &&
+      !this.procesando() &&
+      !this.guardandoPendiente()
   );
 
   get itemsReceta(): ItemSugerido[] {
-    return this.itemsDetectados()?.filter(i => i.tipoSugerencia === 'Receta') ?? [];
+    return (
+      this.itemsDetectados()?.filter(i => i.tipoSugerencia === 'Receta') ?? []
+    );
   }
 
   get itemsSugerencia(): ItemSugerido[] {
-    return this.itemsDetectados()?.filter(i => i.tipoSugerencia === 'Recomendacion') ?? [];
+    return (
+      this.itemsDetectados()?.filter(
+        i => i.tipoSugerencia === 'Recomendacion'
+      ) ?? []
+    );
   }
 
   constructor() {
@@ -292,33 +432,46 @@ export class NuevaVentaComponent implements OnInit {
             .pipe(
               // Handled inside switchMap so one failed request doesn't kill the search stream.
               catchError((err: unknown) => {
-                this.notifier.showError(this.ventaErrorMessage(err, 'pos.messages.catalogoError'));
+                this.notifier.showError(
+                  this.ventaErrorMessage(err, 'pos.messages.catalogoError')
+                );
                 return of({ items: [] as MedicamentoListItem[] });
-              }),
-            ),
+              })
+            )
         ),
-        takeUntilDestroyed(),
+        takeUntilDestroyed()
       )
       .subscribe(result => this.medicamentoOptions.set(result.items));
 
     this.catalogoForm.controls.productoNombre.valueChanges
       .pipe(distinctUntilChanged(), takeUntilDestroyed())
-      .subscribe(term => this.buscarProductos$.next(typeof term === 'string' ? term : ''));
+      .subscribe(term =>
+        this.buscarProductos$.next(typeof term === 'string' ? term : '')
+      );
 
     this.clienteForm.controls.clienteNombre.valueChanges
       .pipe(
         debounceTime(300),
         distinctUntilChanged(),
         switchMap(term => {
-          if (!term || typeof term !== 'string') return of({ items: [] as PacienteListItem[] });
+          if (!term || typeof term !== 'string')
+            return of({ items: [] as PacienteListItem[] });
           this.selectedCliente.set(null);
           this.limpiarRecetasCliente();
           const esDocumento = /^\d+$/.test(term.trim());
           return esDocumento
-            ? this.pacienteService.search({ docIdentidadGub: term.trim(), pageNumber: 1, pageSize: 20 })
-            : this.pacienteService.search({ nombreApellidos: term, pageNumber: 1, pageSize: 20 });
+            ? this.pacienteService.search({
+                docIdentidadGub: term.trim(),
+                pageNumber: 1,
+                pageSize: 20,
+              })
+            : this.pacienteService.search({
+                nombreApellidos: term,
+                pageNumber: 1,
+                pageSize: 20,
+              });
         }),
-        takeUntilDestroyed(),
+        takeUntilDestroyed()
       )
       .subscribe(result => this.clienteOptions.set(result.items));
 
@@ -327,23 +480,33 @@ export class NuevaVentaComponent implements OnInit {
         debounceTime(300),
         distinctUntilChanged(),
         switchMap(term => {
-          if (!term || typeof term !== 'string') return of({ items: [] as AseguradoraListItem[] });
+          if (!term || typeof term !== 'string')
+            return of({ items: [] as AseguradoraListItem[] });
           this.selectedAseguradora.set(null);
-          return this.aseguradoraService.search({ nombreComercial: term, pageNumber: 1, pageSize: 20 });
+          return this.aseguradoraService.search({
+            nombreComercial: term,
+            pageNumber: 1,
+            pageSize: 20,
+          });
         }),
-        takeUntilDestroyed(),
+        takeUntilDestroyed()
       )
       .subscribe(result => this.aseguradoraOptions.set(result.items));
 
-    this.seguroForm.controls.montoCubierto.valueChanges.pipe(takeUntilDestroyed()).subscribe(monto => {
-      this.montoCubiertoValue.set(monto);
-      this.saveDraft();
-    });
+    this.seguroForm.controls.montoCubierto.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe(monto => {
+        this.montoCubiertoValue.set(monto);
+        this.saveDraft();
+      });
 
     // Coverage can never exceed the sale total, which changes with the cart
     effect(() => {
       const control = this.seguroForm.controls.montoCubierto;
-      control.setValidators([Validators.min(0), Validators.max(this.subtotalBruto())]);
+      control.setValidators([
+        Validators.min(0),
+        Validators.max(this.subtotalBruto()),
+      ]);
       control.updateValueAndValidity({ emitEvent: false });
     });
 
@@ -360,16 +523,39 @@ export class NuevaVentaComponent implements OnInit {
     if (continuarId) {
       this.cargarVentaPendiente(continuarId);
     } else {
-      this.restoreDraft();
+      const atencion = this.atencionPendiente.tomar();
+      if (atencion) {
+        this.iniciarAtencion(atencion);
+      } else {
+        this.restoreDraft();
+      }
     }
 
     this.checkSesionCaja();
     this.ventaService.configuracion().subscribe({
-      next: config => this.exigirRegistroReceta.set(config.exigirRegistroReceta),
+      next: config =>
+        this.exigirRegistroReceta.set(config.exigirRegistroReceta),
       error: () => this.exigirRegistroReceta.set(true),
     });
-    this.medicamentoService.getCondicionesVenta().subscribe(labels => this.condicionLabels.set(labels));
+    this.medicamentoService
+      .getCondicionesVenta()
+      .subscribe(labels => this.condicionLabels.set(labels));
     this.buscarProductos$.next('');
+  }
+
+  private iniciarAtencion(atencion: AtencionPendiente): void {
+    this.atencion.set(atencion);
+    if (!atencion.paciente) return;
+    this.clienteForm.controls.clienteNombre.setValue(
+      atencion.paciente.nombreApellidos,
+      { emitEvent: false }
+    );
+    this.selectCliente(atencion.paciente);
+  }
+
+  descartarAtencion(): void {
+    this.resetVenta();
+    void this.router.navigate(['/citas']);
   }
 
   // Only the cashier's own open drawer in the active branch can take this sale's cash
@@ -381,17 +567,27 @@ export class NuevaVentaComponent implements OnInit {
       return;
     }
     this.checkingSesion.set(true);
-    this.sesionCajaService.search({ sucursalId, empleadoId, estadoSesion: EstadoSesion.Abierta, pageNumber: 1, pageSize: 1 }).subscribe({
-      next: result => {
-        this.sesionId.set(result.items[0]?.id ?? null);
-        this.checkingSesion.set(false);
-      },
-      error: () => this.checkingSesion.set(false),
-    });
+    this.sesionCajaService
+      .search({
+        sucursalId,
+        empleadoId,
+        estadoSesion: EstadoSesion.Abierta,
+        pageNumber: 1,
+        pageSize: 1,
+      })
+      .subscribe({
+        next: result => {
+          this.sesionId.set(result.items[0]?.id ?? null);
+          this.checkingSesion.set(false);
+        },
+        error: () => this.checkingSesion.set(false),
+      });
   }
 
   abrirCaja(): void {
-    const ref = this.dialog.open(AperturarCajaDialogComponent, { width: '450px' });
+    const ref = this.dialog.open(AperturarCajaDialogComponent, {
+      width: '450px',
+    });
     ref.afterClosed().subscribe((success: boolean | undefined) => {
       if (success) {
         this.checkSesionCaja();
@@ -406,7 +602,9 @@ export class NuevaVentaComponent implements OnInit {
     this.ventaService.getById(ventaId).subscribe({
       next: venta => {
         if (venta.estado !== 'Pendiente') {
-          this.notifier.showError(this.transloco.translate('pos.messages.ventaYaNoPendiente'));
+          this.notifier.showError(
+            this.transloco.translate('pos.messages.ventaYaNoPendiente')
+          );
           this.cargandoContinuacion.set(false);
           this.continuandoVentaId.set(null);
           this.router.navigate(['/pos', ventaId]);
@@ -415,54 +613,71 @@ export class NuevaVentaComponent implements OnInit {
 
         // A failed lookup only loses the extra stock on top of what the pending sale already reserved.
         const stockLookups = venta.detalles.map(d =>
-          this.ventaService.lotesDisponibles({ productoNombre: d.productoNombre }).pipe(
-            catchError((err: unknown) => {
-              this.notifier.showError(this.ventaErrorMessage(err, 'pos.messages.lotesError'));
-              return of<LoteDisponibleVenta[]>([]);
-            }),
-          ),
+          this.ventaService
+            .lotesDisponibles({ productoNombre: d.productoNombre })
+            .pipe(
+              catchError((err: unknown) => {
+                this.notifier.showError(
+                  this.ventaErrorMessage(err, 'pos.messages.lotesError')
+                );
+                return of<LoteDisponibleVenta[]>([]);
+              })
+            )
         );
 
-        (stockLookups.length > 0 ? forkJoin(stockLookups) : of([])).subscribe(resultados => {
-          const cart: CartLine[] = venta.detalles.map((d, i) => {
-            const lote = resultados[i]?.find(l => l.loteId === d.loteId);
-            const tienePresentacion = !!d.presentacionVentaId && !!d.cantidadEnPresentacion;
-            return {
-              loteId: d.loteId,
-              productoNombre: d.productoNombre,
-              numeroLote: d.numeroLote,
-              cantidadDisponible: (lote?.cantidadFisica ?? 0) + d.cantidad,
-              cantidad: d.cantidad,
-              precioUnitario: d.precioUnitario,
-              presentacionVentaId: d.presentacionVentaId ?? undefined,
-              presentacionDescripcion: d.presentacionDescripcion ?? undefined,
-              cantidadEnPresentacion: d.cantidadEnPresentacion ?? undefined,
-              presentacionCantidadUnidadesBase: tienePresentacion ? d.cantidad / d.cantidadEnPresentacion! : undefined,
-              condicionVenta: d.condicionVenta ?? undefined,
-            };
-          });
-          this.cart.set(cart);
+        (stockLookups.length > 0 ? forkJoin(stockLookups) : of([])).subscribe(
+          resultados => {
+            const cart: CartLine[] = venta.detalles.map((d, i) => {
+              const lote = resultados[i]?.find(l => l.loteId === d.loteId);
+              const tienePresentacion =
+                !!d.presentacionVentaId && !!d.cantidadEnPresentacion;
+              return {
+                loteId: d.loteId,
+                productoNombre: d.productoNombre,
+                numeroLote: d.numeroLote,
+                cantidadDisponible: (lote?.cantidadFisica ?? 0) + d.cantidad,
+                cantidad: d.cantidad,
+                precioUnitario: d.precioUnitario,
+                presentacionVentaId: d.presentacionVentaId ?? undefined,
+                presentacionDescripcion: d.presentacionDescripcion ?? undefined,
+                cantidadEnPresentacion: d.cantidadEnPresentacion ?? undefined,
+                presentacionCantidadUnidadesBase: tienePresentacion
+                  ? d.cantidad / d.cantidadEnPresentacion!
+                  : undefined,
+                condicionVenta: d.condicionVenta ?? undefined,
+              };
+            });
+            this.cart.set(cart);
 
-          if (venta.clienteId) {
-            const cliente: PacienteListItem = {
-              id: venta.clienteId,
-              tipoDocumento: venta.clienteTipoDocumento,
-              docIdentidadGub: venta.clienteDocumento ?? '',
-              nombreApellidos: venta.clienteNombre ?? '',
-              fechaNacimiento: '',
-              contactoPrimario: null,
-            };
-            this.selectedCliente.set(cliente);
-            this.clienteForm.controls.clienteNombre.setValue(cliente as unknown as string, { emitEvent: false });
-            this.cargarRecetasCliente(venta.clienteId, venta.detalles.find(d => d.recetaId)?.recetaId ?? '');
+            if (venta.clienteId) {
+              const cliente: PacienteListItem = {
+                id: venta.clienteId,
+                tipoDocumento: venta.clienteTipoDocumento,
+                docIdentidadGub: venta.clienteDocumento ?? '',
+                nombreApellidos: venta.clienteNombre ?? '',
+                fechaNacimiento: '',
+                contactoPrimario: null,
+              };
+              this.selectedCliente.set(cliente);
+              this.clienteForm.controls.clienteNombre.setValue(
+                cliente as unknown as string,
+                { emitEvent: false }
+              );
+              this.cargarRecetasCliente(
+                venta.clienteId,
+                venta.detalles.find(d => d.recetaId)?.recetaId ?? ''
+              );
+            }
+
+            this.restorePagosDraft();
+            this.cargandoContinuacion.set(false);
           }
-
-          this.restorePagosDraft();
-          this.cargandoContinuacion.set(false);
-        });
+        );
       },
       error: () => {
-        this.notifier.showError(this.transloco.translate('pos.ventasDetail.loadError'));
+        this.notifier.showError(
+          this.transloco.translate('pos.ventasDetail.loadError')
+        );
         this.cargandoContinuacion.set(false);
         this.continuandoVentaId.set(null);
       },
@@ -476,12 +691,14 @@ export class NuevaVentaComponent implements OnInit {
   private saveDraft(): void {
     // Skip while a pending sale's server data is still loading: cart/pagos are momentarily
     // empty/default at that point, and saving would wipe the per-venta draft before it's read.
-    if (this.cargandoContinuacion()) return;
+    if (this.cargandoContinuacion() || this.atencion()) return;
     // On logout userId turns null and re-triggers this effect: never persist the cart without an owner
     if (!this.authService.userId()) return;
     const draft: VentaDraft = {
       cart: this.cart(),
-      pagos: this.continuandoVentaId() ? this.pagosRecuperables(this.pagos()) : this.pagos(),
+      pagos: this.continuandoVentaId()
+        ? this.pagosRecuperables(this.pagos())
+        : this.pagos(),
       clienteId: this.selectedCliente()?.id ?? null,
       recetaId: this.selectedRecetaId(),
       aseguradora: this.selectedAseguradora(),
@@ -506,10 +723,15 @@ export class NuevaVentaComponent implements OnInit {
     if (draft.clienteId) this.restaurarCliente(draft.clienteId, draft.recetaId);
     if (draft.aseguradora) {
       this.selectedAseguradora.set(draft.aseguradora);
-      this.seguroForm.controls.aseguradoraNombre.setValue(draft.aseguradora as unknown as string, { emitEvent: false });
+      this.seguroForm.controls.aseguradoraNombre.setValue(
+        draft.aseguradora as unknown as string,
+        { emitEvent: false }
+      );
     }
     if (draft.montoCubierto != null) {
-      this.seguroForm.controls.montoCubierto.setValue(draft.montoCubierto, { emitEvent: false });
+      this.seguroForm.controls.montoCubierto.setValue(draft.montoCubierto, {
+        emitEvent: false,
+      });
       this.montoCubiertoValue.set(draft.montoCubierto);
     }
     if (draft.seguroExpanded) this.seguroExpanded.set(true);
@@ -517,14 +739,23 @@ export class NuevaVentaComponent implements OnInit {
 
   // Expired, corrupt or legacy drafts are dropped from storage instead of restored
   private readDraft(): VentaDraft | null {
-    const draft = parsePosDraft<CartLine, PagoLine, AseguradoraListItem>(localStorage.getItem(this.draftKey));
+    const draft = parsePosDraft<CartLine, PagoLine, AseguradoraListItem>(
+      localStorage.getItem(this.draftKey)
+    );
     if (!draft) localStorage.removeItem(this.draftKey);
     return draft;
   }
 
   // The draft keeps only the customer id; the id placeholder keeps it in the draft while the details load
   private restaurarCliente(clienteId: string, recetaId: string): void {
-    this.selectedCliente.set({ id: clienteId, tipoDocumento: null, docIdentidadGub: '', nombreApellidos: '', fechaNacimiento: '', contactoPrimario: null });
+    this.selectedCliente.set({
+      id: clienteId,
+      tipoDocumento: null,
+      docIdentidadGub: '',
+      nombreApellidos: '',
+      fechaNacimiento: '',
+      contactoPrimario: null,
+    });
     this.cargarRecetasCliente(clienteId, recetaId);
     this.pacienteService.getById(clienteId).subscribe({
       next: paciente => {
@@ -538,7 +769,10 @@ export class NuevaVentaComponent implements OnInit {
           contactoPrimario: paciente.contactoPrimario,
         };
         this.selectedCliente.set(cliente);
-        this.clienteForm.controls.clienteNombre.setValue(cliente as unknown as string, { emitEvent: false });
+        this.clienteForm.controls.clienteNombre.setValue(
+          cliente as unknown as string,
+          { emitEvent: false }
+        );
       },
       error: () => {
         if (this.selectedCliente()?.id === clienteId) this.limpiarCliente();
@@ -548,14 +782,27 @@ export class NuevaVentaComponent implements OnInit {
 
   // A parked sale is not paid yet: typed cash is never kept, only non-cash rows that already carry an operation number
   private pagosRecuperables(pagos: PagoLine[]): PagoLine[] {
-    return pagos.filter(p => p.metodoPago !== MetodoPago.Efectivo && p.monto > 0 && !this.referenciaFaltante(p));
+    return pagos.filter(
+      p =>
+        p.metodoPago !== MetodoPago.Efectivo &&
+        p.monto > 0 &&
+        !this.referenciaFaltante(p)
+    );
   }
 
   // Once a new sale is held as Pendiente, move its recoverable payment rows to the venta's own key before resetVenta() wipes the generic one
   private persistPagosDraftForVenta(ventaId: string): void {
     const pagos = this.pagosRecuperables(this.pagos());
     if (pagos.length === 0) return;
-    const draft: VentaDraft = { cart: [], pagos, clienteId: null, recetaId: '', aseguradora: null, montoCubierto: null, seguroExpanded: false };
+    const draft: VentaDraft = {
+      cart: [],
+      pagos,
+      clienteId: null,
+      recetaId: '',
+      aseguradora: null,
+      montoCubierto: null,
+      seguroExpanded: false,
+    };
     localStorage.setItem(this.draftKeyFor(ventaId), serializePosDraft(draft));
   }
 
@@ -583,7 +830,9 @@ export class NuevaVentaComponent implements OnInit {
   stockBadgeLabel(stockTotal: number | null): string {
     const t = (k: string): string => this.transloco.translate(k, {}, 'pos');
     if (!stockTotal) return t('checkout.stockAgotado');
-    return stockTotal <= 10 ? t('checkout.stockBajo') : t('checkout.stockDisponible');
+    return stockTotal <= 10
+      ? t('checkout.stockBajo')
+      : t('checkout.stockDisponible');
   }
 
   requiereReceta(medicamento: MedicamentoListItem): boolean {
@@ -594,13 +843,17 @@ export class NuevaVentaComponent implements OnInit {
     if (!medicamento.stockTotal) return;
     this.selectedMedicamentoId.set(medicamento.id);
     // The endpoint already returns only what this branch can sell (in stock, not expired, not quarantined)
-    this.ventaService.lotesDisponibles({ productoId: medicamento.id }).subscribe({
-      next: lotes => this.loteOptions.set(lotes),
-      error: (err: unknown) => {
-        this.loteOptions.set([]);
-        this.notifier.showError(this.ventaErrorMessage(err, 'pos.messages.lotesError'));
-      },
-    });
+    this.ventaService
+      .lotesDisponibles({ productoId: medicamento.id })
+      .subscribe({
+        next: lotes => this.loteOptions.set(lotes),
+        error: (err: unknown) => {
+          this.loteOptions.set([]);
+          this.notifier.showError(
+            this.ventaErrorMessage(err, 'pos.messages.lotesError')
+          );
+        },
+      });
   }
 
   selectLote(lote: LoteDisponibleVenta): void {
@@ -612,7 +865,9 @@ export class NuevaVentaComponent implements OnInit {
       next: presentaciones => this.presentacionOptions.set(presentaciones),
       error: (err: unknown) => {
         this.presentacionOptions.set([]);
-        this.notifier.showError(this.ventaErrorMessage(err, 'pos.messages.presentacionesError'));
+        this.notifier.showError(
+          this.ventaErrorMessage(err, 'pos.messages.presentacionesError')
+        );
       },
     });
   }
@@ -623,9 +878,14 @@ export class NuevaVentaComponent implements OnInit {
 
   onPresentacionChange(presentacionId: string): void {
     this.selectedPresentacionId.set(presentacionId);
-    const presentacion = this.presentacionOptions().find(p => p.id === presentacionId);
+    const presentacion = this.presentacionOptions().find(
+      p => p.id === presentacionId
+    );
     const precioBase = this.selectedLote()?.precioVentaBase ?? 0;
-    this.addForm.patchValue({ cantidad: 1, precio: presentacion ? presentacion.precioVenta : precioBase });
+    this.addForm.patchValue({
+      cantidad: 1,
+      precio: presentacion ? presentacion.precioVenta : precioBase,
+    });
   }
 
   agregarAlCarrito(): void {
@@ -639,23 +899,41 @@ export class NuevaVentaComponent implements OnInit {
 
     // Cantidad/precio are entered in the chosen presentación's own units (e.g. "Cajas x10" at S/45/caja);
     // the cart — and the backend — always work in base units, so convert before any stock/cart math.
-    const cantidadBase = presentacion ? cantidadIngresada * presentacion.cantidadUnidadesBase : cantidadIngresada;
-    const precioUnitarioBase = presentacion ? precioIngresado / presentacion.cantidadUnidadesBase : precioIngresado;
+    const cantidadBase = presentacion
+      ? cantidadIngresada * presentacion.cantidadUnidadesBase
+      : cantidadIngresada;
+    const precioUnitarioBase = presentacion
+      ? precioIngresado / presentacion.cantidadUnidadesBase
+      : precioIngresado;
 
     if (cantidadBase > lote.cantidadFisica) {
-      this.notifier.showError(this.transloco.translate('pos.messages.stockMaxReached', { stock: lote.cantidadFisica }));
+      this.notifier.showError(
+        this.transloco.translate('pos.messages.stockMaxReached', {
+          stock: lote.cantidadFisica,
+        })
+      );
       return;
     }
     if (precioIngresado <= 0) {
-      this.notifier.showError(this.transloco.translate('pos.messages.sinPrecio'));
+      this.notifier.showError(
+        this.transloco.translate('pos.messages.sinPrecio')
+      );
       return;
     }
     if (cantidadIngresada <= 0) {
-      this.notifier.showError(this.transloco.translate('pos.messages.cantidadPrecioInvalidos'));
+      this.notifier.showError(
+        this.transloco.translate('pos.messages.cantidadPrecioInvalidos')
+      );
       return;
     }
 
-    this.pushCartLine(lote, cantidadBase, precioUnitarioBase, presentacion, cantidadIngresada);
+    this.pushCartLine(
+      lote,
+      cantidadBase,
+      precioUnitarioBase,
+      presentacion,
+      cantidadIngresada
+    );
     this.selectedLote.set(null);
     this.selectedMedicamentoId.set(null);
     this.loteOptions.set([]);
@@ -668,15 +946,23 @@ export class NuevaVentaComponent implements OnInit {
     cantidad: number,
     precio: number,
     presentacion?: PresentacionProductoVenta | null,
-    cantidadEnPresentacion?: number,
+    cantidadEnPresentacion?: number
   ): void {
-    const key = (l: { loteId: string; presentacionVentaId?: string }): string => `${l.loteId}|${l.presentacionVentaId ?? ''}`;
-    const nuevaKey = key({ loteId: lote.loteId, presentacionVentaId: presentacion?.id });
+    const key = (l: { loteId: string; presentacionVentaId?: string }): string =>
+      `${l.loteId}|${l.presentacionVentaId ?? ''}`;
+    const nuevaKey = key({
+      loteId: lote.loteId,
+      presentacionVentaId: presentacion?.id,
+    });
     const existente = this.cart().find(l => key(l) === nuevaKey);
     if (existente) {
       const cantidadDeseada = existente.cantidad + cantidad;
       if (cantidadDeseada > lote.cantidadFisica) {
-        this.notifier.showError(this.transloco.translate('pos.messages.stockMaxReached', { stock: lote.cantidadFisica }));
+        this.notifier.showError(
+          this.transloco.translate('pos.messages.stockMaxReached', {
+            stock: lote.cantidadFisica,
+          })
+        );
       }
       const cantidadFinal = Math.min(cantidadDeseada, lote.cantidadFisica);
       this.cart.update(items =>
@@ -686,10 +972,13 @@ export class NuevaVentaComponent implements OnInit {
                 ...it,
                 cantidad: cantidadFinal,
                 precioUnitario: precio || it.precioUnitario,
-                cantidadEnPresentacion: presentacion ? (it.cantidadEnPresentacion ?? 0) + (cantidadEnPresentacion ?? 0) : undefined,
+                cantidadEnPresentacion: presentacion
+                  ? (it.cantidadEnPresentacion ?? 0) +
+                    (cantidadEnPresentacion ?? 0)
+                  : undefined,
               }
-            : it,
-        ),
+            : it
+        )
       );
       return;
     }
@@ -704,7 +993,9 @@ export class NuevaVentaComponent implements OnInit {
         precioUnitario: precio,
         presentacionVentaId: presentacion?.id,
         presentacionDescripcion: presentacion?.descripcion,
-        cantidadEnPresentacion: presentacion ? cantidadEnPresentacion : undefined,
+        cantidadEnPresentacion: presentacion
+          ? cantidadEnPresentacion
+          : undefined,
         presentacionCantidadUnidadesBase: presentacion?.cantidadUnidadesBase,
         condicionVenta: lote.condicionVenta,
       },
@@ -758,7 +1049,9 @@ export class NuevaVentaComponent implements OnInit {
       },
       error: () => {
         this.recetaLoading.set(false);
-        this.notifier.showError(this.transloco.translate('recetasMedicas.scanner.error'));
+        this.notifier.showError(
+          this.transloco.translate('recetasMedicas.scanner.error')
+        );
       },
     });
   }
@@ -771,7 +1064,8 @@ export class NuevaVentaComponent implements OnInit {
   }
 
   confianzaLabel(confianza: number): string {
-    const t = (k: string): string => this.transloco.translate(k, {}, 'recetasMedicas');
+    const t = (k: string): string =>
+      this.transloco.translate(k, {}, 'recetasMedicas');
     if (confianza >= 0.85) return t('scanner.confidence-high');
     if (confianza >= 0.65) return t('scanner.confidence-medium');
     return t('scanner.confidence-low');
@@ -790,24 +1084,38 @@ export class NuevaVentaComponent implements OnInit {
   agregarItemDesdeReceta(item: ItemSugerido): void {
     if (!item.tieneStock || this.itemAgregado(item)) return;
 
-    this.ventaService.lotesDisponibles({ productoNombre: item.nombreOficial }).subscribe({
-      next: lotes => {
-        const lote = lotes[0];
-        if (!lote) {
-          this.notifier.showError(this.transloco.translate('pos.messages.noStockLocalReceta'));
-          return;
-        }
-        // The backend charges the catalog price, so the cart must show it too
-        if (!lote.precioVentaBase) {
-          this.notifier.showError(this.transloco.translate('pos.messages.sinPrecio'));
-          return;
-        }
-        const cantidad = Math.min(item.cantidadSugerida ?? 1, lote.cantidadFisica);
-        this.pushCartLine(lote, cantidad, lote.precioVentaBase);
-        this.itemsAgregadosNombres.update(set => new Set(set).add(item.nombreOficial));
-      },
-      error: (err: unknown) => this.notifier.showError(this.ventaErrorMessage(err, 'pos.messages.lotesError')),
-    });
+    this.ventaService
+      .lotesDisponibles({ productoNombre: item.nombreOficial })
+      .subscribe({
+        next: lotes => {
+          const lote = lotes[0];
+          if (!lote) {
+            this.notifier.showError(
+              this.transloco.translate('pos.messages.noStockLocalReceta')
+            );
+            return;
+          }
+          // The backend charges the catalog price, so the cart must show it too
+          if (!lote.precioVentaBase) {
+            this.notifier.showError(
+              this.transloco.translate('pos.messages.sinPrecio')
+            );
+            return;
+          }
+          const cantidad = Math.min(
+            item.cantidadSugerida ?? 1,
+            lote.cantidadFisica
+          );
+          this.pushCartLine(lote, cantidad, lote.precioVentaBase);
+          this.itemsAgregadosNombres.update(set =>
+            new Set(set).add(item.nombreOficial)
+          );
+        },
+        error: (err: unknown) =>
+          this.notifier.showError(
+            this.ventaErrorMessage(err, 'pos.messages.lotesError')
+          ),
+      });
   }
 
   // ── Cart ────────────────────────────────────────────────
@@ -820,12 +1128,23 @@ export class NuevaVentaComponent implements OnInit {
         const nueva = it.cantidad + delta * paso;
         if (nueva <= 0) return it;
         if (nueva > it.cantidadDisponible) {
-          this.notifier.showError(this.transloco.translate('pos.messages.stockMaxReached', { stock: it.cantidadDisponible }));
+          this.notifier.showError(
+            this.transloco.translate('pos.messages.stockMaxReached', {
+              stock: it.cantidadDisponible,
+            })
+          );
           return it;
         }
-        const nuevaEnPresentacion = it.cantidadEnPresentacion !== undefined ? it.cantidadEnPresentacion + delta : undefined;
-        return { ...it, cantidad: nueva, cantidadEnPresentacion: nuevaEnPresentacion };
-      }),
+        const nuevaEnPresentacion =
+          it.cantidadEnPresentacion !== undefined
+            ? it.cantidadEnPresentacion + delta
+            : undefined;
+        return {
+          ...it,
+          cantidad: nueva,
+          cantidadEnPresentacion: nuevaEnPresentacion,
+        };
+      })
     );
   }
 
@@ -841,7 +1160,9 @@ export class NuevaVentaComponent implements OnInit {
 
   // Amounts typed for a cart that no longer exists must not leak into the next sale
   private resetPagos(): void {
-    this.pagos.set([{ metodoPago: MetodoPago.Efectivo, monto: 0, referencia: '' }]);
+    this.pagos.set([
+      { metodoPago: MetodoPago.Efectivo, monto: 0, referencia: '' },
+    ]);
     this.modoPagoAvanzado.set(false);
   }
 
@@ -849,10 +1170,13 @@ export class NuevaVentaComponent implements OnInit {
   // Customer identity as shown at the POS, e.g. "DNI 45781236"; legacy patients without a type show only the number
   documentoCliente(p: PacienteListItem): string {
     const key = tipoDocumentoKey(p.tipoDocumento);
-    return key ? `${this.transloco.translate(key)} ${p.docIdentidadGub}` : p.docIdentidadGub;
+    return key
+      ? `${this.transloco.translate(key)} ${p.docIdentidadGub}`
+      : p.docIdentidadGub;
   }
 
-  displayCliente = (p: PacienteListItem | string | null): string => (p && typeof p === 'object' ? p.nombreApellidos : (p ?? ''));
+  displayCliente = (p: PacienteListItem | string | null): string =>
+    p && typeof p === 'object' ? p.nombreApellidos : (p ?? '');
 
   onClienteSelected(event: MatAutocompleteSelectedEvent): void {
     this.selectCliente(event.option.value as PacienteListItem);
@@ -872,10 +1196,12 @@ export class NuevaVentaComponent implements OnInit {
 
   private cargarRecetasCliente(clienteId: string, recetaId = ''): void {
     this.selectedRecetaId.set(recetaId);
-    this.recetaMedicaService.search({ clienteId, pageNumber: 1, pageSize: 50 }).subscribe({
-      next: result => this.recetaOptions.set(result.items),
-      error: () => this.recetaOptions.set([]),
-    });
+    this.recetaMedicaService
+      .search({ clienteId, pageNumber: 1, pageSize: 50 })
+      .subscribe({
+        next: result => this.recetaOptions.set(result.items),
+        error: () => this.recetaOptions.set([]),
+      });
   }
 
   // Picks up prescriptions registered in another tab when the cashier returns to the POS
@@ -901,7 +1227,8 @@ export class NuevaVentaComponent implements OnInit {
     this.seguroExpanded.update(v => !v);
   }
 
-  displayAseguradora = (a: AseguradoraListItem | string | null): string => (a && typeof a === 'object' ? a.nombreComercial : (a ?? ''));
+  displayAseguradora = (a: AseguradoraListItem | string | null): string =>
+    a && typeof a === 'object' ? a.nombreComercial : (a ?? '');
 
   onAseguradoraSelected(event: MatAutocompleteSelectedEvent): void {
     this.selectAseguradora(event.option.value as AseguradoraListItem);
@@ -914,7 +1241,9 @@ export class NuevaVentaComponent implements OnInit {
 
   // ── Payments ────────────────────────────────────────────
   seleccionarMetodoPagoSimple(metodo: MetodoPago): void {
-    this.pagos.set([{ metodoPago: metodo, monto: this.montoAPagar(), referencia: '' }]);
+    this.pagos.set([
+      { metodoPago: metodo, monto: this.montoAPagar(), referencia: '' },
+    ]);
   }
 
   actualizarMontoPagoSimple(monto: number): void {
@@ -927,7 +1256,13 @@ export class NuevaVentaComponent implements OnInit {
 
   volverAPagoSimple(): void {
     this.modoPagoAvanzado.set(false);
-    this.pagos.set([{ metodoPago: MetodoPago.Efectivo, monto: this.montoAPagar(), referencia: '' }]);
+    this.pagos.set([
+      {
+        metodoPago: MetodoPago.Efectivo,
+        monto: this.montoAPagar(),
+        referencia: '',
+      },
+    ]);
   }
 
   metodoPagoIcon(metodo: MetodoPago): string {
@@ -945,9 +1280,13 @@ export class NuevaVentaComponent implements OnInit {
 
   agregarPago(): void {
     const usados = new Set(this.pagos().map(p => p.metodoPago));
-    const metodo = this.metodoPagoOpciones.find(m => !usados.has(m)) ?? MetodoPago.Efectivo;
+    const metodo =
+      this.metodoPagoOpciones.find(m => !usados.has(m)) ?? MetodoPago.Efectivo;
     const monto = Math.max(0, this.montoPendiente());
-    this.pagos.update(items => [...items, { metodoPago: metodo, monto, referencia: '' }]);
+    this.pagos.update(items => [
+      ...items,
+      { metodoPago: metodo, monto, referencia: '' },
+    ]);
   }
 
   referenciaFaltante(pago: PagoLine): boolean {
@@ -972,12 +1311,21 @@ export class NuevaVentaComponent implements OnInit {
       if (dupIndex === -1) {
         return items.map((p, i) => (i === index ? current : p));
       }
-      return rest.map((p, i) => (i === dupIndex ? { ...p, monto: p.monto + current.monto, referencia: p.referencia || current.referencia } : p));
+      return rest.map((p, i) =>
+        i === dupIndex
+          ? {
+              ...p,
+              monto: p.monto + current.monto,
+              referencia: p.referencia || current.referencia,
+            }
+          : p
+      );
     });
   }
 
   metodoPagoLabel(metodo: MetodoPago): string {
-    const key = MetodoPago[metodo].charAt(0).toLowerCase() + MetodoPago[metodo].slice(1);
+    const key =
+      MetodoPago[metodo].charAt(0).toLowerCase() + MetodoPago[metodo].slice(1);
     return this.transloco.translate(`pos.checkout.${key}`);
   }
 
@@ -1001,13 +1349,18 @@ export class NuevaVentaComponent implements OnInit {
 
     const dialogData: ConfirmarVentaDialogData = {
       total: this.montoAPagar(),
-      itemsCount: this.cart().length,
-      clienteNombre: this.selectedCliente()?.nombreApellidos ?? this.transloco.translate('pos.checkout.clienteEventual'),
+      itemsCount: this.cart().length + (this.atencion() ? 1 : 0),
+      clienteNombre:
+        this.selectedCliente()?.nombreApellidos ??
+        this.transloco.translate('pos.checkout.clienteEventual'),
       metodosPago: this.pagos().map(p => this.metodoPagoLabel(p.metodoPago)),
       montoPendiente: this.montoPendiente(),
     };
 
-    const ref = this.dialog.open(ConfirmarVentaDialogComponent, { width: '450px', data: dialogData });
+    const ref = this.dialog.open(ConfirmarVentaDialogComponent, {
+      width: '450px',
+      data: dialogData,
+    });
     ref.afterClosed().subscribe((confirmed: boolean) => {
       if (confirmed) {
         this.enviarVenta();
@@ -1032,7 +1385,9 @@ export class NuevaVentaComponent implements OnInit {
         .subscribe({
           next: () => {
             this.guardandoPendiente.set(false);
-            this.notifier.showSuccess(this.transloco.translate('pos.messages.ventaPendienteGuardada'));
+            this.notifier.showSuccess(
+              this.transloco.translate('pos.messages.ventaPendienteGuardada')
+            );
             this.resetVenta();
             this.router.navigate(['/pos/nueva']);
           },
@@ -1055,7 +1410,9 @@ export class NuevaVentaComponent implements OnInit {
     this.ventaService.crear(request).subscribe({
       next: res => {
         this.guardandoPendiente.set(false);
-        this.notifier.showSuccess(this.transloco.translate('pos.messages.ventaPendienteGuardada'));
+        this.notifier.showSuccess(
+          this.transloco.translate('pos.messages.ventaPendienteGuardada')
+        );
         this.persistPagosDraftForVenta(res.ventaId);
         this.resetVenta();
       },
@@ -1077,7 +1434,8 @@ export class NuevaVentaComponent implements OnInit {
     }));
 
     // Only charging carries the confirmation; parking a sale never does
-    const recetaVerificada = this.requiereVerificacionReceta() && this.recetaVerificada();
+    const recetaVerificada =
+      this.requiereVerificacionReceta() && this.recetaVerificada();
 
     const continuandoId = this.continuandoVentaId();
     const venta$ = continuandoId
@@ -1097,6 +1455,7 @@ export class NuevaVentaComponent implements OnInit {
           aseguradoraId: this.selectedAseguradora()?.id,
           montoCubiertoSeguro: this.montoCubiertoRequest(),
           recetaVerificada,
+          atencion: this.atencionRequest(),
         });
 
     venta$.subscribe({
@@ -1108,8 +1467,10 @@ export class NuevaVentaComponent implements OnInit {
           total: this.montoAPagar(),
           subtotal: this.subtotalSinIgv(),
           igv: this.igv(),
-          metodosPago: this.pagos().map(p => this.metodoPagoLabel(p.metodoPago)).join(', '),
-          detalles: this.cart().map(l => ({
+          metodosPago: this.pagos()
+            .map(p => this.metodoPagoLabel(p.metodoPago))
+            .join(', '),
+          detalles: [...this.cart(), ...this.lineaServicio()].map(l => ({
             productoNombre: l.productoNombre,
             numeroLote: l.numeroLote,
             cantidad: l.cantidad,
@@ -1117,13 +1478,22 @@ export class NuevaVentaComponent implements OnInit {
             presentacionDescripcion: l.presentacionDescripcion,
             cantidadEnPresentacion: l.cantidadEnPresentacion,
           })),
-          pagos: this.pagos().map(p => ({ metodo: this.metodoPagoLabel(p.metodoPago), monto: p.monto })),
+          pagos: this.pagos().map(p => ({
+            metodo: this.metodoPagoLabel(p.metodoPago),
+            monto: p.monto,
+          })),
           vuelto: this.cambioAEntregar(),
-          clienteNombre: this.selectedCliente()?.nombreApellidos ?? this.transloco.translate('pos.checkout.clienteEventual'),
+          clienteNombre:
+            this.selectedCliente()?.nombreApellidos ??
+            this.transloco.translate('pos.checkout.clienteEventual'),
           cajeroNombre: this.authService.currentUser()?.fullName ?? null,
           fecha: new Date(),
         };
-        const ref = this.dialog.open(ComprobanteDialogComponent, { width: '500px', data: dialogData, disableClose: true });
+        const ref = this.dialog.open(ComprobanteDialogComponent, {
+          width: '500px',
+          data: dialogData,
+          disableClose: true,
+        });
         ref.afterClosed().subscribe((action: string) => {
           this.resetVenta();
           if (action === 'volver') {
@@ -1143,23 +1513,59 @@ export class NuevaVentaComponent implements OnInit {
 
   // The backend is the source of truth: if it asks for the confirmation the POS did not offer (stale rule or old draft), offer it now
   private mostrarVerificacionSiElServidorLaPide(err: unknown): void {
-    if (err instanceof HttpErrorResponse && err.error?.code === VERIFICACION_RECETA_REQUERIDA) {
+    if (
+      err instanceof HttpErrorResponse &&
+      err.error?.code === VERIFICACION_RECETA_REQUERIDA
+    ) {
       this.exigirRegistroReceta.set(false);
       this.verificacionPedidaPorServidor.set(true);
     }
   }
 
-  private montoCubiertoRequest(): number | undefined {
-    return this.selectedAseguradora() ? (this.montoCubiertoValue() ?? undefined) : undefined;
+  private atencionRequest(): AtencionPendiente['datos'] | undefined {
+    const atencion = this.atencion();
+    if (!atencion) return undefined;
+    return this.aplicaCompraAhora()
+      ? { ...atencion.datos, loteId: this.loteAplicadoElegido() }
+      : atencion.datos;
   }
 
-  private ventaErrorMessage(err: unknown, fallbackKey = 'pos.messages.ventaError'): string {
-    const code: unknown = err instanceof HttpErrorResponse ? err.error?.code : undefined;
+  // The service as one more line of the printed receipt
+  private lineaServicio(): CartLine[] {
+    const atencion = this.atencion();
+    return atencion
+      ? [
+          {
+            loteId: '',
+            productoNombre: atencion.servicioNombre,
+            numeroLote: '',
+            cantidadDisponible: 1,
+            cantidad: 1,
+            precioUnitario: atencion.precio,
+          },
+        ]
+      : [];
+  }
+
+  private montoCubiertoRequest(): number | undefined {
+    return this.selectedAseguradora()
+      ? (this.montoCubiertoValue() ?? undefined)
+      : undefined;
+  }
+
+  private ventaErrorMessage(
+    err: unknown,
+    fallbackKey = 'pos.messages.ventaError'
+  ): string {
+    const code: unknown =
+      err instanceof HttpErrorResponse ? err.error?.code : undefined;
     const key = typeof code === 'string' ? VENTA_ERROR_KEYS[code] : undefined;
     return this.transloco.translate(key ?? fallbackKey);
   }
 
   private resetVenta(): void {
+    this.atencion.set(null);
+    this.loteAplicado.set('');
     this.cart.set([]);
     this.resetPagos();
     this.limpiarCliente();

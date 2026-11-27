@@ -109,5 +109,28 @@
     "title": "Today's returns",
     "count": "Returns",
     "refunded": "Refunded amount"
+  },
+  "serviciosHoy": {
+    "title": "Today's services",
+    "empty": "No services scheduled for today.",
+    "agenda": "Open schedule",
+    "sinPaciente": "No patient",
+    "pronto": "Within 1 hour",
+    "recordar": "Remind",
+    "atender": "Attend",
+    "noAcepta": "Does not accept reminders",
+    "sinTelefono": "No valid mobile",
+    "estados": {
+      "0": "Scheduled",
+      "1": "Attended",
+      "2": "Cancelled",
+      "3": "Missed"
+    },
+    "mensaje": "Hello {{paciente}}, this is a reminder of your {{servicio}} appointment today at {{hora}} at {{botica}}. See you!",
+    "atrasada": "Overdue · {{tiempo}} ago",
+    "noAsistio": "Missed",
+    "confirmarTitulo": "Mark as missed",
+    "confirmarMensaje": "{{paciente}}'s appointment can no longer change. Continue?",
+    "errorCerrar": "The appointment could not be closed."
   }
 }

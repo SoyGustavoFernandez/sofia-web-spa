@@ -1,0 +1,164 @@
+<ng-container *transloco="let t; scope: 'citas'; read: 'citas'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('title')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="true"
+      backRoute="/citas" />
+
+    @if (loading()) {
+      <div class="d-flex justify-content-center p-4">
+        <mat-spinner diameter="40" />
+      </div>
+    } @else {
+      <div class="sofia-detail-card">
+        @if (cita(); as actual) {
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-2"
+            style="margin-bottom: 1.5rem">
+            <span
+              >{{ t('fields.estado') }}:
+              <strong>{{ t('estados.' + actual.estado) }}</strong> ·
+              {{ actual.sucursalNombre }}</span
+            >
+            @if (actual.estado === EstadoCita.Programada && !isEditMode()) {
+              <div *appPermiso="'Actualizar'" class="d-flex gap-2 flex-wrap">
+                <a
+                  mat-flat-button
+                  color="primary"
+                  data-testid="atender"
+                  [routerLink]="['/citas', actual.id, 'atender']"
+                  >{{ t('detail.atender') }}</a
+                >
+                <button mat-stroked-button (click)="enterEditMode()">
+                  {{ t('detail.reprogramar') }}
+                </button>
+                <button
+                  mat-stroked-button
+                  (click)="cerrar(EstadoCita.NoAsistio)">
+                  {{ t('detail.no-asistio') }}
+                </button>
+                <button
+                  mat-flat-button
+                  class="sofia-btn-delete"
+                  (click)="cerrar(EstadoCita.Cancelada)">
+                  {{ t('detail.cancelar-cita') }}
+                </button>
+              </div>
+            }
+          </div>
+        }
+        @if (cita()?.dosis || cita()?.resultado) {
+          <div style="margin-bottom: 1.5rem">
+            @if (cita()?.dosis) {
+              <div>
+                {{ t('atender.dosis') }}: <strong>{{ cita()?.dosis }}</strong>
+              </div>
+            }
+            @if (cita()?.resultado) {
+              <div>
+                {{ t('atender.resultado') }}:
+                <strong>{{ cita()?.resultado }}</strong>
+              </div>
+            }
+          </div>
+        }
+
+        <form [formGroup]="form" class="row g-3">
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.paciente') }}</mat-label>
+              <input
+                matInput
+                required
+                [formControl]="pacienteBusqueda"
+                [matAutocomplete]="pacienteAuto" />
+              <mat-autocomplete
+                #pacienteAuto="matAutocomplete"
+                [displayWith]="nombrePaciente">
+                @for (p of pacientes(); track p.id) {
+                  <mat-option
+                    [value]="p"
+                    (onSelectionChange)="seleccionarPaciente(p)">
+                    {{ p.nombreApellidos }} · {{ p.docIdentidadGub }}
+                  </mat-option>
+                }
+              </mat-autocomplete>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.servicio') }}</mat-label>
+              <mat-select formControlName="servicioId">
+                @for (s of servicios(); track s.id) {
+                  <mat-option [value]="s.id"
+                    >{{ s.nombre }} · S/ {{ s.precio }}</mat-option
+                  >
+                }
+              </mat-select>
+              <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.fecha') }}</mat-label>
+              <input
+                matInput
+                [matDatepicker]="fecha"
+                [min]="hoy"
+                formControlName="fecha" />
+              <mat-datepicker-toggle matIconSuffix [for]="fecha" />
+              <mat-datepicker #fecha />
+              <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.hora') }}</mat-label>
+              <input matInput [matTimepicker]="hora" formControlName="hora" />
+              <mat-timepicker-toggle
+                matIconSuffix
+                [for]="hora"
+                [aria-label]="t('detail.abrir-horas')" />
+              <mat-timepicker #hora interval="15m" />
+              <mat-error>
+                {{
+                  form.controls.hora.hasError('matTimepickerParse')
+                    ? t('detail.hora-invalida')
+                    : ('general.errors.required' | transloco)
+                }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-12">
+            <mat-checkbox formControlName="aceptaRecordatorio">{{
+              t('fields.aceptaRecordatorio')
+            }}</mat-checkbox>
+          </div>
+          @if (isNew()) {
+            <div class="col-12">
+              <a routerLink="/pacientes/nueva">{{
+                t('detail.nuevo-paciente')
+              }}</a>
+            </div>
+          }
+        </form>
+
+        @if (isEditMode()) {
+          <div class="d-flex justify-content-end gap-2 mt-3">
+            <button mat-button (click)="cancelEdit()">
+              {{ 'actions.cancel' | transloco }}
+            </button>
+            <button
+              mat-flat-button
+              color="primary"
+              (click)="save()"
+              [disabled]="saving()">
+              {{ 'actions.save' | transloco }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</ng-container>

@@ -1,0 +1,47 @@
+.dash-section__title {
+  margin: 0 0 0.75rem;
+}
+
+.card-hoy {
+  background: var(--mat-sys-surface, #fff);
+  border-radius: 12px;
+  padding: 0.5rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+
+  & + .fila {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+.hora {
+  min-width: 3.5rem;
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 12rem;
+}
+
+.estado,
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.atrasada {
+  color: var(--mat-sys-error, #ba1a1a);
+}
+
+.muted {
+  opacity: 0.65;
+}

@@ -100,7 +100,8 @@
     "anularSuccess": "Sale cancelled successfully.",
     "anularError": "Error cancelling the sale.",
     "anularConDevoluciones": "This sale has registered returns and can no longer be cancelled. Handle any changes from Returns.",
-    "anularSinSesionAbierta": "You need your own open register in this branch to cancel a charged sale."
+    "anularSinSesionAbierta": "You need your own open register in this branch to cancel a charged sale.",
+    "serviciosTitle": "Services"
   },
   "devolucion": {
     "btnDevolver": "Return",
@@ -221,7 +222,11 @@
     "vueltoCortoLabel": "Change:",
     "dividirPagoBtn": "+ Split into multiple payment methods",
     "volverPagoSimpleBtn": "Back to single payment",
-    "cajaYaAbierta": "You already have an open register. Close it before opening another one."
+    "cajaYaAbierta": "You already have an open register. Close it before opening another one.",
+    "servicioTitle": "Service",
+    "descartarAtencion": "Discard",
+    "medicamentoAplicado": "Medicine applied",
+    "agregaMedicamento": "Add the medicine to the cart."
   },
   "transferDialog": {
     "title": "Request Inter-Branch Transfer",
@@ -352,7 +357,10 @@
     "recetaNumeroRequerido": "The selected prescription has no prescription number. Add it to the prescription to sell retained-prescription or narcotic products.",
     "recetaVerificacionRequerida": "Tick \"Prescription verified\" to confirm that you checked the customer's prescription before checkout.",
     "loteVencido": "One of the batches is expired and cannot be sold. Remove it from the cart.",
-    "empresaSinRuc": "Your company has no RUC registered, so it cannot issue receipts. Fill it in under Administration > Company to collect sales."
+    "empresaSinRuc": "Your company has no RUC registered, so it cannot issue receipts. Fill it in under Administration > Company to collect sales.",
+    "atencionLote": "The applied medicine must be part of this sale.",
+    "atencionVentaPrevia": "That earlier purchase does not hold this patient’s medicine.",
+    "atencionCerrada": "This appointment can no longer be charged."
   },
   "estadoComprobante": {
     "NoEnviado": "Pending submission to SUNAT",

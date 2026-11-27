@@ -1,0 +1,77 @@
+{
+  "title": "Agenda de Servicios",
+  "empty": {
+    "title": "Aún no tienes citas programadas",
+    "text": "Programa a un paciente para un servicio, como una inyección o una medida de presión.",
+    "action": "Programar primera cita",
+    "noMatchTitle": "No hay citas con esos filtros",
+    "noMatchText": "Prueba con otras fechas o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
+  "search": {
+    "title": "Búsqueda de Citas",
+    "todos": "Todos",
+    "search-error": "Error al buscar citas",
+    "sin-cita": "Atender sin cita"
+  },
+  "fields": {
+    "desde": "Desde",
+    "hasta": "Hasta",
+    "estado": "Estado",
+    "paciente": "Paciente",
+    "servicio": "Servicio",
+    "fecha": "Fecha",
+    "hora": "Hora",
+    "fechaHora": "Fecha y hora",
+    "aceptaRecordatorio": "El paciente acepta recibir recordatorios"
+  },
+  "estados": {
+    "0": "Programada",
+    "1": "Atendida",
+    "2": "Cancelada",
+    "3": "No asistió"
+  },
+  "detail": {
+    "reprogramar": "Reprogramar",
+    "no-asistio": "No asistió",
+    "cancelar-cita": "Cancelar cita",
+    "confirmar-2": "Cancelar cita",
+    "confirmar-3": "Marcar que no asistió",
+    "confirmar-mensaje": "La cita ya no se podrá cambiar. ¿Continuar?",
+    "nuevo-paciente": "¿El paciente no está en la lista? Regístralo",
+    "elige-paciente": "Elige un paciente de la lista.",
+    "fecha-pasada": "La cita no puede estar en el pasado.",
+    "ya-cerrada": "Esta cita ya no se puede cambiar.",
+    "load-error": "Error al cargar la cita",
+    "save-success": "Cita guardada correctamente",
+    "save-error": "Error al guardar la cita",
+    "atender": "Atender",
+    "hora-invalida": "Escribe una hora como 15:30.",
+    "abrir-horas": "Ver horas"
+  },
+  "atender": {
+    "title": "Atender",
+    "paciente-opcional": "Paciente (opcional)",
+    "origen": "¿De dónde sale el medicamento?",
+    "origenes": {
+      "0": "Lo compra ahora",
+      "1": "Ya lo compró antes",
+      "2": "Lo trae el paciente"
+    },
+    "ahora-hint": "Agrega el medicamento en la pantalla de cobro.",
+    "compra": "Compra anterior",
+    "sin-compras": "Este paciente no tiene compras registradas.",
+    "medicamento-traido": "Medicamento que trae",
+    "dosis": "Dosis",
+    "resultado": "Resultado",
+    "resultado-hint": "Por ejemplo 120/80 o 95 mg/dL",
+    "continuar": "Continuar al cobro",
+    "elige-servicio": "Elige un servicio.",
+    "elige-origen": "Indica de dónde sale el medicamento.",
+    "elige-compra": "Elige la compra anterior.",
+    "falta-medicamento": "Escribe qué medicamento trae.",
+    "falta-dosis": "Escribe la dosis.",
+    "falta-resultado": "Escribe el resultado."
+  },
+  "atrasada": "Atrasada · hace {{tiempo}}"
+}

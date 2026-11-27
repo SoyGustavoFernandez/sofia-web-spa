@@ -3,6 +3,7 @@ import { NgModule } from '@angular/core';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatTimepickerModule } from '@angular/material/timepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
@@ -48,6 +49,7 @@ import { SOFIA_DATE_PROVIDERS } from '@shared/date/provide-sofia-dates';
     MatAutocompleteModule,
     MatCheckboxModule,
     MatDatepickerModule,
+    MatTimepickerModule,
     MatFormFieldModule,
     MatInputModule,
     MatRadioModule,

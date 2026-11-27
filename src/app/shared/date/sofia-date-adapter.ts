@@ -12,16 +12,26 @@ export const SOFIA_DATE_FORMATS: MatDateFormats = {
   parse: { dateInput: null, timeInput: null },
   display: {
     dateInput: { year: 'numeric', month: '2-digit', day: '2-digit' },
-    timeInput: { hour: 'numeric', minute: 'numeric' },
+    timeInput: {
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    } as Intl.DateTimeFormatOptions,
     monthYearLabel: { year: 'numeric', month: 'short' },
     dateA11yLabel: { year: 'numeric', month: 'long', day: 'numeric' },
     monthYearA11yLabel: { year: 'numeric', month: 'long' },
-    timeOptionLabel: { hour: 'numeric', minute: 'numeric' },
+    timeOptionLabel: {
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    } as Intl.DateTimeFormatOptions,
   },
 };
 
 export function dateLocaleForLang(lang: string): string {
-  return lang.toLowerCase().startsWith('es') ? SOFIA_DEFAULT_DATE_LOCALE : 'en-US';
+  return lang.toLowerCase().startsWith('es')
+    ? SOFIA_DEFAULT_DATE_LOCALE
+    : 'en-US';
 }
 
 // Parses typed dates as d/M/yyyy in Spanish and M/d/yyyy otherwise, and follows the active app language
@@ -30,7 +40,9 @@ export class SofiaDateAdapter extends NativeDateAdapter {
   constructor() {
     super();
     const transloco = inject(TranslocoService, { optional: true });
-    transloco?.langChanges$.subscribe(lang => this.setLocale(dateLocaleForLang(lang)));
+    transloco?.langChanges$.subscribe(lang =>
+      this.setLocale(dateLocaleForLang(lang))
+    );
   }
 
   override parse(value: unknown): Date | null {
@@ -51,12 +63,19 @@ export class SofiaDateAdapter extends NativeDateAdapter {
 
   private parseText(text: string): Date | null {
     const iso = ISO_DATE.exec(text);
-    if (iso) return buildLocalDate(Number(iso[1]), Number(iso[2]), Number(iso[3]));
+    if (iso)
+      return buildLocalDate(Number(iso[1]), Number(iso[2]), Number(iso[3]));
     const typed = TYPED_DATE.exec(text);
     if (!typed) return null;
     const first = Number(typed[1]);
     const second = Number(typed[2]);
-    const dayFirst = String(this.locale ?? '').toLowerCase().startsWith('es');
-    return buildLocalDate(Number(typed[3]), dayFirst ? second : first, dayFirst ? first : second);
+    const dayFirst = String(this.locale ?? '')
+      .toLowerCase()
+      .startsWith('es');
+    return buildLocalDate(
+      Number(typed[3]),
+      dayFirst ? second : first,
+      dayFirst ? first : second
+    );
   }
 }

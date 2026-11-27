@@ -14,6 +14,8 @@ export const ROUTE_PERMISSIONS: Readonly<Record<string, string>> = {
   'formulaciones-clinicas': 'FormulacionesClinicas',
   proveedores: 'Proveedores',
   aseguradoras: 'Seguros',
+  'catalogo-servicios': 'Servicios',
+  citas: 'Servicios',
   lotes: 'Inventarios',
   'stock-por-sucursal': 'Inventarios',
   'sesiones-caja': 'POS',

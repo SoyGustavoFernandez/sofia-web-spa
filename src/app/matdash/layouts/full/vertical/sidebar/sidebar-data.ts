@@ -100,6 +100,11 @@ export const navItems: NavItem[] = [
         iconName: 'solar:shield-user-line-duotone',
         route: '/aseguradoras',
       },
+      {
+        displayName: 'nav.catalogoServicios',
+        iconName: 'solar:calendar-mark-line-duotone',
+        route: '/catalogo-servicios',
+      },
     ],
   },
   {
@@ -160,6 +165,11 @@ export const navItems: NavItem[] = [
         displayName: 'nav.recetasMedicas',
         iconName: 'solar:document-text-line-duotone',
         route: '/recetas-medicas',
+      },
+      {
+        displayName: 'nav.citas',
+        iconName: 'solar:calendar-line-duotone',
+        route: '/citas',
       },
     ],
   },

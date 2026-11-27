@@ -1,4 +1,12 @@
-import { Component, OnInit, Signal, WritableSignal, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Signal,
+  WritableSignal,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -24,6 +32,7 @@ import {
 } from './models/dashboard.model';
 import { DashboardService } from './services/dashboard.service';
 import { PrimerosPasosComponent } from './primeros-pasos/primeros-pasos.component';
+import { ServiciosHoyComponent } from './servicios-hoy/servicios-hoy.component';
 import { SuscripcionAvisoComponent } from './suscripcion-aviso/suscripcion-aviso.component';
 import {
   DashboardLink,
@@ -92,6 +101,7 @@ function porcentaje(valor: number, referencia: number): number {
     PermisoDirective,
     PrimerosPasosComponent,
     SuscripcionAvisoComponent,
+    ServiciosHoyComponent,
   ],
 })
 export class DashboardComponent implements OnInit {
@@ -103,7 +113,11 @@ export class DashboardComponent implements OnInit {
   readonly MetodoPago = MetodoPago;
   readonly EstadoEmpresa = EstadoEmpresa;
   readonly columnasSucursal = ['nombre', 'comprobantes', 'monto'];
-  readonly columnasSesion = ['empleadoNombre', 'sucursalNombre', 'fechaHoraApertura'];
+  readonly columnasSesion = [
+    'empleadoNombre',
+    'sucursalNombre',
+    'fechaHoraApertura',
+  ];
   readonly columnasPorVencer = ['nombre', 'estado', 'fechaVencimiento', 'dias'];
 
   readonly ventas = signal<Seccion<DashboardVentas>>(SECCION_VACIA);
@@ -119,14 +133,23 @@ export class DashboardComponent implements OnInit {
   // Start of the local day the figures on screen were requested for
   readonly hoy = signal<Date>(inicioDelDia(new Date()));
 
-  readonly nombreUsuario = computed(() => this.auth.currentUser()?.fullName ?? '');
+  readonly nombreUsuario = computed(
+    () => this.auth.currentUser()?.fullName ?? ''
+  );
 
   // The route has no permission module, so each section is gated by the module its figures come from
   readonly puedeVentas = computed(() => this.auth.hasPermission('Ventas'));
+  readonly puedeServicios = computed(() =>
+    this.auth.hasPermission('Servicios')
+  );
   readonly puedeCaja = computed(() => this.auth.hasPermission('POS'));
-  readonly puedeInventario = computed(() => this.auth.hasPermission('Inventarios'));
+  readonly puedeInventario = computed(() =>
+    this.auth.hasPermission('Inventarios')
+  );
   readonly puedeCuarentena = computed(() => this.auth.hasPermission('DIGEMID'));
-  readonly puedeDevoluciones = computed(() => this.auth.hasPermission('Devoluciones'));
+  readonly puedeDevoluciones = computed(() =>
+    this.auth.hasPermission('Devoluciones')
+  );
   // Not a permission: the platform operator's figures follow the flag of the account
   readonly esOperador = computed(() => this.auth.esAdminPlataforma());
   readonly sinSecciones = computed(
@@ -134,11 +157,12 @@ export class DashboardComponent implements OnInit {
       !this.permisosCargando() &&
       !this.permisosError() &&
       !this.puedeVentas() &&
+      !this.puedeServicios() &&
       !this.puedeCaja() &&
       !this.puedeInventario() &&
       !this.puedeCuarentena() &&
       !this.puedeDevoluciones() &&
-      !this.esOperador(),
+      !this.esOperador()
   );
 
   readonly cargando = computed(
@@ -149,24 +173,33 @@ export class DashboardComponent implements OnInit {
       this.inventario().cargando ||
       this.cuarentena().cargando ||
       this.devoluciones().cargando ||
-      this.plataforma().cargando,
+      this.plataforma().cargando
   );
 
   // Sales lists only cover the user's own branch, so their links are offered in the single-branch view only
-  readonly enlacesDeVentas = computed(() => this.ventas().datos?.multiSucursal === false);
+  readonly enlacesDeVentas = computed(
+    () => this.ventas().datos?.multiSucursal === false
+  );
   readonly empleadoId = computed(() => this.auth.empleadoId());
 
   // Change against yesterday as a percentage; null when yesterday sold nothing, where a percentage means nothing
   readonly variacionAyer = computed<number | null>(() => {
     const datos = this.ventas().datos;
     if (!datos || datos.ayer.monto <= 0) return null;
-    return Math.round(((datos.hoy.monto - datos.ayer.monto) / datos.ayer.monto) * 1000) / 10;
+    return (
+      Math.round(
+        ((datos.hoy.monto - datos.ayer.monto) / datos.ayer.monto) * 1000
+      ) / 10
+    );
   });
 
   readonly metodos = computed<FilaMetodo[]>(() => {
     const filas = this.ventas().datos?.porMetodoPago ?? [];
     const total = filas.reduce((suma, fila) => suma + fila.monto, 0);
-    return filas.map(fila => ({ ...fila, proporcion: porcentaje(fila.monto, total) }));
+    return filas.map(fila => ({
+      ...fila,
+      proporcion: porcentaje(fila.monto, total),
+    }));
   });
 
   readonly barras = computed<BarraDia[]>(() => {
@@ -182,7 +215,10 @@ export class DashboardComponent implements OnInit {
   readonly top = computed<FilaTop[]>(() => {
     const productos = this.ventas().datos?.topProductos ?? [];
     const maximo = Math.max(0, ...productos.map(producto => producto.unidades));
-    return productos.map(producto => ({ ...producto, proporcion: porcentaje(producto.unidades, maximo) }));
+    return productos.map(producto => ({
+      ...producto,
+      proporcion: porcentaje(producto.unidades, maximo),
+    }));
   });
 
   // Listed only when the scope holds more drawers than the user's own
@@ -190,7 +226,9 @@ export class DashboardComponent implements OnInit {
     const datos = this.caja().datos;
     if (!datos) return [];
     const propia = datos.miSesion?.id;
-    return datos.sesionesAbiertas.some(sesion => sesion.id !== propia) ? datos.sesionesAbiertas : [];
+    return datos.sesionesAbiertas.some(sesion => sesion.id !== propia)
+      ? datos.sesionesAbiertas
+      : [];
   });
 
   ngOnInit(): void {
@@ -225,7 +263,9 @@ export class DashboardComponent implements OnInit {
   }
 
   cargarVentas(): void {
-    this.cargar(this.puedeVentas, this.ventas, () => this.service.ventas(this.hoyIso()));
+    this.cargar(this.puedeVentas, this.ventas, () =>
+      this.service.ventas(this.hoyIso())
+    );
   }
 
   cargarCaja(): void {
@@ -233,19 +273,27 @@ export class DashboardComponent implements OnInit {
   }
 
   cargarInventario(): void {
-    this.cargar(this.puedeInventario, this.inventario, () => this.service.inventario(this.hoyIso()));
+    this.cargar(this.puedeInventario, this.inventario, () =>
+      this.service.inventario(this.hoyIso())
+    );
   }
 
   cargarCuarentena(): void {
-    this.cargar(this.puedeCuarentena, this.cuarentena, () => this.service.cuarentena());
+    this.cargar(this.puedeCuarentena, this.cuarentena, () =>
+      this.service.cuarentena()
+    );
   }
 
   cargarDevoluciones(): void {
-    this.cargar(this.puedeDevoluciones, this.devoluciones, () => this.service.devoluciones(this.hoyIso()));
+    this.cargar(this.puedeDevoluciones, this.devoluciones, () =>
+      this.service.devoluciones(this.hoyIso())
+    );
   }
 
   cargarPlataforma(): void {
-    this.cargar(this.esOperador, this.plataforma, () => this.service.plataforma(inicioDelMes(this.hoy()).toISOString()));
+    this.cargar(this.esOperador, this.plataforma, () =>
+      this.service.plataforma(inicioDelMes(this.hoy()).toISOString())
+    );
   }
 
   // Saves the filters the target search restores and runs on load, then opens it
@@ -291,12 +339,17 @@ export class DashboardComponent implements OnInit {
     return toLocalDayStartIso(this.hoy()) ?? '';
   }
 
-  private cargar<T>(permitido: Signal<boolean>, seccion: WritableSignal<Seccion<T>>, pedir: () => Observable<T>): void {
+  private cargar<T>(
+    permitido: Signal<boolean>,
+    seccion: WritableSignal<Seccion<T>>,
+    pedir: () => Observable<T>
+  ): void {
     if (!permitido()) return;
     seccion.update(actual => ({ ...actual, cargando: true, error: false }));
     pedir().subscribe({
       next: datos => seccion.set({ cargando: false, error: false, datos }),
-      error: () => seccion.update(actual => ({ ...actual, cargando: false, error: true })),
+      error: () =>
+        seccion.update(actual => ({ ...actual, cargando: false, error: true })),
     });
   }
 }

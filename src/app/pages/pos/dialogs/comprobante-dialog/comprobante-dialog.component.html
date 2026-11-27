@@ -84,7 +84,12 @@
       <tbody>
         @for (linea of data.detalles; track $index) {
           <tr>
-            <td>{{ linea.productoNombre }} ({{ linea.numeroLote }})</td>
+            <td>
+              {{ linea.productoNombre }}
+              @if (linea.numeroLote) {
+                ({{ linea.numeroLote }})
+              }
+            </td>
             @if (esPorPresentacion(linea)) {
               <td>
                 {{ linea.cantidadEnPresentacion }} ×

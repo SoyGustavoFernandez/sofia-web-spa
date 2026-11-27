@@ -45,6 +45,10 @@
       }
     </header>
 
+    @if (!permisosCargando() && puedeServicios()) {
+      <app-servicios-hoy [momento]="actualizado()" />
+    }
+
     <!-- Platform operator: subscriptions of every company -->
     @if (esOperador()) {
       <section class="dash-section" data-seccion="plataforma">

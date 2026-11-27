@@ -92,6 +92,15 @@ export const appRoutes: Route[] = [
           import('./pages/jerarquias/jerarquias.routes').then(m => m.JERARQUIAS_ROUTES),
       },
       {
+        path: 'citas',
+        loadChildren: () => import('./pages/citas/citas.routes').then(m => m.CITAS_ROUTES),
+      },
+      {
+        path: 'catalogo-servicios',
+        loadChildren: () =>
+          import('./pages/catalogo-servicios/catalogo-servicios.routes').then(m => m.CATALOGO_SERVICIOS_ROUTES),
+      },
+      {
         path: 'laboratorios',
         loadChildren: () =>
           import('./pages/laboratorios/laboratorios.routes').then(m => m.LABORATORIOS_ROUTES),

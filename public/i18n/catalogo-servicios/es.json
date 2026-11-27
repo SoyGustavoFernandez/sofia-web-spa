@@ -1,0 +1,35 @@
+{
+  "title": "Catálogo de Servicios",
+  "empty": {
+    "title": "Aún no tienes servicios registrados",
+    "text": "Son los servicios que cobras, como poner una inyección o tomar la presión.",
+    "action": "Crear primer servicio",
+    "noMatchTitle": "Ningún servicio coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
+  "search": {
+    "title": "Búsqueda de Servicios",
+    "search-error": "Error al buscar servicios",
+    "export-filename": "servicios.xlsx"
+  },
+  "fields": {
+    "nombre": "Servicio",
+    "precio": "Precio",
+    "aplicaMedicamento": "Aplica un medicamento",
+    "registraResultado": "Registra un resultado"
+  },
+  "detail": {
+    "precio-invalido": "Debe ser mayor que 0.",
+    "duplicate-nombre": "Ya tienes un servicio con ese nombre.",
+    "load-error": "Error al cargar el servicio",
+    "save-success": "Servicio guardado correctamente",
+    "save-error": "Error al guardar el servicio",
+    "delete-success": "Servicio eliminado correctamente",
+    "delete-error": "Error al eliminar el servicio",
+    "delete-confirm-title": "Confirmar eliminación",
+    "delete-confirm-message": "¿Estás seguro de que deseas eliminar este servicio?",
+    "aplica-hint": "Al atender se pide el producto, el lote y la dosis.",
+    "resultado-hint": "Al atender se anota el resultado, como la presión o la glucosa."
+  }
+}

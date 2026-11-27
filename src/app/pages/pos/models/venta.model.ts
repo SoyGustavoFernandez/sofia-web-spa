@@ -75,10 +75,18 @@ export interface ComprobanteDto {
 }
 
 // Statuses stored in Estado_Aceptacion; Pendiente and Aceptado also appear on receipts issued before the honest status existed
-const ESTADOS_COMPROBANTE = ['NoEnviado', 'Pendiente', 'Aceptado', 'Rechazado', 'Anulado'];
+const ESTADOS_COMPROBANTE = [
+  'NoEnviado',
+  'Pendiente',
+  'Aceptado',
+  'Rechazado',
+  'Anulado',
+];
 
 export function estadoComprobanteKey(estado: string): string | null {
-  return ESTADOS_COMPROBANTE.includes(estado) ? `pos.estadoComprobante.${estado}` : null;
+  return ESTADOS_COMPROBANTE.includes(estado)
+    ? `pos.estadoComprobante.${estado}`
+    : null;
 }
 
 export interface VentaPagoDto {
@@ -90,6 +98,7 @@ export interface VentaPagoDto {
 }
 
 export interface VentaConDetalle {
+  servicios?: VentaServicio[];
   id: string;
   codigoVenta: string;
   fechaHora: string;
@@ -140,7 +149,14 @@ export interface CreateVentaPagoRequest {
   referenciaOperacion?: string;
 }
 
+export interface VentaServicio {
+  id: string;
+  servicioNombre: string;
+  precio: number;
+}
+
 export interface CreateVentaRequest {
+  atencion?: import('../../citas/models/atencion.model').AtencionVenta;
   clienteId?: string;
   sesionId: string;
   detalles: CreateVentaDetalleRequest[];
