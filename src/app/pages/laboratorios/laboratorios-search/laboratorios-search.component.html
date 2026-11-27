@@ -78,7 +78,7 @@
     @if (sinRegistros()) {
       <div class="sofia-results-card" data-testid="sin-registros">
         <app-empty-state
-          icon="science"
+          menuRoute="/laboratorios"
           [title]="t('empty.title')"
           [text]="t('empty.text')">
           <button
@@ -100,7 +100,7 @@
         @if (totalCount() === 0) {
           <app-empty-state
             data-testid="sin-coincidencias"
-            icon="search_off"
+            menuRoute="/laboratorios"
             [title]="t('empty.noMatchTitle')"
             [text]="t('empty.noMatchText')">
             <button

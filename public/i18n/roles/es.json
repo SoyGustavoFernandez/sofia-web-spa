@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes roles registrados",
+    "text": "Un rol define qué puede ver y hacer cada persona en el sistema.",
+    "action": "Crear primer rol",
+    "noMatchTitle": "Ningún rol coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Roles",
   "search": {
     "title": "Búsqueda de Roles",

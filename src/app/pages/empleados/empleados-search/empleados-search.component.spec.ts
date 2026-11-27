@@ -6,6 +6,7 @@ import { provideRouter } from '@angular/router';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { environment } from '@environment/environment';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
+import { answerRecordCheck } from '@shared/testing/record-check';
 import { Empleado, PaginatedList } from '../models/empleado.model';
 import { EmpleadosSearchComponent } from './empleados-search.component';
 
@@ -39,6 +40,7 @@ describe('EmpleadosSearchComponent — optional second surname', () => {
   it('renders the name without a gap and an empty second-surname cell when the employee has none', () => {
     const fixture = TestBed.createComponent(EmpleadosSearchComponent);
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
     fixture.componentInstance.search();
     httpMock.expectOne(r => r.url === BASE).flush({ items: [SIN_MATERNO], pageNumber: 1, totalPages: 1, totalCount: 1 } as PaginatedList<Empleado>);
@@ -51,6 +53,7 @@ describe('EmpleadosSearchComponent — optional second surname', () => {
   it('sends the second-surname filter only when it has a value', () => {
     const fixture = TestBed.createComponent(EmpleadosSearchComponent);
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
     const component = fixture.componentInstance;
 
     component.search();

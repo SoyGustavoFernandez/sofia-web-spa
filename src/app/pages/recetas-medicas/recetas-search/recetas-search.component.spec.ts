@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { environment } from '@environment/environment';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
+import { answerRecordCheck } from '@shared/testing/record-check';
 import { stubRouterUrl } from '@shared/testing/router-url-stub';
 import { AuthService, UserPermission } from '@core/auth/auth.service';
 import { RecetasSearchComponent } from './recetas-search.component';
@@ -64,6 +65,7 @@ describe('RecetasSearchComponent', () => {
     grant([{ modulo: 'Recetas', accion: 'Leer' }, { modulo: 'Recetas', accion: 'Crear' }]);
     const fixture = TestBed.createComponent(RecetasSearchComponent);
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
     expect(scanButton(fixture)).toBeUndefined();
   });
@@ -72,6 +74,7 @@ describe('RecetasSearchComponent', () => {
     grant([{ modulo: 'Recetas', accion: 'Leer' }, { modulo: 'recetas', accion: 'analizar' }]);
     const fixture = TestBed.createComponent(RecetasSearchComponent);
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
     expect(scanButton(fixture)).toBeDefined();
   });
@@ -80,6 +83,7 @@ describe('RecetasSearchComponent', () => {
     grant([], ['Admin']);
     const fixture = TestBed.createComponent(RecetasSearchComponent);
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
     expect(scanButton(fixture)).toBeDefined();
   });
@@ -87,6 +91,7 @@ describe('RecetasSearchComponent', () => {
   it('starts with the results table hidden', () => {
     const fixture = TestBed.createComponent(RecetasSearchComponent);
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
     expect(fixture.componentInstance.showResults()).toBeFalse();
   });
@@ -95,6 +100,7 @@ describe('RecetasSearchComponent', () => {
     const fixture = TestBed.createComponent(RecetasSearchComponent);
     const component = fixture.componentInstance;
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
     component.selectPaciente({ id: 'pac-1', tipoDocumento: '1', nombreApellidos: 'María Quispe', docIdentidadGub: '1', fechaNacimiento: '', contactoPrimario: null });
     const desde = new Date(2026, 8, 1);
     const hasta = new Date(2026, 8, 30);
@@ -115,6 +121,7 @@ describe('RecetasSearchComponent', () => {
     const fixture = TestBed.createComponent(RecetasSearchComponent);
     const component = fixture.componentInstance;
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
     component.form.patchValue({ fechaInicio: new Date(2026, 8, 1) }, { emitEvent: false });
     component.buscar();
     httpMock.expectOne(r => r.url === BASE).flush(page);
@@ -130,6 +137,7 @@ describe('RecetasSearchComponent', () => {
     const fixture = TestBed.createComponent(RecetasSearchComponent);
     const component = fixture.componentInstance;
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
     const desde = new Date(2026, 8, 1);
     component.form.patchValue({ fechaInicio: desde }, { emitEvent: false });
     spyOn(URL, 'createObjectURL').and.returnValue('blob:x');

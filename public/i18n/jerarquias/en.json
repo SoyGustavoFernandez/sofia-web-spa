@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no unit hierarchies yet",
+    "text": "They define how many units each package holds, such as a box of 10 blisters.",
+    "action": "Create your first hierarchy",
+    "noMatchTitle": "No hierarchy matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Unit Hierarchies",
   "search": {
     "title": "Hierarchy Search",

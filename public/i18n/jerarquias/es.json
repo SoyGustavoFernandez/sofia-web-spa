@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes jerarquías de unidades registradas",
+    "text": "Definen cuántas unidades trae cada empaque, como una caja de 10 blísteres.",
+    "action": "Crear primera jerarquía",
+    "noMatchTitle": "Ninguna jerarquía coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Jerarquías de Unidades",
   "search": {
     "title": "Búsqueda de Jerarquías",

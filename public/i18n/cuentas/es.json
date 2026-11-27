@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes cuentas de usuario registradas",
+    "text": "Con una cuenta, un empleado puede iniciar sesión.",
+    "action": "Crear primera cuenta",
+    "noMatchTitle": "Ninguna cuenta coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Cuentas de Usuario",
   "search": {
     "title": "Búsqueda de Cuentas",

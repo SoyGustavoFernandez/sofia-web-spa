@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { environment } from '@environment/environment';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
+import { answerRecordCheck } from '@shared/testing/record-check';
 import { AseguradorasSearchComponent } from './aseguradoras-search.component';
 
 const BASE = `${environment.api.baseurl}/api/v1/seguros`;
@@ -32,6 +33,7 @@ describe('AseguradorasSearchComponent', () => {
     const fixture = TestBed.createComponent(AseguradorasSearchComponent);
     const component = fixture.componentInstance;
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
     expect(component).toBeTruthy();
     expect(component.showResults()).toBeFalse();
@@ -42,6 +44,7 @@ describe('AseguradorasSearchComponent', () => {
     const fixture = TestBed.createComponent(AseguradorasSearchComponent);
     const component = fixture.componentInstance;
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
     component.search();
     const req = httpMock.expectOne(r => r.url === BASE);
@@ -60,6 +63,7 @@ describe('AseguradorasSearchComponent', () => {
     const fixture = TestBed.createComponent(AseguradorasSearchComponent);
     const component = fixture.componentInstance;
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
     component.search();
     httpMock.expectOne(r => r.url === BASE).flush({ items: [{ id: 'a1' }], pageNumber: 1, totalPages: 1, totalCount: 1 });

@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no prescriptions yet",
+    "text": "Register them to sell products that require a prescription.",
+    "action": "Register your first prescription",
+    "noMatchTitle": "No prescription matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Medical Prescriptions",
   "search": {
     "title": "Medical Prescription Lookup",

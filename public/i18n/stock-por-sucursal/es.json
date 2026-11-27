@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes stock registrado",
+    "text": "Aquí ves cuántas unidades de cada lote hay en cada local.",
+    "action": "Registrar primer stock",
+    "noMatchTitle": "Ningún registro de stock coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Stock por Sucursal",
   "search": {
     "title": "Consulta de Stock por Sucursal",

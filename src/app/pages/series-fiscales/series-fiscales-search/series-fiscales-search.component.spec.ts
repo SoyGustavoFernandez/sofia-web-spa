@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { environment } from '@environment/environment';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
+import { answerRecordCheck } from '@shared/testing/record-check';
 import { SeriesFiscalesSearchComponent } from './series-fiscales-search.component';
 import { TipoComprobante } from '../models/serie-fiscal.model';
 
@@ -33,6 +34,7 @@ describe('SeriesFiscalesSearchComponent', () => {
   function create() {
     const fixture = TestBed.createComponent(SeriesFiscalesSearchComponent);
     fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
     httpMock.expectOne(r => r.url === SUCURSALES).flush({ items: [], pageNumber: 1, totalPages: 0, totalCount: 0 });
     return fixture.componentInstance;
   }

@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no branches yet",
+    "text": "The stores where you sell and keep your goods.",
+    "action": "Create your first branch",
+    "noMatchTitle": "No branch matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Branches",
   "search": {
     "title": "Branch Search",

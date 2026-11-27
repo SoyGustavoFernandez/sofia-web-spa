@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no fiscal series yet",
+    "text": "The numbering of your documents. You need a receipt series to sell.",
+    "action": "Create your first series",
+    "noMatchTitle": "No series matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Fiscal Series",
   "search": {
     "title": "Fiscal Series Search",

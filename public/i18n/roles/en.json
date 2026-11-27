@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no roles yet",
+    "text": "A role defines what each person can see and do in the system.",
+    "action": "Create your first role",
+    "noMatchTitle": "No role matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Roles",
   "search": {
     "title": "Search Roles",

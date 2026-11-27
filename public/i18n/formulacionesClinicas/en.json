@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no clinical formulations yet",
+    "text": "They tell which active ingredients each medicine has and in what amount.",
+    "action": "Create your first formulation",
+    "noMatchTitle": "No formulation matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Clinical Formulations",
   "search": {
     "title": "Search Clinical Formulations",

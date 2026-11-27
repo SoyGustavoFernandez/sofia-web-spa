@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no stock yet",
+    "text": "Here you see how many units of each batch each store holds.",
+    "action": "Register your first stock",
+    "noMatchTitle": "No stock record matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Stock by Branch",
   "search": {
     "title": "Stock by Branch Lookup",

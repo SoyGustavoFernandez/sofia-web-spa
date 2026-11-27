@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes aseguradoras registradas",
+    "text": "Son las compañías de seguro que cubren parte de las compras de tus clientes.",
+    "action": "Crear primera aseguradora",
+    "noMatchTitle": "Ninguna aseguradora coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Aseguradoras Médicas",
   "search": {
     "title": "Búsqueda de Aseguradoras",

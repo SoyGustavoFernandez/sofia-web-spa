@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes sucursales registradas",
+    "text": "Son los locales donde vendes y guardas tu mercadería.",
+    "action": "Crear primera sucursal",
+    "noMatchTitle": "Ninguna sucursal coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Sucursales",
   "search": {
     "title": "Búsqueda de Sucursales",

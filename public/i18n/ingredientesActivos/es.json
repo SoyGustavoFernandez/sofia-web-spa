@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes ingredientes activos registrados",
+    "text": "Es la sustancia que da el efecto a un medicamento, como el paracetamol.",
+    "action": "Crear primer ingrediente",
+    "noMatchTitle": "Ningún ingrediente coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Ingredientes Activos",
   "search": {
     "title": "Búsqueda de Ingredientes Activos",

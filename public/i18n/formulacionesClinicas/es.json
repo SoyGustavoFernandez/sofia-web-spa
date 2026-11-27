@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes formulaciones clínicas registradas",
+    "text": "Indican qué ingredientes activos tiene cada medicamento y en qué cantidad.",
+    "action": "Crear primera formulación",
+    "noMatchTitle": "Ninguna formulación coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Formulaciones Clínicas",
   "search": {
     "title": "Búsqueda de Formulaciones Clínicas",

@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no sale presentations yet",
+    "text": "The ways you sell a product, such as box or blister, each with its price.",
+    "action": "Create your first presentation",
+    "noMatchTitle": "No presentation matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Sale Presentations",
   "search": {
     "title": "Sale Presentations Search",

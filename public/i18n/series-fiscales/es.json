@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes series fiscales registradas",
+    "text": "Es la numeración de tus comprobantes. Necesitas una de boletas para vender.",
+    "action": "Crear primera serie",
+    "noMatchTitle": "Ninguna serie coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Series Fiscales",
   "search": {
     "title": "Búsqueda de Series Fiscales",

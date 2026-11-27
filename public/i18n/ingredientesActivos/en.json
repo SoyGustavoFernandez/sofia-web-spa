@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no active ingredients yet",
+    "text": "The substance that gives a medicine its effect, such as paracetamol.",
+    "action": "Create your first ingredient",
+    "noMatchTitle": "No ingredient matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Active Ingredients",
   "search": {
     "title": "Search Active Ingredients",

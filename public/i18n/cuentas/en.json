@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no user accounts yet",
+    "text": "With an account, an employee can sign in.",
+    "action": "Create your first account",
+    "noMatchTitle": "No account matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "User Accounts",
   "search": {
     "title": "Account Search",

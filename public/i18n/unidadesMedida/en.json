@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no units of measure yet",
+    "text": "The unit you count your products in, such as unit, box or bottle.",
+    "action": "Create your first unit",
+    "noMatchTitle": "No unit matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Units of Measure",
   "searchPlaceholder": "Search by code or description...",
   "add": "Add Unit of Measure",

@@ -52,6 +52,8 @@ function abrirDestino<T>(componente: Type<T>, link: DashboardLink, urlApi: strin
   TestBed.inject(SearchStateService).save(link.path, link.state);
   const fixture = TestBed.createComponent(componente);
   fixture.detectChanges();
+  // Only screens with an invitation make this check, so it is answered when present
+  TestBed.inject(HttpTestingController).match(r => r.url === urlApi && r.params.get('pageSize') === '1').forEach(c => c.flush({ items: [], pageNumber: 1, totalPages: 1, totalCount: 1 }));
   const req = TestBed.inject(HttpTestingController).expectOne(r => r.url === urlApi);
   const instancia = fixture.componentInstance as { searchForm?: { controls: Record<string, unknown> }; form?: { controls: Record<string, unknown> } };
   const form = (instancia.searchForm ?? instancia.form)?.controls ?? {};

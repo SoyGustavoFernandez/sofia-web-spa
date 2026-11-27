@@ -19,6 +19,7 @@ import { MedicamentoListItem } from '../../medicamentos/models/medicamento.model
 import { UnidadMedidaService } from '../../unidades-medida/services/unidad-medida.service';
 import { UnidadMedidaListItem } from '../../unidades-medida/models/unidad-medida.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-jerarquias-search',
@@ -34,6 +35,7 @@ import { PermisoDirective } from '@shared/directives/permiso.directive';
     PageHeaderComponent,
     RangeSliderFieldComponent,
     PermisoDirective,
+    EmptyStateComponent,
   ],
 })
 export class JerarquiasSearchComponent implements OnInit {
@@ -50,6 +52,8 @@ export class JerarquiasSearchComponent implements OnInit {
   readonly MULT_MAX = 1000;
 
   readonly showResults = signal(false);
+  // True only when the company has no record at all, which is different from a search without matches
+  readonly sinRegistros = signal(false);
   readonly loading = signal(false);
   readonly items = signal<JerarquiaUoM[]>([]);
   readonly totalCount = signal(0);
@@ -118,6 +122,7 @@ export class JerarquiasSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.comprobarSiHayRegistros();
     const saved = this.searchState.restore(this.stateKey);
     if (saved) {
       const fv = saved.formValues as { multMin?: number; multMax?: number };
@@ -141,6 +146,14 @@ export class JerarquiasSearchComponent implements OnInit {
   selectUnidadMenor(unidad: UnidadMedidaListItem): void {
     this.searchForm.controls.unidadMenorNombre.setValue(unidad.descripcion, { emitEvent: false });
   }
+  // A failed check only hides the invitation: searching still reports its own errors
+  private comprobarSiHayRegistros(): void {
+    this.service.search({ pageNumber: 1, pageSize: 1 }).subscribe({
+      next: result => this.sinRegistros.set(result.totalCount === 0),
+      error: () => undefined,
+    });
+  }
+
 
   search(): void {
     this.loading.set(true);
@@ -161,6 +174,7 @@ export class JerarquiasSearchComponent implements OnInit {
         next: result => {
           this.items.set(result.items);
           this.totalCount.set(result.totalCount);
+          if (result.totalCount > 0) this.sinRegistros.set(false);
           this.showResults.set(true);
           this.loading.set(false);
           this.searchState.save(this.stateKey, {

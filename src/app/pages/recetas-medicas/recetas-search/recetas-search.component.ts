@@ -18,13 +18,14 @@ import { PacienteListItem } from '../../pacientes/models/paciente.model';
 import { ProfesionalSaludService } from '../../profesionales-salud/services/profesional-salud.service';
 import { ProfesionalSaludListItem } from '../../profesionales-salud/models/profesional-salud.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-recetas-search',
   standalone: true,
   templateUrl: './recetas-search.component.html',
   providers: [provideTranslocoScope('recetas-medicas')],
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective, EmptyStateComponent],
 })
 export class RecetasSearchComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
@@ -40,6 +41,8 @@ export class RecetasSearchComponent implements OnInit {
 
   readonly loading = signal(false);
   readonly showResults = signal(false);
+  // True only when the company has no record at all, which is different from a search without matches
+  readonly sinRegistros = signal(false);
   readonly items = signal<RecetaListItem[]>([]);
   readonly totalCount = signal(0);
   readonly pageIndex = signal(0);
@@ -96,6 +99,7 @@ export class RecetasSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.comprobarSiHayRegistros();
     const saved = this.searchState.restore(this.stateKey);
     if (saved) {
       this.form.patchValue(saved.formValues as never, { emitEvent: false });
@@ -118,6 +122,14 @@ export class RecetasSearchComponent implements OnInit {
     this.form.controls.medicoNombre.setValue(m.nombrePrescriptor, { emitEvent: false });
     this.medicoOptions.set([]);
   }
+  // A failed check only hides the invitation: searching still reports its own errors
+  private comprobarSiHayRegistros(): void {
+    this.service.search({ pageNumber: 1, pageSize: 1 }).subscribe({
+      next: result => this.sinRegistros.set(result.totalCount === 0),
+      error: () => undefined,
+    });
+  }
+
 
   buscar(): void {
     this.loading.set(true);
@@ -135,6 +147,7 @@ export class RecetasSearchComponent implements OnInit {
       next: result => {
         this.items.set(result.items);
         this.totalCount.set(result.totalCount);
+        if (result.totalCount > 0) this.sinRegistros.set(false);
         this.showResults.set(true);
         this.loading.set(false);
         this.searchState.save(this.stateKey, {

@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes recetas médicas registradas",
+    "text": "Regístralas para vender productos que exigen receta.",
+    "action": "Registrar primera receta",
+    "noMatchTitle": "Ninguna receta coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Recetas Médicas",
   "search": {
     "title": "Búsqueda de Recetas Médicas",

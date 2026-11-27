@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no employees yet",
+    "text": "Employees are the people who work in your stores.",
+    "action": "Create your first employee",
+    "noMatchTitle": "No employee matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Employees",
   "search": {
     "title": "Employee Search",

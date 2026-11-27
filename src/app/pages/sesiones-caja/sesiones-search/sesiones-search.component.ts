@@ -12,13 +12,14 @@ import { SearchStateService } from '@core/services/shared/search-state.service';
 import { SesionCajaService } from '../services/sesion-caja.service';
 import { SesionCaja, SesionCajaFilter, EstadoSesion } from '../models/sesion-caja.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-sesiones-search',
   standalone: true,
   templateUrl: './sesiones-search.component.html',
   providers: [provideTranslocoScope('sesiones-caja')],
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective, EmptyStateComponent],
 })
 export class SesionesSearchComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
@@ -34,6 +35,8 @@ export class SesionesSearchComponent implements OnInit {
 
   readonly loading = signal(false);
   readonly showResults = signal(false);
+  // True only when the company has no record at all, which is different from a search without matches
+  readonly sinRegistros = signal(false);
   readonly items = signal<SesionCaja[]>([]);
   readonly totalCount = signal(0);
   readonly pageIndex = signal(0);
@@ -56,6 +59,7 @@ export class SesionesSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.comprobarSiHayRegistros();
     const saved = this.searchState.restore(this.stateKey);
     if (saved) {
       this.form.patchValue(saved.formValues as never, { emitEvent: false });
@@ -73,6 +77,14 @@ export class SesionesSearchComponent implements OnInit {
       fechaFin: toLocalDayEndIso(v.fechaFin),
     };
   }
+  // A failed check only hides the invitation: searching still reports its own errors
+  private comprobarSiHayRegistros(): void {
+    this.service.search({ pageNumber: 1, pageSize: 1 }).subscribe({
+      next: result => this.sinRegistros.set(result.totalCount === 0),
+      error: () => undefined,
+    });
+  }
+
 
   buscar(): void {
     this.loading.set(true);
@@ -85,6 +97,7 @@ export class SesionesSearchComponent implements OnInit {
       next: result => {
         this.items.set(result.items);
         this.totalCount.set(result.totalCount);
+        if (result.totalCount > 0) this.sinRegistros.set(false);
         this.showResults.set(true);
         this.loading.set(false);
         this.searchState.save(this.stateKey, {

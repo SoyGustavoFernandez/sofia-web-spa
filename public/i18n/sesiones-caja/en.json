@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no cash sessions yet",
+    "text": "Each shift starts by opening the register and ends by closing it.",
+    "action": "Open your first register",
+    "noMatchTitle": "No session matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Cash Register Sessions",
   "search": {
     "title": "Cash Register Session Lookup",

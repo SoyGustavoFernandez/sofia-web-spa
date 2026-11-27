@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes presentaciones de venta registradas",
+    "text": "Son las formas en que vendes un producto, como caja o blíster, cada una con su precio.",
+    "action": "Crear primera presentación",
+    "noMatchTitle": "Ninguna presentación coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Presentaciones de Venta",
   "search": {
     "title": "Búsqueda de Presentaciones de Venta",

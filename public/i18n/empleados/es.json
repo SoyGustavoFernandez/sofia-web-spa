@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes empleados registrados",
+    "text": "Son las personas que trabajan en tus locales.",
+    "action": "Crear primer empleado",
+    "noMatchTitle": "Ningún empleado coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Empleados",
   "search": {
     "title": "Búsqueda de Empleados",

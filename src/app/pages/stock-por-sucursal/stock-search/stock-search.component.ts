@@ -19,6 +19,7 @@ import { SucursalPermitida } from '../../sucursales/models/sucursal.model';
 import { MedicamentoService } from '../../medicamentos/services/medicamento.service';
 import { MedicamentoListItem } from '../../medicamentos/models/medicamento.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-stock-search',
@@ -33,6 +34,7 @@ import { PermisoDirective } from '@shared/directives/permiso.directive';
     MaterialModule,
     PageHeaderComponent,
     PermisoDirective,
+    EmptyStateComponent,
   ],
 })
 export class StockSearchComponent implements OnInit {
@@ -46,6 +48,8 @@ export class StockSearchComponent implements OnInit {
   private readonly searchState = inject(SearchStateService);
 
   readonly showResults = signal(false);
+  // True only when the company has no record at all, which is different from a search without matches
+  readonly sinRegistros = signal(false);
   readonly loading = signal(false);
   readonly items = signal<StockPorSucursal[]>([]);
   readonly totalCount = signal(0);
@@ -120,6 +124,7 @@ export class StockSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.comprobarSiHayRegistros();
     const saved = this.searchState.restore(this.stateKey);
     if (saved) {
       this.searchForm.patchValue(saved.formValues, { emitEvent: false });
@@ -150,6 +155,14 @@ export class StockSearchComponent implements OnInit {
       soloConStock: v.soloConStock ?? true,
     };
   }
+  // A failed check only hides the invitation: searching still reports its own errors
+  private comprobarSiHayRegistros(): void {
+    this.service.search({ pageNumber: 1, pageSize: 1 }).subscribe({
+      next: result => this.sinRegistros.set(result.totalCount === 0),
+      error: () => undefined,
+    });
+  }
+
 
   search(): void {
     this.loading.set(true);
@@ -163,6 +176,7 @@ export class StockSearchComponent implements OnInit {
         next: result => {
           this.items.set(result.items);
           this.totalCount.set(result.totalCount);
+          if (result.totalCount > 0) this.sinRegistros.set(false);
           this.showResults.set(true);
           this.loading.set(false);
           this.searchState.save(this.stateKey, {

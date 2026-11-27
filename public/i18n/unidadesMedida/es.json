@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes unidades de medida registradas",
+    "text": "Es la unidad en la que cuentas tus productos, como unidad, caja o frasco.",
+    "action": "Crear primera unidad",
+    "noMatchTitle": "Ninguna unidad coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Unidades de Medida",
   "searchPlaceholder": "Buscar por código o descripción...",
   "add": "Agregar Unidad de Medida",

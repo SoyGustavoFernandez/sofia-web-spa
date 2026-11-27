@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "You have no insurers yet",
+    "text": "Insurers are the companies that cover part of your customers purchases.",
+    "action": "Create your first insurer",
+    "noMatchTitle": "No insurer matches your search",
+    "noMatchText": "Try fewer filters or check what you typed.",
+    "clearFilters": "Clear filters"
+  },
   "title": "Medical Insurers",
   "search": {
     "title": "Search Medical Insurers",

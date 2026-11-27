@@ -1,4 +1,12 @@
 {
+  "empty": {
+    "title": "Aún no tienes sesiones de caja",
+    "text": "Cada turno empieza abriendo la caja y termina cerrándola.",
+    "action": "Abrir primera caja",
+    "noMatchTitle": "Ninguna sesión coincide con tu búsqueda",
+    "noMatchText": "Prueba con menos filtros o revisa lo que escribiste.",
+    "clearFilters": "Limpiar filtros"
+  },
   "title": "Sesiones de Caja",
   "search": {
     "title": "Búsqueda de Sesiones de Caja",
