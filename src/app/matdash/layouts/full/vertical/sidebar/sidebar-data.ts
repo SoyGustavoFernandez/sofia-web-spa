@@ -122,6 +122,11 @@ export const navItems: NavItem[] = [
         iconName: 'solar:checklist-minimalistic-line-duotone',
         route: '/stock-por-sucursal',
       },
+      {
+        displayName: 'nav.transferencias',
+        iconName: 'solar:transfer-horizontal-line-duotone',
+        route: '/transferencias',
+      },
     ],
   },
   {

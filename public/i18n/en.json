@@ -24,6 +24,7 @@
     "inventario": "Inventory",
     "lotes": "Batches",
     "stockPorSucursal": "Stock by Branch",
+    "transferencias": "Transfers",
     "sesionesCaja": "Cash Register Sessions",
     "ventas": "Sales",
     "devoluciones": "Returns",

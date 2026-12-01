@@ -8,7 +8,9 @@ import { menuIcon } from './menu-icon.util';
   template: `
     <span class="iconify empty-state__icon" [attr.data-icon]="icon()"></span>
     <h4 class="empty-state__title">{{ title() }}</h4>
-    <p class="empty-state__text">{{ text() }}</p>
+    @if (text()) {
+      <p class="empty-state__text">{{ text() }}</p>
+    }
     <ng-content />
   `,
   styleUrl: './empty-state.component.scss',
@@ -17,7 +19,7 @@ export class EmptyStateComponent {
   // Menu route of the screen, such as /lotes
   readonly menuRoute = input.required<string>();
   readonly title = input.required<string>();
-  readonly text = input.required<string>();
+  readonly text = input('');
 
   readonly icon = computed(() => menuIcon(this.menuRoute()));
 }

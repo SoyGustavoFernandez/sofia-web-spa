@@ -1,0 +1,59 @@
+.transferencia-cantidad {
+  width: 7rem;
+  max-width: 100%;
+}
+
+.despacho {
+  container-type: inline-size;
+}
+.despacho h4 {
+  margin: 0 0 1rem;
+}
+.despacho-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+.despacho .sofia-table-container {
+  margin-top: 1.5rem;
+}
+.despacho .mat-column-cantidad,
+.despacho .mat-column-acciones {
+  text-align: end;
+}
+@container (max-width: 52rem) {
+  .despacho-campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 32rem) {
+  .despacho-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.despacho-balance {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.transferencia-resultados {
+  min-width: 0;
+  .mat-column-solicitada,
+  .mat-column-aceptada,
+  .mat-column-enviadas,
+  .mat-column-recibidas,
+  .mat-column-pendientes,
+  .mat-column-entrega {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.transferencia-nota {
+  margin: 1rem 0 0;
+}
+.transferencia-acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}

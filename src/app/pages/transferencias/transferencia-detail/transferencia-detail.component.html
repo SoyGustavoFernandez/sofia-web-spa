@@ -1,0 +1,630 @@
+<div
+  *transloco="let t; scope: 'transferencias'; read: 'transferencias'"
+  class="sofia-page"
+  [formGroup]="form">
+  @let titulo =
+    editando()
+      ? 'flujo.guardarEdicion'
+      : id
+        ? 'dialog.title'
+        : pedido
+          ? 'flujo.pedido'
+          : 'flujo.envio';
+  <csw-page-header
+    [title]="t(titulo)"
+    [breadcrumbItems]="[
+      { label: 'breadcrumbs.home', route: '/dashboard' },
+      { label: 'breadcrumbs.inventario' },
+      { label: 'nav.transferencias', route: '/transferencias' },
+      { label: 'transferencias.' + titulo, isActive: true },
+    ]"
+    backRoute="/transferencias" />
+  @if (!id || editando()) {
+    <div class="sofia-detail-card">
+      @if (editando()) {
+        <h4 class="mb-3">{{ t('ui.lines') }}</h4>
+      }
+      @if (!editando()) {
+        <div class="row g-3">
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100"
+              ><mat-label>{{
+                t(pedido ? 'form.origenLabel' : 'form.destinoLabel')
+              }}</mat-label
+              ><mat-select
+                formControlName="sede"
+                (selectionChange)="lineas.set([]); calcular()">
+                @for (sede of sedes(); track sede.id) {
+                  <mat-option [value]="sede.id">{{ sede.nombre }}</mat-option>
+                }
+              </mat-select></mat-form-field
+            >
+          </div>
+        </div>
+      }
+      <div class="row g-3">
+        <div class="col-md-7">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('flujo.producto') }}</mat-label>
+            <input
+              matInput
+              formControlName="presentacion"
+              [placeholder]="t('ui.searchProduct')"
+              [matAutocomplete]="productos" />
+            <mat-icon matSuffix>search</mat-icon>
+            <mat-autocomplete
+              #productos="matAutocomplete"
+              [displayWith]="mostrarPresentacion">
+              @for (item of opciones(); track item.id) {
+                <mat-option [value]="item">{{ item.nombre }}</mat-option>
+              }
+              @if (sinCoincidencias()) {
+                <mat-option disabled>{{
+                  'generic-labels.no-results' | transloco
+                }}</mat-option>
+              }
+            </mat-autocomplete>
+            @if (disponible() !== null) {
+              <mat-hint>{{ t('flujo.restante') }}: {{ restante() }}</mat-hint>
+            }
+          </mat-form-field>
+          @if (sinCoincidencias()) {
+            <p role="status" class="search-info-text">
+              {{ t('ui.noPresentation') }}
+              @if (auth.hasPermission('PresentacionesVenta', 'Leer')) {
+                <a routerLink="/presentaciones-venta">{{
+                  'nav.presentacionesVenta' | transloco
+                }}</a>
+              }
+            </p>
+          }
+        </div>
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100"
+            ><mat-label>{{ t('flujo.cantidad') }}</mat-label
+            ><input
+              matInput
+              type="number"
+              min="1"
+              [max]="restante()"
+              formControlName="cantidad"
+          /></mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <button
+            mat-stroked-button
+            [disabled]="
+              !disponible() ||
+              form.controls.cantidad.value <= 0 ||
+              form.controls.cantidad.value > restante()
+            "
+            (click)="agregar()">
+            <mat-icon>add</mat-icon>{{ t('flujo.agregar') }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="sofia-results-card">
+      <h4 id="medicamentos-agregados" class="sofia-results-header">
+        {{ t('ui.selected') }}
+      </h4>
+      @if (lineas().length) {
+        <div class="sofia-table-container">
+          <table
+            mat-table
+            class="w-100"
+            [dataSource]="lineas()"
+            aria-labelledby="medicamentos-agregados">
+            <ng-container matColumnDef="medicamento">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('flujo.producto') }}
+              </th>
+              <td mat-cell *matCellDef="let linea">{{ linea.nombre }}</td>
+            </ng-container>
+            <ng-container matColumnDef="cantidad">
+              <th mat-header-cell *matHeaderCellDef class="text-end">
+                {{ t('flujo.cantidad') }}
+              </th>
+              <td mat-cell *matCellDef="let linea" class="text-end">
+                @if (linea.maximo !== null) {
+                  <mat-form-field
+                    class="transferencia-cantidad"
+                    appearance="outline"
+                    subscriptSizing="dynamic">
+                    <input
+                      matInput
+                      type="number"
+                      [formControl]="linea.cantidad"
+                      [attr.aria-label]="
+                        t('flujo.cantidad') + ': ' + linea.nombre
+                      " />
+                    <mat-error>{{
+                      t('flujo.cantidadInvalida', { max: linea.maximo })
+                    }}</mat-error>
+                  </mat-form-field>
+                } @else {
+                  {{ linea.cantidad.value }}
+                }
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="acciones">
+              <th mat-header-cell *matHeaderCellDef class="text-end">
+                {{ t('cols.acciones') }}
+              </th>
+              <td mat-cell *matCellDef="let linea" class="text-end">
+                <button
+                  mat-button
+                  type="button"
+                  (click)="quitar(linea.id)"
+                  [attr.aria-label]="t('flujo.quitar') + ': ' + linea.nombre">
+                  {{ t('flujo.quitar') }}
+                </button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columnasLineas"></tr>
+            <tr mat-row *matRowDef="let linea; columns: columnasLineas"></tr>
+          </table>
+        </div>
+      } @else {
+        <p class="search-info-text">{{ t('ui.emptyLines') }}</p>
+      }
+      <div class="d-flex justify-content-end flex-wrap gap-2 mt-3">
+        @if (editando()) {
+          <button mat-button (click)="editando.set(false)">
+            {{ 'actions.cancel' | transloco }}
+          </button>
+        } @else {
+          <a mat-button routerLink="/transferencias">{{
+            'actions.cancel' | transloco
+          }}</a>
+        }
+        <button
+          mat-flat-button
+          color="primary"
+          [disabled]="ocupado() || !lineasValidas()"
+          (click)="editando() ? guardarEdicion() : crear()">
+          {{ t(editando() ? 'flujo.guardarEdicion' : 'form.btnGuardar') }}
+        </button>
+      </div>
+    </div>
+  } @else if (datos(); as datos) {
+    @let origen = auth.sucursalId() === datos.sucursalOrigenId;
+    @let editar = auth.hasPermission('Transferencias', 'Actualizar');
+    @let aceptarAhora =
+      editar &&
+      datos.estadoLogistico === 'Iniciada' &&
+      datos.sucursalIniciadoraId !== null &&
+      datos.sucursalIniciadoraId !== auth.sucursalId();
+    @let recibirAhora =
+      editar &&
+      !origen &&
+      (datos.estadoLogistico === 'En_Transito' ||
+        datos.estadoLogistico === 'Recibida_Parcial');
+    <div class="sofia-detail-card">
+      <div
+        class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 border-bottom">
+        <div>
+          <h4 class="mb-1">
+            {{ datos.sucursalOrigenNombre }} → {{ datos.sucursalDestinoNombre }}
+          </h4>
+          @if (datos.venceEl) {
+            <div class="search-info-text">
+              {{ t('flujo.vence') }}: {{ datos.venceEl | date: 'short' }}
+            </div>
+          }
+          <mat-chip-set
+            ><mat-chip>{{
+              t('flujo.' + datos.estadoLogistico)
+            }}</mat-chip></mat-chip-set
+          >
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          @if (
+            editar &&
+            !datos.transferenciaOriginalId &&
+            datos.sucursalIniciadoraId &&
+            (datos.estadoLogistico === 'Iniciada' ||
+              datos.estadoLogistico === 'Aprobada')
+          ) {
+            <button mat-stroked-button (click)="editarSolicitud(datos)">
+              {{ t('flujo.guardarEdicion') }}
+            </button>
+          }
+          @if (
+            !origen &&
+            auth.hasPermission('Transferencias', 'Crear') &&
+            !datos.transferenciaOriginalId &&
+            (!datos.estadoRetorno ||
+              datos.estadoRetorno === 'Vencida' ||
+              datos.estadoRetorno === 'Cancelada') &&
+            (datos.estadoLogistico === 'Completada' ||
+              datos.estadoLogistico === 'Cerrada_Con_Diferencia')
+          ) {
+            <button
+              mat-stroked-button
+              [disabled]="ocupado()"
+              (click)="solicitarRetorno()">
+              {{ t('flujo.retorno') }}
+            </button>
+          }
+          @if (
+            datos.transferenciaOriginalId &&
+            editar &&
+            origen &&
+            datos.estadoLogistico === 'Aprobada'
+          ) {
+            <button
+              mat-flat-button
+              color="primary"
+              [disabled]="ocupado()"
+              (click)="despachar()">
+              {{ t('actions.despachar') }}
+            </button>
+          }
+        </div>
+      </div>
+      @if (datos.motivoCierre) {
+        <p>{{ t('flujo.motivo') }}: {{ datos.motivoCierre }}</p>
+      }
+      @if (datos.transferenciaOriginalId) {
+        <p>{{ t('flujo.retornoDe') }}: {{ datos.transferenciaOriginalId }}</p>
+      }
+      @if (datos.estadoRetorno) {
+        <p>
+          {{ t('flujo.retorno') }}: {{ t('flujo.' + datos.estadoRetorno) }} ·
+          {{ datos.retornoId }}
+        </p>
+      }
+    </div>
+    @if (datos.solicitud?.length) {
+      <section
+        class="sofia-results-card transferencia-resultados"
+        aria-labelledby="medicamentos-solicitados">
+        <h4 class="sofia-results-header" id="medicamentos-solicitados">
+          {{ t('ui.lines') }}
+        </h4>
+        <div class="sofia-table-container">
+          <table
+            mat-table
+            [dataSource]="datos.solicitud ?? []"
+            class="w-100"
+            [attr.aria-label]="t('ui.lines')">
+            <ng-container matColumnDef="medicamento">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('ui.medicamento') }}
+              </th>
+              <td mat-cell *matCellDef="let linea">{{ linea.producto }}</td>
+            </ng-container>
+            <ng-container matColumnDef="presentacion">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('ui.presentacion') }}
+              </th>
+              <td mat-cell *matCellDef="let linea">{{ linea.presentacion }}</td>
+            </ng-container>
+            <ng-container matColumnDef="solicitada">
+              <th mat-header-cell *matHeaderCellDef class="text-end">
+                {{ t('flujo.solicitada') }}
+              </th>
+              <td mat-cell *matCellDef="let linea" class="text-end">
+                {{ linea.solicitada }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="aceptada">
+              <th mat-header-cell *matHeaderCellDef class="text-end">
+                {{ t('flujo.aceptada') }}
+              </th>
+              <td mat-cell *matCellDef="let linea" class="text-end">
+                @if (aceptarAhora) {
+                  <mat-form-field
+                    appearance="outline"
+                    class="transferencia-cantidad"
+                    subscriptSizing="dynamic">
+                    <input
+                      matInput
+                      type="number"
+                      min="0"
+                      [max]="linea.solicitada"
+                      [attr.aria-label]="
+                        t('flujo.aceptada') +
+                        ': ' +
+                        linea.producto +
+                        ' · ' +
+                        linea.presentacion
+                      "
+                      [formControl]="cantidades.get(linea.presentacionId)!" />
+                  </mat-form-field>
+                } @else {
+                  {{ linea.aceptada }}
+                }
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columnasSolicitud"></tr>
+            <tr mat-row *matRowDef="let linea; columns: columnasSolicitud"></tr>
+          </table>
+        </div>
+        @for (linea of datos.solicitud; track linea.presentacionId) {
+          @if (
+            datos.estadoLogistico !== 'Iniciada' &&
+            datos.estadoLogistico !== 'Cancelada' &&
+            linea.aceptada < linea.solicitada
+          ) {
+            <p class="transferencia-nota" role="status">
+              <strong>{{ linea.producto }} · {{ linea.presentacion }}:</strong>
+              {{ t('flujo.noAtendida') }}:
+              {{ linea.solicitada - linea.aceptada }}
+            </p>
+          }
+        }
+        @if (aceptarAhora) {
+          <div class="d-flex justify-content-end mt-3">
+            <button
+              mat-flat-button
+              color="primary"
+              [disabled]="ocupado()"
+              (click)="aceptar(datos)">
+              {{ t('flujo.aceptar') }}
+            </button>
+          </div>
+        }
+      </section>
+    }
+    @if (datos.detalles.length) {
+      <section
+        class="sofia-results-card transferencia-resultados"
+        aria-labelledby="lotes-despachados">
+        <h4 id="lotes-despachados" class="sofia-results-header">
+          {{ t('ui.lotesDespachados') }}
+        </h4>
+        <div class="sofia-table-container">
+          <table
+            mat-table
+            [dataSource]="datos.detalles"
+            aria-labelledby="lotes-despachados">
+            <ng-container matColumnDef="lote"
+              ><th mat-header-cell *matHeaderCellDef>
+                {{ t('dialog.colLote') }}
+              </th>
+              <td mat-cell *matCellDef="let lote">
+                {{ lote.numeroLote }}
+              </td></ng-container
+            >
+            <ng-container matColumnDef="enviadas"
+              ><th mat-header-cell *matHeaderCellDef>{{ t('ui.enviadas') }}</th>
+              <td mat-cell *matCellDef="let lote">
+                {{ lote.cantidadEnviada }}
+              </td></ng-container
+            >
+            <ng-container matColumnDef="recibidas"
+              ><th mat-header-cell *matHeaderCellDef>
+                {{ t('ui.recibidas') }}
+              </th>
+              <td mat-cell *matCellDef="let lote">
+                {{ lote.cantidadRecibida ?? 0 }}
+              </td></ng-container
+            >
+            <ng-container matColumnDef="pendientes"
+              ><th mat-header-cell *matHeaderCellDef>
+                {{ t('ui.pendientes') }}
+              </th>
+              <td mat-cell *matCellDef="let lote">
+                {{ lote.cantidadEnviada - (lote.cantidadRecibida ?? 0) }}
+              </td></ng-container
+            >
+            <ng-container matColumnDef="entrega"
+              ><th mat-header-cell *matHeaderCellDef>
+                {{ t('flujo.entrega') }}
+              </th>
+              <td mat-cell *matCellDef="let lote">
+                <mat-form-field
+                  class="transferencia-cantidad"
+                  appearance="outline"
+                  subscriptSizing="dynamic"
+                  ><input
+                    matInput
+                    type="number"
+                    min="0"
+                    [max]="lote.cantidadEnviada - (lote.cantidadRecibida ?? 0)"
+                    [formControl]="cantidades.get(lote.loteId)!"
+                    [attr.aria-label]="
+                      t('flujo.entrega') + ': ' + lote.numeroLote
+                    "
+                /></mat-form-field>
+              </td>
+            </ng-container>
+            @let columnas = recibirAhora ? columnasRecepcion : columnasLotes;
+            <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+            <tr mat-row *matRowDef="let lote; columns: columnas"></tr>
+          </table>
+        </div>
+        @if (recibirAhora) {
+          <div class="transferencia-acciones">
+            <button
+              mat-flat-button
+              color="primary"
+              [disabled]="ocupado()"
+              (click)="recibir(datos)">
+              {{ t('actions.recibir') }}
+            </button>
+          </div>
+        }
+      </section>
+    }
+    @if (
+      !datos.transferenciaOriginalId &&
+      editar &&
+      origen &&
+      datos.estadoLogistico === 'Aprobada'
+    ) {
+      <section
+        class="sofia-detail-card despacho"
+        aria-labelledby="asignar-lotes">
+        <h4 id="asignar-lotes">{{ t('flujo.lotes') }}</h4>
+        <ul class="despacho-balance" aria-live="polite">
+          @for (total of balanceDespacho(); track total.id) {
+            <li>
+              <strong>{{ total.nombre }}:</strong>
+              {{
+                t('flujo.balance', {
+                  asignadas: total.asignadas,
+                  requeridas: total.requeridas,
+                })
+              }}
+              @if (total.pendiente > 0) {
+                · {{ t('flujo.faltan', { cantidad: total.pendiente }) }}
+              }
+              @if (total.pendiente < 0) {
+                · {{ t('flujo.sobran', { cantidad: -total.pendiente }) }}
+              }
+            </li>
+          }
+        </ul>
+        <div class="despacho-campos">
+          <div>
+            <mat-form-field
+              appearance="outline"
+              subscriptSizing="dynamic"
+              class="w-100"
+              ><mat-label>{{ t('flujo.producto') }}</mat-label
+              ><mat-select
+                formControlName="producto"
+                (selectionChange)="buscarLotes()">
+                @for (linea of datos.solicitud; track linea.presentacionId) {
+                  <mat-option [value]="linea.productoId"
+                    >{{ linea.producto }} · {{ linea.presentacion }}</mat-option
+                  >
+                }
+              </mat-select></mat-form-field
+            >
+          </div>
+          <div>
+            <mat-form-field
+              appearance="outline"
+              subscriptSizing="dynamic"
+              class="w-100"
+              ><mat-label>{{ t('dialog.colLote') }}</mat-label
+              ><mat-select formControlName="lote">
+                @for (lote of lotes(); track lote.id) {
+                  <mat-option [value]="lote.id"
+                    >{{ lote.nombre }} ({{ lote.cantidad }})</mat-option
+                  >
+                }
+              </mat-select></mat-form-field
+            >
+          </div>
+          <div>
+            <mat-form-field
+              appearance="outline"
+              subscriptSizing="dynamic"
+              class="w-100"
+              ><mat-label>{{ t('flujo.unidadesBase') }}</mat-label
+              ><input matInput type="number" formControlName="cantidad"
+            /></mat-form-field>
+          </div>
+          <button type="button" mat-stroked-button (click)="asignar()">
+            <mat-icon>add</mat-icon>{{ t('form.btnAddLote') }}
+          </button>
+        </div>
+        @if (asignados().length) {
+          <div class="sofia-table-container">
+            <table
+              mat-table
+              [dataSource]="asignados()"
+              [attr.aria-label]="t('flujo.lotesAsignados')">
+              <ng-container matColumnDef="medicamento">
+                <th mat-header-cell *matHeaderCellDef>
+                  {{ t('ui.medicamento') }}
+                </th>
+                <td mat-cell *matCellDef="let item">{{ item.producto }}</td>
+              </ng-container>
+              <ng-container matColumnDef="lote">
+                <th mat-header-cell *matHeaderCellDef>
+                  {{ t('dialog.colLote') }}
+                </th>
+                <td mat-cell *matCellDef="let item">{{ item.nombre }}</td>
+              </ng-container>
+              <ng-container matColumnDef="cantidad">
+                <th mat-header-cell *matHeaderCellDef>
+                  {{ t('flujo.unidadesBase') }}
+                </th>
+                <td mat-cell *matCellDef="let item">{{ item.cantidad }}</td>
+              </ng-container>
+              <ng-container matColumnDef="acciones">
+                <th mat-header-cell *matHeaderCellDef>
+                  {{ t('cols.acciones') }}
+                </th>
+                <td mat-cell *matCellDef="let item">
+                  <button
+                    type="button"
+                    mat-button
+                    (click)="quitarLote(item.loteId)"
+                    [attr.aria-label]="t('flujo.quitar') + ': ' + item.nombre">
+                    {{ t('flujo.quitar') }}
+                  </button>
+                </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="columnasDespacho"></tr>
+              <tr mat-row *matRowDef="let item; columns: columnasDespacho"></tr>
+            </table>
+          </div>
+        }
+        <div class="sofia-detail-bottom-actions">
+          <div class="sofia-detail-bottom-right">
+            <button
+              type="button"
+              mat-flat-button
+              color="primary"
+              [disabled]="ocupado() || !despachoCompleto()"
+              (click)="despachar()">
+              {{ t('actions.despachar') }}
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+    @if (
+      editar &&
+      (datos.estadoLogistico === 'Iniciada' ||
+        datos.estadoLogistico === 'Aprobada' ||
+        (origen && datos.estadoLogistico === 'Recibida_Parcial'))
+    ) {
+      @let diferencia = datos.estadoLogistico === 'Recibida_Parcial';
+      <section class="sofia-detail-card" aria-labelledby="accion-transferencia">
+        <h4 id="accion-transferencia" class="mb-3">
+          {{ t(diferencia ? 'flujo.cerrar' : 'ui.cancelacion') }}
+        </h4>
+        <div class="row">
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100"
+              ><mat-label>{{
+                t(diferencia ? 'flujo.motivo' : 'ui.motivoCancelacion')
+              }}</mat-label
+              ><input matInput maxlength="500" formControlName="motivo"
+            /></mat-form-field>
+          </div>
+        </div>
+        <div class="sofia-detail-bottom-actions">
+          <div class="sofia-detail-bottom-right">
+            <button
+              mat-stroked-button
+              [disabled]="ocupado() || !form.controls.motivo.value.trim()"
+              (click)="
+                cerrar(
+                  datos.estadoLogistico === 'Recibida_Parcial'
+                    ? 'cerrar-diferencia'
+                    : 'cancelar'
+                )
+              ">
+              {{
+                t(
+                  datos.estadoLogistico === 'Recibida_Parcial'
+                    ? 'flujo.cerrar'
+                    : 'ui.cancelarTransferencia'
+                )
+              }}
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+  }
+</div>

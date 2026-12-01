@@ -17,6 +17,7 @@ export const ROUTE_PERMISSIONS: Readonly<Record<string, string>> = {
   'catalogo-servicios': 'Servicios',
   citas: 'Servicios',
   lotes: 'Inventarios',
+  transferencias: 'Transferencias',
   'stock-por-sucursal': 'Inventarios',
   'sesiones-caja': 'POS',
   pos: 'Ventas',

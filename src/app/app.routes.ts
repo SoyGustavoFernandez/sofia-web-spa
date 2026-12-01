@@ -141,6 +141,10 @@ export const appRoutes: Route[] = [
       },
       // Inventario
       {
+        path: 'transferencias',
+        loadChildren: () => import('./pages/transferencias/transferencias.routes').then(m => m.TRANSFERENCIAS_ROUTES),
+      },
+      {
         path: 'lotes',
         loadChildren: () => import('./pages/lotes/lotes.routes').then(m => m.LOTES_ROUTES),
       },
