@@ -57,3 +57,51 @@
   justify-content: flex-end;
   margin-top: 1.5rem;
 }
+
+// New and edit form: fields in one row, added lines and actions in the same card
+.captura {
+  container-type: inline-size;
+}
+.captura-titulo {
+  margin: 0 0 1rem;
+}
+.captura-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+}
+.captura-campos--edicion {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) auto;
+}
+.captura-producto {
+  min-width: 0;
+}
+// Same height as the outlined fields next to it
+.captura-agregar {
+  height: 37px;
+  // The global button padding is !important and would make it taller
+  padding: 0 1.25rem !important;
+}
+.captura-seccion {
+  margin: 1.5rem 0 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 15px;
+  font-weight: 500;
+}
+.captura .mat-column-cantidad,
+.captura .mat-column-acciones {
+  width: 10rem;
+  text-align: end;
+}
+@container (max-width: 52rem) {
+  .captura-campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 32rem) {
+  .captura-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

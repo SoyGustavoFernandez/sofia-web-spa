@@ -21,7 +21,9 @@ describe('TransferenciaService', () => {
   });
   afterEach(() => http.verify());
   it('creates a request without lot selection', () => {
-    const lineas = [{ presentacionId: 'caja', cantidad: 3 }];
+    const lineas = [
+      { productoId: 'producto', presentacionId: 'caja', cantidad: 3 },
+    ];
     api.crear('otra', true, lineas).subscribe();
     const req = http.expectOne(base);
     expect(req.request.method).toBe('POST');

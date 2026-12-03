@@ -7,6 +7,7 @@ import {
   FormBuilder,
   FormControl,
   ReactiveFormsModule,
+  ValidatorFn,
   Validators,
 } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -66,13 +67,18 @@ export class TransferenciaDetailComponent {
   ];
   readonly sedes = signal<Opcion[]>([]);
   readonly opciones = signal<Opcion[]>([]);
-  readonly disponible = signal<number | null>(null);
+  // Free stock of the selected product and size of the selected option, both in base units
+  readonly disponible = signal<{ base: number; factor: number } | null>(null);
   readonly lineas = signal<
     {
       id: string;
+      productoId: string;
+      presentacionId: string | null;
       nombre: string;
       cantidad: FormControl<number>;
-      maximo: number | null;
+      factor: number;
+      // Null for the saved lines being edited, whose quantity cannot be typed
+      stockBase: number | null;
     }[]
   >([]);
   readonly lotes = signal<Opcion[]>([]);
@@ -130,6 +136,24 @@ export class TransferenciaDetailComponent {
   readonly mostrarPresentacion = (valor: string | Opcion | null) =>
     typeof valor === 'string' ? valor : (valor?.nombre ?? '');
   private version = 0;
+  // A line is identified by its presentation, or by the product when it is in base units
+  claveLinea(linea: { productoId: string; presentacionId: string | null }) {
+    return linea.presentacionId ?? linea.productoId;
+  }
+  private destino(opcion: Opcion) {
+    const productoId = opcion.productoId ?? opcion.id;
+    return {
+      productoId,
+      presentacionId: opcion.id === productoId ? null : opcion.id,
+    };
+  }
+  private solicitadas() {
+    return this.lineas().map(({ productoId, presentacionId, cantidad }) => ({
+      productoId,
+      presentacionId,
+      cantidad: cantidad.value,
+    }));
+  }
   constructor() {
     this.form.controls.presentacion.valueChanges
       .pipe(
@@ -176,7 +200,7 @@ export class TransferenciaDetailComponent {
         this.form.controls.motivo.reset();
         for (const linea of datos.solicitud ?? [])
           this.cantidades.set(
-            linea.presentacionId,
+            this.claveLinea(linea),
             new FormControl(linea.solicitada)
           );
         for (const lote of datos.detalles)
@@ -195,42 +219,100 @@ export class TransferenciaDetailComponent {
     const token = ++this.version;
     this.disponible.set(null);
     if (typeof presentacion === 'string' || !sede) return;
-    const opcion = presentacion.id;
+    const { productoId, presentacionId } = this.destino(presentacion);
     this.api
       .disponible(
         this.editando() ? sede : this.pedido ? sede : this.auth.sucursalId()!,
-        opcion
+        productoId,
+        presentacionId
       )
       .subscribe({
         next: saldo => {
           if (token === this.version)
-            this.disponible.set(
-              (saldo.disponibleBase +
-                (this.editando()
-                  ? (this.datos()?.solicitud ?? [])
-                      .filter(linea => linea.presentacionId === opcion)
-                      .reduce(
-                        (total, linea) =>
-                          total +
-                          linea.aceptada * linea.unidadesPorPresentacion,
-                        0
-                      )
-                  : 0)) /
-                saldo.unidadesPorPresentacion
-            );
+            this.disponible.set({
+              base:
+                saldo.disponibleBase +
+                (this.editando() ? this.reservado(productoId) : 0),
+              factor: saldo.unidadesPorPresentacion,
+            });
         },
         error: err => this.error(err),
       });
   }
+  private reservado(productoId: string) {
+    return (this.datos()?.solicitud ?? [])
+      .filter(linea => linea.productoId === productoId)
+      .reduce(
+        (total, linea) =>
+          total + linea.aceptada * linea.unidadesPorPresentacion,
+        0
+      );
+  }
+  // Stock left once every line of the same product, in any presentation, is discounted
+  private libreBase(productoId: string, stockBase: number, excluir?: string) {
+    const usado = this.lineas()
+      .filter(item => item.productoId === productoId && item.id !== excluir)
+      .reduce(
+        (total, item) => total + (item.cantidad.value || 0) * item.factor,
+        0
+      );
+    return Math.max(0, Number((stockBase - usado).toFixed(4)));
+  }
+  // Presentations are only moved whole; base units may have decimals
+  private completas(libre: number, factor: number, entera: boolean) {
+    return entera
+      ? Math.floor(Number((libre / factor).toFixed(8)))
+      : Number((libre / factor).toFixed(4));
+  }
+  private seleccion() {
+    const opcion = this.form.controls.presentacion.value;
+    const saldo = this.disponible();
+    if (typeof opcion === 'string' || !saldo) return null;
+    const { productoId, presentacionId } = this.destino(opcion);
+    return {
+      ...saldo,
+      entera: presentacionId !== null,
+      libre: this.libreBase(productoId, saldo.base),
+    };
+  }
+  esPresentacion() {
+    return this.seleccion()?.entera ?? false;
+  }
   restante() {
-    const producto = this.form.controls.presentacion.value;
-    if (typeof producto === 'string') return 0;
-    const previa = this.lineas().find(item => item.id === producto.id);
-    if (previa?.cantidad.invalid) return 0;
-    return Math.max(
-      0,
-      (this.disponible() ?? 0) - (previa?.cantidad.value ?? 0)
+    const actual = this.seleccion();
+    return actual
+      ? this.completas(actual.libre, actual.factor, actual.entera)
+      : 0;
+  }
+  sueltas() {
+    const actual = this.seleccion();
+    return actual?.entera
+      ? Number((actual.libre - this.restante() * actual.factor).toFixed(4))
+      : 0;
+  }
+  cantidadAgregable(cantidad: number) {
+    return (
+      cantidad > 0 &&
+      cantidad <= this.restante() &&
+      (!this.esPresentacion() || Number.isInteger(cantidad))
     );
+  }
+  maximo(linea: {
+    id: string;
+    productoId: string;
+    presentacionId: string | null;
+    factor: number;
+    stockBase: number | null;
+  }) {
+    return this.completas(
+      this.libreBase(linea.productoId, linea.stockBase ?? 0, linea.id),
+      linea.factor,
+      linea.presentacionId !== null
+    );
+  }
+  // Every quantity depends on the others of the same product
+  revalidar() {
+    for (const linea of this.lineas()) linea.cantidad.updateValueAndValidity();
   }
   lineasValidas() {
     return (
@@ -240,26 +322,28 @@ export class TransferenciaDetailComponent {
   }
   agregar() {
     const { presentacion: producto, cantidad } = this.form.getRawValue();
-    if (
-      typeof producto === 'string' ||
-      !cantidad ||
-      cantidad <= 0 ||
-      cantidad > this.restante()
-    )
+    if (typeof producto === 'string' || !this.cantidadAgregable(cantidad))
       return;
-    const maximo = this.disponible()!;
+    const saldo = this.disponible()!;
     const previa = this.lineas().find(item => item.id === producto.id);
-    const linea = {
+    const datos = {
       id: producto.id,
+      ...this.destino(producto),
+      factor: saldo.factor,
+      stockBase: saldo.base,
+    };
+    const valida: ValidatorFn = control =>
+      datos.presentacionId !== null && !Number.isInteger(control.value)
+        ? { entera: true }
+        : control.value > this.maximo(datos)
+          ? { max: true }
+          : null;
+    const linea = {
+      ...datos,
       nombre: producto.nombre,
-      maximo,
       cantidad: new FormControl((previa?.cantidad.value ?? 0) + cantidad, {
         nonNullable: true,
-        validators: [
-          Validators.required,
-          Validators.min(0.0001),
-          Validators.max(maximo),
-        ],
+        validators: [Validators.required, Validators.min(0.0001), valida],
       }),
     };
     this.lineas.update(items =>
@@ -267,11 +351,13 @@ export class TransferenciaDetailComponent {
         ? items.map(item => (item === previa ? linea : item))
         : [...items, linea]
     );
+    this.revalidar();
     this.form.controls.presentacion.reset();
     this.form.controls.cantidad.reset();
   }
   quitar(id: string) {
     this.lineas.update(items => items.filter(item => item.id !== id));
+    this.revalidar();
   }
   readonly editando = signal(false);
   editarSolicitud(datos: Transferencia) {
@@ -281,9 +367,12 @@ export class TransferenciaDetailComponent {
     this.form.controls.presentacion.reset();
     this.lineas.set(
       (datos.solicitud ?? []).map(linea => ({
-        id: linea.presentacionId,
+        id: this.claveLinea(linea),
+        productoId: linea.productoId,
+        presentacionId: linea.presentacionId,
         nombre: linea.producto + ' · ' + linea.presentacion,
-        maximo: null,
+        factor: linea.unidadesPorPresentacion,
+        stockBase: null,
         cantidad: new FormControl(
           datos.estadoLogistico === 'Aprobada'
             ? linea.aceptada
@@ -295,15 +384,7 @@ export class TransferenciaDetailComponent {
   }
   guardarEdicion() {
     if (this.ocupado() || !this.lineasValidas()) return;
-    this.ejecutar(
-      this.api.modificar(
-        this.id!,
-        this.lineas().map(item => ({
-          presentacionId: item.id,
-          cantidad: item.cantidad.value,
-        }))
-      )
-    );
+    this.ejecutar(this.api.modificar(this.id!, this.solicitadas()));
   }
   crear() {
     if (
@@ -314,14 +395,7 @@ export class TransferenciaDetailComponent {
       return;
     this.ocupado.set(true);
     this.api
-      .crear(
-        this.form.controls.sede.value,
-        this.pedido,
-        this.lineas().map(item => ({
-          presentacionId: item.id,
-          cantidad: item.cantidad.value,
-        }))
-      )
+      .crear(this.form.controls.sede.value, this.pedido, this.solicitadas())
       .pipe(finalize(() => this.ocupado.set(false)))
       .subscribe({
         next: id => void this.router.navigate(['/transferencias', id]),
@@ -341,8 +415,9 @@ export class TransferenciaDetailComponent {
       this.api.aceptar(
         datos.id,
         (datos.solicitud ?? []).map(linea => ({
+          productoId: linea.productoId,
           presentacionId: linea.presentacionId,
-          cantidad: this.cantidades.get(linea.presentacionId)?.value ?? 0,
+          cantidad: this.cantidades.get(this.claveLinea(linea))?.value ?? 0,
         }))
       )
     );

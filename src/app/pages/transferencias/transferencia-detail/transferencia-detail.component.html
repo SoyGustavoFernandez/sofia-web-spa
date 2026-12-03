@@ -20,31 +20,30 @@
     ]"
     backRoute="/transferencias" />
   @if (!id || editando()) {
-    <div class="sofia-detail-card">
+    <div class="sofia-detail-card captura">
       @if (editando()) {
-        <h4 class="mb-3">{{ t('ui.lines') }}</h4>
+        <h4 class="captura-titulo">{{ t('ui.lines') }}</h4>
       }
-      @if (!editando()) {
-        <div class="row g-3">
-          <div class="col-md-6">
-            <mat-form-field appearance="outline" class="w-100"
-              ><mat-label>{{
-                t(pedido ? 'form.origenLabel' : 'form.destinoLabel')
-              }}</mat-label
-              ><mat-select
-                formControlName="sede"
-                (selectionChange)="lineas.set([]); calcular()">
-                @for (sede of sedes(); track sede.id) {
-                  <mat-option [value]="sede.id">{{ sede.nombre }}</mat-option>
-                }
-              </mat-select></mat-form-field
-            >
-          </div>
-        </div>
-      }
-      <div class="row g-3">
-        <div class="col-md-7">
-          <mat-form-field appearance="outline" class="w-100">
+      <div class="captura-campos" [class.captura-campos--edicion]="editando()">
+        @if (!editando()) {
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{
+              t(pedido ? 'form.origenLabel' : 'form.destinoLabel')
+            }}</mat-label>
+            <mat-select
+              formControlName="sede"
+              (selectionChange)="lineas.set([]); calcular()">
+              @for (sede of sedes(); track sede.id) {
+                <mat-option [value]="sede.id">{{ sede.nombre }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        }
+        <div class="captura-producto">
+          <mat-form-field
+            appearance="outline"
+            subscriptSizing="dynamic"
+            class="w-100">
             <mat-label>{{ t('flujo.producto') }}</mat-label>
             <input
               matInput
@@ -64,48 +63,45 @@
                 }}</mat-option>
               }
             </mat-autocomplete>
-            @if (disponible() !== null) {
-              <mat-hint>{{ t('flujo.restante') }}: {{ restante() }}</mat-hint>
+            @if (disponible()) {
+              <mat-hint>
+                @if (esPresentacion()) {
+                  {{ t('flujo.completos', { completos: restante() }) }}
+                  @if (sueltas() > 0) {
+                    · {{ t('flujo.sueltas', { sueltas: sueltas() }) }}
+                  }
+                } @else {
+                  {{ t('flujo.restante') }}: {{ restante() }}
+                }
+              </mat-hint>
             }
           </mat-form-field>
           @if (sinCoincidencias()) {
             <p role="status" class="search-info-text">
               {{ t('ui.noPresentation') }}
-              @if (auth.hasPermission('PresentacionesVenta', 'Leer')) {
-                <a routerLink="/presentaciones-venta">{{
-                  'nav.presentacionesVenta' | transloco
-                }}</a>
-              }
             </p>
           }
         </div>
-        <div class="col-md-2">
-          <mat-form-field appearance="outline" class="w-100"
-            ><mat-label>{{ t('flujo.cantidad') }}</mat-label
-            ><input
-              matInput
-              type="number"
-              min="1"
-              [max]="restante()"
-              formControlName="cantidad"
-          /></mat-form-field>
-        </div>
-        <div class="col-md-3">
-          <button
-            mat-stroked-button
-            [disabled]="
-              !disponible() ||
-              form.controls.cantidad.value <= 0 ||
-              form.controls.cantidad.value > restante()
-            "
-            (click)="agregar()">
-            <mat-icon>add</mat-icon>{{ t('flujo.agregar') }}
-          </button>
-        </div>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t('flujo.cantidad') }}</mat-label>
+          <input
+            matInput
+            type="number"
+            min="1"
+            [max]="restante()"
+            formControlName="cantidad" />
+        </mat-form-field>
+        <button
+          mat-stroked-button
+          type="button"
+          class="captura-agregar"
+          [disabled]="!cantidadAgregable(form.controls.cantidad.value)"
+          (click)="agregar()">
+          <mat-icon>add</mat-icon>{{ t('flujo.agregar') }}
+        </button>
       </div>
-    </div>
-    <div class="sofia-results-card">
-      <h4 id="medicamentos-agregados" class="sofia-results-header">
+
+      <h4 id="medicamentos-agregados" class="captura-seccion">
         {{ t('ui.selected') }}
       </h4>
       @if (lineas().length) {
@@ -126,7 +122,7 @@
                 {{ t('flujo.cantidad') }}
               </th>
               <td mat-cell *matCellDef="let linea" class="text-end">
-                @if (linea.maximo !== null) {
+                @if (linea.stockBase !== null) {
                   <mat-form-field
                     class="transferencia-cantidad"
                     appearance="outline"
@@ -135,11 +131,17 @@
                       matInput
                       type="number"
                       [formControl]="linea.cantidad"
+                      (input)="revalidar()"
                       [attr.aria-label]="
                         t('flujo.cantidad') + ': ' + linea.nombre
                       " />
                     <mat-error>{{
-                      t('flujo.cantidadInvalida', { max: linea.maximo })
+                      t(
+                        linea.presentacionId
+                          ? 'flujo.cantidadEntera'
+                          : 'flujo.cantidadInvalida',
+                        { max: maximo(linea) }
+                      )
                     }}</mat-error>
                   </mat-form-field>
                 } @else {
@@ -168,23 +170,26 @@
       } @else {
         <p class="search-info-text">{{ t('ui.emptyLines') }}</p>
       }
-      <div class="d-flex justify-content-end flex-wrap gap-2 mt-3">
-        @if (editando()) {
-          <button mat-button (click)="editando.set(false)">
-            {{ 'actions.cancel' | transloco }}
+
+      <div class="sofia-detail-bottom-actions">
+        <div class="sofia-detail-bottom-right">
+          @if (editando()) {
+            <button mat-button type="button" (click)="editando.set(false)">
+              {{ 'actions.cancel' | transloco }}
+            </button>
+          } @else {
+            <a mat-button routerLink="/transferencias">{{
+              'actions.cancel' | transloco
+            }}</a>
+          }
+          <button
+            mat-flat-button
+            color="primary"
+            [disabled]="ocupado() || !lineasValidas()"
+            (click)="editando() ? guardarEdicion() : crear()">
+            {{ t(editando() ? 'flujo.guardarEdicion' : 'form.btnGuardar') }}
           </button>
-        } @else {
-          <a mat-button routerLink="/transferencias">{{
-            'actions.cancel' | transloco
-          }}</a>
-        }
-        <button
-          mat-flat-button
-          color="primary"
-          [disabled]="ocupado() || !lineasValidas()"
-          (click)="editando() ? guardarEdicion() : crear()">
-          {{ t(editando() ? 'flujo.guardarEdicion' : 'form.btnGuardar') }}
-        </button>
+        </div>
       </div>
     </div>
   } @else if (datos(); as datos) {
@@ -209,7 +214,8 @@
           </h4>
           @if (datos.venceEl) {
             <div class="search-info-text">
-              {{ t('flujo.vence') }}: {{ datos.venceEl | date: 'short' }}
+              {{ t('flujo.vence') }}:
+              {{ datos.venceEl | date: 'dd/MM/yyyy HH:mm' }}
             </div>
           }
           <mat-chip-set
@@ -331,7 +337,7 @@
                         ' · ' +
                         linea.presentacion
                       "
-                      [formControl]="cantidades.get(linea.presentacionId)!" />
+                      [formControl]="cantidades.get(claveLinea(linea))!" />
                   </mat-form-field>
                 } @else {
                   {{ linea.aceptada }}
@@ -342,7 +348,7 @@
             <tr mat-row *matRowDef="let linea; columns: columnasSolicitud"></tr>
           </table>
         </div>
-        @for (linea of datos.solicitud; track linea.presentacionId) {
+        @for (linea of datos.solicitud; track claveLinea(linea)) {
           @if (
             datos.estadoLogistico !== 'Iniciada' &&
             datos.estadoLogistico !== 'Cancelada' &&
@@ -404,7 +410,13 @@
             >
             <ng-container matColumnDef="pendientes"
               ><th mat-header-cell *matHeaderCellDef>
-                {{ t('ui.pendientes') }}
+                {{
+                  t(
+                    datos.estadoLogistico === 'Cerrada_Con_Diferencia'
+                      ? 'ui.devueltas'
+                      : 'ui.pendientes'
+                  )
+                }}
               </th>
               <td mat-cell *matCellDef="let lote">
                 {{ lote.cantidadEnviada - (lote.cantidadRecibida ?? 0) }}
@@ -488,10 +500,8 @@
               ><mat-select
                 formControlName="producto"
                 (selectionChange)="buscarLotes()">
-                @for (linea of datos.solicitud; track linea.presentacionId) {
-                  <mat-option [value]="linea.productoId"
-                    >{{ linea.producto }} · {{ linea.presentacion }}</mat-option
-                  >
+                @for (total of balanceDespacho(); track total.id) {
+                  <mat-option [value]="total.id">{{ total.nombre }}</mat-option>
                 }
               </mat-select></mat-form-field
             >

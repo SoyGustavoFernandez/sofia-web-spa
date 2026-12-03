@@ -2,9 +2,12 @@ export interface Opcion {
   id: string;
   nombre: string;
   cantidad: number | null;
+  productoId?: string | null;
 }
 export interface CantidadPresentacion {
-  presentacionId: string;
+  productoId: string;
+  // Null when the quantity is in the base unit of the product
+  presentacionId: string | null;
   cantidad: number;
 }
 export interface LoteDespacho {
@@ -13,7 +16,7 @@ export interface LoteDespacho {
 }
 export interface Solicitud {
   productoId: string;
-  presentacionId: string;
+  presentacionId: string | null;
   producto: string;
   presentacion: string;
   unidadesPorPresentacion: number;

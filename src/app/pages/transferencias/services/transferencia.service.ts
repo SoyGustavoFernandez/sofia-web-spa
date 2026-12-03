@@ -67,9 +67,17 @@ export class TransferenciaService {
       params: { tipo, texto, ...(productoId ? { productoId } : {}) },
     });
   }
-  disponible(sucursalId: string, presentacionId: string) {
+  disponible(
+    sucursalId: string,
+    productoId: string,
+    presentacionId: string | null
+  ) {
     return this.http.get<Disponibilidad>(this.base + '/disponibilidad', {
-      params: { sucursalId, presentacionId },
+      params: {
+        sucursalId,
+        productoId,
+        ...(presentacionId ? { presentacionId } : {}),
+      },
     });
   }
   crear(

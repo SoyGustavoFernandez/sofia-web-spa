@@ -103,7 +103,12 @@ describe('TransferenciaDetailComponent - detalle posterior al despacho', () => {
 });
 
 describe('TransferenciaDetailComponent - búsqueda de presentaciones', () => {
-  const caja: Opcion = { id: 'caja', nombre: 'Demo - Caja', cantidad: 10 };
+  const caja: Opcion = {
+    id: 'caja',
+    productoId: 'producto',
+    nombre: 'Demo - Caja',
+    cantidad: 10,
+  };
   function setup() {
     const api = jasmine.createSpyObj<TransferenciaService>(
       'TransferenciaService',
@@ -221,8 +226,12 @@ describe('TransferenciaDetailComponent - búsqueda de presentaciones', () => {
     expect(component.lineas()).toEqual([]);
     expect(component.form.controls.presentacion.value).toBe('Demo');
     component.form.controls.presentacion.setValue(caja);
-    expect(api.disponible).toHaveBeenCalledWith('sede-origen', 'caja');
-    expect(component.disponible()).toBe(3);
+    expect(api.disponible).toHaveBeenCalledWith(
+      'sede-origen',
+      'producto',
+      'caja'
+    );
+    expect(component.restante()).toBe(3);
     component.agregar();
     expect(component.lineas().length).toBe(1);
     expect(component.lineas()[0].cantidad.value).toBe(1);
@@ -230,6 +239,58 @@ describe('TransferenciaDetailComponent - búsqueda de presentaciones', () => {
     expect(component.form.controls.sede.value).toBe('sede-origen');
     expect(component.disponible()).toBeNull();
   }));
+  it('envía sin presentación la cantidad elegida en unidades', () => {
+    const { component, api } = setup();
+    api.disponible.and.returnValue(
+      of({ disponibleBase: 20, unidadesPorPresentacion: 1 })
+    );
+    api.crear.and.returnValue(new Subject<string>());
+    component.form.controls.sede.setValue('origen');
+    component.form.controls.presentacion.setValue({
+      id: 'producto',
+      productoId: 'producto',
+      nombre: 'Demo - Tableta',
+      cantidad: 1,
+    });
+    expect(api.disponible).toHaveBeenCalledWith('origen', 'producto', null);
+    component.form.controls.cantidad.setValue(5);
+    component.agregar();
+    component.crear();
+    expect(api.crear).toHaveBeenCalledOnceWith('origen', true, [
+      { productoId: 'producto', presentacionId: null, cantidad: 5 },
+    ]);
+  });
+  it('descuenta lo agregado en otra forma y solo admite presentaciones enteras', () => {
+    const { component, api } = setup();
+    component.form.controls.sede.setValue('origen');
+    api.disponible.and.returnValue(
+      of({ disponibleBase: 283, unidadesPorPresentacion: 1 })
+    );
+    component.form.controls.presentacion.setValue({
+      id: 'producto',
+      productoId: 'producto',
+      nombre: 'Demo - Unidad',
+      cantidad: 1,
+    });
+    component.agregar();
+    api.disponible.and.returnValue(
+      of({ disponibleBase: 283, unidadesPorPresentacion: 10 })
+    );
+    component.form.controls.presentacion.setValue(caja);
+    expect(component.restante()).toBe(28);
+    expect(component.sueltas()).toBe(2);
+    component.form.controls.cantidad.setValue(1.5);
+    component.agregar();
+    expect(component.lineas().length).toBe(1);
+    component.form.controls.cantidad.setValue(28);
+    component.agregar();
+    const [unidades, cajas] = component.lineas();
+    expect(component.lineasValidas()).toBeTrue();
+    unidades.cantidad.setValue(4);
+    component.revalidar();
+    expect(cajas.cantidad.valid).toBeFalse();
+    expect(component.maximo(cajas)).toBe(27);
+  });
   it('suma 1 + 9 en una fila, respeta el stock y envía el total editado', () => {
     const { component, api } = setup();
     api.disponible.and.returnValue(
@@ -257,7 +318,7 @@ describe('TransferenciaDetailComponent - búsqueda de presentaciones', () => {
     control.setValue(7);
     component.crear();
     expect(api.crear).toHaveBeenCalledOnceWith('origen', true, [
-      { presentacionId: caja.id, cantidad: 7 },
+      { productoId: 'producto', presentacionId: caja.id, cantidad: 7 },
     ]);
   });
 });
