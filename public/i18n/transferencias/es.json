@@ -16,7 +16,8 @@
     "lines": "Medicamentos de la transferencia",
     "searchProduct": "Buscar medicamento",
     "selected": "Medicamentos agregados",
-    "emptyLines": "Todavía no agregaste medicamentos."
+    "emptyLines": "Todavía no agregaste medicamentos.",
+    "faltanteVuelve": "Las unidades que no llegaron volverán al stock de la sucursal que las envió."
   },
   "title": "Transferencias",
   "btnNueva": "Nueva Transferencia",

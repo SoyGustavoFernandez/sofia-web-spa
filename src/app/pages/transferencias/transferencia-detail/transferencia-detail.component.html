@@ -592,6 +592,11 @@
         <h4 id="accion-transferencia" class="mb-3">
           {{ t(diferencia ? 'flujo.cerrar' : 'ui.cancelacion') }}
         </h4>
+        @if (diferencia) {
+          <p class="search-info-text" data-testid="aviso-faltante">
+            {{ t('ui.faltanteVuelve') }}
+          </p>
+        }
         <div class="row">
           <div class="col-md-6">
             <mat-form-field appearance="outline" class="w-100"

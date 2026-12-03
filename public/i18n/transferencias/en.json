@@ -16,7 +16,8 @@
     "lines": "Transfer items",
     "searchProduct": "Search for a medicine",
     "selected": "Added medicines",
-    "emptyLines": "No medicines added yet."
+    "emptyLines": "No medicines added yet.",
+    "faltanteVuelve": "The units that did not arrive will go back to the stock of the sending branch."
   },
   "title": "Transfers",
   "btnNueva": "New Transfer",
