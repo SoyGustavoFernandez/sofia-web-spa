@@ -99,7 +99,8 @@ describe('ServiciosHoyComponent', () => {
 
   it('offers no reminder once the appointment time has passed', () => {
     const component = crear();
-    const atrasada = cita({ fechaHora: enMinutos(-5) });
+    // Half a minute of margin, so the elapsed whole minutes do not depend on how fast the test runs
+    const atrasada = cita({ fechaHora: enMinutos(-5.5) });
 
     expect(component.atraso(atrasada)).toBe('5 min');
     expect(component.enlaceRecordatorio(atrasada)).toBeNull();
