@@ -27,9 +27,13 @@
   "panelTitle": "Gestión completa de tu farmacia",
   "forgotPage": {
     "title": "Recupera tu contraseña",
-    "subtitle": "Ingresa tu usuario y te enviaremos un enlace al correo registrado de tu empleado para crear una nueva contraseña.",
+    "subtitle": "Ingresa tu correo y te enviaremos un enlace para crear una nueva contraseña.",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "nombre@correo.com",
+    "emailRequired": "El correo es obligatorio",
+    "emailInvalid": "Ingresa un correo válido",
     "submit": "Enviar enlace",
-    "sent": "Si el usuario existe y tiene un correo registrado, recibirás un enlace para restablecer tu contraseña. Revisa tu bandeja de entrada: el enlace es válido por 1 hora.",
+    "sent": "Si el correo está registrado, recibirás un enlace en unos minutos. Es válido por 1 hora; revisa también la carpeta de spam.",
     "error": "No se pudo procesar la solicitud. Inténtalo de nuevo."
   },
   "resetPage": {

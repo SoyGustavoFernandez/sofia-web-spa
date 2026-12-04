@@ -106,8 +106,8 @@ export class AuthService {
   }
 
   // Anonymous and cookie-free: the API answers the same whether or not the account exists
-  forgotPassword(nombreUsuario: string): Observable<void> {
-    return this.http.post(`${BASE}/forgot-password`, { nombreUsuario }).pipe(map(() => undefined));
+  forgotPassword(email: string): Observable<void> {
+    return this.http.post(`${BASE}/forgot-password`, { email }).pipe(map(() => undefined));
   }
 
   resetPassword(req: ResetPasswordRequest): Observable<void> {

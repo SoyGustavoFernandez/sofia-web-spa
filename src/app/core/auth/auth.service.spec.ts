@@ -396,15 +396,15 @@ describe('AuthService', () => {
     req.flush(null, { status: 204, statusText: 'No Content' });
   });
 
-  it('forgotPassword() posts only the username, without cookies or the CSRF header', () => {
+  it('forgotPassword() posts only the email, without cookies or the CSRF header', () => {
     createService();
     let completed = false;
 
-    service.forgotPassword('ana').subscribe({ complete: () => (completed = true) });
+    service.forgotPassword('ana@farmacia.pe').subscribe({ complete: () => (completed = true) });
 
     const req = httpMock.expectOne(`${AUTH_BASE}/forgot-password`);
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({ nombreUsuario: 'ana' });
+    expect(req.request.body).toEqual({ email: 'ana@farmacia.pe' });
     expect(req.request.withCredentials).toBeFalse();
     expect(req.request.headers.has('X-SOFIA-CSRF')).toBeFalse();
     req.flush({ message: 'generic' });

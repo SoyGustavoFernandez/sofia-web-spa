@@ -20,7 +20,7 @@ function setup() {
 }
 
 describe('ForgotPasswordComponent', () => {
-  it('does not call the API without a username', () => {
+  it('does not call the API without an email', () => {
     const { component, httpMock } = setup();
 
     component.submit();
@@ -29,13 +29,23 @@ describe('ForgotPasswordComponent', () => {
     httpMock.expectNone(URL);
   });
 
-  it('sends the trimmed username and shows the generic confirmation', () => {
+  it('does not call the API with a malformed email', () => {
+    const { component, httpMock } = setup();
+    component.form.setValue({ email: 'ana' });
+
+    component.submit();
+
+    expect(component.form.controls.email.hasError('email')).toBeTrue();
+    httpMock.expectNone(URL);
+  });
+
+  it('sends the email and shows the generic confirmation', () => {
     const { fixture, component, httpMock } = setup();
-    component.form.setValue({ usuario: '  ana  ' });
+    component.form.setValue({ email: 'ana@farmacia.pe' });
 
     component.submit();
     const req = httpMock.expectOne(URL);
-    expect(req.request.body).toEqual({ nombreUsuario: 'ana' });
+    expect(req.request.body).toEqual({ email: 'ana@farmacia.pe' });
     req.flush({ message: 'If the account exists, a recovery link will be sent to the registered contact.' });
     fixture.detectChanges();
 
@@ -46,7 +56,7 @@ describe('ForgotPasswordComponent', () => {
 
   it('shows a rate-limit message on 429 and keeps the form', () => {
     const { component, httpMock } = setup();
-    component.form.setValue({ usuario: 'ana' });
+    component.form.setValue({ email: 'ana@farmacia.pe' });
 
     component.submit();
     httpMock.expectOne(URL).flush(null, { status: 429, statusText: 'Too Many Requests' });
@@ -58,7 +68,7 @@ describe('ForgotPasswordComponent', () => {
 
   it('shows a generic error when the request fails for another reason', () => {
     const { component, httpMock } = setup();
-    component.form.setValue({ usuario: 'ana' });
+    component.form.setValue({ email: 'ana@farmacia.pe' });
 
     component.submit();
     httpMock.expectOne(URL).flush(null, { status: 500, statusText: 'Server Error' });

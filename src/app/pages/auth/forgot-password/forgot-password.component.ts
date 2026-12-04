@@ -39,7 +39,7 @@ export class ForgotPasswordComponent {
   readonly error = signal<string | null>(null);
 
   readonly form = this.fb.nonNullable.group({
-    usuario: ['', [Validators.required, Validators.maxLength(50)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
   });
 
   submit(): void {
@@ -50,7 +50,7 @@ export class ForgotPasswordComponent {
     }
     this.submitting.set(true);
 
-    this.auth.forgotPassword(this.form.getRawValue().usuario.trim()).subscribe({
+    this.auth.forgotPassword(this.form.getRawValue().email.trim()).subscribe({
       // Same message whether or not the account exists, as the API intends
       next: () => {
         this.submitting.set(false);

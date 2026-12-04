@@ -27,9 +27,13 @@
   "panelTitle": "Complete management for your pharmacy",
   "forgotPage": {
     "title": "Recover your password",
-    "subtitle": "Enter your username and we will send a link to your employee's registered email to create a new password.",
+    "subtitle": "Enter your email and we will send you a link to create a new password.",
+    "email": "Email",
+    "emailPlaceholder": "name@email.com",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email",
     "submit": "Send link",
-    "sent": "If the user exists and has a registered email, you will receive a link to reset your password. Check your inbox: the link is valid for 1 hour.",
+    "sent": "If the email is registered, you will receive a link in a few minutes. It is valid for 1 hour; check your spam folder too.",
     "error": "The request could not be processed. Please try again."
   },
   "resetPage": {
