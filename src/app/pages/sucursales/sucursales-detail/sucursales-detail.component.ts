@@ -12,12 +12,20 @@ import { ConfirmDialogComponent, ConfirmDialogData } from '@shared/components/co
 import { AutocompleteInputComponent } from '@shared/components/autocomplete-input/autocomplete-input.component';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { SucursalService } from '../services/sucursal.service';
-import { SucursalDetail, EmpleadoItem } from '../models/sucursal.model';
+import {
+  SucursalDetail,
+  EmpleadoItem,
+  FORMATOS_IMPRESION,
+  FORMATO_IMPRESION_DEFAULT,
+  FormatoImpresion,
+} from '../models/sucursal.model';
+import { SUNAT_ERROR_KEYS } from '@shared/utils/sunat-error.util';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'Sucursal.NumeroLicencia.Duplicado': 'sucursales.detail.duplicate-licencia',
+  ...SUNAT_ERROR_KEYS,
 };
 
 @Component({
@@ -56,11 +64,14 @@ export class SucursalesDetailComponent implements OnInit {
   private gerenteId: string | null = null;
 
   readonly gerenteNombreInicial = signal<string>('');
+  readonly formatosImpresion = FORMATOS_IMPRESION;
 
   readonly form = this.fb.group({
     nombre: ['', [Validators.required, Validators.maxLength(100)]],
     direccionFisica: ['', [Validators.required, Validators.maxLength(255)]],
     numeroLicencia: ['', [Validators.required, Validators.maxLength(50)]],
+    codigoEstablecimiento: ['', [Validators.pattern(/^\d{4}$/)]],
+    formatoImpresion: [FORMATO_IMPRESION_DEFAULT as FormatoImpresion],
   });
 
   readonly breadcrumbs: BreadcrumbItem[] = [
@@ -97,6 +108,8 @@ export class SucursalesDetailComponent implements OnInit {
           nombre: data.nombre,
           direccionFisica: data.direccionFisica,
           numeroLicencia: data.numeroLicencia,
+          codigoEstablecimiento: data.codigoEstablecimiento ?? '',
+          formatoImpresion: data.formatoImpresion ?? FORMATO_IMPRESION_DEFAULT,
         });
         this.loading.set(false);
       },
@@ -123,6 +136,8 @@ export class SucursalesDetailComponent implements OnInit {
         nombre: this.snapshot?.nombre ?? '',
         direccionFisica: this.snapshot?.direccionFisica ?? '',
         numeroLicencia: this.snapshot?.numeroLicencia ?? '',
+        codigoEstablecimiento: this.snapshot?.codigoEstablecimiento ?? '',
+        formatoImpresion: this.snapshot?.formatoImpresion ?? FORMATO_IMPRESION_DEFAULT,
       });
       this.form.disable();
     }
@@ -138,12 +153,14 @@ export class SucursalesDetailComponent implements OnInit {
       return;
     }
     this.saving.set(true);
-    const { nombre, direccionFisica, numeroLicencia } = this.form.value;
+    const { nombre, direccionFisica, numeroLicencia, codigoEstablecimiento, formatoImpresion } = this.form.value;
     const body = {
       nombre: nombre!,
       direccionFisica: direccionFisica!,
       numeroLicencia: numeroLicencia!,
       gerenteId: this.gerenteId ?? undefined,
+      codigoEstablecimiento: codigoEstablecimiento ?? '',
+      formatoImpresion: formatoImpresion ?? FORMATO_IMPRESION_DEFAULT,
     };
 
     if (this.isNew()) {

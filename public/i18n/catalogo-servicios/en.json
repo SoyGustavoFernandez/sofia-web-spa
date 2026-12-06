@@ -17,7 +17,8 @@
     "nombre": "Service",
     "precio": "Price",
     "aplicaMedicamento": "Applies a medicine",
-    "registraResultado": "Records a result"
+    "registraResultado": "Records a result",
+    "afectacionIgv": "IGV tax treatment"
   },
   "detail": {
     "precio-invalido": "Must be greater than 0.",

@@ -2,6 +2,8 @@
   "title": "POS Register Management",
   "nuevaVentaTitle": "Point of Sale Checkout (POS)",
   "actions": {
+    "esperandoSunat": "Waiting for SUNAT",
+    "imprimirTicketProvisional": "Print provisional ticket",
     "aperturar": "Open Register",
     "cerrar": "Close Register",
     "cancelar": "Cancel",
@@ -80,7 +82,6 @@
     "motivoAnulacionLabel": "Cancellation Reason:",
     "recetaVerificadaLabel": "Prescription check",
     "recetaVerificadaPor": "Prescription verified by {{nombre}} on {{fecha}}",
-    "comprobanteTitle": "Receipt",
     "detallesTitle": "Sold Products",
     "pagosTitle": "Registered Payments",
     "colProducto": "Product",
@@ -226,7 +227,15 @@
     "servicioTitle": "Service",
     "descartarAtencion": "Discard",
     "medicamentoAplicado": "Medicine applied",
-    "agregaMedicamento": "Add the medicine to the cart."
+    "agregaMedicamento": "Add the medicine to the cart.",
+    "comprobanteTitle": "Receipt",
+    "boleta": "Boleta",
+    "factura": "Factura",
+    "rucLabel": "RUC",
+    "razonSocialLabel": "Legal name",
+    "direccionLabel": "Address (optional)",
+    "rucError": "Enter a valid 11-digit RUC",
+    "razonSocialError": "Enter the legal name"
   },
   "transferDialog": {
     "title": "Request Inter-Branch Transfer",
@@ -241,6 +250,9 @@
     "sucursalAvailable": "({{count}} un. available)"
   },
   "comprobante": {
+    "sunatEnviando": "Sending the receipt to SUNAT…",
+    "sunatListo": "The electronic receipt is ready to print.",
+    "sunatNoDisponible": "The electronic receipt is not available yet. You can print the provisional ticket and reprint later from the sale details.",
     "title": "Sale Processed Successfully",
     "subtitle": "Receipt registered. Pending submission to SUNAT.",
     "boletaNumero": "Receipt No:",
@@ -248,7 +260,8 @@
     "totalPagado": "Total Paid:",
     "medioPago": "Payment Method:",
     "rucLabel": "RUC:",
-    "documentoLabel": "Document:"
+    "documentoLabel": "Document:",
+    "direccionLabel": "Address:"
   },
   "dialogs": {
     "aperturaTitle": "Open Shift Register",
@@ -285,7 +298,8 @@
     "itemsCountText": "{{count}} product(s)",
     "recibidoLabel": "Amount Received:",
     "vueltoLabel": "Change Given:",
-    "btnConfirmar": "Confirm and Process Sale"
+    "btnConfirmar": "Confirm and Process Sale",
+    "comprobanteLabel": "Receipt"
   },
   "reportDialog": {
     "title": "Cash Register Closing Report",
@@ -368,5 +382,38 @@
     "Aceptado": "Accepted by SUNAT",
     "Rechazado": "Rejected by SUNAT",
     "Anulado": "Voided"
+  },
+  "sunat": {
+    "title": "SUNAT electronic billing",
+    "formato": "PDF format",
+    "actualizar": "Refresh status",
+    "respuesta": "SUNAT:",
+    "proximoIntento": "Next attempt:",
+    "imprimir": "Print",
+    "pdf": "Download PDF",
+    "xml": "XML",
+    "cdr": "CDR",
+    "reintentar": "Retry sending",
+    "reintentoOk": "The receipt is back in the sending queue",
+    "reintentoError": "The sending could not be retried",
+    "archivoError": "The document could not be retrieved",
+    "cargaError": "The SUNAT status could not be read",
+    "tipo": {
+      "boleta": "Boleta",
+      "factura": "Factura",
+      "notaCredito": "Credit note",
+      "comprobante": "Receipt"
+    },
+    "estado": {
+      "sinEnviar": "Not sent",
+      "Pendiente": "Waiting to be sent",
+      "EnProceso": "In progress",
+      "Aceptado": "Accepted",
+      "Observado": "Accepted with remarks",
+      "Rechazado": "Rejected",
+      "Fallido": "Sending failed",
+      "BajaEnCurso": "Cancellation in progress",
+      "DadoDeBaja": "Cancelled"
+    }
   }
 }

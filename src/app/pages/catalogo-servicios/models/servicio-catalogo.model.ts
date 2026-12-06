@@ -13,6 +13,7 @@ export interface ServicioCatalogo {
   precio: number;
   aplicaMedicamento: boolean;
   registraResultado: boolean;
+  afectacionIgv?: number;
 }
 
 export interface SaveServicioCatalogoRequest {
@@ -20,6 +21,7 @@ export interface SaveServicioCatalogoRequest {
   precio: number;
   aplicaMedicamento: boolean;
   registraResultado: boolean;
+  afectacionIgv?: number;
 }
 
 export interface ServicioCatalogoFilters {

@@ -32,6 +32,7 @@ import {
   ComprobanteDialogComponent,
   ComprobanteDialogData,
 } from '../dialogs/comprobante-dialog/comprobante-dialog.component';
+import { VentaSunatComponent } from './venta-sunat/venta-sunat.component';
 
 // Backend void-rule codes that have a specific message instead of the generic void error
 const ANULAR_ERROR_KEYS: Record<string, string> = {
@@ -44,6 +45,7 @@ const ANULAR_ERROR_KEYS: Record<string, string> = {
   selector: 'app-venta-detail',
   standalone: true,
   templateUrl: './venta-detail.component.html',
+  styleUrl: './venta-detail.component.scss',
   providers: [provideTranslocoScope('pos')],
   imports: [
     CommonModule,
@@ -51,6 +53,7 @@ const ANULAR_ERROR_KEYS: Record<string, string> = {
     TranslocoModule,
     MaterialModule,
     PageHeaderComponent,
+    VentaSunatComponent,
   ],
 })
 export class VentaDetailComponent implements OnInit {
@@ -65,6 +68,7 @@ export class VentaDetailComponent implements OnInit {
   readonly loading = signal(true);
   readonly anulando = signal(false);
   readonly venta = signal<VentaConDetalle | null>(null);
+  readonly documentoSunatImprimible = signal(false);
 
   readonly breadcrumbs: BreadcrumbItem[] = [
     { label: 'breadcrumbs.home', route: '/dashboard' },
@@ -100,6 +104,7 @@ export class VentaDetailComponent implements OnInit {
 
   private load(id: string): void {
     this.loading.set(true);
+    this.documentoSunatImprimible.set(false);
     this.service.getById(id).subscribe({
       next: venta => {
         this.venta.set(venta);
@@ -189,6 +194,7 @@ export class VentaDetailComponent implements OnInit {
     const subtotal = total / 1.18;
     const igv = total - subtotal;
     const data: ComprobanteDialogData = {
+      ventaId: v.id,
       comprobante: v.comprobante,
       total,
       subtotal,
@@ -217,7 +223,11 @@ export class VentaDetailComponent implements OnInit {
         monto: p.montoPagado,
       })),
       vuelto: this.vueltoVenta(v),
+      // A factura is addressed to the company, not to the patient
       clienteNombre:
+        (v.comprobante?.tipo === 'Factura'
+          ? v.comprobante.clienteNombre
+          : null) ??
         (v.clienteId ? v.clienteNombre : null) ??
         this.transloco.translate('pos.checkout.clienteEventual'),
       cajeroNombre: v.empleadoNombre,

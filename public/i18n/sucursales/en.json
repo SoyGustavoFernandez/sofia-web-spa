@@ -22,13 +22,17 @@
     "delete-in-use": "You cannot delete this branch because it has employees, users, roles, stock, sales or other records associated with it.",
     "delete-confirm-title": "Confirm deletion",
     "delete-confirm-message": "Are you sure you want to delete this branch?",
-    "load-error": "Error loading branch"
+    "load-error": "Error loading branch",
+    "codigoEstablecimiento-hint": "0000 is the tax address",
+    "codigoEstablecimiento-error": "It must be 4 digits"
   },
   "fields": {
     "nombre": "Name",
     "direccionFisica": "Physical Address",
     "numeroLicencia": "License No.",
-    "gerente": "Manager"
+    "gerente": "Manager",
+    "codigoEstablecimiento": "SUNAT establishment code",
+    "formatoImpresion": "Print format"
   },
   "table": {
     "nombre": "Name",

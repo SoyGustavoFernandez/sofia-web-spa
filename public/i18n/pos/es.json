@@ -2,6 +2,8 @@
   "title": "Gestión de Caja y Punto de Venta POS",
   "nuevaVentaTitle": "Terminal de Punto de Venta (POS)",
   "actions": {
+    "esperandoSunat": "Esperando a SUNAT",
+    "imprimirTicketProvisional": "Imprimir ticket provisional",
     "aperturar": "Aperturar Caja",
     "cerrar": "Cerrar Caja",
     "cancelar": "Cancelar",
@@ -80,7 +82,6 @@
     "motivoAnulacionLabel": "Motivo de Anulación:",
     "recetaVerificadaLabel": "Verificación de receta",
     "recetaVerificadaPor": "Receta verificada por {{nombre}} el {{fecha}}",
-    "comprobanteTitle": "Comprobante",
     "detallesTitle": "Productos Vendidos",
     "pagosTitle": "Pagos Registrados",
     "colProducto": "Producto",
@@ -226,7 +227,15 @@
     "servicioTitle": "Servicio",
     "descartarAtencion": "Descartar",
     "medicamentoAplicado": "Medicamento que se aplica",
-    "agregaMedicamento": "Agrega el medicamento al carrito."
+    "agregaMedicamento": "Agrega el medicamento al carrito.",
+    "comprobanteTitle": "Comprobante",
+    "boleta": "Boleta",
+    "factura": "Factura",
+    "rucLabel": "RUC",
+    "razonSocialLabel": "Razón social",
+    "direccionLabel": "Dirección (opcional)",
+    "rucError": "Ingresa un RUC válido de 11 dígitos",
+    "razonSocialError": "Ingresa la razón social"
   },
   "transferDialog": {
     "title": "Solicitar Transferencia entre Sedes",
@@ -241,6 +250,9 @@
     "sucursalAvailable": "({{count}} un. disponibles)"
   },
   "comprobante": {
+    "sunatEnviando": "Enviando el comprobante a SUNAT…",
+    "sunatListo": "Comprobante electrónico listo para imprimir.",
+    "sunatNoDisponible": "El comprobante electrónico aún no está disponible. Puedes imprimir el ticket provisional y reimprimir después desde el detalle de la venta.",
     "title": "Venta Procesada Exitosamente",
     "subtitle": "Comprobante registrado. Pendiente de envío a SUNAT.",
     "boletaNumero": "Nº Comprobante:",
@@ -248,7 +260,8 @@
     "totalPagado": "Total Pagado:",
     "medioPago": "Medio de Pago:",
     "rucLabel": "RUC:",
-    "documentoLabel": "Documento:"
+    "documentoLabel": "Documento:",
+    "direccionLabel": "Dirección:"
   },
   "dialogs": {
     "aperturaTitle": "Aperturar Caja de Turno",
@@ -285,7 +298,8 @@
     "itemsCountText": "{{count}} producto(s)",
     "recibidoLabel": "Monto Recibido:",
     "vueltoLabel": "Vuelto Entregado:",
-    "btnConfirmar": "Confirmar y Procesar Venta"
+    "btnConfirmar": "Confirmar y Procesar Venta",
+    "comprobanteLabel": "Comprobante"
   },
   "reportDialog": {
     "title": "Reporte de Cierre de Caja",
@@ -368,5 +382,38 @@
     "Aceptado": "Aceptado por SUNAT",
     "Rechazado": "Rechazado por SUNAT",
     "Anulado": "Anulado"
+  },
+  "sunat": {
+    "title": "Facturación electrónica SUNAT",
+    "formato": "Formato del PDF",
+    "actualizar": "Actualizar estado",
+    "respuesta": "SUNAT:",
+    "proximoIntento": "Próximo intento:",
+    "imprimir": "Imprimir",
+    "pdf": "Descargar PDF",
+    "xml": "XML",
+    "cdr": "CDR",
+    "reintentar": "Reintentar envío",
+    "reintentoOk": "El comprobante volvió a la cola de envío",
+    "reintentoError": "No se pudo reintentar el envío",
+    "archivoError": "No se pudo obtener el documento",
+    "cargaError": "No se pudo consultar el estado en SUNAT",
+    "tipo": {
+      "boleta": "Boleta",
+      "factura": "Factura",
+      "notaCredito": "Nota de crédito",
+      "comprobante": "Comprobante"
+    },
+    "estado": {
+      "sinEnviar": "Sin enviar",
+      "Pendiente": "Pendiente de envío",
+      "EnProceso": "En proceso",
+      "Aceptado": "Aceptado",
+      "Observado": "Aceptado con observaciones",
+      "Rechazado": "Rechazado",
+      "Fallido": "Falló el envío",
+      "BajaEnCurso": "Baja en curso",
+      "DadoDeBaja": "Dado de baja"
+    }
   }
 }

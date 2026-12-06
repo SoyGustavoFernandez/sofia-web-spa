@@ -18,7 +18,7 @@ import {
 } from '@jsverse/transloco';
 import { MatDialog } from '@angular/material/dialog';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { forkJoin, of, Subject } from 'rxjs';
 import {
   catchError,
@@ -45,6 +45,9 @@ import {
   LoteDisponibleVenta,
   PresentacionProductoVenta,
 } from '../models/venta.model';
+import { TipoComprobante } from '../../series-fiscales/models/serie-fiscal.model';
+import { rucValidator } from '@shared/utils/ruc.util';
+import { SUNAT_ERROR_KEYS } from '@shared/utils/sunat-error.util';
 import { SesionCajaService } from '../../sesiones-caja/services/sesion-caja.service';
 import { EstadoSesion } from '../../sesiones-caja/models/sesion-caja.model';
 import { MedicamentoService } from '../../medicamentos/services/medicamento.service';
@@ -103,12 +106,15 @@ interface PagoLine {
 }
 
 type CatalogTab = 'buscar' | 'receta';
+// SUNAT catalog 06 code of a patient identified by RUC
+const TIPO_DOCUMENTO_RUC = '6';
 type VentaDraft = PosDraft<CartLine, PagoLine, AseguradoraListItem>;
 
 const VERIFICACION_RECETA_REQUERIDA = 'Venta.Receta.VerificacionRequerida';
 
 // Backend business-rule codes that have a specific message instead of the generic sale error
 const VENTA_ERROR_KEYS: Record<string, string> = {
+  ...SUNAT_ERROR_KEYS,
   'Venta.SinPrecio': 'pos.messages.sinPrecio',
   'Venta.Seguro.MontoInvalido': 'pos.messages.seguroMontoInvalido',
   'CreateVentaCommand.MontoCubiertoSeguro': 'pos.messages.seguroMontoInvalido',
@@ -327,6 +333,32 @@ export class NuevaVentaComponent implements OnInit {
     this.pagos().length === 1 ? this.pagos()[0].metodoPago : null
   );
 
+  // ── Receipt type ────────────────────────────────────────
+  readonly TipoComprobante = TipoComprobante;
+  // Never persisted in drafts, which hold no customer data
+  readonly tipoComprobante = signal(TipoComprobante.Boleta);
+  readonly facturaForm = this.fb.nonNullable.group({
+    ruc: ['', [Validators.required, rucValidator]],
+    razonSocial: [
+      '',
+      [
+        Validators.required,
+        Validators.pattern(/\S/),
+        Validators.maxLength(200),
+      ],
+    ],
+    direccion: ['', [Validators.maxLength(200)]],
+  });
+  private readonly facturaStatus = toSignal(this.facturaForm.statusChanges, {
+    initialValue: this.facturaForm.status,
+  });
+  readonly esFactura = computed(
+    () => this.tipoComprobante() === TipoComprobante.Factura
+  );
+  readonly comprobanteCompleto = computed(
+    () => !this.esFactura() || this.facturaStatus() === 'VALID'
+  );
+
   readonly subtotalBruto = computed(
     () =>
       this.cart().reduce((s, l) => s + l.cantidad * l.precioUnitario, 0) +
@@ -384,6 +416,7 @@ export class NuevaVentaComponent implements OnInit {
       this.referenciasCompletas() &&
       this.montoCubiertoValido() &&
       recetaConfirmada &&
+      this.comprobanteCompleto() &&
       !this.recetaAvisoKey() &&
       !this.procesando()
     );
@@ -1186,12 +1219,25 @@ export class NuevaVentaComponent implements OnInit {
     this.selectedCliente.set(paciente);
     this.clienteOptions.set([]);
     this.cargarRecetasCliente(paciente.id);
+    this.precargarFactura(paciente);
+  }
+
+  // A customer registered with a RUC prefills the factura data until the cashier types their own
+  private precargarFactura(paciente: PacienteListItem | null): void {
+    if (this.facturaForm.dirty) return;
+    const conRuc = paciente?.tipoDocumento === TIPO_DOCUMENTO_RUC;
+    this.facturaForm.setValue({
+      ruc: conRuc ? paciente.docIdentidadGub : '',
+      razonSocial: conRuc ? paciente.nombreApellidos : '',
+      direccion: '',
+    });
   }
 
   limpiarCliente(): void {
     this.clienteForm.controls.clienteNombre.setValue('', { emitEvent: false });
     this.selectedCliente.set(null);
     this.limpiarRecetasCliente();
+    this.precargarFactura(null);
   }
 
   private cargarRecetasCliente(clienteId: string, recetaId = ''): void {
@@ -1355,6 +1401,9 @@ export class NuevaVentaComponent implements OnInit {
         this.transloco.translate('pos.checkout.clienteEventual'),
       metodosPago: this.pagos().map(p => this.metodoPagoLabel(p.metodoPago)),
       montoPendiente: this.montoPendiente(),
+      comprobanteTipo: this.transloco.translate(
+        this.esFactura() ? 'pos.checkout.factura' : 'pos.checkout.boleta'
+      ),
     };
 
     const ref = this.dialog.open(ConfirmarVentaDialogComponent, {
@@ -1446,6 +1495,7 @@ export class NuevaVentaComponent implements OnInit {
           aseguradoraId: this.selectedAseguradora()?.id,
           montoCubiertoSeguro: this.montoCubiertoRequest(),
           recetaVerificada,
+          ...this.comprobanteRequest(),
         })
       : this.ventaService.crear({
           clienteId: this.selectedCliente()?.id,
@@ -1456,6 +1506,7 @@ export class NuevaVentaComponent implements OnInit {
           montoCubiertoSeguro: this.montoCubiertoRequest(),
           recetaVerificada,
           atencion: this.atencionRequest(),
+          ...this.comprobanteRequest(),
         });
 
     venta$.subscribe({
@@ -1463,6 +1514,7 @@ export class NuevaVentaComponent implements OnInit {
         this.procesando.set(false);
         localStorage.removeItem(this.draftKey);
         const dialogData: ComprobanteDialogData = {
+          ventaId: res.ventaId,
           comprobante: res.comprobante,
           total: this.montoAPagar(),
           subtotal: this.subtotalSinIgv(),
@@ -1483,7 +1535,9 @@ export class NuevaVentaComponent implements OnInit {
             monto: p.monto,
           })),
           vuelto: this.cambioAEntregar(),
+          // A factura is addressed to the company, not to the patient
           clienteNombre:
+            (this.esFactura() ? res.comprobante?.clienteNombre : null) ??
             this.selectedCliente()?.nombreApellidos ??
             this.transloco.translate('pos.checkout.clienteEventual'),
           cajeroNombre: this.authService.currentUser()?.fullName ?? null,
@@ -1520,6 +1574,23 @@ export class NuevaVentaComponent implements OnInit {
       this.exigirRegistroReceta.set(false);
       this.verificacionPedidaPorServidor.set(true);
     }
+  }
+
+  // A boleta is the backend default, so only a factura sends the new fields
+  private comprobanteRequest(): Pick<
+    CreateVentaRequest,
+    'tipoComprobante' | 'clienteFactura'
+  > {
+    if (!this.esFactura()) return {};
+    const { ruc, razonSocial, direccion } = this.facturaForm.getRawValue();
+    return {
+      tipoComprobante: TipoComprobante.Factura,
+      clienteFactura: {
+        ruc,
+        razonSocial: razonSocial.trim(),
+        direccion: direccion.trim() || undefined,
+      },
+    };
   }
 
   private atencionRequest(): AtencionPendiente['datos'] | undefined {
@@ -1568,6 +1639,8 @@ export class NuevaVentaComponent implements OnInit {
     this.loteAplicado.set('');
     this.cart.set([]);
     this.resetPagos();
+    this.tipoComprobante.set(TipoComprobante.Boleta);
+    this.facturaForm.reset();
     this.limpiarCliente();
     this.seguroForm.reset();
     this.selectedAseguradora.set(null);

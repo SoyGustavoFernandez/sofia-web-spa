@@ -63,6 +63,34 @@
           </div>
 
           <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.codigoEstablecimiento') }}</mat-label>
+              <input
+                matInput
+                inputmode="numeric"
+                formControlName="codigoEstablecimiento"
+                maxlength="4" />
+              <mat-hint>{{ t('detail.codigoEstablecimiento-hint') }}</mat-hint>
+              <mat-error>{{
+                t('detail.codigoEstablecimiento-error')
+              }}</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.formatoImpresion') }}</mat-label>
+              <mat-select formControlName="formatoImpresion">
+                @for (f of formatosImpresion; track f) {
+                  <mat-option [value]="f">{{
+                    'formatoImpresion.' + f | transloco
+                  }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="col-md-4">
             @if (isEditMode()) {
               <csw-autocomplete-input
                 [fetch]="fetchEmpleados"

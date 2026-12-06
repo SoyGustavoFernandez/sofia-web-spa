@@ -22,13 +22,17 @@
     "delete-in-use": "No puedes eliminar esta sucursal porque tiene empleados, usuarios, roles, stock, ventas u otros registros asociados.",
     "delete-confirm-title": "Confirmar eliminación",
     "delete-confirm-message": "¿Estás seguro de que deseas eliminar esta sucursal?",
-    "load-error": "Error al cargar la sucursal"
+    "load-error": "Error al cargar la sucursal",
+    "codigoEstablecimiento-hint": "0000 es el domicilio fiscal",
+    "codigoEstablecimiento-error": "Deben ser 4 dígitos"
   },
   "fields": {
     "nombre": "Nombre",
     "direccionFisica": "Dirección Física",
     "numeroLicencia": "Nº de Licencia",
-    "gerente": "Gerente"
+    "gerente": "Gerente",
+    "codigoEstablecimiento": "Código de establecimiento SUNAT",
+    "formatoImpresion": "Formato de impresión"
   },
   "table": {
     "nombre": "Nombre",

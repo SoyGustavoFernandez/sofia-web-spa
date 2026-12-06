@@ -71,7 +71,12 @@ function setup(options: { id: string; esAdminPlataforma: boolean; empresa?: Part
 }
 
 describe('EmpresaDetailComponent', () => {
-  afterEach(() => TestBed.inject(HttpTestingController).verify());
+  afterEach(() => {
+    const http = TestBed.inject(HttpTestingController);
+    // The billing card of the platform operator has its own spec
+    http.match(request => request.url.endsWith('/facturacion-sunat'));
+    http.verify();
+  });
 
   it('shows a company user only the edit action on its own company', () => {
     const { query } = setup({ id: PROPIA_ID, esAdminPlataforma: false });

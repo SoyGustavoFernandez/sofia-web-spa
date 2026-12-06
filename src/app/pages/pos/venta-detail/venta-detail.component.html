@@ -13,18 +13,16 @@
     } @else if (venta()) {
       @let v = venta()!;
       <div class="sofia-detail-card">
-        <div
-          class="d-flex justify-content-between align-items-center pb-3 border-bottom"
-          style="margin-bottom: 1rem">
+        <div class="venta-encabezado">
           <div>
-            <h4 class="mb-1">{{ v.codigoVenta }}</h4>
+            <h4 class="mb-2">{{ v.codigoVenta }}</h4>
             <div class="search-info-text">
               {{ v.fechaHora | date: 'dd/MM/yyyy HH:mm' }} —
               {{ estadoLabel(v.estado) }}
             </div>
           </div>
-          <div class="d-flex gap-2">
-            @if (puedeReimprimir()) {
+          <div class="venta-acciones">
+            @if (puedeReimprimir() && !documentoSunatImprimible()) {
               <button
                 mat-stroked-button
                 color="primary"
@@ -59,35 +57,53 @@
         </div>
 
         @if (v.motivoAnulacion) {
-          <p class="pre-line">
+          <p class="pre-line venta-motivo">
             <strong>{{ t('ventasDetail.motivoAnulacionLabel') }}</strong>
             {{ v.motivoAnulacion }}
           </p>
         }
 
-        <div class="row g-3 mb-3">
-          <div class="col-md-4">
+        <div class="venta-datos">
+          <div>
             <div class="search-info-text">
               {{ t('ventasTable.colCliente') }}
             </div>
-            <div>{{ v.clienteNombre ?? t('checkout.clienteEventual') }}</div>
+            <div class="venta-valor">
+              {{ v.clienteNombre ?? t('checkout.clienteEventual') }}
+            </div>
           </div>
-          <div class="col-md-4">
+          <div>
             <div class="search-info-text">
               {{ t('ventasTable.colEmpleado') }}
             </div>
-            <div>{{ v.empleadoNombre }}</div>
+            <div class="venta-valor">{{ v.empleadoNombre }}</div>
           </div>
-          <div class="col-md-4">
+          <div>
             <div class="search-info-text">{{ t('ventasTable.colTotal') }}</div>
-            <div>S/ {{ v.total | number: '1.2-2' }}</div>
+            <div class="venta-valor">S/ {{ v.total | number: '1.2-2' }}</div>
           </div>
+          @if (v.comprobante; as c) {
+            <div>
+              <div class="search-info-text">
+                {{ t('comprobante.boletaNumero') }}
+              </div>
+              <div class="venta-valor">{{ c.tipo }} {{ c.numero }}</div>
+            </div>
+            <div>
+              <div class="search-info-text">
+                {{ t('comprobante.estadoSunat') }}
+              </div>
+              <div class="venta-valor">
+                {{ estadoComprobanteLabel(c.estadoAceptacion) }}
+              </div>
+            </div>
+          }
           @if (v.recetaVerificadaPor) {
-            <div class="col-12">
+            <div class="venta-dato-ancho">
               <div class="search-info-text">
                 {{ t('ventasDetail.recetaVerificadaLabel') }}
               </div>
-              <div>
+              <div class="venta-valor">
                 {{
                   t('ventasDetail.recetaVerificadaPor', {
                     nombre: v.recetaVerificadaPor,
@@ -98,40 +114,34 @@
             </div>
           }
         </div>
+      </div>
 
-        @if (v.comprobante; as c) {
-          <h5 class="mb-2">{{ t('ventasDetail.comprobanteTitle') }}</h5>
-          <div class="row g-3 mb-4">
-            <div class="col-md-4">
-              <div class="search-info-text">
-                {{ t('comprobante.boletaNumero') }}
-              </div>
-              <div>{{ c.tipo }} {{ c.numero }}</div>
-            </div>
-            <div class="col-md-4">
-              <div class="search-info-text">
-                {{ t('comprobante.estadoSunat') }}
-              </div>
-              <div>{{ estadoComprobanteLabel(c.estadoAceptacion) }}</div>
-            </div>
-          </div>
-        }
+      @if (v.comprobante) {
+        <app-venta-sunat
+          [ventaId]="v.id"
+          (documentoImprimible)="documentoSunatImprimible.set($event)" />
+      }
 
-        @if (v.servicios?.length) {
-          <h5 class="mb-2">{{ t('ventasDetail.serviciosTitle') }}</h5>
+      @if (v.servicios?.length) {
+        <div class="sofia-detail-card">
+          <h5 class="venta-seccion-titulo">
+            {{ t('ventasDetail.serviciosTitle') }}
+          </h5>
           @for (s of v.servicios; track s.id) {
-            <div
-              class="d-flex justify-content-between"
-              style="margin-bottom: 1rem">
+            <div class="d-flex justify-content-between" style="padding: 8px 0">
               <span>{{ s.servicioNombre }}</span>
               <strong>S/ {{ s.precio | number: '1.2-2' }}</strong>
             </div>
           }
-        }
+        </div>
+      }
 
-        @if (v.detalles.length) {
-          <h5 class="mb-2">{{ t('ventasDetail.detallesTitle') }}</h5>
-          <div class="sofia-table-container mb-4">
+      @if (v.detalles.length) {
+        <div class="sofia-detail-card">
+          <h5 class="venta-seccion-titulo">
+            {{ t('ventasDetail.detallesTitle') }}
+          </h5>
+          <div class="sofia-table-container">
             <table mat-table [dataSource]="v.detalles">
               <ng-container matColumnDef="productoNombre">
                 <th mat-header-cell *matHeaderCellDef>
@@ -186,9 +196,11 @@
               <tr mat-row *matRowDef="let row; columns: detallesColumns"></tr>
             </table>
           </div>
-        }
+        </div>
+      }
 
-        <h5 class="mb-2">{{ t('ventasDetail.pagosTitle') }}</h5>
+      <div class="sofia-detail-card">
+        <h5 class="venta-seccion-titulo">{{ t('ventasDetail.pagosTitle') }}</h5>
         <div class="sofia-table-container">
           <table mat-table [dataSource]="v.pagos">
             <ng-container matColumnDef="metodoPago">
@@ -233,9 +245,13 @@
             S/ {{ vueltoVenta(v) | number: '1.2-2' }}
           </p>
         }
+      </div>
 
-        @if (v.devoluciones.length) {
-          <h5 class="mb-2 mt-4">{{ t('devolucion.sectionTitle') }}</h5>
+      @if (v.devoluciones.length) {
+        <div class="sofia-detail-card">
+          <h5 class="venta-seccion-titulo">
+            {{ t('devolucion.sectionTitle') }}
+          </h5>
           <div class="sofia-table-container">
             <table mat-table [dataSource]="v.devoluciones">
               <ng-container matColumnDef="numeroNotaCredito">
@@ -289,8 +305,8 @@
                 *matRowDef="let row; columns: devolucionesColumns"></tr>
             </table>
           </div>
-        }
-      </div>
+        </div>
+      }
     }
   </div>
 </ng-container>

@@ -165,6 +165,19 @@
               <mat-error>{{ t('detail.precioVentaBase-error') }}</mat-error>
             </mat-form-field>
           </div>
+
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.afectacionIgv') }}</mat-label>
+              <mat-select formControlName="afectacionIgv">
+                @for (a of afectaciones; track a) {
+                  <mat-option [value]="a">{{
+                    'afectacionIgv.' + a | transloco
+                  }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
         </form>
 
         @if (isEditMode()) {

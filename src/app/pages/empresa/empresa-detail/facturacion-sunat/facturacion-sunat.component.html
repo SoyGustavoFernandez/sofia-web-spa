@@ -1,0 +1,129 @@
+<ng-container *transloco="let t; scope: 'empresa'; read: 'empresa.facturacion'">
+  <div class="sofia-detail-card mt-3" data-testid="facturacion-sunat">
+    <div
+      class="d-flex justify-content-between align-items-center pb-3 border-bottom"
+      style="margin-bottom: 1rem">
+      <div>
+        <h4 class="mb-1">{{ t('title') }}</h4>
+        <div class="search-info-text">{{ t('subtitle') }}</div>
+      </div>
+      @if (config() && !editando()) {
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          data-testid="facturacion-editar"
+          (click)="editar()">
+          {{ 'actions.edit' | transloco }}
+        </button>
+      }
+    </div>
+
+    @if (cargando()) {
+      <div class="d-flex justify-content-center p-4">
+        <mat-spinner diameter="32" />
+      </div>
+    } @else if (errorCarga()) {
+      <div class="d-flex align-items-center gap-2">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ t('errorCargar') }}</span>
+        <button mat-button type="button" (click)="cargar()">
+          {{ t('reintentar') }}
+        </button>
+      </div>
+    } @else if (config(); as c) {
+      @if (!c.integracionDisponible) {
+        <p
+          class="d-flex align-items-center gap-2"
+          data-testid="sin-integracion">
+          <mat-icon>warning_amber</mat-icon>
+          <span>{{ t('integracionNoDisponible') }}</span>
+        </p>
+      }
+      <p class="search-info-text">
+        {{ t(c.configurada ? 'configurada' : 'sinConfigurar') }}
+      </p>
+
+      <form [formGroup]="form" class="row g-3">
+        <div class="col-12">
+          <mat-checkbox formControlName="habilitado">{{
+            t('habilitado')
+          }}</mat-checkbox>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('desde') }}</mat-label>
+            <input matInput formControlName="desde" [matDatepicker]="picker" />
+            <mat-datepicker-toggle matSuffix [for]="picker" />
+            <mat-datepicker #picker />
+            <mat-hint>{{ t('desdeHint') }}</mat-hint>
+            <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('apiKey') }}</mat-label>
+            <input
+              matInput
+              type="password"
+              autocomplete="new-password"
+              maxlength="500"
+              formControlName="apiKey" />
+            <mat-hint>{{
+              t(c.tieneApiKey ? 'secretoGuardado' : 'secretoSinGuardar')
+            }}</mat-hint>
+            <mat-error>{{
+              form.controls.apiKey.hasError('required')
+                ? ('general.errors.required' | transloco)
+                : t('secretoInvalido')
+            }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('webhookSecret') }}</mat-label>
+            <input
+              matInput
+              type="password"
+              autocomplete="new-password"
+              maxlength="500"
+              formControlName="webhookSecret" />
+            <mat-hint>{{
+              t(c.tieneWebhookSecret ? 'secretoGuardado' : 'secretoSinGuardar')
+            }}</mat-hint>
+            <mat-error>{{ t('secretoInvalido') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12">
+          <div class="search-info-text">{{ t('rutaWebhook') }}</div>
+          <code>{{ c.rutaWebhook }}</code>
+        </div>
+      </form>
+
+      @if (editando()) {
+        <div class="d-flex justify-content-end gap-2 mt-3">
+          <button mat-button type="button" (click)="cancelar()">
+            {{ 'actions.cancel' | transloco }}
+          </button>
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            data-testid="facturacion-guardar"
+            [disabled]="guardando()"
+            (click)="guardar()">
+            @if (guardando()) {
+              <mat-spinner diameter="18" />
+            } @else {
+              {{ 'actions.save' | transloco }}
+            }
+          </button>
+        </div>
+      }
+    }
+  </div>
+</ng-container>

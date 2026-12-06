@@ -41,7 +41,8 @@
     "unidadBase": "Base Unit",
     "condicionVenta": "Sale Condition",
     "precioVentaBase": "Base Sale Price",
-    "stockTotal": "Total Stock"
+    "stockTotal": "Total Stock",
+    "afectacionIgv": "IGV tax treatment"
   },
   "table": {
     "codigoNacional": "National Code",

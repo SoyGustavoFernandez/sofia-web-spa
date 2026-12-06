@@ -18,6 +18,7 @@ import {
   SuscripcionFechaDialogComponent,
   SuscripcionFechaDialogData,
 } from '../dialogs/suscripcion-fecha-dialog/suscripcion-fecha-dialog.component';
+import { FacturacionSunatComponent } from './facturacion-sunat/facturacion-sunat.component';
 
 // Subscription rejections of the API that have a specific message
 const SUSCRIPCION_ERROR_KEYS: Record<string, string> = {
@@ -42,6 +43,7 @@ const SUSCRIPCION_ERROR_KEYS: Record<string, string> = {
     MaterialModule,
     PageHeaderComponent,
     PermisoDirective,
+    FacturacionSunatComponent,
   ],
 })
 export class EmpresaDetailComponent implements OnInit {
@@ -61,7 +63,7 @@ export class EmpresaDetailComponent implements OnInit {
   // Empresa has no /nueva route - only edit of existing records
   readonly isNew = signal(false);
 
-  private entityId: string | null = null;
+  entityId: string | null = null;
   private readonly empresa = signal<EmpresaDto | null>(null);
 
   // Read-only display fields (not in form since they are not updatable); estadoDisplay holds the i18n key the template resolves

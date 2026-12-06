@@ -1,3 +1,5 @@
+import { TipoComprobante } from '../../series-fiscales/models/serie-fiscal.model';
+
 export enum EstadoVenta {
   Completada = 0,
   Anulada = 1,
@@ -59,7 +61,15 @@ export interface VentaDetalle {
   condicionVenta?: CondicionVenta | null;
 }
 
+// Only boletas and facturas can be issued from a sale
+export interface ClienteFactura {
+  ruc: string;
+  razonSocial: string;
+  direccion?: string;
+}
+
 export interface ComprobanteDto {
+  clienteDireccion?: string | null;
   tipo: string;
   numero: string;
   estadoAceptacion: string;
@@ -165,6 +175,8 @@ export interface CreateVentaRequest {
   aseguradoraId?: string;
   montoCubiertoSeguro?: number;
   recetaVerificada?: boolean;
+  tipoComprobante?: TipoComprobante;
+  clienteFactura?: ClienteFactura;
 }
 
 export interface CompletarVentaRequest {
@@ -174,6 +186,8 @@ export interface CompletarVentaRequest {
   aseguradoraId?: string;
   montoCubiertoSeguro?: number;
   recetaVerificada?: boolean;
+  tipoComprobante?: TipoComprobante;
+  clienteFactura?: ClienteFactura;
 }
 
 export interface ActualizarVentaPendienteRequest {

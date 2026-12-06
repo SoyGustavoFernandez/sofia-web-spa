@@ -456,6 +456,61 @@
                 </div>
               }
 
+              <div class="pos3-comprobante">
+                <div class="pos3-card-subheader">
+                  {{ t('checkout.comprobanteTitle') }}
+                </div>
+                <mat-button-toggle-group
+                  hideSingleSelectionIndicator
+                  [attr.aria-label]="t('checkout.comprobanteTitle')"
+                  [value]="tipoComprobante()"
+                  (change)="tipoComprobante.set($event.value)">
+                  <mat-button-toggle
+                    data-testid="tipo-boleta"
+                    [value]="TipoComprobante.Boleta">
+                    {{ t('checkout.boleta') }}
+                  </mat-button-toggle>
+                  <mat-button-toggle
+                    data-testid="tipo-factura"
+                    [value]="TipoComprobante.Factura">
+                    {{ t('checkout.factura') }}
+                  </mat-button-toggle>
+                </mat-button-toggle-group>
+
+                @if (esFactura()) {
+                  <form [formGroup]="facturaForm" class="mt-2">
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>{{ t('checkout.rucLabel') }}</mat-label>
+                      <input
+                        matInput
+                        inputmode="numeric"
+                        maxlength="11"
+                        formControlName="ruc" />
+                      <mat-error>{{ t('checkout.rucError') }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>{{
+                        t('checkout.razonSocialLabel')
+                      }}</mat-label>
+                      <input
+                        matInput
+                        maxlength="200"
+                        formControlName="razonSocial" />
+                      <mat-error>{{
+                        t('checkout.razonSocialError')
+                      }}</mat-error>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>{{ t('checkout.direccionLabel') }}</mat-label>
+                      <input
+                        matInput
+                        maxlength="200"
+                        formControlName="direccion" />
+                    </mat-form-field>
+                  </form>
+                }
+              </div>
+
               @if (mostrarAseguradora && !atencion()) {
                 <div class="pos3-insurance-block">
                   <div class="pos3-card-subheader">

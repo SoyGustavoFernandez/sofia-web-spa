@@ -19,7 +19,13 @@ export interface SucursalPermitida {
   nombre: string;
 }
 
+export const FORMATOS_IMPRESION = ['a4', 'ticket80', 'ticket58'] as const;
+export type FormatoImpresion = (typeof FORMATOS_IMPRESION)[number];
+export const FORMATO_IMPRESION_DEFAULT: FormatoImpresion = 'ticket80';
+
 export interface SucursalDetail {
+  codigoEstablecimiento?: string | null;
+  formatoImpresion?: FormatoImpresion;
   id: string;
   nombre: string;
   direccionFisica: string;
@@ -29,6 +35,8 @@ export interface SucursalDetail {
 }
 
 export interface CreateSucursalRequest {
+  codigoEstablecimiento?: string;
+  formatoImpresion?: FormatoImpresion;
   nombre: string;
   direccionFisica: string;
   numeroLicencia: string;
@@ -36,6 +44,9 @@ export interface CreateSucursalRequest {
 }
 
 export interface UpdateSucursalRequest {
+  // An empty string clears the stored code, a missing value keeps it
+  codigoEstablecimiento?: string;
+  formatoImpresion?: FormatoImpresion;
   nombre: string;
   direccionFisica: string;
   numeroLicencia: string;

@@ -8,6 +8,7 @@ import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsver
 import { MaterialModule } from '@shared/material.module';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { VentaService } from '../../services/venta.service';
+import { SUNAT_ERROR_KEYS } from '@shared/utils/sunat-error.util';
 import { DestinoDevolucion, MetodoPago, ProcesarDevolucionRequest, VentaConDetalle, VentaDetalle } from '../../models/venta.model';
 
 export interface DevolverVentaDialogData {
@@ -20,6 +21,7 @@ export const MOTIVO_DEVOLUCION_POR_ITEM = '07';
 
 // Backend return-rule codes that have a specific message instead of the generic return error
 const DEVOLVER_ERROR_KEYS: Record<string, string> = {
+  ...SUNAT_ERROR_KEYS,
   'Venta.NotFound': 'pos.devolucion.errors.ventaNotFound',
   'Devolucion.Venta.OtraSucursal': 'pos.devolucion.errors.otraSucursal',
   'Devolucion.Caja.SinSesionAbierta': 'pos.devolucion.errors.sinSesionAbierta',

@@ -1,0 +1,60 @@
+// A hidden section must not leave an extra gap in the page
+:host:empty {
+  display: none;
+}
+
+.venta-sunat-header,
+.venta-sunat-resumen,
+.venta-sunat-acciones,
+.venta-sunat-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.venta-sunat-header {
+  margin-bottom: 20px;
+}
+
+.venta-sunat-header h5 {
+  margin-right: auto;
+}
+
+.venta-sunat-formato {
+  width: 200px;
+}
+
+.venta-sunat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+}
+
+.venta-sunat-item + .venta-sunat-item {
+  margin-top: 16px;
+}
+
+.venta-sunat-resumen {
+  justify-content: space-between;
+}
+
+.venta-sunat-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.venta-sunat-advertencias {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.venta-sunat-acciones {
+  margin-top: 8px;
+}

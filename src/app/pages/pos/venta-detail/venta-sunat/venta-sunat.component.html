@@ -1,0 +1,134 @@
+<ng-container *transloco="let t; scope: 'pos'; read: 'pos'">
+  @if (errorCarga()) {
+    <div class="sofia-detail-card venta-sunat-error">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ t('sunat.cargaError') }}</span>
+      <button mat-button type="button" (click)="cargar()">
+        {{ t('sunat.actualizar') }}
+      </button>
+    </div>
+  } @else if (estado(); as e) {
+    @if (visible(e)) {
+      <div class="sofia-detail-card" data-testid="sunat-section">
+        <div class="venta-sunat-header">
+          <h5 class="mb-0">{{ t('sunat.title') }}</h5>
+          <mat-form-field
+            appearance="outline"
+            subscriptSizing="dynamic"
+            class="venta-sunat-formato">
+            <mat-label>{{ t('sunat.formato') }}</mat-label>
+            <mat-select
+              [value]="formato()"
+              (selectionChange)="formato.set($event.value)">
+              @for (f of formatos; track f) {
+                <mat-option [value]="f">{{
+                  'formatoImpresion.' + f | transloco
+                }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <button
+            mat-stroked-button
+            type="button"
+            data-testid="sunat-actualizar"
+            [disabled]="cargando()"
+            (click)="cargar()">
+            <mat-icon>refresh</mat-icon>
+            {{ t('sunat.actualizar') }}
+          </button>
+        </div>
+
+        @for (c of e.comprobantes; track c.comprobanteId) {
+          <div class="venta-sunat-item" data-testid="sunat-comprobante">
+            <div class="venta-sunat-resumen">
+              <strong>{{ t(tipoKey(c)) }} {{ c.numeroCompleto }}</strong>
+              <span class="venta-sunat-estado">
+                <mat-icon>{{ icono(c) }}</mat-icon>
+                {{ t(estadoKey(c)) }}
+              </span>
+            </div>
+
+            @if (c.sunatMensaje) {
+              <div class="search-info-text">
+                {{ t('sunat.respuesta') }}
+                @if (c.sunatCodigo) {
+                  {{ c.sunatCodigo }} —
+                }
+                {{ c.sunatMensaje }}
+              </div>
+            }
+            @if (problema(c); as motivo) {
+              <div class="search-info-text" data-testid="sunat-problema">
+                {{ motivo }}
+              </div>
+            }
+            @if (c.advertencias.length) {
+              <ul class="venta-sunat-advertencias">
+                @for (a of c.advertencias; track $index) {
+                  <li>{{ a.mensaje }}</li>
+                }
+              </ul>
+            }
+            @if (c.proximoIntentoUtc) {
+              <div class="search-info-text">
+                {{ t('sunat.proximoIntento') }}
+                {{ c.proximoIntentoUtc | date: 'dd/MM/yyyy HH:mm' }}
+              </div>
+            }
+
+            @if (c.documentoDisponible || puedeReintentar(c)) {
+              <div class="venta-sunat-acciones">
+                @if (c.documentoDisponible) {
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    data-testid="sunat-imprimir"
+                    [disabled]="ocupado()"
+                    (click)="imprimir(c)">
+                    <mat-icon>print</mat-icon>
+                    {{ t('sunat.imprimir') }}
+                  </button>
+                  <button
+                    mat-button
+                    type="button"
+                    data-testid="sunat-pdf"
+                    [disabled]="ocupado()"
+                    (click)="descargarPdf(c)">
+                    {{ t('sunat.pdf') }}
+                  </button>
+                  <button
+                    mat-button
+                    type="button"
+                    data-testid="sunat-xml"
+                    [disabled]="ocupado()"
+                    (click)="descargar(c, 'xml')">
+                    {{ t('sunat.xml') }}
+                  </button>
+                  <button
+                    mat-button
+                    type="button"
+                    data-testid="sunat-cdr"
+                    [disabled]="ocupado()"
+                    (click)="descargar(c, 'cdr')">
+                    {{ t('sunat.cdr') }}
+                  </button>
+                }
+                @if (puedeReintentar(c)) {
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    type="button"
+                    data-testid="sunat-reintentar"
+                    [disabled]="ocupado()"
+                    (click)="reintentar(c)">
+                    {{ t('sunat.reintentar') }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  }
+</ng-container>

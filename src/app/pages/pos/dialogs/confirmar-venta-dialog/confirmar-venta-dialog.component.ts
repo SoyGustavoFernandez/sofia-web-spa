@@ -10,6 +10,7 @@ export interface ConfirmarVentaDialogData {
   clienteNombre: string;
   metodosPago: string[];
   montoPendiente: number;
+  comprobanteTipo?: string;
 }
 
 @Component({

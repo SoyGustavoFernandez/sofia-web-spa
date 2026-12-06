@@ -15,9 +15,15 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { MedicamentoService } from '../services/medicamento.service';
 import { MedicamentoDetail } from '../models/medicamento.model';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
+import { SUNAT_ERROR_KEYS } from '@shared/utils/sunat-error.util';
+import {
+  AFECTACIONES_IGV,
+  AfectacionIgv,
+} from '@shared/models/afectacion-igv.model';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'Medicamento.CodigoNacional.Duplicado': 'medicamentos.detail.duplicate-codigo',
+  ...SUNAT_ERROR_KEYS,
 };
 import { LaboratorioService } from '../../laboratorios/services/laboratorio.service';
 import { LaboratorioListItem } from '../../laboratorios/models/laboratorio.model';
@@ -59,6 +65,7 @@ export class MedicamentosDetailComponent implements OnInit {
   readonly deleting = signal(false);
 
   readonly condicionOptions = signal<string[]>([]);
+  readonly afectaciones = AFECTACIONES_IGV;
   readonly labOptions = signal<LaboratorioListItem[]>([]);
   readonly unidadOptions = signal<UnidadMedidaListItem[]>([]);
 
@@ -80,6 +87,7 @@ export class MedicamentosDetailComponent implements OnInit {
     nombreComercial: ['', [Validators.required, Validators.maxLength(150)]],
     condicionVenta: [null as number | null, Validators.required],
     precioVentaBase: [null as number | null, [Validators.required, Validators.min(0)]],
+    afectacionIgv: [AfectacionIgv.Gravado as number],
   });
 
   readonly breadcrumbs: BreadcrumbItem[] = [
@@ -139,6 +147,7 @@ export class MedicamentosDetailComponent implements OnInit {
           nombreComercial: data.nombreComercial,
           condicionVenta: data.condicionVenta,
           precioVentaBase: data.precioVentaBase,
+          afectacionIgv: data.afectacionIgv ?? AfectacionIgv.Gravado,
         });
         const lab: LaboratorioListItem = {
           id: data.laboratorioId,
@@ -199,6 +208,7 @@ export class MedicamentosDetailComponent implements OnInit {
         nombreComercial: this.snapshot?.nombreComercial ?? '',
         condicionVenta: this.snapshot?.condicionVenta ?? null,
         precioVentaBase: this.snapshot?.precioVentaBase ?? null,
+        afectacionIgv: this.snapshot?.afectacionIgv ?? AfectacionIgv.Gravado,
       });
       this.form.disable();
       this.selectedLab.set(this.snapshotLab);
@@ -230,7 +240,7 @@ export class MedicamentosDetailComponent implements OnInit {
     }
 
     this.saving.set(true);
-    const { codigoNacional, nombreComercial, condicionVenta, precioVentaBase } = this.form.value;
+    const { codigoNacional, nombreComercial, condicionVenta, precioVentaBase, afectacionIgv } = this.form.value;
     const body = {
       codigoNacional: codigoNacional!,
       nombreComercial: nombreComercial!,
@@ -238,6 +248,7 @@ export class MedicamentosDetailComponent implements OnInit {
       unidadBaseId: this.selectedUnidad()!.id,
       condicionVenta: condicionVenta!,
       precioVentaBase: precioVentaBase!,
+      afectacionIgv: afectacionIgv!,
     };
 
     if (this.isNew()) {

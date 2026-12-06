@@ -32,6 +32,7 @@ import {
   VentaConDetalle,
 } from '../models/venta.model';
 import { VentaService } from '../services/venta.service';
+import { TipoComprobante } from '../../series-fiscales/models/serie-fiscal.model';
 import { ComprobanteDialogData } from '../dialogs/comprobante-dialog/comprobante-dialog.component';
 import { NuevaVentaComponent } from './nueva-venta.component';
 import { parsePosDraft, serializePosDraft } from './pos-draft';
@@ -1289,5 +1290,79 @@ describe('NuevaVentaComponent — charging a service', () => {
     expect(component.puedeProcesar()).toBeTrue();
     expect(component.puedeGuardarPendiente()).toBeFalse();
     expect(component.loteSeleccionado()).toBe('lote-1');
+  });
+});
+
+describe('NuevaVentaComponent — receipt type', () => {
+  const FACTURA = {
+    ruc: '20100070970',
+    razonSocial: ' Botica SAC ',
+    direccion: '',
+  };
+
+  function lista(): ReturnType<typeof setup> {
+    const ctx = setup();
+    ctx.component.sesionId.set('sesion-1');
+    ctx.component.cart.set([cartLine(1, 2.5)]);
+    ctx.component.updatePago(0, { monto: 2.5 });
+    ctx.ventaService.crear.and.returnValue(
+      of({ ventaId: 'venta-1', comprobante: null })
+    );
+    return ctx;
+  }
+
+  it('issues a boleta by default without sending the billing fields', () => {
+    const { component, ventaService } = lista();
+
+    component.procesarVenta();
+
+    const body = ventaService.crear.calls.mostRecent().args[0];
+    expect(body.tipoComprobante).toBeUndefined();
+    expect(body.clienteFactura).toBeUndefined();
+  });
+
+  it('blocks checkout of a factura until its RUC and legal name are valid', () => {
+    const { component } = lista();
+    component.tipoComprobante.set(TipoComprobante.Factura);
+    expect(component.puedeProcesar()).toBeFalse();
+
+    component.facturaForm.setValue({ ...FACTURA, ruc: '20100070971' });
+    expect(component.puedeProcesar()).toBeFalse();
+
+    component.facturaForm.setValue(FACTURA);
+    expect(component.puedeProcesar()).toBeTrue();
+  });
+
+  it('sends the factura type with its trimmed customer data', () => {
+    const { component, ventaService } = lista();
+    component.tipoComprobante.set(TipoComprobante.Factura);
+    component.facturaForm.setValue(FACTURA);
+
+    component.procesarVenta();
+
+    const body = ventaService.crear.calls.mostRecent().args[0];
+    expect(body.tipoComprobante).toBe(TipoComprobante.Factura);
+    expect(body.clienteFactura).toEqual({
+      ruc: '20100070970',
+      razonSocial: 'Botica SAC',
+      direccion: undefined,
+    });
+  });
+
+  it('prefills the factura from a customer registered with a RUC', () => {
+    const { component } = setup();
+
+    component.selectCliente({
+      id: 'cli-1',
+      tipoDocumento: '6',
+      docIdentidadGub: '20100070970',
+      nombreApellidos: 'Botica SAC',
+      fechaNacimiento: '',
+      contactoPrimario: null,
+    });
+    expect(component.facturaForm.getRawValue().ruc).toBe('20100070970');
+
+    component.limpiarCliente();
+    expect(component.facturaForm.getRawValue().ruc).toBe('');
   });
 });

@@ -17,7 +17,8 @@
     "nombre": "Servicio",
     "precio": "Precio",
     "aplicaMedicamento": "Aplica un medicamento",
-    "registraResultado": "Registra un resultado"
+    "registraResultado": "Registra un resultado",
+    "afectacionIgv": "Afectación IGV"
   },
   "detail": {
     "precio-invalido": "Debe ser mayor que 0.",

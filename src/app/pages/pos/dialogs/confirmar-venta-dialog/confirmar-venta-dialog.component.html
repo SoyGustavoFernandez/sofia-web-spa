@@ -4,6 +4,13 @@
   <mat-dialog-content>
     <p class="pre-line">{{ t('confirmarDialog.subtitle') }}</p>
     <div class="row g-2">
+      @if (data.comprobanteTipo) {
+        <div class="col-6">
+          <strong>{{ t('confirmarDialog.comprobanteLabel') }}</strong>
+        </div>
+        <div class="col-6">{{ data.comprobanteTipo }}</div>
+      }
+
       <div class="col-6">
         <strong>{{ t('confirmarDialog.clienteLabel') }}</strong>
       </div>

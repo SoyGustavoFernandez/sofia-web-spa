@@ -10,11 +10,17 @@ import { BreadcrumbItem, PageHeaderComponent } from '@shared/components/page-hea
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 import { MaterialModule } from '@shared/material.module';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
+import { SUNAT_ERROR_KEYS } from '@shared/utils/sunat-error.util';
+import {
+  AFECTACIONES_IGV,
+  AfectacionIgv,
+} from '@shared/models/afectacion-igv.model';
 import { PRECIO_MAXIMO, ServicioCatalogo } from '../models/servicio-catalogo.model';
 import { ServicioCatalogoService } from '../services/servicio-catalogo.service';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'ServicioCatalogo.Nombre.Duplicado': 'catalogoServicios.detail.duplicate-nombre',
+  ...SUNAT_ERROR_KEYS,
 };
 
 @Component({
@@ -37,6 +43,7 @@ export class CatalogoServiciosDetailComponent implements OnInit {
   readonly loading = signal(false);
   readonly saving = signal(false);
 
+  readonly afectaciones = AFECTACIONES_IGV;
   private entityId: string | null = null;
   private snapshot: ServicioCatalogo | null = null;
 
@@ -45,6 +52,7 @@ export class CatalogoServiciosDetailComponent implements OnInit {
     precio: [null as number | null, [Validators.required, Validators.min(0.01), Validators.max(PRECIO_MAXIMO)]],
     aplicaMedicamento: [false],
     registraResultado: [false],
+    afectacionIgv: [AfectacionIgv.Gravado as number],
   });
 
   readonly breadcrumbs: BreadcrumbItem[] = [
@@ -100,8 +108,14 @@ export class CatalogoServiciosDetailComponent implements OnInit {
       return;
     }
     this.saving.set(true);
-    const { nombre, precio, aplicaMedicamento, registraResultado } = this.form.getRawValue();
-    const body = { nombre: nombre!.trim(), precio: precio!, aplicaMedicamento: !!aplicaMedicamento, registraResultado: !!registraResultado };
+    const { nombre, precio, aplicaMedicamento, registraResultado, afectacionIgv } = this.form.getRawValue();
+    const body = {
+      nombre: nombre!.trim(),
+      precio: precio!,
+      aplicaMedicamento: !!aplicaMedicamento,
+      registraResultado: !!registraResultado,
+      afectacionIgv: afectacionIgv ?? AfectacionIgv.Gravado,
+    };
     const guardar: Observable<unknown> = this.isNew() ? this.service.create(body) : this.service.update(this.entityId!, body);
     guardar.subscribe({
       next: () => {

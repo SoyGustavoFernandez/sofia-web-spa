@@ -34,6 +34,7 @@ export interface MedicamentoDetail {
   unidadBaseNombre: string;
   condicionVenta: number;
   precioVentaBase: number | null;
+  afectacionIgv?: number;
   stockTotal: number | null;
   stockPorSucursal: StockSucursalDto[] | null;
 }
@@ -52,6 +53,7 @@ export interface SearchMedicamentoParams {
 }
 
 export interface CreateMedicamentoRequest {
+  afectacionIgv?: number;
   codigoNacional: string;
   nombreComercial: string;
   laboratorioId: string;
@@ -61,6 +63,7 @@ export interface CreateMedicamentoRequest {
 }
 
 export interface UpdateMedicamentoRequest {
+  afectacionIgv?: number;
   codigoNacional: string;
   nombreComercial: string;
   laboratorioId: string;

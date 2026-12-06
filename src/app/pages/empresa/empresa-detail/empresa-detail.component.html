@@ -156,6 +156,10 @@
           </div>
         }
       </div>
+
+      @if (esAdminPlataforma() && entityId) {
+        <app-facturacion-sunat [empresaId]="entityId" />
+      }
     }
   </div>
 </ng-container>

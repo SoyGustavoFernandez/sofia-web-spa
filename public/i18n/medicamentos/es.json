@@ -41,7 +41,8 @@
     "unidadBase": "Unidad Base",
     "condicionVenta": "Condición de Venta",
     "precioVentaBase": "Precio de Venta Base",
-    "stockTotal": "Stock Total"
+    "stockTotal": "Stock Total",
+    "afectacionIgv": "Afectación IGV"
   },
   "table": {
     "codigoNacional": "Código Nacional",

@@ -1,0 +1,38 @@
+.venta-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.venta-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.venta-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.venta-dato-ancho {
+  grid-column: 1 / -1;
+}
+
+.venta-valor {
+  margin-top: 4px;
+}
+
+.venta-motivo {
+  margin-bottom: 24px;
+}
+
+.venta-seccion-titulo {
+  margin-bottom: 16px;
+}

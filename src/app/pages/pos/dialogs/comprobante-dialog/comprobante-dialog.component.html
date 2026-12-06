@@ -2,7 +2,20 @@
   <h2 mat-dialog-title>{{ t('comprobante.title') }}</h2>
 
   <mat-dialog-content>
-    <p class="pre-line">{{ t('comprobante.subtitle') }}</p>
+    @switch (fase()) {
+      @case ('esperando') {
+        <p data-testid="sunat-fase">{{ t('comprobante.sunatEnviando') }}</p>
+      }
+      @case ('electronico') {
+        <p data-testid="sunat-fase">{{ t('comprobante.sunatListo') }}</p>
+      }
+      @case ('noDisponible') {
+        <p data-testid="sunat-fase">{{ t('comprobante.sunatNoDisponible') }}</p>
+      }
+      @default {
+        <p class="pre-line">{{ t('comprobante.subtitle') }}</p>
+      }
+    }
     <div class="row g-2">
       @if (data.comprobante) {
         <div class="col-6">
@@ -16,7 +29,7 @@
           <strong>{{ t('comprobante.estadoSunat') }}</strong>
         </div>
         <div class="col-6">
-          {{ estadoLabel(data.comprobante.estadoAceptacion) }}
+          {{ estadoSunatLabel() }}
         </div>
       }
 
@@ -43,13 +56,36 @@
         {{ t('actions.nuevaVenta') }}
       </button>
       <div class="pos-comprobante-actions-row">
-        <button mat-stroked-button color="primary" (click)="imprimir()">
-          {{ t('actions.imprimirComprobante') }}
+        <button
+          mat-stroked-button
+          color="primary"
+          data-testid="imprimir"
+          [disabled]="
+            fase() === 'consultando' || fase() === 'esperando' || imprimiendo()
+          "
+          (click)="imprimir()">
+          @if (fase() === 'consultando' || fase() === 'esperando') {
+            {{ t('actions.esperandoSunat') }}
+          } @else if (fase() === 'noDisponible') {
+            {{ t('actions.imprimirTicketProvisional') }}
+          } @else {
+            {{ t('actions.imprimirComprobante') }}
+          }
         </button>
         <button mat-button (click)="volverPOS()">
           {{ t('actions.volverPOS') }}
         </button>
       </div>
+      @if (fase() === 'consultando' || fase() === 'esperando') {
+        <mat-progress-bar mode="indeterminate" />
+        <button
+          mat-button
+          type="button"
+          data-testid="imprimir-ticket"
+          (click)="imprimirTicket()">
+          {{ t('actions.imprimirTicketProvisional') }}
+        </button>
+      }
     </div>
   </mat-dialog-actions>
 
@@ -116,6 +152,12 @@
       <div class="pos-print-row">
         <span>{{ t('comprobante.documentoLabel') }}</span
         ><span>{{ documento }}</span>
+      </div>
+    }
+    @if (data.comprobante?.clienteDireccion) {
+      <div class="pos-print-row">
+        <span>{{ t('comprobante.direccionLabel') }}</span
+        ><span>{{ data.comprobante?.clienteDireccion }}</span>
       </div>
     }
     <div class="pos-print-row">

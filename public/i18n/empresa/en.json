@@ -150,5 +150,25 @@
     "estado": "Status",
     "fechaVencimiento": "Expiry",
     "estaVigente": "Active"
+  },
+  "facturacion": {
+    "title": "SUNAT electronic billing",
+    "subtitle": "Delivery of the receipts of this company",
+    "configurada": "The company already has a saved setup.",
+    "sinConfigurar": "The company has no setup yet.",
+    "integracionNoDisponible": "The integration is off on the server or cannot open the stored API key.",
+    "habilitado": "Send receipts to SUNAT",
+    "desde": "Send from",
+    "desdeHint": "Earlier receipts are never sent",
+    "apiKey": "API key",
+    "webhookSecret": "Webhook secret",
+    "secretoGuardado": "Saved. Leave it empty to keep it.",
+    "secretoSinGuardar": "Not saved yet",
+    "secretoInvalido": "No spaces or special characters",
+    "rutaWebhook": "Webhook path",
+    "guardado": "Setup saved",
+    "errorGuardar": "The setup could not be saved",
+    "errorCargar": "The setup could not be loaded",
+    "reintentar": "Retry"
   }
 }
