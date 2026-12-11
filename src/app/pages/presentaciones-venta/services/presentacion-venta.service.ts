@@ -41,7 +41,7 @@ export class PresentacionVentaService {
     return this.http.delete<void>(`${this.base}/${id}`);
   }
 
-  exportar(headers: string[], filters: { productoNombre?: string; descripcion?: string }): Observable<Blob> {
+  exportar(headers: string[], filters: { productoId?: string; productoNombre?: string; descripcion?: string }): Observable<Blob> {
     return this.http.post(`${this.base}/exportar`, { headers, ...filters }, { responseType: 'blob' });
   }
 }

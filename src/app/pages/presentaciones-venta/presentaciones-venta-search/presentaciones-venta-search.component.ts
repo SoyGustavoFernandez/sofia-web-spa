@@ -175,8 +175,8 @@ export class PresentacionesVentaSearchComponent implements OnInit {
   exportar(): void {
     const t = (key: string): string => this.transloco.translate(key, {}, 'presentacionesVenta');
     const headers = [t('table.producto'), t('table.descripcion'), t('table.cantidadUnidadesBase'), t('table.precioVenta')];
-    const { productoNombre, descripcion } = this.currentFilters();
-    this.service.exportar(headers, { productoNombre, descripcion }).subscribe({
+    const { productoId, productoNombre, descripcion } = this.currentFilters();
+    this.service.exportar(headers, { productoId, productoNombre, descripcion }).subscribe({
       next: blob => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
