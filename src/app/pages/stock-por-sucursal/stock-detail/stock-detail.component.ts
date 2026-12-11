@@ -180,7 +180,8 @@ export class StockDetailComponent implements OnInit {
     this.sucursalTouched.set(true);
     this.loteTouched.set(true);
     if (this.sucursalCtrl.value !== this.selectedSucursal()?.nombre) this.selectedSucursal.set(null);
-    if (this.loteCtrl.value !== this.loteDisplay(this.selectedLote()!)) this.selectedLote.set(null);
+    const lote = this.selectedLote();
+    if (!lote || this.loteCtrl.value !== this.loteDisplay(lote)) this.selectedLote.set(null);
     this.form.markAllAsTouched();
     if (!this.selectedSucursal() || !this.selectedLote() || this.form.invalid) return;
 
