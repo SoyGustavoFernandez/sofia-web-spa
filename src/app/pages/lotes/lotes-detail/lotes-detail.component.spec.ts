@@ -7,6 +7,7 @@ import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { environment } from '@environment/environment';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
 import { activatedRouteStub } from '@shared/testing/activated-route-stub';
+import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { LotesDetailComponent } from './lotes-detail.component';
 
 const BASE = `${environment.api.baseurl}/api/v1/lotesinventario`;
@@ -96,5 +97,46 @@ describe('LotesDetailComponent — /:id (view mode)', () => {
     expect(component.isEditMode()).toBeTrue();
     expect(component.form.enabled).toBeTrue();
     httpMock.verify();
+  });
+});
+
+describe('LotesDetailComponent — save errors', () => {
+  const cases: [string, number, string][] = [
+    ['duplicate batch answered as 409', 409, 'lotes.detail.save-conflict'],
+    ['duplicate batch answered as 400', 400, 'lotes.detail.save-conflict'],
+  ];
+
+  cases.forEach(([name, status, key]) => {
+    it(`shows the duplicate message for a ${name}`, () => {
+      const { fixture, httpMock } = setup({ id: 'lote-1' });
+      fixture.detectChanges();
+      httpMock.expectOne(`${BASE}/lote-1`).flush({
+        id: 'lote-1', productoId: 'prod-1', nombreProducto: 'Ibuprofeno', numeroLoteMfr: 'L-1', fechaFabricacion: null, fechaCaducidad: '2027-01-01',
+      });
+      const showError = spyOn(TestBed.inject(ErrorNotifierService), 'showError');
+      const component = fixture.componentInstance;
+      component.enterEditMode();
+
+      component.save();
+      httpMock.expectOne(`${BASE}/lote-1`).flush({ status, code: 'LoteInventario.Duplicate' }, { status, statusText: 'Error' });
+
+      expect(showError).toHaveBeenCalledWith(key);
+    });
+  });
+
+  it('does not show the duplicate message for a 409 without that code', () => {
+    const { fixture, httpMock } = setup({ id: 'lote-1' });
+    fixture.detectChanges();
+    httpMock.expectOne(`${BASE}/lote-1`).flush({
+      id: 'lote-1', productoId: 'prod-1', nombreProducto: 'Ibuprofeno', numeroLoteMfr: 'L-1', fechaFabricacion: null, fechaCaducidad: '2027-01-01',
+    });
+    const showError = spyOn(TestBed.inject(ErrorNotifierService), 'showError');
+    const component = fixture.componentInstance;
+    component.enterEditMode();
+
+    component.save();
+    httpMock.expectOne(`${BASE}/lote-1`).flush({ status: 409, code: 'Concurrency.Conflict' }, { status: 409, statusText: 'Conflict' });
+
+    expect(showError).not.toHaveBeenCalledWith('lotes.detail.save-conflict');
   });
 });

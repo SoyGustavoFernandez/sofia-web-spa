@@ -13,6 +13,7 @@ import { fromDateOnly, toLocalMidnightIso } from '@shared/utils/date-only.util';
 import { PageHeaderComponent, BreadcrumbItem } from '@shared/components/page-header/page-header.component';
 import { ConfirmDialogComponent, ConfirmDialogData } from '@shared/components/confirm-dialog/confirm-dialog.component';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
+import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { LoteService } from '../services/lote.service';
 import { Lote } from '../models/lote.model';
 import { MedicamentoService } from '../../medicamentos/services/medicamento.service';
@@ -23,6 +24,10 @@ interface Ref {
   id: string;
   nombre: string;
 }
+
+const SAVE_ERROR_KEYS: Record<string, string> = {
+  'LoteInventario.Duplicate': 'lotes.detail.save-conflict',
+};
 
 @Component({
   selector: 'app-lotes-detail',
@@ -174,11 +179,7 @@ export class LotesDetailComponent implements OnInit {
     };
     const fail = (err: unknown): void => {
       this.saving.set(false);
-      const key =
-        err instanceof HttpErrorResponse && err.status === 409
-          ? 'lotes.detail.save-conflict'
-          : 'lotes.detail.save-error';
-      this.notifier.showError(this.transloco.translate(key));
+      this.notifier.showError(this.transloco.translate(saveErrorKey(err, SAVE_ERROR_KEYS, 'lotes.detail.save-error')));
     };
 
     if (this.isNew()) {
