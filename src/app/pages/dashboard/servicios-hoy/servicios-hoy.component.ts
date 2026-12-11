@@ -22,10 +22,16 @@ import {
   ConfirmDialogData,
 } from '@shared/components/confirm-dialog/confirm-dialog.component';
 import { toLocalDayStartIso } from '@shared/utils/date-only.util';
+import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { tiempoDeAtraso } from '../../citas/models/atraso.util';
 import { Cita, EstadoCita, ICONO_ESTADO } from '../../citas/models/cita.model';
 import { CitaService } from '../../citas/services/cita.service';
 import { telefonoWhatsApp } from './whatsapp.util';
+
+const CERRAR_ERROR_KEYS: Record<string, string> = {
+  'CitaServicio.NotFound': 'dashboard.serviciosHoy.errorNoEncontrada',
+  'CitaServicio.YaCerrada': 'dashboard.serviciosHoy.errorYaCerrada',
+};
 
 const UNA_HORA_MS = 60 * 60 * 1000;
 const MAXIMO = 50;
@@ -143,9 +149,11 @@ export class ServiciosHoyComponent implements OnChanges {
         if (!confirmado) return;
         this.service.cerrar(cita.id, EstadoCita.NoAsistio).subscribe({
           next: () => this.cargar(),
-          error: () =>
+          error: (err: unknown) =>
             this.notifier.showError(
-              this.transloco.translate('dashboard.serviciosHoy.errorCerrar')
+              this.transloco.translate(
+                saveErrorKey(err, CERRAR_ERROR_KEYS, 'dashboard.serviciosHoy.errorCerrar')
+              )
             ),
         });
       });

@@ -131,6 +131,8 @@
     "noAsistio": "Missed",
     "confirmarTitulo": "Mark as missed",
     "confirmarMensaje": "{{paciente}}'s appointment can no longer change. Continue?",
-    "errorCerrar": "The appointment could not be closed."
+    "errorCerrar": "The appointment could not be closed.",
+    "errorNoEncontrada": "The appointment no longer exists.",
+    "errorYaCerrada": "The appointment was already closed."
   }
 }

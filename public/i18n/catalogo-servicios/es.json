@@ -28,6 +28,8 @@
     "save-error": "Error al guardar el servicio",
     "delete-success": "Servicio eliminado correctamente",
     "delete-error": "Error al eliminar el servicio",
+    "en-uso": "El servicio tiene citas: reprográmalas o ciérralas antes de eliminarlo.",
+    "not-found": "El servicio ya no existe.",
     "delete-confirm-title": "Confirmar eliminación",
     "delete-confirm-message": "¿Estás seguro de que deseas eliminar este servicio?",
     "aplica-hint": "Al atender se pide el producto, el lote y la dosis.",

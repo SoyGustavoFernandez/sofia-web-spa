@@ -1,7 +1,8 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslocoService } from '@jsverse/transloco';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { AuthService } from '@core/auth/auth.service';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { Cita, EstadoCita } from '../../citas/models/cita.model';
@@ -105,6 +106,58 @@ describe('ServiciosHoyComponent', () => {
     expect(component.atraso(atrasada)).toBe('5 min');
     expect(component.enlaceRecordatorio(atrasada)).toBeNull();
     expect(component.motivoSinRecordatorio(atrasada)).toBeNull();
+  });
+
+  describe('when closing an appointment fails', () => {
+    function crearConError(status: number, code: string): jasmine.Spy {
+      const showError = jasmine.createSpy('showError');
+      TestBed.configureTestingModule({
+        providers: [
+          {
+            provide: CitaService,
+            useValue: {
+              search: () => of({ items: [cita()], totalCount: 1 }),
+              cerrar: () =>
+                throwError(
+                  () => new HttpErrorResponse({ status, error: { code } })
+                ),
+            },
+          },
+          {
+            provide: AuthService,
+            useValue: { hasPermission: () => true, nombreEmpresa: () => 'Botica Sol' },
+          },
+          { provide: MatDialog, useValue: { open: () => ({ afterClosed: () => of(true) }) } },
+          { provide: ErrorNotifierService, useValue: { showError } },
+          {
+            provide: TranslocoService,
+            useValue: { selectTranslation: () => of({}), translate: (key: string) => key },
+          },
+        ],
+      });
+      const component = TestBed.runInInjectionContext(() => new ServiciosHoyComponent());
+      component.ngOnChanges();
+      component.noAsistio(cita());
+      return showError;
+    }
+
+    it('says the appointment no longer exists on a not found error', () => {
+      const showError = crearConError(404, 'CitaServicio.NotFound');
+
+      expect(showError).toHaveBeenCalledWith('dashboard.serviciosHoy.errorNoEncontrada');
+    });
+
+    it('says the appointment was already closed on a conflict', () => {
+      const showError = crearConError(409, 'CitaServicio.YaCerrada');
+
+      expect(showError).toHaveBeenCalledWith('dashboard.serviciosHoy.errorYaCerrada');
+    });
+
+    it('keeps the generic message for any other error', () => {
+      const showError = crearConError(500, 'Otro.Error');
+
+      expect(showError).toHaveBeenCalledWith('dashboard.serviciosHoy.errorCerrar');
+    });
   });
 
   it('only accepts Peruvian mobile numbers', () => {

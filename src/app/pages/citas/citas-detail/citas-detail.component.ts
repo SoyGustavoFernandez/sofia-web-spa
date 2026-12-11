@@ -37,6 +37,7 @@ import { CitaService } from '../services/cita.service';
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'CitaServicio.FechaPasada': 'citas.detail.fecha-pasada',
   'CitaServicio.YaCerrada': 'citas.detail.ya-cerrada',
+  'CitaServicio.NotFound': 'citas.detail.not-found',
 };
 
 @Component({

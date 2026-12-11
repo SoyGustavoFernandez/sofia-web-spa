@@ -131,6 +131,8 @@
     "noAsistio": "No asistió",
     "confirmarTitulo": "Marcar que no asistió",
     "confirmarMensaje": "La cita de {{paciente}} ya no se podrá cambiar. ¿Continuar?",
-    "errorCerrar": "No se pudo cerrar la cita."
+    "errorCerrar": "No se pudo cerrar la cita.",
+    "errorNoEncontrada": "La cita ya no existe.",
+    "errorYaCerrada": "La cita ya estaba cerrada."
   }
 }

@@ -42,6 +42,7 @@
     "elige-paciente": "Pick a patient from the list.",
     "fecha-pasada": "The appointment cannot be in the past.",
     "ya-cerrada": "This appointment can no longer change.",
+    "not-found": "The appointment no longer exists.",
     "load-error": "Error loading the appointment",
     "save-success": "Appointment saved",
     "save-error": "Error saving the appointment",

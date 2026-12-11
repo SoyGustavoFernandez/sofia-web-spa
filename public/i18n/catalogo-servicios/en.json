@@ -28,6 +28,8 @@
     "save-error": "Error saving the service",
     "delete-success": "Service deleted",
     "delete-error": "Error deleting the service",
+    "en-uso": "The service has appointments: reschedule or close them before deleting it.",
+    "not-found": "The service no longer exists.",
     "delete-confirm-title": "Confirm deletion",
     "delete-confirm-message": "Are you sure you want to delete this service?",
     "aplica-hint": "The product, batch and dose are asked when performing it.",

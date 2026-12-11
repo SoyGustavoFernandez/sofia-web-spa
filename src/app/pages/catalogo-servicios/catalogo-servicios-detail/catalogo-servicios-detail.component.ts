@@ -23,6 +23,11 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   ...SUNAT_ERROR_KEYS,
 };
 
+const DELETE_ERROR_KEYS: Record<string, string> = {
+  'ServicioCatalogo.EnUso': 'catalogoServicios.detail.en-uso',
+  'ServicioCatalogo.NotFound': 'catalogoServicios.detail.not-found',
+};
+
 @Component({
   selector: 'app-catalogo-servicios-detail',
   standalone: true,
@@ -155,7 +160,8 @@ export class CatalogoServiciosDetailComponent implements OnInit {
         this.notifier.showSuccess(this.transloco.translate('catalogoServicios.detail.delete-success'));
         void this.router.navigate(['/catalogo-servicios']);
       },
-      error: () => this.notifier.showError(this.transloco.translate('catalogoServicios.detail.delete-error')),
+      error: (err: unknown) =>
+        this.notifier.showError(this.transloco.translate(saveErrorKey(err, DELETE_ERROR_KEYS, 'catalogoServicios.detail.delete-error'))),
     });
   }
 }

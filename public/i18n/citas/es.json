@@ -42,6 +42,7 @@
     "elige-paciente": "Elige un paciente de la lista.",
     "fecha-pasada": "La cita no puede estar en el pasado.",
     "ya-cerrada": "Esta cita ya no se puede cambiar.",
+    "not-found": "La cita ya no existe.",
     "load-error": "Error al cargar la cita",
     "save-success": "Cita guardada correctamente",
     "save-error": "Error al guardar la cita",
