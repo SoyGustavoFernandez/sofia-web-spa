@@ -15,7 +15,6 @@ import { TablerIconsModule } from 'angular-tabler-icons';
 import { HeaderComponent as AppHorizontalHeaderComponent } from './horizontal/header/header.component';
 import { AppHorizontalSidebarComponent } from './horizontal/sidebar/sidebar.component';
 import { AppBreadcrumbComponent } from './shared/breadcrumb/breadcrumb.component';
-import { CustomizerComponent } from './shared/customizer/customizer.component';
 import { SidebarComponent } from './vertical/sidebar/sidebar.component';
 import { HeaderComponent } from './vertical/header/header.component';
 import { CSLoadingBarComponent } from '@shared/components/loading-bar/loading-bar.component';
