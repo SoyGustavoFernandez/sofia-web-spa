@@ -237,18 +237,6 @@
     "rucError": "Ingresa un RUC válido de 11 dígitos",
     "razonSocialError": "Ingresa la razón social"
   },
-  "transferDialog": {
-    "title": "Solicitar Transferencia entre Sedes",
-    "sucursalOrigenLabel": "Sucursal de Origen (Sede Proveedora)",
-    "sucursalOrigenRequired": "Debes seleccionar una sucursal de origen.",
-    "cantidadLabel": "Cantidad Solicitada (Unidades)",
-    "cantidadRequired": "La cantidad es requerida.",
-    "cantidadMin": "Debes solicitar al menos 1 unidad.",
-    "observacionesLabel": "Observaciones / Motivo de Solicitud",
-    "observacionesPlaceholder": "Ej. Solicitado para atención urgente de paciente en POS",
-    "submit": "Enviar Solicitud",
-    "sucursalAvailable": "({{count}} un. disponibles)"
-  },
   "comprobante": {
     "sunatEnviando": "Enviando el comprobante a SUNAT…",
     "sunatListo": "Comprobante electrónico listo para imprimir.",
@@ -262,31 +250,6 @@
     "rucLabel": "RUC:",
     "documentoLabel": "Documento:",
     "direccionLabel": "Dirección:"
-  },
-  "dialogs": {
-    "aperturaTitle": "Aperturar Caja de Turno",
-    "aperturaSubtitle": "Ingresa el monto en efectivo inicial disponible en caja.",
-    "montoInicialLabel": "Monto Inicial en Soles (S/)",
-    "montoInicialRequired": "El monto inicial es obligatorio.",
-    "montoInicialInvalid": "Ingresa un monto mayor o igual a 0.",
-    "cierreTitle": "Cierre y Arqueo de Caja",
-    "cierreSubtitle": "Ingresa el conteo de efectivo total acumulado al final del turno.",
-    "montoAperturaInicial": "Monto Apertura Inicial:",
-    "ventasEfectivoTurno": "Ventas en Efectivo del Turno:",
-    "cobrosDigitales": "Cobros Digitales (Yape/Tarjeta):",
-    "efectivoEsperado": "Efectivo Esperado en Cajón:",
-    "montoCierreLabel": "Monto Declarado en Soles (S/)",
-    "montoCierreRequired": "El monto de cierre es obligatorio.",
-    "resultadoArqueo": "Resultado Arqueo:",
-    "cuadreExacto": "Cuadre Exacto (S/ 0.00)",
-    "faltanteMonto": "Faltante: -S/ {{monto}}",
-    "sobranteMonto": "Sobrante: +S/ {{monto}}"
-  },
-  "cobrarDialog": {
-    "title": "Cobrar Venta en Espera",
-    "subtitle": "Registra el pago para completar esta venta.",
-    "totalLabel": "Total a Cobrar:",
-    "btnCobrar": "Confirmar Cobro"
   },
   "confirmarDialog": {
     "title": "Confirmar Procesamiento de Venta",
@@ -317,7 +280,6 @@
     "efectivoDeclaradoLabel": "Efectivo Declarado (Contado):",
     "resultadoFinalHeader": "Resultado Final de Arqueo",
     "cuadrePerfectoText": "CUADRE PERFECTO (S/ 0.00)",
-    "faltanteText": "FALTANTE EN CAJA: -S/ {{monto}}",
     "sobranteText": "SOBRANTE EN CAJA: +S/ {{monto}}",
     "firmaCajero": "Firma Cajero",
     "firmaSupervisor": "Firma Supervisor"

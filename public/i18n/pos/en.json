@@ -237,18 +237,6 @@
     "rucError": "Enter a valid 11-digit RUC",
     "razonSocialError": "Enter the legal name"
   },
-  "transferDialog": {
-    "title": "Request Inter-Branch Transfer",
-    "sucursalOrigenLabel": "Source Branch (Supplier Branch)",
-    "sucursalOrigenRequired": "You must select a source branch.",
-    "cantidadLabel": "Requested Quantity (Units)",
-    "cantidadRequired": "Quantity is required.",
-    "cantidadMin": "You must request at least 1 unit.",
-    "observacionesLabel": "Observations / Request Reason",
-    "observacionesPlaceholder": "Ex. Requested for urgent patient service at POS",
-    "submit": "Send Request",
-    "sucursalAvailable": "({{count}} un. available)"
-  },
   "comprobante": {
     "sunatEnviando": "Sending the receipt to SUNAT…",
     "sunatListo": "The electronic receipt is ready to print.",
@@ -262,31 +250,6 @@
     "rucLabel": "RUC:",
     "documentoLabel": "Document:",
     "direccionLabel": "Address:"
-  },
-  "dialogs": {
-    "aperturaTitle": "Open Shift Register",
-    "aperturaSubtitle": "Enter initial cash amount available in drawer.",
-    "montoInicialLabel": "Initial Amount in Soles (S/)",
-    "montoInicialRequired": "Initial amount is required.",
-    "montoInicialInvalid": "Enter an amount greater than or equal to 0.",
-    "cierreTitle": "Register Shift Closing & Reconciliation",
-    "cierreSubtitle": "Enter the total cash count accumulated at shift end.",
-    "montoAperturaInicial": "Initial Opening Amount:",
-    "ventasEfectivoTurno": "Shift Cash Sales:",
-    "cobrosDigitales": "Digital Payments (Yape/Card):",
-    "efectivoEsperado": "Expected Cash in Drawer:",
-    "montoCierreLabel": "Declared Cash Amount (S/)",
-    "montoCierreRequired": "Closing amount is required.",
-    "resultadoArqueo": "Reconciliation Result:",
-    "cuadreExacto": "Exact Match (S/ 0.00)",
-    "faltanteMonto": "Shortage: -S/ {{monto}}",
-    "sobranteMonto": "Surplus: +S/ {{monto}}"
-  },
-  "cobrarDialog": {
-    "title": "Charge Pending Sale",
-    "subtitle": "Register the payment to complete this sale.",
-    "totalLabel": "Total to Charge:",
-    "btnCobrar": "Confirm Payment"
   },
   "confirmarDialog": {
     "title": "Confirm Sale Processing",
@@ -317,7 +280,6 @@
     "efectivoDeclaradoLabel": "Declared Cash (Counted):",
     "resultadoFinalHeader": "Final Reconciliation Result",
     "cuadrePerfectoText": "PERFECT MATCH (S/ 0.00)",
-    "faltanteText": "REGISTER SHORTAGE: -S/ {{monto}}",
     "sobranteText": "REGISTER SURPLUS: +S/ {{monto}}",
     "firmaCajero": "Cashier Signature",
     "firmaSupervisor": "Supervisor Signature"
