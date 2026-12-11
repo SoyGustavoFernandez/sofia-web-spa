@@ -128,3 +128,24 @@ describe('EmpleadosDetailComponent — optional second surname', () => {
     req.flush(null);
   });
 });
+
+describe('EmpleadosDetailComponent — delete errors', () => {
+  const cases: [string, string][] = [
+    ['Empleado.ConCuenta', 'empleados.detail.delete-account'],
+    ['Empleado.EsGerente', 'empleados.detail.delete-manager'],
+  ];
+
+  cases.forEach(([code, key]) => {
+    it(`shows ${key} when the server answers ${code}`, () => {
+      const { fixture, component, httpMock } = setup({ id: 'emp-1' });
+      httpMock.expectOne(`${BASE}/emp-1`).flush(empleado());
+      fixture.detectChanges();
+      const showError = spyOn(TestBed.inject(ErrorNotifierService), 'showError');
+
+      component['delete']();
+      httpMock.expectOne(`${BASE}/emp-1`).flush({ status: 409, code }, { status: 409, statusText: 'Conflict' });
+
+      expect(showError).toHaveBeenCalledWith(key);
+    });
+  });
+});

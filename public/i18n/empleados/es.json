@@ -23,6 +23,7 @@
     "sucursal-base-auto-asignacion": "No puedes cambiar tu propia sucursal base.",
     "delete-success": "Empleado eliminado correctamente",
     "delete-error": "Error al eliminar el empleado",
+    "delete-account": "No se puede eliminar un empleado que tiene cuenta de usuario. Elimina primero su cuenta en Cuentas de usuario.",
     "delete-manager": "No se puede eliminar un empleado que gerencia una sucursal. Asigna otro gerente primero.",
     "delete-confirm-title": "Confirmar eliminación",
     "delete-confirm-message": "¿Estás seguro de que deseas eliminar este empleado?"

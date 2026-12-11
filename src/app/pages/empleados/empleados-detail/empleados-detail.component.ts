@@ -1,7 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormControl, Validators } from '@angular/forms';
-import { HttpErrorResponse } from '@angular/common/http';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { MatDialog } from '@angular/material/dialog';
@@ -30,6 +29,11 @@ interface Ref {
   id: string;
   nombre: string;
 }
+
+const DELETE_ERROR_KEYS: Record<string, string> = {
+  'Empleado.EsGerente': 'empleados.detail.delete-manager',
+  'Empleado.ConCuenta': 'empleados.detail.delete-account',
+};
 
 @Component({
   selector: 'app-empleados-detail',
@@ -225,11 +229,7 @@ export class EmpleadosDetailComponent implements OnInit {
       },
       error: (err: unknown) => {
         this.deleting.set(false);
-        const key =
-          err instanceof HttpErrorResponse && err.status === 409
-            ? 'empleados.detail.delete-manager'
-            : 'empleados.detail.delete-error';
-        this.notifier.showError(this.transloco.translate(key));
+        this.notifier.showError(this.transloco.translate(saveErrorKey(err, DELETE_ERROR_KEYS, 'empleados.detail.delete-error')));
       },
     });
   }

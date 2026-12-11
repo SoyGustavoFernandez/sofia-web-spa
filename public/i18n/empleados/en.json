@@ -23,6 +23,7 @@
     "sucursal-base-auto-asignacion": "You cannot change your own base branch.",
     "delete-success": "Employee deleted successfully",
     "delete-error": "Error deleting the employee",
+    "delete-account": "An employee who has a user account cannot be deleted. Delete the account first in User accounts.",
     "delete-manager": "An employee who manages a branch cannot be deleted. Assign another manager first.",
     "delete-confirm-title": "Confirm deletion",
     "delete-confirm-message": "Are you sure you want to delete this employee?"
