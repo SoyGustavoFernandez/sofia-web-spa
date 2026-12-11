@@ -32,6 +32,7 @@ export class MedicamentosCargaMasivaComponent {
       { key: 'laboratorio', label: 'fields.laboratorio', required: true },
       { key: 'unidadBase', label: 'fields.unidadBase', required: true },
       { key: 'condicionVenta', label: 'fields.condicionVenta', required: true },
+      { key: 'precioVentaBase', label: 'fields.precioVentaBase', required: false },
     ],
   }));
 }
