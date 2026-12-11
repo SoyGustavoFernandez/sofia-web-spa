@@ -30,6 +30,29 @@ import { AuthService } from '@core/auth/auth.service';
 import { TransferenciaService } from '../services/transferencia.service';
 import { Opcion, Transferencia } from '../models/transferencia.model';
 
+// Backend error code -> key of transferencias.messages
+const MENSAJES_ERROR: Record<string, string> = {
+  'Transferencia.StockInsuficiente': 'stockNoDisponible',
+  'Transferencia.EstadoLogistico': 'estadoNoValido',
+  'Transferencia.Detalles': 'detalleInvalido',
+  'Transferencia.Forbidden': 'sinAcceso',
+  'Transferencia.NotFound': 'noEncontrada',
+  'Transferencia.RetornoDuplicado': 'retornoDuplicado',
+  'Transferencia.RetornoInvalido': 'retornoInvalido',
+  'Transferencia.RetornoVacio': 'retornoVacio',
+  'Transferencia.CierreInvalido': 'cierreInvalido',
+  'Transferencia.EmpleadoReceptorId': 'receptorObligatorio',
+  'Transferencia.Recepcion': 'recepcionInvalida',
+  'Transferencia.Motivo': 'motivoObligatorio',
+  'Transferencia.SucursalDestino': 'sucursalInvalida',
+  'Transferencia.Linea.Invalida': 'lineaInvalida',
+  'Transferencia.Reserva.Invalida': 'reservaInvalida',
+  'Transferencia.Reserva.ReduccionInvalida': 'reservaReduccionInvalida',
+  'Transferencia.SucursalDestinoNotFound': 'sucursalDestinoNoExiste',
+  'Transferencia.ProductoNotFound': 'productoNoExiste',
+  'Transferencia.PresentacionNotFound': 'presentacionNoExiste',
+};
+
 @Component({
   standalone: true,
   imports: [
@@ -500,12 +523,7 @@ export class TransferenciaDetailComponent {
   }
   private error(err: unknown) {
     if (err instanceof HttpErrorResponse) {
-      const mensajes: Record<string, string> = {
-        'Transferencia.StockInsuficiente': 'stockNoDisponible',
-        'Transferencia.EstadoLogistico': 'estadoNoValido',
-        'Transferencia.Detalles': 'detalleInvalido',
-      };
-      const clave = mensajes[err.error?.code];
+      const clave = MENSAJES_ERROR[err.error?.code];
       if (clave) {
         this.notifier.showServerError(
           err,

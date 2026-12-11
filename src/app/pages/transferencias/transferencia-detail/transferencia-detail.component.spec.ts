@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import {
@@ -5,6 +6,7 @@ import {
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { of, Subject } from 'rxjs';
 import { AuthService } from '@core/auth/auth.service';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
@@ -320,5 +322,56 @@ describe('TransferenciaDetailComponent - búsqueda de presentaciones', () => {
     expect(api.crear).toHaveBeenCalledOnceWith('origen', true, [
       { productoId: 'producto', presentacionId: caja.id, cantidad: 7 },
     ]);
+  });
+});
+
+describe('TransferenciaDetailComponent - errores del servidor', () => {
+  function mostrar(codigo: string | undefined): jasmine.Spy {
+    const showServerError = jasmine.createSpy('showServerError');
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: TranslocoService, useValue: { translate: (key: string) => key } },
+        { provide: TransferenciaService, useValue: { opciones: () => of([]) } },
+        { provide: AuthService, useValue: {} },
+        { provide: ErrorNotifierService, useValue: { showServerError } },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              paramMap: convertToParamMap({}),
+              queryParamMap: convertToParamMap({ modo: 'pedido' }),
+            },
+          },
+        },
+      ],
+    });
+    const component = TestBed.runInInjectionContext(
+      () => new TransferenciaDetailComponent()
+    );
+    const err = new HttpErrorResponse({ status: 400, error: { code: codigo } });
+    (component as unknown as { error: (e: unknown) => void }).error(err);
+    return showServerError;
+  }
+
+  it('traduce un código de acceso denegado', () => {
+    expect(mostrar('Transferencia.Forbidden')).toHaveBeenCalledWith(
+      jasmine.anything(),
+      'transferencias.messages.sinAcceso'
+    );
+  });
+
+  it('traduce un retorno duplicado', () => {
+    expect(mostrar('Transferencia.RetornoDuplicado')).toHaveBeenCalledWith(
+      jasmine.anything(),
+      'transferencias.messages.retornoDuplicado'
+    );
+  });
+
+  it('usa el mensaje genérico con un código desconocido', () => {
+    expect(mostrar('Otro.Error')).toHaveBeenCalledWith(
+      jasmine.anything(),
+      'transferencias.messages.errorGeneric'
+    );
   });
 });
