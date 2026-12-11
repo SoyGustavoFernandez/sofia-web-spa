@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -50,5 +50,24 @@ describe('StockDetailComponent (new stock entry)', () => {
 
     expect(component.form.controls.cantidadFisica.touched).toBeTrue();
     expect(component.form.controls.cantidadFisica.invalid).toBeTrue();
+  });
+});
+
+describe('StockDetailComponent save errors', () => {
+  afterEach(() => TestBed.inject(HttpTestingController).verify());
+
+  const cases: [string, string][] = [
+    ['Inventario.Lote.Vencido', 'stockPorSucursal.errors.lote-vencido'],
+    ['Inventario.Lote.Cuarentena', 'stockPorSucursal.errors.lote-cuarentena'],
+    ['Inventario.Sucursal.NoPermitida', 'stockPorSucursal.errors.sucursal-no-permitida'],
+  ];
+
+  cases.forEach(([code, key]) => {
+    it(`maps ${code} to ${key}`, () => {
+      const { component } = setup();
+      const err = new HttpErrorResponse({ status: 400, error: { code } });
+
+      expect(component['saveErrorKey'](err, 'fallback')).toBe(key);
+    });
   });
 });

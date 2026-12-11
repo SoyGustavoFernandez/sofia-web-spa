@@ -56,6 +56,8 @@
     "sucursales-error": "No se pudieron cargar tus sucursales"
   },
   "errors": {
-    "sucursal-no-permitida": "No tienes permiso para operar el stock de esta sucursal"
+    "sucursal-no-permitida": "No tienes permiso para operar el stock de esta sucursal",
+    "lote-vencido": "No se puede ingresar stock a un lote vencido",
+    "lote-cuarentena": "No se puede ingresar stock a un lote retenido en cuarentena"
   }
 }

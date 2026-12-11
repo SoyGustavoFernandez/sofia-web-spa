@@ -224,6 +224,8 @@ export class StockDetailComponent implements OnInit {
     const code: unknown = err instanceof HttpErrorResponse ? err.error?.code : undefined;
     if (code === 'Concurrency.Conflict') return 'errors.concurrencyConflict';
     if (code === 'Inventario.Sucursal.NoPermitida') return 'stockPorSucursal.errors.sucursal-no-permitida';
+    if (code === 'Inventario.Lote.Vencido') return 'stockPorSucursal.errors.lote-vencido';
+    if (code === 'Inventario.Lote.Cuarentena') return 'stockPorSucursal.errors.lote-cuarentena';
     return fallback;
   }
 }
