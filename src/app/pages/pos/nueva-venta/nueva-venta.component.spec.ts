@@ -922,6 +922,14 @@ describe('NuevaVentaComponent — prescription verification', () => {
 
   for (const [code, key] of [
     ['Venta.Receta.NumeroRequerido', 'pos.messages.recetaNumeroRequerido'],
+    ['Venta.Stock', 'pos.messages.stockInsuficiente'],
+    ['Venta.Lote', 'pos.messages.loteNoEncontrado'],
+    ['Venta.Cuarentena', 'pos.messages.loteCuarentena'],
+    ['Venta.Caja', 'pos.messages.cajaSinSesionAbierta'],
+    ['Venta.Pagos', 'pos.messages.pagosInvalidos'],
+    ['Venta.Presentacion', 'pos.messages.presentacionInvalida'],
+    ['Venta.Detalles', 'pos.messages.carritoVacio'],
+    ['Venta.Algo.Desconocido', 'pos.messages.ventaError'],
     [
       'Venta.Receta.VerificacionRequerida',
       'pos.messages.recetaVerificacionRequerida',
