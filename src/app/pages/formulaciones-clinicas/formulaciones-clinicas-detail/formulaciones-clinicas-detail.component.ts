@@ -298,8 +298,4 @@ export class FormulacionesClinicasDetailComponent implements OnInit {
       },
     });
   }
-
-  goToNew(): void {
-    this.router.navigate(['/formulaciones-clinicas/nueva']);
-  }
 }

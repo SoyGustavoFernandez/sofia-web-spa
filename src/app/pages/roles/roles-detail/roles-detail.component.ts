@@ -342,8 +342,4 @@ export class RolesDetailComponent implements OnInit {
       },
     });
   }
-
-  goToNew(): void {
-    this.router.navigate(['/roles/nueva']);
-  }
 }

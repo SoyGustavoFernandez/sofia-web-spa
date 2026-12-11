@@ -1,4 +1,4 @@
-﻿import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
@@ -177,9 +177,5 @@ export class AseguradorasDetailComponent implements OnInit {
         this.notifier.showError(this.transloco.translate('aseguradoras.detail.delete-error'));
       },
     });
-  }
-
-  goToNew(): void {
-    this.router.navigate(['/aseguradoras/nueva']);
   }
 }

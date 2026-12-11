@@ -1,4 +1,4 @@
-﻿import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
@@ -204,9 +204,5 @@ export class PacientesDetailComponent implements OnInit {
         this.notifier.showError(this.transloco.translate(key));
       },
     });
-  }
-
-  goToNew(): void {
-    this.router.navigate(['/pacientes/nueva']);
   }
 }

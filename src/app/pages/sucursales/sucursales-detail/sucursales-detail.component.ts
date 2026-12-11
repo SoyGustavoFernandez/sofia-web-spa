@@ -220,8 +220,4 @@ export class SucursalesDetailComponent implements OnInit {
       },
     });
   }
-
-  goToNew(): void {
-    this.router.navigate(['/sucursales/nueva']);
-  }
 }
