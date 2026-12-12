@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
-import { MIN_PASSWORD_LENGTH } from '../../cambiar-clave/cambiar-clave.component';
+import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
 import { AuthBrandPanelComponent } from '../auth-brand-panel/auth-brand-panel.component';
 
 export const RESET_PASSWORD_PATH = '/auth/reset-password';
@@ -53,7 +53,7 @@ export class ResetPasswordComponent implements OnInit {
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
 
-  readonly minLength = MIN_PASSWORD_LENGTH;
+  readonly hasPasswordRuleError = hasPasswordRuleError;
   readonly submitting = signal(false);
   readonly hidePasswords = signal(true);
   readonly error = signal<string | null>(null);
@@ -64,7 +64,7 @@ export class ResetPasswordComponent implements OnInit {
 
   readonly form = this.fb.nonNullable.group(
     {
-      newPassword: ['', [Validators.required, Validators.minLength(MIN_PASSWORD_LENGTH)]],
+      newPassword: ['', PASSWORD_VALIDATORS],
       confirmPassword: ['', [Validators.required]],
     },
     { validators: confirmationValidator },

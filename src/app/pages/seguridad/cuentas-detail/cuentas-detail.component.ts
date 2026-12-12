@@ -18,6 +18,7 @@ import { RolService } from '../../roles/services/rol.service';
 import { RolResponse } from '../../roles/models/rol.model';
 import { SucursalListItem } from '../../sucursales/models/sucursal.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
 
 // Backend business-rule codes that have a specific message instead of the generic error
 const ERROR_KEYS: Record<string, string> = {
@@ -47,6 +48,7 @@ const ERROR_KEYS: Record<string, string> = {
   ],
 })
 export class CuentasDetailComponent implements OnInit {
+  readonly hasPasswordRuleError = hasPasswordRuleError;
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -99,7 +101,7 @@ export class CuentasDetailComponent implements OnInit {
 
   readonly createForm = this.fb.group({
     nombreUsuario: ['', [Validators.required, Validators.maxLength(50)]],
-    password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(128)]],
+    password: ['', PASSWORD_VALIDATORS],
   });
 
   readonly editForm = this.fb.group({

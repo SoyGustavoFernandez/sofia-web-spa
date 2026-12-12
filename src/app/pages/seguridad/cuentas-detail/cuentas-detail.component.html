@@ -64,6 +64,11 @@
                     'general.errors.required' | transloco
                   }}</mat-error>
                 }
+                @if (hasPasswordRuleError(createForm.get('password'))) {
+                  <mat-error>{{
+                    'general.errors.password' | transloco
+                  }}</mat-error>
+                }
               </mat-form-field>
             </div>
           </div>

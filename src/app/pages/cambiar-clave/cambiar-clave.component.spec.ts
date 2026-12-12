@@ -43,6 +43,14 @@ describe('CambiarClaveComponent', () => {
     expect(component.form.controls.newPassword.hasError('minlength')).toBeTrue();
   });
 
+  it('rejects a new password without an uppercase letter, a lowercase letter or a digit', () => {
+    const { component } = setup();
+    ['nueva1234', 'NUEVA1234', 'NuevaClave'].forEach(weak => {
+      component.form.setValue({ currentPassword: 'Actual123', newPassword: weak, confirmPassword: weak });
+      expect(component.form.controls.newPassword.valid).withContext(weak).toBeFalse();
+    });
+  });
+
   it('rejects a new password equal to the current one and a mismatched confirmation', () => {
     const { component, httpMock } = setup();
     component.form.setValue({ currentPassword: 'Actual123', newPassword: 'Actual123', confirmPassword: 'Otra12345' });

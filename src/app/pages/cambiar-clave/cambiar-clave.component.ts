@@ -7,9 +7,7 @@ import { MaterialModule } from '@shared/material.module';
 import { PageHeaderComponent, BreadcrumbItem } from '@shared/components/page-header/page-header.component';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { AuthService } from '@core/auth/auth.service';
-
-// Same minimum the API enforces at account creation, reset and change
-export const MIN_PASSWORD_LENGTH = 8;
+import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
 
 // Backend codes that have a specific message instead of the generic error
 const ERROR_KEYS: Record<string, string> = {
@@ -45,7 +43,7 @@ export class CambiarClaveComponent {
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
 
-  readonly minLength = MIN_PASSWORD_LENGTH;
+  readonly hasPasswordRuleError = hasPasswordRuleError;
   readonly forced = this.auth.requiresPasswordChange;
   readonly saving = signal(false);
   readonly hidePasswords = signal(true);
@@ -58,7 +56,7 @@ export class CambiarClaveComponent {
   readonly form = this.fb.nonNullable.group(
     {
       currentPassword: ['', [Validators.required]],
-      newPassword: ['', [Validators.required, Validators.minLength(MIN_PASSWORD_LENGTH)]],
+      newPassword: ['', PASSWORD_VALIDATORS],
       confirmPassword: ['', [Validators.required]],
     },
     { validators: passwordsValidator },

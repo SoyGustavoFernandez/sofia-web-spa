@@ -11,6 +11,7 @@ import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsver
 import { EmpresaService } from '../services/empresa.service';
 import { AuthService } from '@core/auth/auth.service';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
+import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
 
 // Mirrors the backend limits of the employee record created for the admin
 const NAME_MAX_LENGTH = 75;
@@ -43,6 +44,7 @@ const ERROR_KEYS: Record<string, string> = {
   styleUrl: './empresa-register.component.scss',
 })
 export class EmpresaRegisterComponent {
+  readonly hasPasswordRuleError = hasPasswordRuleError;
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly service = inject(EmpresaService);
@@ -63,7 +65,7 @@ export class EmpresaRegisterComponent {
     adminApellidoMaterno: ['', [Validators.maxLength(NAME_MAX_LENGTH)]],
     adminEmail: ['', [Validators.required, Validators.email, Validators.maxLength(EMAIL_MAX_LENGTH)]],
     usuario: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
-    password: ['', [Validators.required, Validators.minLength(8)]],
+    password: ['', PASSWORD_VALIDATORS],
   });
 
   submit(): void {

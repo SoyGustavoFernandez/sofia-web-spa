@@ -195,8 +195,8 @@
             @if (form.controls.password.hasError('required')) {
               <mat-error>{{ t('form.required') }}</mat-error>
             }
-            @if (form.controls.password.hasError('minlength')) {
-              <mat-error>{{ t('form.passwordMin') }}</mat-error>
+            @if (hasPasswordRuleError(form.controls.password)) {
+              <mat-error>{{ 'general.errors.password' | transloco }}</mat-error>
             }
           </mat-form-field>
 

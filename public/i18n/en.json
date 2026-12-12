@@ -101,7 +101,8 @@
     "errors": {
       "required": "This field is required",
       "minValue": "Minimum value is {{min}}",
-      "maxLength": "Maximum length is {{max}} characters"
+      "maxLength": "Maximum length is {{max}} characters",
+      "password": "The password must be 8 to 128 characters long, with an uppercase letter, a lowercase letter and a number"
     }
   },
   "generic-labels": {

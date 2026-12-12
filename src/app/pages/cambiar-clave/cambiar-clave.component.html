@@ -58,9 +58,9 @@
                   'general.errors.required' | transloco
                 }}</mat-error>
               }
-              @if (form.controls.newPassword.hasError('minlength')) {
+              @if (hasPasswordRuleError(form.controls.newPassword)) {
                 <mat-error>{{
-                  t('errors.minLength', { min: minLength })
+                  'general.errors.password' | transloco
                 }}</mat-error>
               }
             </mat-form-field>
