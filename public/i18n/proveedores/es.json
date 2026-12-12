@@ -130,6 +130,8 @@
       "no-results": "Sin resultados",
       "precio": "Precio de compra por unidad base (S/)",
       "descuento": "Descuento (%)",
+      "lead-time": "Plazo de entrega (días)",
+      "cantidad-min": "Cantidad mínima de compra",
       "costo-neto": "Costo neto por unidad base",
       "success": "Precio registrado correctamente",
       "save-error": "Error al registrar el precio",
@@ -138,6 +140,7 @@
         "precio-min": "Debe ser mayor que 0",
         "precio-max": "El precio es demasiado alto",
         "descuento-rango": "Debe estar entre 0 y 100",
+        "entero-min": "Debe ser un número entero de {{min}} o más",
         "proveedor-not-found": "El proveedor ya no existe.",
         "medicamento-not-found": "El producto seleccionado ya no existe."
       }

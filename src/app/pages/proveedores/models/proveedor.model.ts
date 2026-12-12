@@ -64,4 +64,6 @@ export interface RegistrarPrecioProveedorRequest {
   medicamentoId: string;
   precioCompra: number;
   descuentoPorcentaje: number;
+  leadTimeDias: number;
+  cantidadMinCompra: number;
 }

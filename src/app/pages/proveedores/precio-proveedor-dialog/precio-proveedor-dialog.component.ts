@@ -27,6 +27,8 @@ type PrecioForm = FormGroup<{
   producto: FormControl<MedicamentoListItem | string | null>;
   precioCompra: FormControl<number | null>;
   descuentoPorcentaje: FormControl<number | null>;
+  leadTimeDias: FormControl<number | null>;
+  cantidadMinCompra: FormControl<number | null>;
 }>;
 
 // A product counts as chosen only when it was picked from the list, not merely typed
@@ -63,6 +65,8 @@ export class PrecioProveedorDialogComponent {
     producto: new FormControl<MedicamentoListItem | string | null>(null, [Validators.required, productoSeleccionado]),
     precioCompra: new FormControl<number | null>(null, [Validators.required, Validators.min(0.0001), Validators.max(PRECIO_COMPRA_MAX)]),
     descuentoPorcentaje: new FormControl<number | null>(0, [Validators.required, Validators.min(0), Validators.max(100)]),
+    leadTimeDias: new FormControl<number | null>(0, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]),
+    cantidadMinCompra: new FormControl<number | null>(1, [Validators.required, Validators.min(1), Validators.pattern(/^\d+$/)]),
   });
 
   private readonly formValue = toSignal(this.form.valueChanges.pipe(startWith(this.form.value)), { initialValue: this.form.value });
@@ -100,7 +104,7 @@ export class PrecioProveedorDialogComponent {
       this.form.markAllAsTouched();
       return;
     }
-    const { producto, precioCompra, descuentoPorcentaje } = this.form.getRawValue();
+    const { producto, precioCompra, descuentoPorcentaje, leadTimeDias, cantidadMinCompra } = this.form.getRawValue();
     this.saving.set(true);
     this.service
       .registrarPrecio({
@@ -108,6 +112,8 @@ export class PrecioProveedorDialogComponent {
         medicamentoId: (producto as MedicamentoListItem).id,
         precioCompra: precioCompra!,
         descuentoPorcentaje: descuentoPorcentaje!,
+        leadTimeDias: leadTimeDias!,
+        cantidadMinCompra: cantidadMinCompra!,
       })
       .subscribe({
         next: () => {

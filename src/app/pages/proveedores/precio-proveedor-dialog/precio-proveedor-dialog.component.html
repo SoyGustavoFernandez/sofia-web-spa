@@ -69,6 +69,34 @@
         </mat-form-field>
       </div>
 
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ t('precios.dialog.lead-time') }}</mat-label>
+          <input
+            matInput
+            type="number"
+            step="1"
+            formControlName="leadTimeDias" />
+          <mat-error>{{
+            t('precios.dialog.errors.entero-min', { min: 0 })
+          }}</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ t('precios.dialog.cantidad-min') }}</mat-label>
+          <input
+            matInput
+            type="number"
+            step="1"
+            formControlName="cantidadMinCompra" />
+          <mat-error>{{
+            t('precios.dialog.errors.entero-min', { min: 1 })
+          }}</mat-error>
+        </mat-form-field>
+      </div>
+
       <div class="col-12">
         <div class="search-info-text">{{ t('precios.dialog.costo-neto') }}</div>
         <div>

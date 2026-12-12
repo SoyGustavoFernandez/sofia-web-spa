@@ -115,21 +115,37 @@ describe('PrecioProveedorDialogComponent', () => {
 
   it('posts the supplier, product, price and discount, then notifies and closes with true', () => {
     const { component, httpMock, dialogRef, notifier } = setup();
-    component.form.setValue({ producto: PARACETAMOL, precioCompra: 10, descuentoPorcentaje: 15 });
+    component.form.setValue({ producto: PARACETAMOL, precioCompra: 10, descuentoPorcentaje: 15, leadTimeDias: 7, cantidadMinCompra: 12 });
 
     component.save();
 
     const req = httpMock.expectOne(`${API}/proveedores/precios`);
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({ proveedorId: 'prov-1', medicamentoId: 'med-1', precioCompra: 10, descuentoPorcentaje: 15 });
+    expect(req.request.body).toEqual({ proveedorId: 'prov-1', medicamentoId: 'med-1', precioCompra: 10, descuentoPorcentaje: 15, leadTimeDias: 7, cantidadMinCompra: 12 });
     req.flush('precio-1');
     expect(notifier.showSuccess).toHaveBeenCalledWith('proveedores.precios.dialog.success');
     expect(dialogRef.close).toHaveBeenCalledOnceWith(true);
   });
 
+  it('accepts only whole numbers: lead time from 0 and minimum quantity from 1', () => {
+    const { component } = setup();
+    const { leadTimeDias, cantidadMinCompra } = component.form.controls;
+
+    leadTimeDias.setValue(-1);
+    expect(leadTimeDias.invalid).toBeTrue();
+    leadTimeDias.setValue(2.5);
+    expect(leadTimeDias.invalid).toBeTrue();
+    leadTimeDias.setValue(0);
+    expect(leadTimeDias.valid).toBeTrue();
+    cantidadMinCompra.setValue(0);
+    expect(cantidadMinCompra.invalid).toBeTrue();
+    cantidadMinCompra.setValue(5);
+    expect(cantidadMinCompra.valid).toBeTrue();
+  });
+
   it('shows the translated message of a backend error and keeps the dialog open', () => {
     const { component, httpMock, dialogRef, notifier } = setup();
-    component.form.setValue({ producto: PARACETAMOL, precioCompra: 10, descuentoPorcentaje: 0 });
+    component.form.setValue({ producto: PARACETAMOL, precioCompra: 10, descuentoPorcentaje: 0, leadTimeDias: 0, cantidadMinCompra: 1 });
 
     component.save();
     httpMock.expectOne(`${API}/proveedores/precios`).flush({ code: 'Medicamento.NotFound' }, { status: 404, statusText: 'Not Found' });
@@ -141,7 +157,7 @@ describe('PrecioProveedorDialogComponent', () => {
 
   it('falls back to the generic message when the backend error has no specific mapping', () => {
     const { component, httpMock, notifier } = setup();
-    component.form.setValue({ producto: PARACETAMOL, precioCompra: 10, descuentoPorcentaje: 0 });
+    component.form.setValue({ producto: PARACETAMOL, precioCompra: 10, descuentoPorcentaje: 0, leadTimeDias: 0, cantidadMinCompra: 1 });
 
     component.save();
     httpMock.expectOne(`${API}/proveedores/precios`).flush({}, { status: 500, statusText: 'Server Error' });

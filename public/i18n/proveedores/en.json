@@ -130,6 +130,8 @@
       "no-results": "No results",
       "precio": "Purchase price per base unit (S/)",
       "descuento": "Discount (%)",
+      "lead-time": "Lead time (days)",
+      "cantidad-min": "Minimum purchase quantity",
       "costo-neto": "Net cost per base unit",
       "success": "Price registered successfully",
       "save-error": "Error registering the price",
@@ -138,6 +140,7 @@
         "precio-min": "Must be greater than 0",
         "precio-max": "The price is too high",
         "descuento-rango": "Must be between 0 and 100",
+        "entero-min": "Must be a whole number of {{min}} or more",
         "proveedor-not-found": "The supplier no longer exists.",
         "medicamento-not-found": "The selected product no longer exists."
       }
