@@ -72,6 +72,8 @@ export class AuthService {
   readonly nombreEmpresa = computed(() => this._payload()?.nombreEmpresa ?? '');
 
   private readonly _profile = signal<UserProfile | null>(null);
+  // Mirrors the API's Admin role bypass; false until the profile is loaded
+  readonly esAdmin = computed(() => !!this._profile()?.roles.some(r => r.trim().toLowerCase() === 'admin'));
   private profileLoad$: Observable<UserProfile> | null = null;
 
   login(req: LoginRequest): Observable<AuthResponse> {

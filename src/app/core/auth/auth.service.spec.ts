@@ -130,6 +130,17 @@ describe('AuthService', () => {
     httpMock.expectNone(`${AUTH_BASE}/me`);
   });
 
+  it('esAdmin() is false until the profile loads and then follows the Admin role', () => {
+    createService();
+    service.storeToken(buildJwt({ sub: 'u1', exp: Math.floor(Date.now() / 1000) + 3600 }));
+    expect(service.esAdmin()).toBeFalse();
+
+    service.loadPermissions().subscribe();
+    httpMock.expectOne(`${AUTH_BASE}/me`).flush({ roles: [' admin '], permisos: [] });
+
+    expect(service.esAdmin()).toBeTrue();
+  });
+
   it('hasPermission() matches module and action case-insensitively and defaults to Leer', () => {
     createService();
     service.storeToken(buildJwt({ sub: 'u1', exp: Math.floor(Date.now() / 1000) + 3600 }));

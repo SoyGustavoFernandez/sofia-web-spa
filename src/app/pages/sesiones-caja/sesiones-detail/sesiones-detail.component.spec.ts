@@ -28,7 +28,11 @@ function sesion(estadoSesion: EstadoSesion): SesionCaja {
   };
 }
 
-function buttonLabels(permisos: string[], estadoSesion = EstadoSesion.Abierta): string[] {
+function buttonLabels(
+  permisos: string[],
+  estadoSesion = EstadoSesion.Abierta,
+  usuario: { empleadoId?: string | null; esAdmin?: boolean } = { empleadoId: 'emp-1' },
+): string[] {
   TestBed.configureTestingModule({
     imports: [SesionesDetailComponent],
     providers: [
@@ -37,7 +41,7 @@ function buttonLabels(permisos: string[], estadoSesion = EstadoSesion.Abierta): 
       provideRouter([]),
       provideNoopAnimations(),
       provideTranslocoTesting(),
-      providePermissions(permisos),
+      providePermissions(permisos, usuario),
       { provide: ActivatedRoute, useValue: { snapshot: { paramMap: convertToParamMap({ id: 'ses-1' }), data: {} } } },
     ],
   });
@@ -58,6 +62,14 @@ describe('SesionesDetailComponent — close cash session button', () => {
 
   it('hides closing from a user who can read and open cash sessions but not close them', () => {
     expect(buttonLabels(['POS:Leer', 'POS:AperturarCaja'])).not.toContain('sesionesCaja.actions.cerrar-sesion');
+  });
+
+  it('hides closing from a user who is not the session owner', () => {
+    expect(buttonLabels(['POS:Leer', 'POS:CerrarCaja'], EstadoSesion.Abierta, { empleadoId: 'emp-2' })).not.toContain('sesionesCaja.actions.cerrar-sesion');
+  });
+
+  it('offers closing to an Admin who is not the session owner', () => {
+    expect(buttonLabels(['POS:Leer', 'POS:CerrarCaja'], EstadoSesion.Abierta, { empleadoId: 'emp-2', esAdmin: true })).toContain('sesionesCaja.actions.cerrar-sesion');
   });
 
   it('never offers closing a session that is already closed', () => {

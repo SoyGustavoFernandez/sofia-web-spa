@@ -71,7 +71,7 @@
               {{ 'generic-labels.detail-subtitle' | transloco }}
             </div>
           </div>
-          @if (s.estadoSesion === EstadoSesion.Abierta) {
+          @if (s.estadoSesion === EstadoSesion.Abierta && puedeCerrar()) {
             <button
               *appPermiso="'CerrarCaja'"
               mat-flat-button

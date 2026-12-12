@@ -56,6 +56,12 @@ export class SesionesDetailComponent implements OnInit {
   // The backend opens the session for the logged-in cashier, in their active branch, at server time
   readonly cajero = computed(() => this.authService.currentUser()?.fullName ?? '');
 
+  // The API only lets the session owner or an Admin close it
+  readonly puedeCerrar = computed(() => {
+    const s = this.snapshot();
+    return !!s && (this.authService.esAdmin() || s.empleadoId === this.authService.empleadoId());
+  });
+
   private entityId = '';
 
   readonly form = this.fb.group({
