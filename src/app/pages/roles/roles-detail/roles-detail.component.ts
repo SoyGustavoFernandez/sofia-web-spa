@@ -29,6 +29,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
 // Backend business-rule codes that have a specific message instead of the generic delete error
 const DELETE_ERROR_KEYS: Record<string, string> = {
   'Rol.InUse': 'roles.detail.delete-in-use',
+  'Rol.Admin.NoEliminable': 'roles.detail.delete-admin',
 };
 
 @Component({

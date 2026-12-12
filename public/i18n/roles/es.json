@@ -25,6 +25,7 @@
     "delete-success": "Rol eliminado correctamente",
     "delete-error": "Error al eliminar el rol",
     "delete-in-use": "No se puede eliminar el rol porque tiene cuentas de usuario vinculadas.",
+    "delete-admin": "El rol Admin no se puede eliminar.",
     "delete-confirm-title": "Confirmar eliminación",
     "delete-confirm-message": "¿Estás seguro de que deseas eliminar este rol?",
     "load-error": "Error al cargar el rol"
