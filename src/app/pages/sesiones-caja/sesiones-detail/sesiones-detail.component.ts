@@ -96,7 +96,7 @@ export class SesionesDetailComponent implements OnInit {
     this.loading.set(true);
     this.service.getById(this.entityId).subscribe({
       next: res => {
-        this.snapshot.set(res.value);
+        this.snapshot.set(res);
         this.loading.set(false);
       },
       error: () => {

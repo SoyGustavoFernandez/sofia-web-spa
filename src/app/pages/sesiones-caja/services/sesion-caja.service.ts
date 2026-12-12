@@ -28,8 +28,8 @@ export class SesionCajaService {
     return this.http.get<PaginatedList<SesionCaja>>(`${this.base}/sesiones`, { params });
   }
 
-  getById(id: string): Observable<{ value: SesionCaja }> {
-    return this.http.get<{ value: SesionCaja }>(`${this.base}/${id}`);
+  getById(id: string): Observable<SesionCaja> {
+    return this.http.get<SesionCaja>(`${this.base}/${id}`);
   }
 
   aperturar(body: AperturarCajaRequest): Observable<string> {

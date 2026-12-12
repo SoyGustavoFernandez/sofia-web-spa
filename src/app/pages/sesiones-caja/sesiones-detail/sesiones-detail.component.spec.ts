@@ -49,7 +49,7 @@ function buttonLabels(
   const fixture = TestBed.createComponent(SesionesDetailComponent);
   const httpMock = TestBed.inject(HttpTestingController);
   fixture.detectChanges();
-  httpMock.expectOne(`${BASE}/ses-1`).flush({ value: sesion(estadoSesion) });
+  httpMock.expectOne(`${BASE}/ses-1`).flush(sesion(estadoSesion));
   fixture.detectChanges();
   httpMock.verify();
   return Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('button')).map(b => b.textContent?.trim() ?? '');
