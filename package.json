@@ -12,7 +12,7 @@
     "lint": "ng lint --fix",
     "precommit:lint": "lint-staged",
     "lint:fast": "eslint --cache --cache-location node_modules/.cache/eslint --fix",
-    "lint:ci": "ESLINT_TYPEAWARE=true eslint --max-warnings=0 .",
+    "lint:ci": "node scripts/check-i18n.mjs && ESLINT_TYPEAWARE=true eslint --max-warnings=0 .",
     "prepare": "husky install"
   },
   "dependencies": {
