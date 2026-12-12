@@ -53,8 +53,8 @@ export class ProfesionalesSaludDetailComponent implements OnInit {
 
   readonly form = this.fb.group({
     numeroRegistro: ['', [Validators.required, Validators.maxLength(50)]],
-    nombrePrescriptor: ['', [Validators.required, Validators.maxLength(200)]],
-    direccionClinica: [null as string | null, [Validators.maxLength(300)]],
+    nombrePrescriptor: ['', [Validators.required, Validators.maxLength(150)]],
+    direccionClinica: [null as string | null, [Validators.maxLength(255)]],
   });
 
   readonly breadcrumbs: BreadcrumbItem[] = [

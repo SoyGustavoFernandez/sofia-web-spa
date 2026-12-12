@@ -99,7 +99,7 @@ export class RolesDetailComponent implements OnInit {
 
   // nombreRol is editable only when creating; for existing records it is always disabled
   readonly form = this.fb.group({
-    nombreRol: ['', [Validators.required, Validators.maxLength(100)]],
+    nombreRol: ['', [Validators.required, Validators.maxLength(50)]],
     descripcion: [null as string | null, [Validators.maxLength(255)]],
     nivelJerarquia: [0 as number, [Validators.required, Validators.min(1)]],
   });

@@ -69,7 +69,7 @@ export class PacientesDetailComponent implements OnInit {
     nombreApellidos: ['', [Validators.required, Validators.maxLength(200)]],
     // fechaNacimiento holds a Date object for mat-datepicker; convert to a local yyyy-MM-dd before saving
     fechaNacimiento: [null as Date | null, [Validators.required]],
-    contactoPrimario: [null as string | null, [Validators.maxLength(150)]],
+    contactoPrimario: [null as string | null, [Validators.maxLength(100)]],
   });
 
   readonly breadcrumbs: BreadcrumbItem[] = [
