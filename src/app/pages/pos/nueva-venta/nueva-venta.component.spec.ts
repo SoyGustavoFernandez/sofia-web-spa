@@ -1022,6 +1022,20 @@ describe('NuevaVentaComponent — payments', () => {
     expect(component.puedeProcesar()).toBeTrue();
   });
 
+  it('sends the prescription only on the lines that are not OTC', () => {
+    const { component } = setup();
+    component.selectedRecetaId.set('receta-1');
+    component.cart.set([
+      cartLine(1, 2.5, 'lote-otc', CondicionVenta.VentaLibreOTC),
+      cartLine(1, 2.5, 'lote-rx', CondicionVenta.RecetaSimple),
+      cartLine(1, 2.5, 'lote-old'),
+    ]);
+
+    const detalles = component['buildDetalleRequests']();
+
+    expect(detalles.map(d => d.recetaId)).toEqual([undefined, 'receta-1', 'receta-1']);
+  });
+
   it('does not ask cash payments for an operation number', () => {
     const { component } = setup();
     component.sesionId.set('sesion-1');

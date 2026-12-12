@@ -1387,12 +1387,13 @@ export class NuevaVentaComponent implements OnInit {
   // Cantidad sent to the backend is base units, unless a presentación was picked — then it's the
   // quantity in that presentación's own units (e.g. 2 Cajas), and the backend resolves the conversion.
   // Price is never sent: the backend always charges the catalog price.
+  // An OTC line never carries the prescription; lines of an unclassified old draft keep it
   private buildDetalleRequests(): CreateVentaDetalleRequest[] {
     return this.cart().map(l => ({
       loteId: l.loteId,
       cantidad: l.presentacionVentaId ? l.cantidadEnPresentacion! : l.cantidad,
       presentacionVentaId: l.presentacionVentaId,
-      recetaId: this.selectedRecetaId() || undefined,
+      recetaId: l.condicionVenta === CondicionVenta.VentaLibreOTC ? undefined : this.selectedRecetaId() || undefined,
     }));
   }
 
