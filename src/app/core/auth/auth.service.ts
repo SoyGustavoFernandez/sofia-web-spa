@@ -32,7 +32,8 @@ export interface UserPermission { modulo: string; accion: string; }
 // Shape of GET /auth/me; roles come from here because the JWT role claim is not frontend-friendly
 export interface UserProfile { roles: string[]; permisos: UserPermission[]; }
 
-const TOKEN_KEY = 'sofia_token';
+// Tokens used to live here; it is only read to erase what an older version left behind
+const LEGACY_TOKEN_KEY = 'sofia_token';
 const BASE = `${environment.api.baseurl}/api/v1/auth`;
 // The API rejects cookie-authenticated calls without it, so a cross-site form cannot rotate or end the session
 export const CSRF_HEADERS = { 'X-SOFIA-CSRF': '1' };
@@ -43,7 +44,8 @@ export class AuthService {
   private readonly router = inject(Router);
   private readonly searchState = inject(SearchStateService);
 
-  private readonly _token = signal<string | null>(this.loadToken());
+  // Memory only: a script injected into the page cannot read it from storage, and a reload recovers it through the refresh cookie
+  private readonly _token = signal<string | null>(this.dropLegacyToken());
   readonly token = this._token.asReadonly();
 
   private readonly _payload = computed<JwtPayload | null>(() => {
@@ -154,14 +156,12 @@ export class AuthService {
 
   storeToken(token: string): void {
     const previousUser = this.userId();
-    localStorage.setItem(TOKEN_KEY, token);
     this._token.set(token);
     if (this.userId() !== previousUser) this.resetPermissions();
   }
 
   // Keeps per-user storage (POS drafts survive an expired session), but drops in-memory search filters
   clearLocalSession(): void {
-    localStorage.removeItem(TOKEN_KEY);
     this._token.set(null);
     this.searchState.clearAll();
     this.resetPermissions();
@@ -172,7 +172,8 @@ export class AuthService {
     this.profileLoad$ = null;
   }
 
-  private loadToken(): string | null {
-    try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
+  private dropLegacyToken(): null {
+    try { localStorage.removeItem(LEGACY_TOKEN_KEY); } catch { /* storage unavailable */ }
+    return null;
   }
 }

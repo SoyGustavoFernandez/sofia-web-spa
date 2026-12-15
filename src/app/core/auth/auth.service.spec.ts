@@ -52,38 +52,33 @@ describe('AuthService', () => {
     expect(service.currentUser()).toBeNull();
   });
 
-  it('loads a pre-existing token from localStorage on construction', () => {
-    const token = buildJwt({ sub: 'u1', exp: Math.floor(Date.now() / 1000) + 3600 });
-    localStorage.setItem(TOKEN_KEY, token);
+  it('ignores and erases a token an older version left in localStorage', () => {
+    localStorage.setItem(TOKEN_KEY, buildJwt({ sub: 'u1', exp: Math.floor(Date.now() / 1000) + 3600 }));
 
     createService();
 
-    expect(service.token()).toBe(token);
-    expect(service.isAuthenticated()).toBeTrue();
+    expect(service.token()).toBeNull();
+    expect(service.isAuthenticated()).toBeFalse();
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
   });
 
   it('treats a token with a past exp as not authenticated', () => {
-    const token = buildJwt({ sub: 'u1', exp: Math.floor(Date.now() / 1000) - 3600 });
-    localStorage.setItem(TOKEN_KEY, token);
-
     createService();
+    service.storeToken(buildJwt({ sub: 'u1', exp: Math.floor(Date.now() / 1000) - 3600 }));
 
     expect(service.isAuthenticated()).toBeFalse();
   });
 
   it('treats a token with no exp claim as authenticated', () => {
-    const token = buildJwt({ sub: 'u1' });
-    localStorage.setItem(TOKEN_KEY, token);
-
     createService();
+    service.storeToken(buildJwt({ sub: 'u1' }));
 
     expect(service.isAuthenticated()).toBeTrue();
   });
 
   it('falls back to null payload for a malformed token instead of throwing', () => {
-    localStorage.setItem(TOKEN_KEY, 'not-a-jwt');
-
     createService();
+    service.storeToken('not-a-jwt');
 
     expect(service.currentUser()).toBeNull();
     expect(service.isAuthenticated()).toBeFalse();
@@ -101,7 +96,8 @@ describe('AuthService', () => {
     req.flush({ accessToken: token });
 
     expect(service.token()).toBe(token);
-    expect(localStorage.getItem(TOKEN_KEY)).toBe(token);
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
+    expect(Object.keys(localStorage).some(k => localStorage.getItem(k) === token)).toBeFalse();
   });
 
   it('exposes empresaId and sucursalId from the decoded payload', () => {
