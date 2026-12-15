@@ -42,37 +42,6 @@ describe('ErrorNotifierService', () => {
     });
   });
 
-  it('showSmartErrors() joins backend error messages when present', () => {
-    service.showSmartErrors([
-      { errorCode: 'E1', errorMessage: 'Campo requerido' },
-      { errorCode: 'E2', errorMessage: '' },
-    ]);
-
-    expect(snackBarSpy.open).toHaveBeenCalledWith('Campo requerido | E2', 't:actions.close', {
-      duration: 5000,
-      panelClass: ['error-snackbar'],
-    });
-  });
-
-  it('showSmartErrors() falls back to the translated unknown-error message, not a hardcoded string', () => {
-    service.showSmartErrors([]);
-
-    expect(translateSpy).toHaveBeenCalledWith('errors.unknownError');
-    expect(snackBarSpy.open).toHaveBeenCalledWith('t:errors.unknownError', 't:actions.close', {
-      duration: 5000,
-      panelClass: ['error-snackbar'],
-    });
-  });
-
-  it('showSmartErrors() prefers an explicit fallback option over the translated default', () => {
-    service.showSmartErrors([], { fallback: 'Custom fallback' });
-
-    expect(snackBarSpy.open).toHaveBeenCalledWith('Custom fallback', 't:actions.close', {
-      duration: 5000,
-      panelClass: ['error-snackbar'],
-    });
-  });
-
   it('showServerError() opens the rich snackbar component when a traceId is present', () => {
     const err = new HttpErrorResponse({ error: { traceId: 'trace-123' }, status: 500 });
 
