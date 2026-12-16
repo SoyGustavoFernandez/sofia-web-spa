@@ -14,6 +14,7 @@ import { PrecioProveedor, ProveedorDetail } from '../models/proveedor.model';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 import { PageEvent } from '@angular/material/paginator';
+import { EditarPrecioDialogComponent } from '../editar-precio-dialog/editar-precio-dialog.component';
 import { PrecioProveedorDialogComponent, PrecioProveedorDialogData } from '../precio-proveedor-dialog/precio-proveedor-dialog.component';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
@@ -56,7 +57,7 @@ export class ProveedoresDetailComponent implements OnInit {
   readonly preciosPageIndex = signal(0);
   readonly preciosPageSize = signal(10);
   readonly loadingPrecios = signal(false);
-  readonly preciosColumns = ['producto', 'costo', 'desde', 'hasta'];
+  readonly preciosColumns = ['producto', 'costo', 'plazo', 'minimo', 'desde', 'hasta', 'acciones'];
 
   private entityId: string | null = null;
   private snapshot: ProveedorDetail | null = null;
@@ -120,6 +121,15 @@ export class ProveedoresDetailComponent implements OnInit {
         this.loadPrecios();
       }
     });
+  }
+
+  editarPrecio(precio: PrecioProveedor): void {
+    this.dialog
+      .open(EditarPrecioDialogComponent, { data: precio, width: '440px' })
+      .afterClosed()
+      .subscribe((actualizado?: boolean) => {
+        if (actualizado) this.loadPrecios();
+      });
   }
 
   private load(): void {

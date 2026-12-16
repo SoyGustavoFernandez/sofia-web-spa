@@ -10,6 +10,7 @@ import {
   UpdateProveedorRequest,
   PrecioProveedor,
   RegistrarPrecioProveedorRequest,
+  ActualizarPrecioProveedorRequest,
   SearchProveedorParams,
 } from '../models/proveedor.model';
 
@@ -56,6 +57,10 @@ export class ProveedorService {
 
   registrarPrecio(body: RegistrarPrecioProveedorRequest): Observable<string> {
     return this.http.post<string>(`${this.base}/precios`, body);
+  }
+
+  actualizarPrecio(id: string, body: ActualizarPrecioProveedorRequest): Observable<string> {
+    return this.http.put<string>(`${this.base}/precios/${id}`, body);
   }
 
   delete(id: string): Observable<void> {

@@ -120,7 +120,9 @@
       "producto": "Product",
       "costo": "Cost per base unit",
       "desde": "Valid from",
-      "hasta": "Valid until"
+      "hasta": "Valid until",
+      "plazo": "Lead time (days)",
+      "minimo": "Minimum quantity"
     },
     "dialog": {
       "title": "Register purchase price",
@@ -143,6 +145,17 @@
         "entero-min": "Must be a whole number of {{min}} or more",
         "proveedor-not-found": "The supplier no longer exists.",
         "medicamento-not-found": "The selected product no longer exists."
+      }
+    },
+    "editar": {
+      "title": "Edit current price",
+      "hint": "Fixes the current price. To record a new price use “Register price”.",
+      "success": "Price updated.",
+      "errors": {
+        "costo": "Enter a cost of zero or more",
+        "no-existe": "That price no longer exists. Reload the page.",
+        "cerrado": "That price was already replaced. Reload the page.",
+        "guardar": "The price could not be updated."
       }
     }
   }

@@ -56,7 +56,15 @@ export interface PrecioProveedor {
   costoPorUnidadBase: number;
   fechaInicioVigencia: string;
   fechaFinVigencia: string | null;
+  leadTimeDias: number;
+  cantidadMinCompra: number;
   vigente: boolean;
+}
+
+export interface ActualizarPrecioProveedorRequest {
+  costoPorUnidadBase: number;
+  leadTimeDias: number;
+  cantidadMinCompra: number;
 }
 
 export interface RegistrarPrecioProveedorRequest {

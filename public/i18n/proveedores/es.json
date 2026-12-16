@@ -120,7 +120,9 @@
       "producto": "Producto",
       "costo": "Costo por unidad base",
       "desde": "Vigente desde",
-      "hasta": "Vigente hasta"
+      "hasta": "Vigente hasta",
+      "plazo": "Plazo de entrega (días)",
+      "minimo": "Cantidad mínima"
     },
     "dialog": {
       "title": "Registrar precio de compra",
@@ -143,6 +145,17 @@
         "entero-min": "Debe ser un número entero de {{min}} o más",
         "proveedor-not-found": "El proveedor ya no existe.",
         "medicamento-not-found": "El producto seleccionado ya no existe."
+      }
+    },
+    "editar": {
+      "title": "Editar precio vigente",
+      "hint": "Corrige el precio actual. Para registrar un precio nuevo usa «Registrar precio».",
+      "success": "Precio actualizado.",
+      "errors": {
+        "costo": "Ingresa un costo de cero o más",
+        "no-existe": "Ese precio ya no existe. Recarga la página.",
+        "cerrado": "Ese precio ya fue reemplazado. Recarga la página.",
+        "guardar": "No se pudo actualizar el precio."
       }
     }
   }

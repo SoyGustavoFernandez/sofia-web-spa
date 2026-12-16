@@ -1,0 +1,53 @@
+<ng-container *transloco="let t; scope: 'proveedores'; read: 'proveedores'">
+  <h2 mat-dialog-title>{{ t('precios.editar.title') }}</h2>
+  <mat-dialog-content>
+    <p class="mb-1">{{ precio.productoNombre }}</p>
+    <p class="search-info-text">{{ t('precios.editar.hint') }}</p>
+    <form
+      [formGroup]="form"
+      style="display: flex; flex-direction: column"
+      (ngSubmit)="save()">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('precios.cols.costo') }}</mat-label>
+        <input
+          matInput
+          type="number"
+          step="0.0001"
+          formControlName="costoPorUnidadBase" />
+        <mat-error>{{ t('precios.editar.errors.costo') }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('precios.dialog.lead-time') }}</mat-label>
+        <input matInput type="number" step="1" formControlName="leadTimeDias" />
+        <mat-error>{{
+          t('precios.dialog.errors.entero-min', { min: 0 })
+        }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('precios.dialog.cantidad-min') }}</mat-label>
+        <input
+          matInput
+          type="number"
+          step="1"
+          formControlName="cantidadMinCompra" />
+        <mat-error>{{
+          t('precios.dialog.errors.entero-min', { min: 1 })
+        }}</mat-error>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close [disabled]="saving()">
+      {{ 'actions.cancel' | transloco }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      data-testid="guardar-precio"
+      [disabled]="saving()"
+      (click)="save()">
+      {{ 'actions.save' | transloco }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

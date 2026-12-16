@@ -21,8 +21,8 @@ const REGISTRAR = 'Proveedores:RegistrarPrecioProveedor';
 const PROVEEDOR = { id: 'prov-1', razonSocial: 'Distribuidora SAC', taxId: '20100000001', terminosFinancieros: null, calificacionEsg: null, tasaCumplimiento: 100 };
 
 const PRECIOS: PrecioProveedor[] = [
-  { id: 'p2', productoId: 'med-1', productoNombre: 'Paracetamol 500mg', costoPorUnidadBase: 12, fechaInicioVigencia: '2026-10-08T12:00:00Z', fechaFinVigencia: null, vigente: true },
-  { id: 'p1', productoId: 'med-1', productoNombre: 'Paracetamol 500mg', costoPorUnidadBase: 8.5, fechaInicioVigencia: '2026-09-01T12:00:00Z', fechaFinVigencia: '2026-10-08T12:00:00Z', vigente: false },
+  { id: 'p2', productoId: 'med-1', productoNombre: 'Paracetamol 500mg', costoPorUnidadBase: 12, fechaInicioVigencia: '2026-10-08T12:00:00Z', fechaFinVigencia: null, vigente: true, leadTimeDias: 0, cantidadMinCompra: 1 },
+  { id: 'p1', productoId: 'med-1', productoNombre: 'Paracetamol 500mg', costoPorUnidadBase: 8.5, fechaInicioVigencia: '2026-09-01T12:00:00Z', fechaFinVigencia: '2026-10-08T12:00:00Z', vigente: false, leadTimeDias: 0, cantidadMinCompra: 1 },
 ];
 
 function page(items: PrecioProveedor[]) {
