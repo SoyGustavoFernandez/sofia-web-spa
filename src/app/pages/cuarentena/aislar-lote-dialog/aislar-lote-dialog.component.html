@@ -1,0 +1,42 @@
+<ng-container *transloco="let t; scope: 'cuarentena'; read: 'cuarentena'">
+  <h2 mat-dialog-title>{{ t('isolate.title') }}</h2>
+  <mat-dialog-content>
+    <p class="mb-1">{{ data.productoNombre }} — {{ data.numeroLote }}</p>
+    <p class="search-info-text">{{ t('isolate.warning') }}</p>
+    <form
+      [formGroup]="form"
+      class="pt-2"
+      style="display: flex; flex-direction: column">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('isolate.cantidad') }}</mat-label>
+        <input
+          matInput
+          type="number"
+          min="0"
+          [max]="data.cantidadFisica"
+          formControlName="cantidadAislada" />
+        <mat-error>{{
+          t('isolate.cantidad-invalid', { max: data.cantidadFisica })
+        }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('isolate.motivo') }}</mat-label>
+        <input matInput maxlength="50" formControlName="motivoAislamiento" />
+        <mat-error>{{ t('isolate.motivo-required') }}</mat-error>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>
+      {{ 'actions.cancel' | transloco }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      data-testid="confirmar-aislar"
+      [disabled]="saving()"
+      (click)="confirmar()">
+      {{ t('actions.aislar') }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

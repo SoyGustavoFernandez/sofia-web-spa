@@ -25,6 +25,7 @@ export const ROUTE_PERMISSIONS: Readonly<Record<string, string>> = {
   'profesionales-salud': 'ProfesionalesSalud',
   'recetas-medicas': 'Recetas',
   'digemid-catalogo': 'DIGEMID',
+  cuarentena: 'DIGEMID',
   'series-fiscales': 'SeriesFiscales',
   devoluciones: 'Devoluciones',
 };

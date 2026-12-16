@@ -129,6 +129,14 @@
               </div>
             </div>
             <div class="d-flex gap-2">
+              @if (puedeAislar()) {
+                <button
+                  mat-stroked-button
+                  data-testid="aislar"
+                  (click)="aislar(s)">
+                  {{ 'actions.isolate' | transloco }}
+                </button>
+              }
               <button
                 *appPermiso="'Actualizar'"
                 mat-flat-button

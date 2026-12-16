@@ -102,6 +102,7 @@
       "Eliminar": "Delete",
       "AgendarServicio": "Schedule service",
       "AislarLoteCuarentena": "Quarantine batch",
+      "ResolverCuarentena": "Resolve quarantine",
       "Analizar": "Analyze with AI",
       "AnonimizarDatos": "Anonymize data",
       "Anular": "Void",

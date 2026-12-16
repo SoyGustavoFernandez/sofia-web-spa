@@ -1,0 +1,86 @@
+{
+  "search": {
+    "title": "DIGEMID quarantine",
+    "subtitle": "Review held products and decide what to do with them.",
+    "selected": "{{total}} selected",
+    "isolate-from-stock": "Isolate a batch from Stock",
+    "search-error": "The quarantine could not be loaded.",
+    "sucursales-error": "Branches could not be loaded.",
+    "resolve-success": "Quarantine resolved.",
+    "export-filename": "quarantine.xlsx",
+    "export-error": "The quarantine could not be exported."
+  },
+  "fields": {
+    "producto": "Product",
+    "lote": "Batch",
+    "sucursal": "Branch",
+    "estado": "Status",
+    "origen": "Origin",
+    "fechaInicio": "From date",
+    "fechaFin": "To date"
+  },
+  "table": {
+    "colProducto": "Product",
+    "colLote": "Batch",
+    "colSucursal": "Branch",
+    "colCantidad": "Quantity",
+    "colMotivo": "Reason",
+    "colOrigen": "Origin",
+    "colEstado": "Status",
+    "colFecha": "Entered"
+  },
+  "estado": {
+    "Retenido": "Held",
+    "Liberado": "Released",
+    "Destruido": "Destroyed",
+    "Devuelto": "Returned to supplier"
+  },
+  "origen": {
+    "aislamiento": "Isolated batch",
+    "devolucion": "Customer return"
+  },
+  "actions": {
+    "liberar": "Release",
+    "devolver": "Return to supplier",
+    "destruir": "Destroy",
+    "aislar": "Isolate batch"
+  },
+  "confirm": {
+    "liberar-title": "Release from quarantine",
+    "liberar-message": "Records to release: {{total}}. The products can be sold again and units returned by customers go back to stock.",
+    "devolver-title": "Return to supplier",
+    "devolver-message": "Records to return to the supplier: {{total}}. Units still in stock will be discounted."
+  },
+  "acta": {
+    "title": "Destruction record",
+    "numeroResolucionInterna": "Internal resolution number",
+    "empresaResiduosBiocontaminados": "Biohazard waste company",
+    "manifiestoTransporteDoc": "Transport manifest (optional)",
+    "fechaEjecucion": "Execution date",
+    "regente": "Responsible pharmacist",
+    "required": "Required field",
+    "regente-required": "Pick an employee from the list"
+  },
+  "isolate": {
+    "title": "Isolate batch in quarantine",
+    "warning": "The whole batch stops being sold in every branch until it is resolved.",
+    "cantidad": "Quantity to isolate",
+    "cantidad-invalid": "Enter a quantity between 0 and {{max}}",
+    "motivo": "Reason",
+    "motivo-required": "Give the reason",
+    "success": "Batch isolated in quarantine."
+  },
+  "errors": {
+    "ya-resuelto": "That record is already resolved. Search again.",
+    "no-existe": "That record no longer exists. Search again.",
+    "stock-insuficiente": "The branch does not have enough stock of the batch.",
+    "cantidad-sin-stock": "There are not that many units left to isolate in the branch.",
+    "acta-duplicada": "A record with that number already exists.",
+    "resolver": "The quarantine could not be resolved.",
+    "aislar": "The batch could not be isolated."
+  },
+  "empty": {
+    "noMatchTitle": "No matches",
+    "noMatchText": "Try other filters."
+  }
+}

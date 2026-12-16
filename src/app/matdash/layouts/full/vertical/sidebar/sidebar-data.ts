@@ -188,6 +188,11 @@ export const navItems: NavItem[] = [
         iconName: 'solar:shield-check-line-duotone',
         route: '/digemid-catalogo',
       },
+      {
+        displayName: 'nav.cuarentena',
+        iconName: 'solar:shield-warning-line-duotone',
+        route: '/cuarentena',
+      },
     ],
   },
   {

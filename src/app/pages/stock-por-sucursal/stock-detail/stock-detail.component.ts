@@ -1,4 +1,5 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, FormControl, Validators } from '@angular/forms';
@@ -17,6 +18,8 @@ import { SucursalPermitida } from '../../sucursales/models/sucursal.model';
 import { LoteService } from '../../lotes/services/lote.service';
 import { Lote } from '../../lotes/models/lote.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { AuthService } from '@core/auth/auth.service';
+import { AislarLoteDialogComponent, AislarLoteDialogData } from '../../cuarentena/aislar-lote-dialog/aislar-lote-dialog.component';
 
 @Component({
   selector: 'app-stock-detail',
@@ -47,6 +50,8 @@ export class StockDetailComponent implements OnInit {
   private readonly loteService = inject(LoteService);
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
+  private readonly auth = inject(AuthService);
+  private readonly dialog = inject(MatDialog);
 
   readonly isNew = signal(false);
   readonly isEditMode = signal(false);
@@ -65,6 +70,17 @@ export class StockDetailComponent implements OnInit {
   readonly loteTouched = signal(false);
 
   private entityId = '';
+
+  // A batch is isolated in the branch of the session, so only that branch's stock offers it
+  readonly puedeAislar = computed(() => {
+    const stock = this.snapshot();
+    return (
+      !!stock &&
+      stock.cantidadFisica > 0 &&
+      stock.sucursalId === this.auth.sucursalId() &&
+      this.auth.hasPermission('DIGEMID', 'AislarLoteCuarentena')
+    );
+  });
 
   // Stock can only be registered in branches the user may operate on; loaded once on first use
   private readonly sucursalesPermitidas$ = this.sucursalService.getPermitidas().pipe(shareReplay(1));
@@ -150,6 +166,18 @@ export class StockDetailComponent implements OnInit {
         this.loading.set(false);
         this.notifier.showError(this.transloco.translate('stockPorSucursal.detail.load-error'));
       },
+    });
+  }
+
+  aislar(stock: StockPorSucursal): void {
+    this.dialog.open(AislarLoteDialogComponent, {
+      width: '480px',
+      data: {
+        loteId: stock.loteId,
+        numeroLote: stock.numeroLote,
+        productoNombre: stock.productoNombre,
+        cantidadFisica: stock.cantidadFisica,
+      } as AislarLoteDialogData,
     });
   }
 

@@ -193,6 +193,11 @@ export const appRoutes: Route[] = [
         loadChildren: () =>
           import('./pages/digemid-catalogo/digemid-catalogo.routes').then(m => m.DIGEMID_CATALOGO_ROUTES),
       },
+      {
+        path: 'cuarentena',
+        loadChildren: () =>
+          import('./pages/cuarentena/cuarentena.routes').then(m => m.CUARENTENA_ROUTES),
+      },
       // SUNAT
       {
         path: 'series-fiscales',

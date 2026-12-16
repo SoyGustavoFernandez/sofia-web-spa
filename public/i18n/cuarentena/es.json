@@ -1,0 +1,86 @@
+{
+  "search": {
+    "title": "Cuarentena DIGEMID",
+    "subtitle": "Revisa los productos retenidos y decide qué hacer con ellos.",
+    "selected": "{{total}} seleccionados",
+    "isolate-from-stock": "Aislar un lote desde Stock",
+    "search-error": "No se pudo cargar la cuarentena.",
+    "sucursales-error": "No se pudieron cargar las sucursales.",
+    "resolve-success": "Cuarentena resuelta.",
+    "export-filename": "cuarentena.xlsx",
+    "export-error": "No se pudo exportar la cuarentena."
+  },
+  "fields": {
+    "producto": "Producto",
+    "lote": "Lote",
+    "sucursal": "Sucursal",
+    "estado": "Estado",
+    "origen": "Origen",
+    "fechaInicio": "Fecha desde",
+    "fechaFin": "Fecha hasta"
+  },
+  "table": {
+    "colProducto": "Producto",
+    "colLote": "Lote",
+    "colSucursal": "Sucursal",
+    "colCantidad": "Cantidad",
+    "colMotivo": "Motivo",
+    "colOrigen": "Origen",
+    "colEstado": "Estado",
+    "colFecha": "Ingreso"
+  },
+  "estado": {
+    "Retenido": "Retenido",
+    "Liberado": "Liberado",
+    "Destruido": "Destruido",
+    "Devuelto": "Devuelto al proveedor"
+  },
+  "origen": {
+    "aislamiento": "Lote aislado",
+    "devolucion": "Devolución de cliente"
+  },
+  "actions": {
+    "liberar": "Liberar",
+    "devolver": "Devolver al proveedor",
+    "destruir": "Destruir",
+    "aislar": "Aislar lote"
+  },
+  "confirm": {
+    "liberar-title": "Liberar de cuarentena",
+    "liberar-message": "Registros a liberar: {{total}}. Los productos podrán venderse otra vez y las unidades devueltas por clientes regresarán al stock.",
+    "devolver-title": "Devolver al proveedor",
+    "devolver-message": "Registros a devolver al proveedor: {{total}}. Las unidades que sigan en stock se descontarán."
+  },
+  "acta": {
+    "title": "Acta de destrucción",
+    "numeroResolucionInterna": "Número de resolución interna",
+    "empresaResiduosBiocontaminados": "Empresa de residuos biocontaminados",
+    "manifiestoTransporteDoc": "Manifiesto de transporte (opcional)",
+    "fechaEjecucion": "Fecha de ejecución",
+    "regente": "Químico farmacéutico responsable",
+    "required": "Campo obligatorio",
+    "regente-required": "Elige un empleado de la lista"
+  },
+  "isolate": {
+    "title": "Aislar lote en cuarentena",
+    "warning": "El lote completo dejará de venderse en todas las sucursales hasta que se resuelva.",
+    "cantidad": "Cantidad a aislar",
+    "cantidad-invalid": "Ingresa una cantidad entre 0 y {{max}}",
+    "motivo": "Motivo",
+    "motivo-required": "Indica el motivo",
+    "success": "Lote aislado en cuarentena."
+  },
+  "errors": {
+    "ya-resuelto": "Ese registro ya fue resuelto. Vuelve a buscar.",
+    "no-existe": "Ese registro ya no existe. Vuelve a buscar.",
+    "stock-insuficiente": "La sucursal no tiene stock suficiente del lote.",
+    "cantidad-sin-stock": "No quedan tantas unidades por aislar en la sucursal.",
+    "acta-duplicada": "Ya existe un acta con ese número.",
+    "resolver": "No se pudo resolver la cuarentena.",
+    "aislar": "No se pudo aislar el lote."
+  },
+  "empty": {
+    "noMatchTitle": "No hay coincidencias",
+    "noMatchText": "Prueba con otros filtros."
+  }
+}

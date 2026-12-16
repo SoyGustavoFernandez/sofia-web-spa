@@ -16,6 +16,7 @@
     "pacientes": "Pacientes",
     "profesionalesSalud": "Profesionales de Salud",
     "catalogoDigemid": "Catálogo DIGEMID",
+    "cuarentena": "Cuarentena",
     "cuentasUsuario": "Cuentas de Usuario",
     "configuracionPago": "Configuración de Pago",
     "medicamentos": "Medicamentos",
@@ -51,6 +52,7 @@
     "proveedores": "Proveedores",
     "pacientes": "Pacientes",
     "profesionales-salud": "Profesionales de Salud",
+    "cuarentena": "Cuarentena",
     "digemid-catalogo": "Catálogo DIGEMID",
     "carga-masiva": "Carga Masiva",
     "cuentas": "Cuentas de Usuario",
@@ -72,6 +74,7 @@
     "cambiarClave": "Cambiar contraseña"
   },
   "actions": {
+    "isolate": "Aislar en cuarentena",
     "new": "Nuevo",
     "search": "Buscar",
     "clear": "Limpiar",

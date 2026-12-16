@@ -1,0 +1,71 @@
+<ng-container *transloco="let t; scope: 'cuarentena'; read: 'cuarentena'">
+  <h2 mat-dialog-title>{{ t('acta.title') }}</h2>
+  <mat-dialog-content>
+    <form
+      [formGroup]="form"
+      class="pt-2"
+      style="display: flex; flex-direction: column">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('acta.numeroResolucionInterna') }}</mat-label>
+        <input
+          matInput
+          formControlName="numeroResolucionInterna"
+          maxlength="50" />
+        <mat-error>{{ t('acta.required') }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('acta.empresaResiduosBiocontaminados') }}</mat-label>
+        <input
+          matInput
+          formControlName="empresaResiduosBiocontaminados"
+          maxlength="150" />
+        <mat-error>{{ t('acta.required') }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('acta.manifiestoTransporteDoc') }}</mat-label>
+        <input
+          matInput
+          formControlName="manifiestoTransporteDoc"
+          maxlength="50" />
+        <mat-error>{{ t('acta.required') }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('acta.fechaEjecucion') }}</mat-label>
+        <input
+          matInput
+          [matDatepicker]="picker"
+          formControlName="fechaEjecucion" />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" />
+        <mat-datepicker #picker />
+        <mat-error>{{ t('acta.required') }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('acta.regente') }}</mat-label>
+        <input
+          matInput
+          formControlName="regente"
+          [matAutocomplete]="regenteAuto" />
+        <mat-autocomplete
+          #regenteAuto="matAutocomplete"
+          [displayWith]="displayEmpleado">
+          @for (e of empleados(); track e.id) {
+            <mat-option [value]="e">{{ e.nombre_Completo }}</mat-option>
+          }
+        </mat-autocomplete>
+        <mat-error>{{ t('acta.regente-required') }}</mat-error>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>
+      {{ 'actions.cancel' | transloco }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      data-testid="confirmar-acta"
+      (click)="confirmar()">
+      {{ t('actions.destruir') }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>
