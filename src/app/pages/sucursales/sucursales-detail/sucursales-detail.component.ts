@@ -25,6 +25,7 @@ import { PermisoDirective } from '@shared/directives/permiso.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'Sucursal.NumeroLicencia.Duplicado': 'sucursales.detail.duplicate-licencia',
+  'Sucursal.Gerente.Duplicado': 'sucursales.detail.duplicate-gerente',
   ...SUNAT_ERROR_KEYS,
 };
 

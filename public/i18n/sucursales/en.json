@@ -17,6 +17,7 @@
     "save-success": "Branch saved successfully",
     "save-error": "Error saving branch",
     "duplicate-licencia": "A branch with that license number already exists.",
+    "duplicate-gerente": "That employee already manages another branch.",
     "delete-success": "Branch deleted successfully",
     "delete-error": "Error deleting branch",
     "delete-in-use": "You cannot delete this branch because it has employees, users, roles, stock, sales or other records associated with it.",
