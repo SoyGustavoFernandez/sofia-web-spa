@@ -18,6 +18,7 @@ export interface SesionCaja {
   montoCierreDeclarado: number | null;
   diferenciaArqueo: number | null;
   estadoSesion: EstadoSesion;
+  ventasEnEspera?: number;
 }
 
 export interface PaginatedList<T> {

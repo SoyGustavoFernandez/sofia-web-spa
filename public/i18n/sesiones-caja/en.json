@@ -30,7 +30,8 @@
     "save-success": "Session closed successfully",
     "save-error": "Error closing the session",
     "monto-requerido": "Enter the declared closing amount",
-    "no-propia": "Only the cashier who opened the register or an administrator can close it."
+    "no-propia": "Only the cashier who opened the register or an administrator can close it.",
+    "en-espera": "Closing will void the sales on hold in this register and make their stock available again. If you already collected part of one, give it back to the customer. Sales on hold: {{total}}"
   },
   "fields": {
     "sucursal": "Branch",

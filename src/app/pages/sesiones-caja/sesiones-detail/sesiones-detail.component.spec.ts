@@ -76,3 +76,37 @@ describe('SesionesDetailComponent — close cash session button', () => {
     expect(buttonLabels(['POS:Leer', 'POS:CerrarCaja'], EstadoSesion.Cerrada)).not.toContain('sesionesCaja.actions.cerrar-sesion');
   });
 });
+
+describe('SesionesDetailComponent — sales on hold warning', () => {
+  function warningShown(ventasEnEspera: number): boolean {
+    TestBed.configureTestingModule({
+      imports: [SesionesDetailComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideNoopAnimations(),
+        provideTranslocoTesting(),
+        providePermissions(['POS:Leer', 'POS:CerrarCaja'], { empleadoId: 'emp-1' }),
+        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: convertToParamMap({ id: 'ses-1' }), data: {} } } },
+      ],
+    });
+    stubRouterUrl('/sesiones-caja/ses-1');
+    const fixture = TestBed.createComponent(SesionesDetailComponent);
+    fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne(`${BASE}/ses-1`).flush(sesion(EstadoSesion.Abierta));
+    fixture.detectChanges();
+    fixture.componentInstance.abrirCierre();
+    TestBed.inject(HttpTestingController).expectOne(`${BASE}/ses-1`).flush({ ...sesion(EstadoSesion.Abierta), ventasEnEspera });
+    fixture.detectChanges();
+    return !!(fixture.nativeElement as HTMLElement).querySelector('[data-testid=aviso-en-espera]');
+  }
+
+  it('warns before closing when there are sales on hold', () => {
+    expect(warningShown(2)).toBeTrue();
+  });
+
+  it('stays quiet when nothing is on hold', () => {
+    expect(warningShown(0)).toBeFalse();
+  });
+});

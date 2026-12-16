@@ -30,7 +30,8 @@
     "save-success": "Sesión cerrada correctamente",
     "save-error": "Error al cerrar la sesión",
     "monto-requerido": "Ingresa el monto declarado al cierre",
-    "no-propia": "Solo el cajero que abrió la caja o un administrador puede cerrarla."
+    "no-propia": "Solo el cajero que abrió la caja o un administrador puede cerrarla.",
+    "en-espera": "Al cerrar se anularán las ventas en espera de esta caja y su stock volverá a estar disponible. Si de alguna ya cobraste una parte, devuélvela al cliente. Ventas en espera: {{total}}"
   },
   "fields": {
     "sucursal": "Sucursal",

@@ -131,6 +131,12 @@ export class SesionesDetailComponent implements OnInit {
     this.router.navigate(['/sesiones-caja']);
   }
 
+  // Reloads so the warning counts the sales parked after the page was opened
+  abrirCierre(): void {
+    this.showCierrePanel.set(true);
+    this.service.getById(this.entityId).subscribe({ next: res => this.snapshot.set(res) });
+  }
+
   confirmarCierre(): void {
     this.cierreForm.markAllAsTouched();
     if (this.cierreForm.invalid) return;

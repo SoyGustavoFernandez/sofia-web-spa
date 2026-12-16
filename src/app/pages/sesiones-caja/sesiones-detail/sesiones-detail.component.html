@@ -76,7 +76,7 @@
               *appPermiso="'CerrarCaja'"
               mat-flat-button
               color="primary"
-              (click)="showCierrePanel.set(true)">
+              (click)="abrirCierre()">
               {{ t('actions.cerrar-sesion') }}
             </button>
           }
@@ -185,6 +185,16 @@
         @if (showCierrePanel()) {
           <div class="cierre-panel">
             <h5 class="mb-3">{{ t('cierre.title') }}</h5>
+            @if (s.ventasEnEspera) {
+              <p
+                class="d-flex align-items-center gap-2"
+                data-testid="aviso-en-espera">
+                <mat-icon class="flex-shrink-0">warning</mat-icon>
+                <span>{{
+                  t('cierre.en-espera', { total: s.ventasEnEspera })
+                }}</span>
+              </p>
+            }
             <div class="row g-3">
               <div class="col-md-4">
                 <form [formGroup]="cierreForm">
