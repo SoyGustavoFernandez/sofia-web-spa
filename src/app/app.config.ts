@@ -24,6 +24,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { provideSofiaDates } from '@shared/date/provide-sofia-dates';
 import { TranslocoHttpLoader } from '@core/transloco/transloco-loader';
 import { authInterceptor } from '@core/interceptors/auth.interceptor';
+import { exportLimitInterceptor } from '@core/interceptors/export-limit.interceptor';
 import { CSLoadingInterceptor } from '@shared/services/loading/loading.interceptor';
 
 export const appConfig: ApplicationConfig = {
@@ -44,7 +45,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(
       withFetch(),
-      withInterceptors([authInterceptor, CSLoadingInterceptor])
+      withInterceptors([authInterceptor, exportLimitInterceptor, CSLoadingInterceptor])
     ),
     provideAnimationsAsync(),
     { provide: MatPaginatorIntl, useClass: MatPaginatorIntlTransloco },
