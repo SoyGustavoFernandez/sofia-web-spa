@@ -60,6 +60,18 @@
     "fecha-required": "La fecha de expedición es requerida",
     "numero-receta-max": "El número de receta admite hasta {{max}} caracteres"
   },
+  "analisisIa": {
+    "title": "La lectura de recetas con IA está desactivada",
+    "notice": "Al activarla, la foto completa de cada receta se envía a Google (Gemini) para leerla. La foto puede mostrar datos personales y de salud del paciente, y se envía antes de anonimizar nada. Actívala solo si tu empresa puede compartir esos datos según la Ley N.º 29733 de Protección de Datos Personales.",
+    "accept": "Entiendo que la foto de la receta se envía a Google y lo acepto en nombre de mi empresa.",
+    "activate": "Activar lectura con IA",
+    "ask-admin": "Pide a un administrador de tu empresa que la active.",
+    "active": "Lectura con IA activada: las fotos de las recetas se envían a Google.",
+    "deactivate": "Desactivar",
+    "load-error": "No se pudo comprobar si la lectura con IA está activada.",
+    "retry": "Reintentar",
+    "save-error": "No se pudo guardar el cambio. Intenta nuevamente."
+  },
   "scanner": {
     "title": "Lector de Recetas IA",
     "card-title": "Escanear receta médica",

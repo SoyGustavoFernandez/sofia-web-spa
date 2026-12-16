@@ -237,6 +237,9 @@
                   </form>
                 }
               } @else {
+                <app-analisis-ia-aviso
+                  (activoChange)="analisisIaActivo.set($event)" />
+
                 <input
                   #cameraInput
                   type="file"
@@ -251,59 +254,65 @@
                   style="display: none"
                   (change)="onRecetaFileSelected($event)" />
 
-                <div
-                  class="pos3-scan-zone"
-                  [class.dragging]="recetaDragging()"
-                  (dragover)="onRecetaDragOver($event)"
-                  (dragleave)="onRecetaDragLeave($event)"
-                  (drop)="onRecetaDrop($event)">
-                  @if (recetaLoading()) {
-                    <mat-spinner diameter="40" />
-                    <div class="pos3-scan-hint">
-                      {{ 'recetasMedicas.scanner.interpreting' | transloco }}
-                    </div>
-                    <div class="pos3-hint-sm" data-testid="lector-preparando">
-                      {{ 'recetasMedicas.scanner.preparing-hint' | transloco }}
-                    </div>
-                  } @else if (recetaPreview()) {
-                    <img
-                      [src]="recetaPreview()"
-                      [alt]="t('checkout.tabReceta')"
-                      class="pos3-scan-preview" />
-                  } @else {
-                    <mat-icon class="pos3-scan-icon">document_scanner</mat-icon>
-                    <div class="pos3-scan-hint">
-                      {{ 'recetasMedicas.scanner.empty-hint' | transloco }}
-                    </div>
+                @if (analisisIaActivo()) {
+                  <div
+                    class="pos3-scan-zone"
+                    [class.dragging]="recetaDragging()"
+                    (dragover)="onRecetaDragOver($event)"
+                    (dragleave)="onRecetaDragLeave($event)"
+                    (drop)="onRecetaDrop($event)">
+                    @if (recetaLoading()) {
+                      <mat-spinner diameter="40" />
+                      <div class="pos3-scan-hint">
+                        {{ 'recetasMedicas.scanner.interpreting' | transloco }}
+                      </div>
+                      <div class="pos3-hint-sm" data-testid="lector-preparando">
+                        {{
+                          'recetasMedicas.scanner.preparing-hint' | transloco
+                        }}
+                      </div>
+                    } @else if (recetaPreview()) {
+                      <img
+                        [src]="recetaPreview()"
+                        [alt]="t('checkout.tabReceta')"
+                        class="pos3-scan-preview" />
+                    } @else {
+                      <mat-icon class="pos3-scan-icon"
+                        >document_scanner</mat-icon
+                      >
+                      <div class="pos3-scan-hint">
+                        {{ 'recetasMedicas.scanner.empty-hint' | transloco }}
+                      </div>
+                    }
+                  </div>
+
+                  <div class="pos3-scan-actions">
+                    <button
+                      mat-stroked-button
+                      (click)="cameraInput.click()"
+                      [disabled]="recetaLoading()">
+                      <mat-icon>photo_camera</mat-icon
+                      >{{ 'recetasMedicas.scanner.btn-camera' | transloco }}
+                    </button>
+                    <button
+                      mat-stroked-button
+                      (click)="galleryInput.click()"
+                      [disabled]="recetaLoading()">
+                      <mat-icon>photo_library</mat-icon
+                      >{{ 'recetasMedicas.scanner.btn-gallery' | transloco }}
+                    </button>
+                  </div>
+
+                  @if (recetaImagen() && !recetaLoading()) {
+                    <button
+                      mat-flat-button
+                      color="primary"
+                      class="w-100 mt-2"
+                      (click)="interpretarReceta()">
+                      <mat-icon>auto_awesome</mat-icon
+                      >{{ 'recetasMedicas.scanner.btn-interpret' | transloco }}
+                    </button>
                   }
-                </div>
-
-                <div class="pos3-scan-actions">
-                  <button
-                    mat-stroked-button
-                    (click)="cameraInput.click()"
-                    [disabled]="recetaLoading()">
-                    <mat-icon>photo_camera</mat-icon
-                    >{{ 'recetasMedicas.scanner.btn-camera' | transloco }}
-                  </button>
-                  <button
-                    mat-stroked-button
-                    (click)="galleryInput.click()"
-                    [disabled]="recetaLoading()">
-                    <mat-icon>photo_library</mat-icon
-                    >{{ 'recetasMedicas.scanner.btn-gallery' | transloco }}
-                  </button>
-                </div>
-
-                @if (recetaImagen() && !recetaLoading()) {
-                  <button
-                    mat-flat-button
-                    color="primary"
-                    class="w-100 mt-2"
-                    (click)="interpretarReceta()">
-                    <mat-icon>auto_awesome</mat-icon
-                    >{{ 'recetasMedicas.scanner.btn-interpret' | transloco }}
-                  </button>
                 }
               }
             </div>

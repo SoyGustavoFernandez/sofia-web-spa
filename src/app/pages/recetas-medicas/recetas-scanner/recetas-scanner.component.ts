@@ -1,12 +1,26 @@
-import { Component, ElementRef, ViewChild, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  ViewChild,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
+import {
+  TranslocoModule,
+  TranslocoService,
+  provideTranslocoScope,
+} from '@jsverse/transloco';
 import { MaterialModule } from '@shared/material.module';
-import { PageHeaderComponent, BreadcrumbItem } from '@shared/components/page-header/page-header.component';
+import {
+  PageHeaderComponent,
+  BreadcrumbItem,
+} from '@shared/components/page-header/page-header.component';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { RecetaMedicaService } from '../services/receta-medica.service';
 import { ItemSugerido } from '../models/receta-medica.model';
+import { AnalisisIaAvisoComponent } from '../analisis-ia-aviso/analisis-ia-aviso.component';
 
 @Component({
   selector: 'app-recetas-scanner',
@@ -14,7 +28,14 @@ import { ItemSugerido } from '../models/receta-medica.model';
   templateUrl: './recetas-scanner.component.html',
   styleUrl: './recetas-scanner.component.scss',
   providers: [provideTranslocoScope('recetas-medicas')],
-  imports: [CommonModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    TranslocoModule,
+    MaterialModule,
+    PageHeaderComponent,
+    AnalisisIaAvisoComponent,
+  ],
 })
 export class RecetasScannerComponent {
   @ViewChild('cameraInput') cameraInput!: ElementRef<HTMLInputElement>;
@@ -24,6 +45,7 @@ export class RecetasScannerComponent {
   private readonly notifier = inject(ErrorNotifierService);
   private readonly transloco = inject(TranslocoService);
 
+  readonly analisisIaActivo = signal(false);
   readonly loading = signal(false);
   readonly dragging = signal(false);
   readonly imagenSeleccionada = signal<File | null>(null);
@@ -41,7 +63,9 @@ export class RecetasScannerComponent {
   }
 
   get itemsSugerencia(): ItemSugerido[] {
-    return this.resultados()?.filter(i => i.tipoSugerencia === 'Recomendacion') ?? [];
+    return (
+      this.resultados()?.filter(i => i.tipoSugerencia === 'Recomendacion') ?? []
+    );
   }
 
   abrirCamara(): void {
@@ -81,7 +105,9 @@ export class RecetasScannerComponent {
       },
       error: () => {
         this.loading.set(false);
-        this.notifier.showError(this.transloco.translate('recetasMedicas.scanner.error'));
+        this.notifier.showError(
+          this.transloco.translate('recetasMedicas.scanner.error')
+        );
       },
     });
   }

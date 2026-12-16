@@ -155,6 +155,7 @@ const VENTA_ERROR_KEYS: Record<string, string> = {
   'Auth.Sucursal': 'pos.messages.contextError',
   'Concurrency.Conflict': 'errors.concurrencyConflict',
 };
+import { AnalisisIaAvisoComponent } from '../../recetas-medicas/analisis-ia-aviso/analisis-ia-aviso.component';
 
 @Component({
   selector: 'app-nueva-venta',
@@ -173,6 +174,7 @@ const VENTA_ERROR_KEYS: Record<string, string> = {
     MaterialModule,
     PageHeaderComponent,
     PermisoDirective,
+    AnalisisIaAvisoComponent,
   ],
 })
 export class NuevaVentaComponent implements OnInit {
@@ -236,6 +238,7 @@ export class NuevaVentaComponent implements OnInit {
 
   // ── Column A: catalog tabs ────────────────────────────
   readonly activeTab = signal<CatalogTab>('buscar');
+  readonly analisisIaActivo = signal(false);
   // Without Recetas:Analizar the scan tab is hidden and only the catalog search remains
   readonly puedeEscanearReceta = computed(() =>
     this.authService.hasPermission('Recetas', 'Analizar')
@@ -1393,7 +1396,10 @@ export class NuevaVentaComponent implements OnInit {
       loteId: l.loteId,
       cantidad: l.presentacionVentaId ? l.cantidadEnPresentacion! : l.cantidad,
       presentacionVentaId: l.presentacionVentaId,
-      recetaId: l.condicionVenta === CondicionVenta.VentaLibreOTC ? undefined : this.selectedRecetaId() || undefined,
+      recetaId:
+        l.condicionVenta === CondicionVenta.VentaLibreOTC
+          ? undefined
+          : this.selectedRecetaId() || undefined,
     }));
   }
 

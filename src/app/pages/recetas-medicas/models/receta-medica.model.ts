@@ -86,3 +86,8 @@ export interface ItemSugerido {
   tieneStock: boolean;
   equivalentes: EquivalenteMedicamento[];
 }
+
+export interface AnalisisRecetaIa {
+  activo: boolean;
+  puedeCambiar: boolean;
+}

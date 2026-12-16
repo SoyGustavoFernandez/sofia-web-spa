@@ -22,115 +22,121 @@
       [showBackButton]="true"
       backRoute="/recetas-medicas" />
 
-    <!-- Capture card -->
-    <div class="sofia-filter-card">
-      <div class="sofia-filter-header">
-        <div
-          class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-          <h4 class="mb-0">{{ t('scanner.card-title') }}</h4>
-          <span class="scanner-ai-badge">
-            <mat-icon>auto_awesome</mat-icon>
-            {{ t('scanner.ai-label') }}
-          </span>
-        </div>
-        <div class="search-info-text mt-1">
-          {{ t('scanner.card-subtitle') }}
-        </div>
-      </div>
+    <app-analisis-ia-aviso
+      [permiteDesactivar]="true"
+      (activoChange)="analisisIaActivo.set($event)" />
 
-      <!-- Drop zone — shows empty state / preview / loading -->
-      <div
-        class="scanner-drop-zone"
-        [class.scanner-drop-zone--filled]="!!imagenPreview() && !loading()"
-        [class.scanner-drop-zone--loading]="loading()"
-        [class.scanner-drop-zone--dragging]="dragging()"
-        (dragover)="onDragOver($event)"
-        (dragleave)="onDragLeave($event)"
-        (drop)="onDrop($event)">
-        @if (loading()) {
-          <div class="scanner-zone-content">
-            <div class="scanner-loading-ring">
-              <mat-spinner diameter="72" />
-              <mat-icon class="scanner-loading-icon">auto_awesome</mat-icon>
-            </div>
-            <p class="scanner-zone-title">{{ t('scanner.interpreting') }}</p>
-            <p class="scanner-zone-hint">{{ t('scanner.ai-label') }}</p>
-            <p class="scanner-zone-hint" data-testid="lector-preparando">
-              {{ t('scanner.preparing-hint') }}
-            </p>
-          </div>
-        } @else if (imagenPreview()) {
-          <div class="scanner-preview-content">
-            <img
-              [src]="imagenPreview()"
-              alt="Receta"
-              class="scanner-preview-img" />
-            <div class="scanner-preview-name">
-              <mat-icon>image</mat-icon>
-              {{ imagenSeleccionada()?.name }}
-            </div>
-          </div>
-        } @else {
-          <div class="scanner-zone-content">
-            <div class="scanner-icon-ring">
-              <mat-icon>document_scanner</mat-icon>
-            </div>
-            <p class="scanner-zone-title">{{ t('scanner.empty-hint') }}</p>
-            <p class="scanner-zone-hint">{{ t('scanner.drop-zone-hint') }}</p>
-          </div>
-        }
-      </div>
-
-      <!-- Action buttons -->
-      <div class="scanner-actions mt-3">
-        <div class="scanner-capture-group">
-          <button
-            mat-flat-button
-            color="primary"
-            class="scanner-btn-capture"
-            (click)="abrirCamara()"
-            [disabled]="loading()">
-            <mat-icon>photo_camera</mat-icon>
-            {{ t('scanner.btn-camera') }}
-          </button>
-          <button
-            mat-stroked-button
-            class="scanner-btn-capture"
-            (click)="abrirGaleria()"
-            [disabled]="loading()">
-            <mat-icon>photo_library</mat-icon>
-            {{ t('scanner.btn-gallery') }}
-          </button>
-        </div>
-        @if (imagenSeleccionada()) {
-          <button
-            mat-button
-            class="sofia-btn-delete"
-            (click)="limpiar()"
-            [disabled]="loading()">
-            <mat-icon>close</mat-icon>
-            {{ t('scanner.btn-clear') }}
-          </button>
-        }
-      </div>
-
-      <!-- Interpret button — hidden while loading (loading shown in drop zone) -->
-      @if (imagenSeleccionada() && !loading()) {
-        <div class="scanner-interpret-wrap mt-3">
-          <button
-            mat-flat-button
-            color="primary"
-            class="scanner-interpret-btn"
-            (click)="interpretar()"
-            [disabled]="loading()">
-            <span class="d-flex align-items-center gap-2">
+    @if (analisisIaActivo()) {
+      <!-- Capture card -->
+      <div class="sofia-filter-card">
+        <div class="sofia-filter-header">
+          <div
+            class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <h4 class="mb-0">{{ t('scanner.card-title') }}</h4>
+            <span class="scanner-ai-badge">
               <mat-icon>auto_awesome</mat-icon>
-              {{ t('scanner.btn-interpret') }}
+              {{ t('scanner.ai-label') }}
             </span>
-          </button>
+          </div>
+          <div class="search-info-text mt-1">
+            {{ t('scanner.card-subtitle') }}
+          </div>
         </div>
-      }
-    </div>
+
+        <!-- Drop zone — shows empty state / preview / loading -->
+        <div
+          class="scanner-drop-zone"
+          [class.scanner-drop-zone--filled]="!!imagenPreview() && !loading()"
+          [class.scanner-drop-zone--loading]="loading()"
+          [class.scanner-drop-zone--dragging]="dragging()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event)">
+          @if (loading()) {
+            <div class="scanner-zone-content">
+              <div class="scanner-loading-ring">
+                <mat-spinner diameter="72" />
+                <mat-icon class="scanner-loading-icon">auto_awesome</mat-icon>
+              </div>
+              <p class="scanner-zone-title">{{ t('scanner.interpreting') }}</p>
+              <p class="scanner-zone-hint">{{ t('scanner.ai-label') }}</p>
+              <p class="scanner-zone-hint" data-testid="lector-preparando">
+                {{ t('scanner.preparing-hint') }}
+              </p>
+            </div>
+          } @else if (imagenPreview()) {
+            <div class="scanner-preview-content">
+              <img
+                [src]="imagenPreview()"
+                alt="Receta"
+                class="scanner-preview-img" />
+              <div class="scanner-preview-name">
+                <mat-icon>image</mat-icon>
+                {{ imagenSeleccionada()?.name }}
+              </div>
+            </div>
+          } @else {
+            <div class="scanner-zone-content">
+              <div class="scanner-icon-ring">
+                <mat-icon>document_scanner</mat-icon>
+              </div>
+              <p class="scanner-zone-title">{{ t('scanner.empty-hint') }}</p>
+              <p class="scanner-zone-hint">{{ t('scanner.drop-zone-hint') }}</p>
+            </div>
+          }
+        </div>
+
+        <!-- Action buttons -->
+        <div class="scanner-actions mt-3">
+          <div class="scanner-capture-group">
+            <button
+              mat-flat-button
+              color="primary"
+              class="scanner-btn-capture"
+              (click)="abrirCamara()"
+              [disabled]="loading()">
+              <mat-icon>photo_camera</mat-icon>
+              {{ t('scanner.btn-camera') }}
+            </button>
+            <button
+              mat-stroked-button
+              class="scanner-btn-capture"
+              (click)="abrirGaleria()"
+              [disabled]="loading()">
+              <mat-icon>photo_library</mat-icon>
+              {{ t('scanner.btn-gallery') }}
+            </button>
+          </div>
+          @if (imagenSeleccionada()) {
+            <button
+              mat-button
+              class="sofia-btn-delete"
+              (click)="limpiar()"
+              [disabled]="loading()">
+              <mat-icon>close</mat-icon>
+              {{ t('scanner.btn-clear') }}
+            </button>
+          }
+        </div>
+
+        <!-- Interpret button — hidden while loading (loading shown in drop zone) -->
+        @if (imagenSeleccionada() && !loading()) {
+          <div class="scanner-interpret-wrap mt-3">
+            <button
+              mat-flat-button
+              color="primary"
+              class="scanner-interpret-btn"
+              (click)="interpretar()"
+              [disabled]="loading()">
+              <span class="d-flex align-items-center gap-2">
+                <mat-icon>auto_awesome</mat-icon>
+                {{ t('scanner.btn-interpret') }}
+              </span>
+            </button>
+          </div>
+        }
+      </div>
+    }
 
     <!-- Results -->
     @if (resultados() !== null && !loading()) {

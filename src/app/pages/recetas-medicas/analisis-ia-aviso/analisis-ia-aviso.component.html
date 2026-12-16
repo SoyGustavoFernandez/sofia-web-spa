@@ -1,0 +1,51 @@
+<ng-container
+  *transloco="let t; scope: 'recetas-medicas'; read: 'recetasMedicas'">
+  @if (error()) {
+    <div class="analisis-ia-aviso">
+      <p>{{ t('analisisIa.load-error') }}</p>
+      <button mat-stroked-button type="button" (click)="cargar()">
+        {{ t('analisisIa.retry') }}
+      </button>
+    </div>
+  } @else if (estado(); as actual) {
+    @if (!actual.activo) {
+      <div class="analisis-ia-aviso" data-testid="analisis-ia-inactivo">
+        <h4 class="analisis-ia-title">
+          <mat-icon>privacy_tip</mat-icon>
+          {{ t('analisisIa.title') }}
+        </h4>
+        <p>{{ t('analisisIa.notice') }}</p>
+        @if (actual.puedeCambiar) {
+          <mat-checkbox
+            [checked]="acepta()"
+            (change)="acepta.set($event.checked)">
+            {{ t('analisisIa.accept') }}
+          </mat-checkbox>
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            data-testid="analisis-ia-activar"
+            [disabled]="!acepta() || guardando()"
+            (click)="configurar(true)">
+            {{ t('analisisIa.activate') }}
+          </button>
+        } @else {
+          <p class="analisis-ia-hint">{{ t('analisisIa.ask-admin') }}</p>
+        }
+      </div>
+    } @else if (permiteDesactivar() && actual.puedeCambiar) {
+      <div class="analisis-ia-activo">
+        <span>{{ t('analisisIa.active') }}</span>
+        <button
+          mat-button
+          type="button"
+          data-testid="analisis-ia-desactivar"
+          [disabled]="guardando()"
+          (click)="configurar(false)">
+          {{ t('analisisIa.deactivate') }}
+        </button>
+      </div>
+    }
+  }
+</ng-container>

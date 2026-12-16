@@ -60,6 +60,18 @@
     "fecha-required": "Issue date is required",
     "numero-receta-max": "The prescription number allows up to {{max}} characters"
   },
+  "analisisIa": {
+    "title": "AI prescription reading is turned off",
+    "notice": "When turned on, the full photo of each prescription is sent to Google (Gemini) to be read. The photo may show the patient’s personal and health data, and it is sent before anything is anonymized. Turn it on only if your company is allowed to share that data under Peru’s Personal Data Protection Law No. 29733.",
+    "accept": "I understand that the prescription photo is sent to Google and I accept this on behalf of my company.",
+    "activate": "Turn on AI reading",
+    "ask-admin": "Ask a company administrator to turn it on.",
+    "active": "AI reading is on: prescription photos are sent to Google.",
+    "deactivate": "Turn off",
+    "load-error": "Could not check whether AI reading is turned on.",
+    "retry": "Retry",
+    "save-error": "The change could not be saved. Please try again."
+  },
   "scanner": {
     "title": "AI Prescription Reader",
     "card-title": "Scan prescription",
