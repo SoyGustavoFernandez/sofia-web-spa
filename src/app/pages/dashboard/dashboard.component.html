@@ -255,6 +255,16 @@
                 {{ t('ventas.yesterday') }}: S/
                 {{ v.ayer.monto | number: '1.2-2' }}
               </span>
+              @if (v.devueltasHoy.comprobantes > 0) {
+                <span class="dash-tile__detail" data-testid="devueltas-hoy">
+                  {{
+                    t('ventas.returnedToday', {
+                      count: v.devueltasHoy.comprobantes,
+                      amount: (v.devueltasHoy.monto | number: '1.2-2'),
+                    })
+                  }}
+                </span>
+              }
               @if (enlacesDeVentas()) {
                 <button
                   mat-button
@@ -263,6 +273,16 @@
                   (click)="abrir(ventasDeHoy())">
                   {{ t('ventas.linkToday') }}
                 </button>
+                @if (v.devueltasHoy.comprobantes > 0) {
+                  <button
+                    mat-button
+                    type="button"
+                    class="dash-link"
+                    data-testid="ver-devueltas"
+                    (click)="abrir(ventasDevueltasDeHoy())">
+                    {{ t('ventas.linkReturned') }}
+                  </button>
+                }
               }
             </article>
 

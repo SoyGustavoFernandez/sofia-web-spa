@@ -27,6 +27,7 @@ function ventas(overrides: Partial<DashboardVentas> = {}): DashboardVentas {
     multiSucursal: false,
     empresaCompleta: false,
     hoy: dia(150, 4),
+    devueltasHoy: dia(0, 0),
     ayer: dia(100, 3, -1),
     ticketPromedio: 37.5,
     mias: dia(20, 1),
@@ -147,6 +148,7 @@ describe('DashboardComponent', () => {
       ventas: ventas({
         multiSucursal: true,
         empresaCompleta: true,
+        devueltasHoy: dia(100, 1),
         porSucursal: [
           { sucursalId: 's1', nombre: 'Norte', monto: 100, comprobantes: 3 },
           { sucursalId: 's2', nombre: 'Sur', monto: 50, comprobantes: 1 },
@@ -159,6 +161,7 @@ describe('DashboardComponent', () => {
     expect(tabla).toContain('dashboard.ventas.totalCompany');
     expect(tabla).toContain('S/ 150.00');
     expect(texto(element, 'vendido-hoy')).not.toContain('dashboard.ventas.linkToday');
+    expect(element.querySelector('[data-testid="ver-devueltas"]')).toBeNull();
     expect(texto(element, 'en-espera')).not.toContain('dashboard.ventas.linkParked');
   });
 
@@ -279,6 +282,26 @@ describe('DashboardComponent', () => {
     const conApertura = setup([...CAJERO, 'POS:AperturarCaja']);
     responder(conApertura.httpMock, conApertura.fixture, { caja: sinCaja });
     expect(conApertura.element.querySelector('[data-testid="abrir-caja"]')).not.toBeNull();
+  });
+
+  it('shows no returned figure nor link when nothing was returned in full today', () => {
+    const { fixture, httpMock, element } = setup(CAJERO);
+    responder(httpMock, fixture);
+
+    expect(element.querySelector('[data-testid="devueltas-hoy"]')).toBeNull();
+    expect(element.querySelector('[data-testid="ver-devueltas"]')).toBeNull();
+  });
+
+  it('reports the sales returned in full apart, with a link to them', () => {
+    const { fixture, httpMock, element } = setup(CAJERO);
+    responder(httpMock, fixture, { ventas: ventas({ devueltasHoy: dia(100, 1) }) });
+    const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+
+    expect(texto(element, 'devueltas-hoy')).toContain('dashboard.ventas.returnedToday');
+    (element.querySelector('[data-testid="ver-devueltas"]') as HTMLButtonElement).click();
+
+    expect(navigate).toHaveBeenCalledWith(['/pos']);
+    expect(TestBed.inject(SearchStateService).restore('/pos')?.formValues['estado']).toBe(2);
   });
 
   it('opens the sales list already filtered when a sales link is clicked', () => {

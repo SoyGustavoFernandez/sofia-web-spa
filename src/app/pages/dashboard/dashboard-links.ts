@@ -24,6 +24,11 @@ export function ventasDeHoyLink(hoy: Date): DashboardLink {
   return ventasLink({ fechaInicio: hoy, fechaFin: hoy, estado: EstadoVenta.Completada });
 }
 
+// Sales of today that were returned in full
+export function ventasDevueltasDeHoyLink(hoy: Date): DashboardLink {
+  return ventasLink({ fechaInicio: hoy, fechaFin: hoy, estado: EstadoVenta.Devuelta });
+}
+
 // Collected sales of today created by the given employee
 export function misVentasDeHoyLink(hoy: Date, empleadoId: string, empleadoNombre: string): DashboardLink {
   return ventasLink({ fechaInicio: hoy, fechaFin: hoy, estado: EstadoVenta.Completada, empleadoNombre, _empleadoId: empleadoId });

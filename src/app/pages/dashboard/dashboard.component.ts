@@ -45,6 +45,7 @@ import {
   misVentasDeHoyLink,
   sesionesAbiertasLink,
   ventasDeHoyLink,
+  ventasDevueltasDeHoyLink,
   ventasEnEsperaLink,
 } from './dashboard-links';
 
@@ -304,6 +305,10 @@ export class DashboardComponent implements OnInit {
 
   ventasDeHoy(): DashboardLink {
     return ventasDeHoyLink(this.hoy());
+  }
+
+  ventasDevueltasDeHoy(): DashboardLink {
+    return ventasDevueltasDeHoyLink(this.hoy());
   }
 
   misVentasDeHoy(empleadoId: string): DashboardLink {

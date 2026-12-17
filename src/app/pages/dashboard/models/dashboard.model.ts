@@ -45,6 +45,8 @@ export interface DashboardVentas {
   porSucursal: VentaSucursal[];
   tendencia7Dias: VentasDia[];
   topProductos: TopProducto[];
+  // Sales of today that were returned in full; they are not part of hoy
+  devueltasHoy: VentasDia;
 }
 
 export interface MiSesion {

@@ -28,6 +28,7 @@ import {
   sesionesAbiertasLink,
   sumarDias,
   ventasDeHoyLink,
+  ventasDevueltasDeHoyLink,
   ventasEnEsperaLink,
 } from './dashboard-links';
 
@@ -77,6 +78,16 @@ describe('dashboard links', () => {
     expect(req.request.params.get('fechaFin')).toBe(toLocalDayEndIso(HOY)!);
     expect(req.request.params.get('estado')).toBe(String(EstadoVenta.Completada));
     expect(req.request.params.has('empleadoId')).toBeFalse();
+    req.flush(EMPTY_PAGE);
+  });
+
+  it('opens the sales of today that were returned in full', () => {
+    const link = ventasDevueltasDeHoyLink(HOY);
+    const { form, req } = abrirDestino(VentasSearchComponent, link, `${API}/ventas`);
+
+    expect(Object.keys(form)).toEqual(jasmine.arrayContaining(controlesSembrados(link)));
+    expect(req.request.params.get('fechaInicio')).toBe(toLocalDayStartIso(HOY)!);
+    expect(req.request.params.get('estado')).toBe(String(EstadoVenta.Devuelta));
     req.flush(EMPTY_PAGE);
   });
 

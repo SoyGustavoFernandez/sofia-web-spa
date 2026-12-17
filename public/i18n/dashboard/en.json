@@ -47,6 +47,8 @@
     "parked": "Parked sales",
     "parkedAmount": "To be collected",
     "linkToday": "View today's sales",
+    "linkReturned": "View returned",
+    "returnedToday": "Returned today: {{count}} · S/ {{amount}}",
     "linkMine": "View my sales",
     "linkParked": "View parked sales",
     "byMethod": "Collected by payment method",

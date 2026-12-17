@@ -47,6 +47,8 @@
     "parked": "Ventas en espera",
     "parkedAmount": "Por cobrar",
     "linkToday": "Ver ventas de hoy",
+    "linkReturned": "Ver devueltas",
+    "returnedToday": "Devueltas hoy: {{count}} · S/ {{amount}}",
     "linkMine": "Ver mis ventas",
     "linkParked": "Ver ventas en espera",
     "byMethod": "Cobrado por método de pago",
