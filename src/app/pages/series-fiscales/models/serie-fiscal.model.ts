@@ -19,7 +19,6 @@ export const TIPOS_CONFIGURABLES: readonly TipoComprobante[] = [
   TipoComprobante.Boleta,
   TipoComprobante.Factura,
   TipoComprobante.NotaCredito,
-  TipoComprobante.Proforma,
 ];
 
 export type EstadoSerie = 'Activa' | 'Inactiva';

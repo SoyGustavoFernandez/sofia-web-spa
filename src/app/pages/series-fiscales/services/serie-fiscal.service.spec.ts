@@ -105,7 +105,6 @@ describe('esPrefijoValido', () => {
     expect(esPrefijoValido(TipoComprobante.Factura, 'F001')).toBeTrue();
     expect(esPrefijoValido(TipoComprobante.NotaCredito, 'FC01')).toBeTrue();
     expect(esPrefijoValido(TipoComprobante.NotaCredito, 'PC01')).toBeFalse();
-    expect(esPrefijoValido(TipoComprobante.Proforma, 'P001')).toBeTrue();
     expect(esPrefijoValido(TipoComprobante.Boleta, 'b001')).toBeFalse();
     expect(esPrefijoValido(TipoComprobante.Boleta, 'B01')).toBeFalse();
   });
