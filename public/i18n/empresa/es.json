@@ -117,7 +117,9 @@
     "fechaVencimiento": "Vencimiento",
     "fechaVencimientoDesde": "Vencimiento desde",
     "fechaVencimientoHasta": "Vencimiento hasta",
-    "sucursalesCount": "Sucursales"
+    "sucursalesCount": "Sucursales",
+    "exigirRegistroReceta": "Exigir registro de receta",
+    "exigirRegistroRecetaHint": "Si está activo, los productos con receta simple solo se venden con la receta registrada en el sistema. Si no, el cajero puede marcar \"Receta verificada\"."
   },
   "suscripcion": {
     "activar": "Activar suscripción",

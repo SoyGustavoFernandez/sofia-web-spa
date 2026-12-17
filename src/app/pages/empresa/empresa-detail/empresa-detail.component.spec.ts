@@ -32,6 +32,7 @@ function empresa(id: string, overrides: Partial<EmpresaDto> = {}): EmpresaDto {
     fechaVencimiento: '2026-12-01T00:00:00Z',
     estaVigente: true,
     cantidadSucursales: 1,
+    exigirRegistroReceta: false,
     ...overrides,
   };
 }
@@ -94,6 +95,22 @@ describe('EmpresaDetailComponent', () => {
     const estado = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('mat-form-field input');
 
     expect(estado?.value).toBe(`empresa.estado.${EstadoEmpresa.Suspendido}`);
+  });
+
+  it('saves the prescription policy the admin switches on', () => {
+    const { fixture, httpMock, query } = setup({ id: PROPIA_ID, esAdminPlataforma: false });
+    query('editar')!.click();
+    fixture.detectChanges();
+
+    const toggle = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('[data-testid="exigir-registro-receta"] button');
+    toggle!.click();
+    fixture.componentInstance.save();
+
+    const request = httpMock.expectOne(`${BASE}/${PROPIA_ID}`);
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body.exigirRegistroReceta).toBeTrue();
+    request.flush(null);
+    httpMock.expectOne(`${BASE}/${PROPIA_ID}`).flush(empresa(PROPIA_ID, { exigirRegistroReceta: true }));
   });
 
   it('shows the platform operator every subscription action on another company, but not edit', () => {

@@ -135,6 +135,18 @@
               <input matInput formControlName="ruc" maxlength="20" />
             </mat-form-field>
           </div>
+
+          <div class="col-12">
+            <mat-slide-toggle
+              formControlName="exigirRegistroReceta"
+              color="primary"
+              data-testid="exigir-registro-receta">
+              {{ t('fields.exigirRegistroReceta') }}
+            </mat-slide-toggle>
+            <div class="search-info-text">
+              {{ t('fields.exigirRegistroRecetaHint') }}
+            </div>
+          </div>
         </form>
 
         @if (isEditMode()) {

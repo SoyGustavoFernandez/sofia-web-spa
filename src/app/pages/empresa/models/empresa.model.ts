@@ -14,6 +14,7 @@ export interface EmpresaDto {
   fechaVencimiento: string;
   estaVigente: boolean;
   cantidadSucursales: number;
+  exigirRegistroReceta: boolean;
 }
 
 export interface Empresa {
@@ -29,6 +30,7 @@ export interface Empresa {
 export interface UpdateEmpresaRequest {
   nombre: string;
   ruc: string | null;
+  exigirRegistroReceta: boolean;
 }
 
 export interface RegistrarEmpresaRequest {

@@ -117,7 +117,9 @@
     "fechaVencimiento": "Expiry",
     "fechaVencimientoDesde": "Expiry from",
     "fechaVencimientoHasta": "Expiry to",
-    "sucursalesCount": "Branches"
+    "sucursalesCount": "Branches",
+    "exigirRegistroReceta": "Require prescription registration",
+    "exigirRegistroRecetaHint": "When on, simple-prescription products are only sold with the prescription registered in the system. When off, the cashier can tick \"Prescription verified\"."
   },
   "suscripcion": {
     "activar": "Activate subscription",

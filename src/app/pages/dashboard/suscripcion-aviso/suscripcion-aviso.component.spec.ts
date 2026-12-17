@@ -25,6 +25,7 @@ function empresa(overrides: Partial<EmpresaDto> = {}): EmpresaDto {
     fechaVencimiento: enDias(3),
     estaVigente: true,
     cantidadSucursales: 1,
+    exigirRegistroReceta: false,
     ...overrides,
   };
 }

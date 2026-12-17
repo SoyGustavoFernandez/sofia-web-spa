@@ -85,6 +85,7 @@ export class EmpresaDetailComponent implements OnInit {
   readonly form = this.fb.group({
     nombre: ['', [Validators.required, Validators.maxLength(150)]],
     ruc: [null as string | null, [Validators.maxLength(20)]],
+    exigirRegistroReceta: [false],
   });
 
   readonly breadcrumbs: BreadcrumbItem[] = [
@@ -107,7 +108,7 @@ export class EmpresaDetailComponent implements OnInit {
     this.service.getById(this.entityId!).subscribe({
       next: data => {
         this.empresa.set(data);
-        this.form.patchValue({ nombre: data.nombre, ruc: data.ruc });
+        this.form.patchValue({ nombre: data.nombre, ruc: data.ruc, exigirRegistroReceta: data.exigirRegistroReceta });
         this.estadoDisplay.set(`estado.${data.estado}`);
         this.estaVigenteDisplay.set(data.estaVigente);
         this.sucursalesCountDisplay.set(data.cantidadSucursales ?? 0);
@@ -129,7 +130,7 @@ export class EmpresaDetailComponent implements OnInit {
 
   cancelEdit(): void {
     this.isEditMode.set(false);
-    this.form.patchValue({ nombre: this.empresa()?.nombre ?? '', ruc: this.empresa()?.ruc ?? null });
+    this.form.patchValue({ nombre: this.empresa()?.nombre ?? '', ruc: this.empresa()?.ruc ?? null, exigirRegistroReceta: this.empresa()?.exigirRegistroReceta ?? false });
     this.form.disable();
   }
 
@@ -139,8 +140,8 @@ export class EmpresaDetailComponent implements OnInit {
       return;
     }
     this.saving.set(true);
-    const { nombre, ruc } = this.form.value;
-    this.service.update(this.entityId!, { nombre: nombre!, ruc: ruc ?? null }).subscribe({
+    const { nombre, ruc, exigirRegistroReceta } = this.form.value;
+    this.service.update(this.entityId!, { nombre: nombre!, ruc: ruc ?? null, exigirRegistroReceta: exigirRegistroReceta ?? false }).subscribe({
       next: () => {
         this.saving.set(false);
         this.notifier.showSuccess(this.transloco.translate('empresa.detail.save-success'));
