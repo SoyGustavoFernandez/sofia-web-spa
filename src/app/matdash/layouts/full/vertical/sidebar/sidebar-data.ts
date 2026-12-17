@@ -207,4 +207,16 @@ export const navItems: NavItem[] = [
       },
     ],
   },
+  {
+    id: 10,
+    name: 'Sistema',
+    children: [
+      { navCap: 'breadcrumbs.sistema' },
+      {
+        displayName: 'nav.auditoria',
+        iconName: 'solar:document-text-line-duotone',
+        route: '/auditoria',
+      },
+    ],
+  },
 ];

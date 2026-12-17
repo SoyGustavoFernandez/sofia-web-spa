@@ -204,6 +204,12 @@ export const appRoutes: Route[] = [
         loadChildren: () =>
           import('./pages/series-fiscales/series-fiscales.routes').then(m => m.SERIES_FISCALES_ROUTES),
       },
+      // Sistema
+      {
+        path: 'auditoria',
+        loadChildren: () =>
+          import('./pages/auditoria/auditoria.routes').then(m => m.AUDITORIA_ROUTES),
+      },
     ],
   },
   {

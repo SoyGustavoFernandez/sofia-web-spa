@@ -30,7 +30,8 @@
     "ventas": "Sales",
     "devoluciones": "Returns",
     "recetasMedicas": "Medical Prescriptions",
-    "seriesFiscales": "Fiscal Series"
+    "seriesFiscales": "Fiscal Series",
+    "auditoria": "Audit Trail"
   },
   "breadcrumbs": {
     "home": "Home",
@@ -71,6 +72,8 @@
     "recetasMedicas": "Medical Prescriptions",
     "sunat": "SUNAT",
     "seriesFiscales": "Fiscal Series",
+    "sistema": "System",
+    "auditoria": "Audit Trail",
     "cambiarClave": "Change password"
   },
   "actions": {

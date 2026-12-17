@@ -1,0 +1,87 @@
+<ng-container *transloco="let t; scope: 'auditoria'; read: 'auditoria'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('title')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="true"
+      backRoute="/auditoria" />
+
+    @if (loading()) {
+      <div class="d-flex justify-content-center p-4">
+        <mat-spinner diameter="40" />
+      </div>
+    } @else if (evento(); as e) {
+      <div class="sofia-detail-card">
+        <div class="pb-3 border-bottom" style="margin-bottom: 1rem">
+          <h4 class="mb-1">{{ t('detail.title') }}</h4>
+          <div class="search-info-text">
+            {{ 'generic-labels.detail-subtitle' | transloco }}
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('table.fechaHoraEvento') }}</mat-label>
+              <input
+                matInput
+                readonly
+                [value]="e.fechaHoraEvento | date: 'dd/MM/yyyy HH:mm:ss'" />
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('table.tipoAccion') }}</mat-label>
+              <input matInput readonly [value]="accionLabel(e.tipoAccion)" />
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('table.empleado') }}</mat-label>
+              <input matInput readonly [value]="e.empleadoNombre" />
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('table.direccionIp') }}</mat-label>
+              <input matInput readonly [value]="e.direccionIp ?? ''" />
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('table.tablaAfectada') }}</mat-label>
+              <input matInput readonly [value]="e.tablaAfectada" />
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('table.registroIdAfectado') }}</mat-label>
+              <input matInput readonly [value]="e.registroIdAfectado" />
+            </mat-form-field>
+          </div>
+
+          <div class="col-md-6">
+            <h6>{{ t('detail.payloadAnterior') }}</h6>
+            @if (e.payloadAnterior) {
+              <pre class="p-2 border rounded" data-testid="payload-anterior">{{
+                pretty(e.payloadAnterior)
+              }}</pre>
+            } @else {
+              <div class="search-info-text">{{ t('detail.sinPayload') }}</div>
+            }
+          </div>
+          <div class="col-md-6">
+            <h6>{{ t('detail.payloadNuevo') }}</h6>
+            @if (e.payloadNuevo) {
+              <pre class="p-2 border rounded" data-testid="payload-nuevo">{{
+                pretty(e.payloadNuevo)
+              }}</pre>
+            } @else {
+              <div class="search-info-text">{{ t('detail.sinPayload') }}</div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</ng-container>

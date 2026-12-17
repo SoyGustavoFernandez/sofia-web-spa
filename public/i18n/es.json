@@ -30,7 +30,8 @@
     "ventas": "Ventas",
     "devoluciones": "Devoluciones",
     "recetasMedicas": "Recetas Médicas",
-    "seriesFiscales": "Series Fiscales"
+    "seriesFiscales": "Series Fiscales",
+    "auditoria": "Auditoría"
   },
   "breadcrumbs": {
     "home": "Inicio",
@@ -71,6 +72,8 @@
     "recetasMedicas": "Recetas Médicas",
     "sunat": "SUNAT",
     "seriesFiscales": "Series Fiscales",
+    "sistema": "Sistema",
+    "auditoria": "Auditoría",
     "cambiarClave": "Cambiar contraseña"
   },
   "actions": {
