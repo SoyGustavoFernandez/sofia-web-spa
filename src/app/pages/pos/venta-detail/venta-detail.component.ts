@@ -40,6 +40,7 @@ const ANULAR_ERROR_KEYS: Record<string, string> = {
   'Venta.Anular.SinSesionAbierta': 'pos.ventasDetail.anularSinSesionAbierta',
   'Concurrency.Conflict': 'errors.concurrencyConflict',
 };
+import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registro';
 
 @Component({
   selector: 'app-venta-detail',
@@ -300,7 +301,7 @@ export class VentaDetailComponent implements OnInit {
           const key =
             typeof code === 'string' ? ANULAR_ERROR_KEYS[code] : undefined;
           this.notifier.showError(
-            this.transloco.translate(key ?? 'pos.ventasDetail.anularError')
+            mensajeStockSinRegistro(err, this.transloco) ?? this.transloco.translate(key ?? 'pos.ventasDetail.anularError')
           );
         },
       });

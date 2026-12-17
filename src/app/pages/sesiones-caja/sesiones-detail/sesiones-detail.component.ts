@@ -23,6 +23,7 @@ const APERTURA_ERROR_KEYS: Record<string, string> = {
   'PosSesionCaja.YaAbierta': 'sesionesCaja.create.ya-abierta',
   'Concurrency.Conflict': 'errors.concurrencyConflict',
 };
+import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registro';
 
 @Component({
   selector: 'app-sesiones-detail',
@@ -152,7 +153,7 @@ export class SesionesDetailComponent implements OnInit {
         this.saving.set(false);
         const code: unknown = err instanceof HttpErrorResponse ? err.error?.code : undefined;
         const key = typeof code === 'string' ? CIERRE_ERROR_KEYS[code] : undefined;
-        this.notifier.showError(this.transloco.translate(key ?? 'sesionesCaja.cierre.save-error'));
+        this.notifier.showError(mensajeStockSinRegistro(err, this.transloco) ?? this.transloco.translate(key ?? 'sesionesCaja.cierre.save-error'));
       },
     });
   }

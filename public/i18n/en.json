@@ -169,6 +169,7 @@
     "networkError": "A network error occurred. Please check your internet connection and try again.",
     "unknownError": "An unknown error occurred. Please try again later.",
     "exportTooManyRows": "There are too many results to export. Apply filters to narrow them down.",
+    "stockSinRegistro": "Cannot continue: lot {{lote}} has no stock record in this branch. Register it in Stock by Branch with quantity 0 (or ask whoever manages inventory) and try again.",
     "concurrencyConflict": "Another operation changed this data at the same time. Refresh the screen and try again.",
     "dbDuplicado": "A record with that same value already exists. Check the data and try again.",
     "dbReferenciaInvalida": "The record refers to data that no longer exists or is still in use.",

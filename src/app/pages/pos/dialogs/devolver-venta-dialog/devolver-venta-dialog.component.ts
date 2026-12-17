@@ -50,6 +50,7 @@ type LineaForm = FormGroup<{ cantidad: FormControl<number>; destino: FormControl
 export function cantidadDevolvible(detalle: VentaDetalle): number {
   return Math.max(0, detalle.cantidad - detalle.cantidadDevuelta);
 }
+import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registro';
 
 @Component({
   selector: 'app-devolver-venta-dialog',
@@ -164,7 +165,7 @@ export class DevolverVentaDialogComponent {
         this.saving.set(false);
         const code: unknown = err instanceof HttpErrorResponse ? err.error?.code : undefined;
         const key = typeof code === 'string' ? DEVOLVER_ERROR_KEYS[code] : undefined;
-        this.notifier.showError(this.transloco.translate(key ?? 'pos.devolucion.error'));
+        this.notifier.showError(mensajeStockSinRegistro(err, this.transloco) ?? this.transloco.translate(key ?? 'pos.devolucion.error'));
       },
     });
   }

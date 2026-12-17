@@ -156,6 +156,7 @@ const VENTA_ERROR_KEYS: Record<string, string> = {
   'Concurrency.Conflict': 'errors.concurrencyConflict',
 };
 import { AnalisisIaAvisoComponent } from '../../recetas-medicas/analisis-ia-aviso/analisis-ia-aviso.component';
+import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registro';
 
 @Component({
   selector: 'app-nueva-venta',
@@ -1647,7 +1648,7 @@ export class NuevaVentaComponent implements OnInit {
     const code: unknown =
       err instanceof HttpErrorResponse ? err.error?.code : undefined;
     const key = typeof code === 'string' ? VENTA_ERROR_KEYS[code] : undefined;
-    return this.transloco.translate(key ?? fallbackKey);
+    return mensajeStockSinRegistro(err, this.transloco) ?? this.transloco.translate(key ?? fallbackKey);
   }
 
   private resetVenta(): void {

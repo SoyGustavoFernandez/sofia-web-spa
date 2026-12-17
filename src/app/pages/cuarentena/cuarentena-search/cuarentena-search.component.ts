@@ -41,6 +41,7 @@ import {
 import { CuarentenaService } from '../services/cuarentena.service';
 
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
+import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registro';
 
 @Component({
   selector: 'app-cuarentena-search',
@@ -256,9 +257,10 @@ export class CuarentenaSearchComponent implements OnInit {
       error: (err: unknown) => {
         this.resolving.set(false);
         this.notifier.showError(
-          this.transloco.translate(
-            cuarentenaErrorKey(err, 'cuarentena.errors.resolver')
-          )
+          mensajeStockSinRegistro(err, this.transloco) ??
+            this.transloco.translate(
+              cuarentenaErrorKey(err, 'cuarentena.errors.resolver')
+            )
         );
       },
     });
