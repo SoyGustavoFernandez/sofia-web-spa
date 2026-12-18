@@ -21,8 +21,8 @@
   "features": {
     "inventory": "Control de medicamentos y lotes",
     "patients": "Gestión de recetas y pacientes",
-    "digemid": "Reportes DIGEMID automatizados",
-    "security": "Seguridad y auditoría completa"
+    "digemid": "Cuarentena y actas DIGEMID",
+    "security": "Roles, permisos y auditoría"
   },
   "panelTitle": "Gestión completa de tu farmacia",
   "forgotPage": {

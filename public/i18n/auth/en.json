@@ -21,8 +21,8 @@
   "features": {
     "inventory": "Medication and batch control",
     "patients": "Prescription and patient management",
-    "digemid": "Automated DIGEMID reports",
-    "security": "Full security and audit trail"
+    "digemid": "DIGEMID quarantine and records",
+    "security": "Roles, permissions and audit trail"
   },
   "panelTitle": "Complete management for your pharmacy",
   "forgotPage": {
