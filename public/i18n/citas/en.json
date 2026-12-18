@@ -52,7 +52,6 @@
   },
   "atender": {
     "title": "Attend",
-    "paciente-opcional": "Patient (optional)",
     "origen": "Where does the medicine come from?",
     "origenes": {
       "0": "Buys it now",

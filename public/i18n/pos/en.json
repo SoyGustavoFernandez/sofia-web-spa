@@ -175,7 +175,7 @@
     "recetaHint": "Retained-prescription and narcotic products always need a registered prescription with its number.",
     "recetaNumero": "No. {{numero}}",
     "registrarReceta": "Register prescription",
-    "aseguradoraTitle": "Insurance Coverage (optional)",
+    "aseguradoraTitle": "Insurance Coverage",
     "aseguradoraLabel": "Insurer",
     "aseguradoraSearchPlaceholder": "Search insurer...",
     "montoCubiertoLabel": "Amount Covered by Insurance (S/)",
@@ -233,7 +233,7 @@
     "factura": "Factura",
     "rucLabel": "RUC",
     "razonSocialLabel": "Legal name",
-    "direccionLabel": "Address (optional)",
+    "direccionLabel": "Address",
     "rucError": "Enter a valid 11-digit RUC",
     "razonSocialError": "Enter the legal name"
   },

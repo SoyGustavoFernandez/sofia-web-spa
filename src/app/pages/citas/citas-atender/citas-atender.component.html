@@ -24,15 +24,10 @@
         </div>
         <div class="col-md-6">
           <mat-form-field appearance="outline" class="w-100">
-            <mat-label>{{
-              t(
-                requierePaciente()
-                  ? 'fields.paciente'
-                  : 'atender.paciente-opcional'
-              )
-            }}</mat-label>
+            <mat-label>{{ t('fields.paciente') }}</mat-label>
             <input
               matInput
+              [required]="requierePaciente()"
               [formControl]="pacienteBusqueda"
               [matAutocomplete]="pacienteAuto" />
             <mat-autocomplete

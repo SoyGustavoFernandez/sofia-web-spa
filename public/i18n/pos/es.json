@@ -175,7 +175,7 @@
     "recetaHint": "Receta retenida y estupefacientes siempre exigen una receta registrada con su número.",
     "recetaNumero": "N.° {{numero}}",
     "registrarReceta": "Registrar receta",
-    "aseguradoraTitle": "Cobertura de Seguro (opcional)",
+    "aseguradoraTitle": "Cobertura de Seguro",
     "aseguradoraLabel": "Aseguradora",
     "aseguradoraSearchPlaceholder": "Buscar aseguradora...",
     "montoCubiertoLabel": "Monto Cubierto por Seguro (S/)",
@@ -233,7 +233,7 @@
     "factura": "Factura",
     "rucLabel": "RUC",
     "razonSocialLabel": "Razón social",
-    "direccionLabel": "Dirección (opcional)",
+    "direccionLabel": "Dirección",
     "rucError": "Ingresa un RUC válido de 11 dígitos",
     "razonSocialError": "Ingresa la razón social"
   },

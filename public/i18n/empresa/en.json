@@ -17,7 +17,7 @@
     "login": "Sign in",
     "adminNombres": "Administrator first names",
     "adminApellidoPaterno": "Paternal surname",
-    "adminApellidoMaterno": "Maternal surname (optional)",
+    "adminApellidoMaterno": "Maternal surname",
     "adminEmail": "Email",
     "adminEmailHint": "You will use it to recover your password",
     "sections": {
@@ -61,7 +61,7 @@
     "titleEdit": "Edit Company",
     "titleView": "Company Details",
     "nombre": "Company Name",
-    "ruc": "Tax ID (11 digits, optional)",
+    "ruc": "Tax ID (11 digits)",
     "estado": "Status",
     "fechaVencimiento": "Expiry Date",
     "vigente": "Active",
@@ -91,7 +91,7 @@
   },
   "help": {
     "nombre": "Commercial or legal name of the company.",
-    "ruc": "11-digit tax identification number. Optional but unique if provided.",
+    "ruc": "11-digit tax identification number. Unique if provided.",
     "estado": "Current subscription status of the company."
   },
   "noData": "No companies found.",
@@ -111,7 +111,7 @@
     "estado": "Status",
     "estadoTodos": "All",
     "nombre": "Company Name",
-    "ruc": "Tax ID (11 digits, optional)",
+    "ruc": "Tax ID (11 digits)",
     "estaVigente": "Active",
     "fechaInicioTrial": "Trial Start",
     "fechaVencimiento": "Expiry",

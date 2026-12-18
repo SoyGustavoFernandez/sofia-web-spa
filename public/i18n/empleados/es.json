@@ -34,7 +34,7 @@
     "apellidoMaterno": "Apellido Materno",
     "licencia": "Licencia Profesional",
     "email": "Correo electrónico",
-    "email-hint": "Opcional. Se usa para enviar el enlace de recuperación de contraseña.",
+    "email-hint": "Se usa para enviar el enlace de recuperación de contraseña.",
     "sucursal": "Sucursal Base"
   },
   "table": {

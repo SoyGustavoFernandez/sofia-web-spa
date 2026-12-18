@@ -17,7 +17,7 @@
     "login": "Iniciar sesión",
     "adminNombres": "Nombres del administrador",
     "adminApellidoPaterno": "Apellido paterno",
-    "adminApellidoMaterno": "Apellido materno (opcional)",
+    "adminApellidoMaterno": "Apellido materno",
     "adminEmail": "Correo electrónico",
     "adminEmailHint": "Lo usarás para recuperar tu contraseña",
     "sections": {
@@ -61,7 +61,7 @@
     "titleEdit": "Editar Empresa",
     "titleView": "Detalle de Empresa",
     "nombre": "Nombre de la Empresa",
-    "ruc": "RUC (11 dígitos, opcional)",
+    "ruc": "RUC (11 dígitos)",
     "estado": "Estado",
     "fechaVencimiento": "Fecha de Vencimiento",
     "vigente": "Vigente",
@@ -91,7 +91,7 @@
   },
   "help": {
     "nombre": "Nombre comercial o legal de la empresa.",
-    "ruc": "Registro Único de Contribuyentes de 11 dígitos. Opcional pero único si se ingresa.",
+    "ruc": "Registro Único de Contribuyentes de 11 dígitos. Único si se ingresa.",
     "estado": "Estado actual de la suscripción de la empresa."
   },
   "noData": "No se encontraron empresas registradas.",
@@ -111,7 +111,7 @@
     "estado": "Estado",
     "estadoTodos": "Todos",
     "nombre": "Nombre de la Empresa",
-    "ruc": "RUC (11 dígitos, opcional)",
+    "ruc": "RUC (11 dígitos)",
     "estaVigente": "Vigente",
     "fechaInicioTrial": "Inicio Trial",
     "fechaVencimiento": "Vencimiento",

@@ -34,7 +34,7 @@
     "apellidoMaterno": "Maternal Surname",
     "licencia": "Professional License",
     "email": "Email",
-    "email-hint": "Optional. Used to send the password recovery link.",
+    "email-hint": "Used to send the password recovery link.",
     "sucursal": "Base Branch"
   },
   "table": {

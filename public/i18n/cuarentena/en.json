@@ -55,7 +55,7 @@
     "title": "Destruction record",
     "numeroResolucionInterna": "Internal resolution number",
     "empresaResiduosBiocontaminados": "Biohazard waste company",
-    "manifiestoTransporteDoc": "Transport manifest (optional)",
+    "manifiestoTransporteDoc": "Transport manifest",
     "fechaEjecucion": "Execution date",
     "regente": "Responsible pharmacist",
     "required": "Required field",
