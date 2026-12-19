@@ -63,6 +63,7 @@
     "EMPRESA_SUSPENDER": "Company suspended",
     "EMPRESA_CANCELAR": "Company cancelled",
     "PAGO_CONFIG_GUARDAR": "Payment settings saved",
+    "DATOS_TITULAR_GUARDAR": "Owner details saved",
     "SUNAT_CONFIG_GUARDAR": "SUNAT settings saved",
     "SUNAT_ENVIO_REINTENTAR": "SUNAT submission retried",
     "LOGIN_OK": "Sign-in",

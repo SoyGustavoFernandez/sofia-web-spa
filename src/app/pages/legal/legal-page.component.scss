@@ -1,0 +1,15 @@
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+
+  h2 {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+  }
+
+  &__texto {
+    white-space: pre-line;
+  }
+}

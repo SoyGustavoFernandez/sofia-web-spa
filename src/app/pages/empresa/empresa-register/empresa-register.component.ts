@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { EmpresaService } from '../services/empresa.service';
 import { AuthService } from '@core/auth/auth.service';
@@ -37,9 +38,10 @@ const ERROR_KEYS: Record<string, string> = {
     MatButtonModule,
     MatProgressSpinnerModule,
     MatIconModule,
+    MatCheckboxModule,
     TranslocoModule,
   ],
-  providers: [provideTranslocoScope('empresa')],
+  providers: [provideTranslocoScope('empresa', 'legal')],
   templateUrl: './empresa-register.component.html',
   styleUrl: './empresa-register.component.scss',
 })
@@ -66,6 +68,7 @@ export class EmpresaRegisterComponent {
     adminEmail: ['', [Validators.required, Validators.email, Validators.maxLength(EMAIL_MAX_LENGTH)]],
     usuario: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
     password: ['', PASSWORD_VALIDATORS],
+    aceptaTerminos: [false, [Validators.requiredTrue]],
   });
 
   submit(): void {
@@ -86,6 +89,7 @@ export class EmpresaRegisterComponent {
       adminEmail: v.adminEmail.trim(),
       usuario: v.usuario,
       password: v.password,
+      aceptaTerminos: v.aceptaTerminos,
     }).subscribe({
       next: res => {
         this.auth.storeToken(res.token);

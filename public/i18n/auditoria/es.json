@@ -63,6 +63,7 @@
     "EMPRESA_SUSPENDER": "Empresa suspendida",
     "EMPRESA_CANCELAR": "Empresa cancelada",
     "PAGO_CONFIG_GUARDAR": "Configuración de pago guardada",
+    "DATOS_TITULAR_GUARDAR": "Datos del titular guardados",
     "SUNAT_CONFIG_GUARDAR": "Configuración SUNAT guardada",
     "SUNAT_ENVIO_REINTENTAR": "Reintento de envío a SUNAT",
     "LOGIN_OK": "Inicio de sesión",

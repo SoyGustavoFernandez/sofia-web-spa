@@ -31,6 +31,7 @@ function setup(inicial: ConfiguracionPago = GUARDADA) {
   const httpMock = TestBed.inject(HttpTestingController);
   fixture.detectChanges();
   httpMock.expectOne(URL).flush(inicial);
+  httpMock.expectOne(`${environment.api.baseurl}/api/v1/legal/titular`).flush({});
   fixture.detectChanges();
   const element = fixture.nativeElement as HTMLElement;
   const query = (testId: string) => element.querySelector<HTMLElement>(`[data-testid="${testId}"]`);

@@ -1,5 +1,5 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, ViewChild, ViewEncapsulation, OnInit, OnDestroy } from '@angular/core';
+import { Component, ViewChild, ViewEncapsulation, OnInit, OnDestroy, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { MatSidenav, MatSidenavContent } from '@angular/material/sidenav';
 import { MatNavList } from '@angular/material/list';
@@ -18,6 +18,7 @@ import { AppBreadcrumbComponent } from './shared/breadcrumb/breadcrumb.component
 import { SidebarComponent } from './vertical/sidebar/sidebar.component';
 import { HeaderComponent } from './vertical/header/header.component';
 import { CSLoadingBarComponent } from '@shared/components/loading-bar/loading-bar.component';
+import { TerminosGateService } from '@shared/services/terminos-gate.service';
 
 const MOBILE_VIEW = 'screen and (max-width: 1023px)';
 
@@ -48,6 +49,8 @@ export class FullComponent implements OnInit, OnDestroy {
   onToggleMobileNav(): void {
     this.sidenav?.toggle();
   }
+
+  private readonly terminosGate = inject(TerminosGateService);
 
   resView = false;
   options = this.settings.getOptions();
@@ -80,6 +83,7 @@ export class FullComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.terminosGate.verificar();
     this.optionsSubscription = this.settings.notify.subscribe((options) => {
       this.receiveOptions(options);
     });

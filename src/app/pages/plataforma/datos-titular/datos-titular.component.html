@@ -1,0 +1,95 @@
+<ng-container *transloco="let t; read: 'legal.titular'">
+  <div class="sofia-detail-card mt-3">
+    <div
+      class="d-flex justify-content-between align-items-center pb-3 border-bottom mb-3">
+      <div>
+        <h4 class="mb-1">{{ t('titulo') }}</h4>
+        <div class="search-info-text">{{ t('subtitulo') }}</div>
+      </div>
+      @if (!isEditMode()) {
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          data-testid="titular-editar"
+          (click)="enterEditMode()">
+          {{ 'actions.edit' | transloco }}
+        </button>
+      }
+    </div>
+
+    <form [formGroup]="form">
+      <div class="row g-3">
+        <div class="col-md-8">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('razonSocial') }}</mat-label>
+            <input matInput formControlName="razonSocial" />
+            @if (form.controls.razonSocial.hasError('required')) {
+              <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('ruc') }}</mat-label>
+            <input matInput formControlName="ruc" />
+            @if (form.controls.ruc.hasError('required')) {
+              <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+            } @else if (form.controls.ruc.invalid) {
+              <mat-error>{{ t('rucInvalido') }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('domicilio') }}</mat-label>
+            <input matInput formControlName="domicilio" />
+            @if (form.controls.domicilio.hasError('required')) {
+              <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('correo') }}</mat-label>
+            <input matInput formControlName="correo" />
+            @if (form.controls.correo.hasError('required')) {
+              <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+            } @else if (form.controls.correo.invalid) {
+              <mat-error>{{ t('correoInvalido') }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100 campo-con-ayuda">
+            <mat-label>{{ t('telefono') }}</mat-label>
+            <input matInput formControlName="telefono" />
+            <mat-hint>{{ t('telefonoHint') }}</mat-hint>
+            @if (form.controls.telefono.hasError('required')) {
+              <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+            } @else if (form.controls.telefono.invalid) {
+              <mat-error>{{ t('telefonoInvalido') }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+
+    @if (isEditMode()) {
+      <div class="d-flex justify-content-end gap-2 mt-3">
+        <button mat-button type="button" (click)="cancelEdit()">
+          {{ 'actions.cancel' | transloco }}
+        </button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          data-testid="titular-guardar"
+          (click)="save()"
+          [disabled]="saving()">
+          {{ 'actions.save' | transloco }}
+        </button>
+      </div>
+    }
+  </div>
+</ng-container>

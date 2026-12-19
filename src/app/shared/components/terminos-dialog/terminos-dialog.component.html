@@ -1,0 +1,30 @@
+<ng-container *transloco="let t; read: 'legal.aceptacion'">
+  <h2 mat-dialog-title>{{ t('titulo') }}</h2>
+  <mat-dialog-content>
+    <p>{{ t('mensaje') }}</p>
+    <mat-checkbox [formControl]="acepto">
+      {{ t('acepto') }}
+      <a href="/legal/terminos" target="_blank" rel="noopener">{{
+        t('terminos')
+      }}</a>
+      {{ t('y') }}
+      <a href="/legal/privacidad" target="_blank" rel="noopener">{{
+        t('privacidad')
+      }}</a>
+    </mat-checkbox>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" data-testid="salir" (click)="salir()">
+      {{ t('salir') }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      data-testid="aceptar"
+      [disabled]="!acepto.value || guardando()"
+      (click)="aceptar()">
+      {{ t('aceptar') }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

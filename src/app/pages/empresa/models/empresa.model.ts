@@ -43,6 +43,7 @@ export interface RegistrarEmpresaRequest {
   direccionSede: string;
   usuario: string;
   password: string;
+  aceptaTerminos: boolean;
 }
 
 export interface RegistrarEmpresaResponse {

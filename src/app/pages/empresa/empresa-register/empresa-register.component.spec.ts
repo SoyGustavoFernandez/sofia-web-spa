@@ -20,6 +20,7 @@ const VALID = {
   adminEmail: 'ana@botica.pe',
   usuario: 'anaq',
   password: 'Segura123',
+  aceptaTerminos: true,
 };
 
 function setup() {
@@ -51,6 +52,16 @@ describe('EmpresaRegisterComponent', () => {
     httpMock.expectNone(URL);
   });
 
+  it('does not register until the terms are accepted', () => {
+    const { component, httpMock } = setup();
+    component.form.setValue({ ...VALID, aceptaTerminos: false });
+
+    component.submit();
+
+    expect(component.form.controls.aceptaTerminos.hasError('required')).toBeTrue();
+    httpMock.expectNone(URL);
+  });
+
   it('rejects an invalid email and a ruc that is not 11 digits', () => {
     const { component } = setup();
     component.form.patchValue({ adminEmail: 'no-es-correo', ruc: '123' });
@@ -76,6 +87,7 @@ describe('EmpresaRegisterComponent', () => {
       adminEmail: 'ana@botica.pe',
       usuario: 'anaq',
       password: 'Segura123',
+      aceptaTerminos: true,
     });
   });
 

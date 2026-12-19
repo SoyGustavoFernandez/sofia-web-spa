@@ -1,0 +1,156 @@
+{
+  "version": "Version of 2026-12-17",
+  "titulos": {
+    "terminos": "Terms and conditions",
+    "privacidad": "Privacy policy"
+  },
+  "sinDato": "[not published yet]",
+  "sinTitular": "The details of the service owner have not been published yet.",
+  "loadError": "We could not load the owner details.",
+  "volver": "Back to start",
+  "aceptacion": {
+    "acepto": "I accept the",
+    "terminos": "terms and conditions",
+    "y": "and the",
+    "privacidad": "privacy policy",
+    "requerido": "You must accept them to continue",
+    "titulo": "Before you continue",
+    "mensaje": "We published the SOFIA terms and privacy policy. As administrator, read and accept them on behalf of your company.",
+    "aceptar": "Accept",
+    "salir": "Sign out",
+    "error": "We could not record your acceptance. Reload the page and try again."
+  },
+  "titular": {
+    "titulo": "Owner details",
+    "subtitulo": "Published in the terms and in the privacy policy.",
+    "razonSocial": "Name or legal name",
+    "ruc": "RUC",
+    "domicilio": "Address",
+    "correo": "Contact email",
+    "telefono": "Phone",
+    "telefonoHint": "With country code, digits only. E.g. 51987654321",
+    "rucInvalido": "The RUC has 11 digits",
+    "telefonoInvalido": "Enter 8 to 15 digits, without spaces or symbols",
+    "correoInvalido": "Enter a valid email",
+    "saveSuccess": "Owner details saved.",
+    "saveError": "The owner details could not be saved.",
+    "loadError": "The owner details could not be loaded."
+  },
+  "terminos": {
+    "secciones": {
+      "titular": {
+        "titulo": "1. Who provides the service",
+        "texto": "SOFIA is a management system for pharmacies provided by {{razonSocial}}{{conRuc}}, located at {{domicilio}}. Contact: {{correo}}, phone {{telefono}}."
+      },
+      "registro": {
+        "titulo": "2. Registration and acceptance",
+        "texto": "The service is for companies. Whoever registers a company states that they are authorized to represent it and accepts these terms and the privacy policy on its behalf."
+      },
+      "cuentas": {
+        "titulo": "3. Accounts and users",
+        "texto": "Your company decides who uses the system and with which permissions, and answers for what its users do. Each user must keep their password private and report any suspected unauthorized use."
+      },
+      "pago": {
+        "titulo": "4. Trial, price and payment",
+        "texto": "The free trial lasts 30 days and asks for no card. Afterwards, the price is the one informed at the time of payment. Payment is made through Yape and access is activated once we verify it, until the stated date. There is no automatic renewal or charge."
+      },
+      "cancelacion": {
+        "titulo": "5. Cancellation",
+        "texto": "To stop using SOFIA you only need not to renew. There is no penalty or minimum term."
+      },
+      "reembolsos": {
+        "titulo": "6. Refunds",
+        "texto": "We do not refund periods already activated, except for a duplicate charge or a failure attributable to SOFIA, in which case we refund the proportional part. Request it at {{correo}}."
+      },
+      "vencimiento": {
+        "titulo": "7. Expiry, retention and deletion",
+        "texto": "With an expired subscription you will have no access to the system or your information. We keep it for 6 months; if you reactivate within that period, you get it back as you left it.\n\nWe do not hand over copies of the database or migrate to other systems. Within the same period you may request, paying the current fee, an Excel report of your sales, inventory and customers.\n\nWe will email you at expiry, 30 days before deletion and 7 days before. After 6 months we may delete or anonymize the information, except what the law requires to keep. The same applies if the trial expires without any payment."
+      },
+      "obligaciones": {
+        "titulo": "8. Obligations of your company",
+        "texto": "Your company must hold its health authorizations, record truthful information, validate prescriptions before dispensing, issue its receipts and comply with SUNAT and DIGEMID.\n\nIt must also inform its patients and obtain the consents the law requires to process their data, including health data and, where applicable, that of the parents or guardians of minors."
+      },
+      "ia": {
+        "titulo": "9. Artificial intelligence features",
+        "texto": "Prescription reading and product suggestions are generated automatically and may be wrong or incomplete. They are an aid: a professional must verify every prescription, medicine, dose and quantity before dispensing. SOFIA does not replace the judgment of the pharmacist or the doctor."
+      },
+      "sunat": {
+        "titulo": "10. SUNAT and DIGEMID",
+        "texto": "SOFIA is a support tool. It does not replace the tax or health obligations of your company, which remains responsible for what it declares and files."
+      },
+      "disponibilidad": {
+        "titulo": "11. Availability and support",
+        "texto": "We strive to keep the service available but do not guarantee an availability percentage. There may be interruptions due to maintenance, failures or third-party services. We answer queries at {{correo}}."
+      },
+      "propiedad": {
+        "titulo": "12. Ownership and use of data",
+        "texto": "SOFIA, its software, design and brand belong to {{razonSocial}}. The data your company records remains your company's, without prejudice to the rights of the people it refers to.\n\nYou authorize us to process it to provide the service, support you, keep it secure and meet legal obligations.\n\nYou also authorize us to produce aggregated and anonymized statistics, which cannot identify your company or any person, and to use them to improve SOFIA and analyse the market. Those statistics belong to us.\n\nWe do not sell personal data or use your customers' data to contact them."
+      },
+      "encargo": {
+        "titulo": "13. Data processing on your behalf",
+        "texto": "For the data of patients, doctors and customers, your company is the controller and SOFIA acts as processor.\n\nWe commit to process it only to provide the service following your instructions and these terms, keep it confidential, apply security measures, disclose the providers we use, tell you about incidents affecting your data, help you with requests from individuals and delete it as set out in section 7."
+      },
+      "responsabilidad": {
+        "titulo": "14. Liability",
+        "texto": "To the extent the law allows, we are not liable for loss of profit or indirect damages, or for decisions taken on unverified information, except for wilful misconduct or gross negligence."
+      },
+      "cambios": {
+        "titulo": "15. Changes and applicable law",
+        "texto": "If we change these terms we will publish the new version and ask your company administrator to accept it. Peruvian law applies."
+      }
+    }
+  },
+  "privacidad": {
+    "secciones": {
+      "titular": {
+        "titulo": "1. Who is responsible",
+        "texto": "{{razonSocial}}{{conRuc}}, located at {{domicilio}}. Contact for personal data matters: {{correo}}, phone {{telefono}}."
+      },
+      "datos": {
+        "titulo": "2. Which data is processed",
+        "texto": "Of the company and its users: name, RUC and addresses; names, email, username, hashed password, permissions and activity log with IP address.\n\nRecorded by each company: identity document, name, birth date and contact of its patients; doctor data; prescriptions, appointments, vaccines, sales and delivery addresses."
+      },
+      "roles": {
+        "titulo": "3. Who answers for what",
+        "texto": "We are responsible for the data of companies and their users. For the data of patients, doctors and customers, the pharmacy that records it is responsible and we process it on its behalf. If you are a patient, send your request to it."
+      },
+      "finalidades": {
+        "titulo": "4. What it is used for",
+        "texto": "To provide the service, authenticate users, give support, keep it secure, send subscription notices and meet legal obligations. We also produce anonymized statistics. We do not sell personal data or use it for advertising."
+      },
+      "sensibles": {
+        "titulo": "5. Health data and minors",
+        "texto": "Prescriptions, vaccines and care records are sensitive data. The pharmacy that records them must have the consent the law requires, including that of parents or guardians for minors."
+      },
+      "proveedores": {
+        "titulo": "6. Providers and transfers outside Peru",
+        "texto": "We use Microsoft Azure for hosting and email, and Google for fonts and, if your company turns it on, prescription reading. If you turn on electronic invoicing, receipts are sent to that service and to SUNAT. These providers may process data outside Peru."
+      },
+      "ia": {
+        "titulo": "7. Prescription reading with artificial intelligence",
+        "texto": "It is optional and stays off until an administrator turns it on. When used, the full photo of the prescription is sent to Google (Gemini) before anything is anonymized, and it may show personal and health data."
+      },
+      "conservacion": {
+        "titulo": "8. How long it is kept",
+        "texto": "While the subscription is active and for 6 months after it expires. It is then deleted or anonymized, except what the law requires to keep."
+      },
+      "derechos": {
+        "titulo": "9. Your rights",
+        "texto": "You may request access, rectification, cancellation or objection regarding your data, under Law 29733, by writing to {{correo}}. You may also complain to the Peruvian data protection authority."
+      },
+      "seguridad": {
+        "titulo": "10. Security and incidents",
+        "texto": "We use encrypted connections, protected passwords, per-user permissions, separation between companies and activity logs. No system is infallible; if an incident affects your data, we will tell you."
+      },
+      "cookies": {
+        "titulo": "11. Cookies and browser storage",
+        "texto": "We use one cookie needed to keep the session and browser storage for preferences and sale drafts. We use no advertising cookies or tracking tools."
+      },
+      "cambios": {
+        "titulo": "12. Changes",
+        "texto": "Each new version will be published here with its date."
+      }
+    }
+  },
+  "conRuc": ", RUC {{ruc}}"
+}

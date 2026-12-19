@@ -200,6 +200,25 @@
             }
           </mat-form-field>
 
+          <ng-container *transloco="let legal; read: 'legal.aceptacion'">
+            <mat-checkbox formControlName="aceptaTerminos">
+              {{ legal('acepto') }}
+              <a href="/legal/terminos" target="_blank" rel="noopener">{{
+                legal('terminos')
+              }}</a>
+              {{ legal('y') }}
+              <a href="/legal/privacidad" target="_blank" rel="noopener">{{
+                legal('privacidad')
+              }}</a>
+            </mat-checkbox>
+            @if (
+              form.controls.aceptaTerminos.touched &&
+              form.controls.aceptaTerminos.invalid
+            ) {
+              <mat-error role="alert">{{ legal('requerido') }}</mat-error>
+            }
+          </ng-container>
+
           <button
             mat-flat-button
             color="primary"

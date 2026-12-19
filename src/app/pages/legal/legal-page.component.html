@@ -1,0 +1,23 @@
+<main class="legal" *transloco="let t; read: 'legal'">
+  <a routerLink="/auth/login">{{ t('volver') }}</a>
+  <h1>{{ t('titulos.' + documento) }}</h1>
+  <p>{{ t('version') }}</p>
+
+  @if (sinTitular()) {
+    <p role="alert">{{ t('sinTitular') }}</p>
+  }
+
+  @for (seccion of secciones; track seccion) {
+    <section>
+      <h2>{{ t(documento + '.secciones.' + seccion + '.titulo') }}</h2>
+      <p class="legal__texto">
+        {{
+          t(
+            documento + '.secciones.' + seccion + '.texto',
+            parametros(t('sinDato'), ruc() ? t('conRuc', { ruc: ruc() }) : '')
+          )
+        }}
+      </p>
+    </section>
+  }
+</main>

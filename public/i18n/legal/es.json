@@ -1,0 +1,156 @@
+{
+  "version": "Versión del 17/12/2026",
+  "titulos": {
+    "terminos": "Términos y condiciones",
+    "privacidad": "Política de privacidad"
+  },
+  "sinDato": "[pendiente de publicar]",
+  "sinTitular": "Los datos del titular del servicio todavía no están publicados.",
+  "loadError": "No pudimos cargar los datos del titular.",
+  "volver": "Volver al inicio",
+  "aceptacion": {
+    "acepto": "Acepto los",
+    "terminos": "términos y condiciones",
+    "y": "y la",
+    "privacidad": "política de privacidad",
+    "requerido": "Debes aceptarlos para continuar",
+    "titulo": "Antes de continuar",
+    "mensaje": "Publicamos los términos y la política de privacidad de SOFIA. Como administrador, léelos y acéptalos en nombre de tu empresa.",
+    "aceptar": "Aceptar",
+    "salir": "Cerrar sesión",
+    "error": "No pudimos registrar tu aceptación. Recarga la página e inténtalo de nuevo."
+  },
+  "titular": {
+    "titulo": "Datos del titular",
+    "subtitulo": "Se publican en los términos y en la política de privacidad.",
+    "razonSocial": "Nombre o razón social",
+    "ruc": "RUC",
+    "domicilio": "Domicilio",
+    "correo": "Correo de contacto",
+    "telefono": "Teléfono",
+    "telefonoHint": "Con código de país, solo dígitos. Ej. 51987654321",
+    "rucInvalido": "El RUC tiene 11 dígitos",
+    "telefonoInvalido": "Ingresa de 8 a 15 dígitos, sin espacios ni signos",
+    "correoInvalido": "Ingresa un correo válido",
+    "saveSuccess": "Datos del titular guardados.",
+    "saveError": "No se pudieron guardar los datos del titular.",
+    "loadError": "No se pudieron cargar los datos del titular."
+  },
+  "terminos": {
+    "secciones": {
+      "titular": {
+        "titulo": "1. Quién ofrece el servicio",
+        "texto": "SOFIA es un sistema de gestión para farmacias y boticas ofrecido por {{razonSocial}}{{conRuc}}, con domicilio en {{domicilio}}. Contacto: {{correo}}, teléfono {{telefono}}."
+      },
+      "registro": {
+        "titulo": "2. Registro y aceptación",
+        "texto": "El servicio es para empresas. Quien registra una empresa declara tener autorización para representarla y acepta estos términos y la política de privacidad en su nombre."
+      },
+      "cuentas": {
+        "titulo": "3. Cuentas y usuarios",
+        "texto": "Tu empresa decide quién usa el sistema y con qué permisos, y responde por lo que hagan sus usuarios. Cada usuario debe mantener su contraseña en reserva y avisar si sospecha un uso no autorizado."
+      },
+      "pago": {
+        "titulo": "4. Prueba, precio y pago",
+        "texto": "La prueba gratuita dura 30 días y no pide tarjeta. Después, el precio es el informado al momento de pagar. El pago se hace por Yape y el acceso se activa cuando lo verificamos, hasta la fecha indicada. No hay renovación ni cobro automático."
+      },
+      "cancelacion": {
+        "titulo": "5. Cancelación",
+        "texto": "Para dejar de usar SOFIA basta con no renovar. No hay penalidad ni plazo mínimo."
+      },
+      "reembolsos": {
+        "titulo": "6. Reembolsos",
+        "texto": "No devolvemos periodos ya activados, salvo cobro duplicado o una falla atribuible a SOFIA, en cuyo caso devolvemos la parte proporcional. Pídelo escribiendo a {{correo}}."
+      },
+      "vencimiento": {
+        "titulo": "7. Vencimiento, conservación y eliminación",
+        "texto": "Con la suscripción vencida no tendrás acceso al sistema ni a tu información. La conservaremos durante 6 meses; si reactivas en ese plazo, la recuperas tal como la dejaste.\n\nNo entregamos copias de la base de datos ni realizamos migraciones a otros sistemas. Dentro del mismo plazo puedes solicitar, pagando la tarifa vigente, un reporte en Excel de tus ventas, inventario y clientes.\n\nTe avisaremos por correo al vencer, 30 días antes de eliminar y 7 días antes. Pasados los 6 meses podremos eliminar la información o anonimizarla, salvo la que la ley obligue a conservar. Lo mismo aplica si la prueba vence sin ningún pago."
+      },
+      "obligaciones": {
+        "titulo": "8. Obligaciones de tu empresa",
+        "texto": "Tu empresa debe contar con sus autorizaciones sanitarias, registrar información veraz, validar las recetas antes de dispensar, emitir sus comprobantes y cumplir con SUNAT y DIGEMID.\n\nTambién debe informar a sus pacientes y obtener los consentimientos que exija la ley para tratar sus datos, incluidos los de salud y, cuando corresponda, el de los padres o apoderados de menores."
+      },
+      "ia": {
+        "titulo": "9. Funciones con inteligencia artificial",
+        "texto": "La lectura de recetas y las sugerencias de productos se generan automáticamente y pueden equivocarse u omitir información. Son una ayuda: un profesional debe verificar cada receta, medicamento, dosis y cantidad antes de dispensar. SOFIA no reemplaza el criterio del químico farmacéutico ni del médico."
+      },
+      "sunat": {
+        "titulo": "10. SUNAT y DIGEMID",
+        "texto": "SOFIA es una herramienta de apoyo. No reemplaza las obligaciones tributarias ni sanitarias de tu empresa, que sigue siendo responsable de lo que declara y presenta."
+      },
+      "disponibilidad": {
+        "titulo": "11. Disponibilidad y soporte",
+        "texto": "Procuramos que el servicio esté disponible, pero no garantizamos un porcentaje de disponibilidad. Puede haber interrupciones por mantenimiento, fallas o servicios de terceros. Atendemos consultas en {{correo}}."
+      },
+      "propiedad": {
+        "titulo": "12. Propiedad y uso de los datos",
+        "texto": "SOFIA, su software, diseño y marca pertenecen a {{razonSocial}}. Los datos que tu empresa registra siguen siendo de tu empresa, sin perjuicio de los derechos de las personas a las que se refieren.\n\nNos autorizas a tratarlos para prestar el servicio, darte soporte, mantener la seguridad y cumplir obligaciones legales.\n\nTambién nos autorizas a elaborar estadísticas agregadas y anonimizadas, que no permitan identificar a tu empresa ni a ninguna persona, y a usarlas para mejorar SOFIA y analizar el mercado. Esas estadísticas nos pertenecen.\n\nNo vendemos datos personales ni usamos los datos de tus clientes para contactarlos."
+      },
+      "encargo": {
+        "titulo": "13. Encargo de tratamiento de datos",
+        "texto": "Sobre los datos de pacientes, médicos y clientes, tu empresa es la responsable y SOFIA actúa como encargada.\n\nNos comprometemos a tratarlos solo para prestar el servicio según tus instrucciones y lo previsto en estos términos, guardar confidencialidad, aplicar medidas de seguridad, informar los proveedores que usamos, avisarte de incidentes que afecten tus datos, apoyarte con las solicitudes de las personas y eliminarlos según la sección 7."
+      },
+      "responsabilidad": {
+        "titulo": "14. Responsabilidad",
+        "texto": "En la medida que la ley lo permita, no respondemos por lucro cesante ni daños indirectos, ni por decisiones tomadas con información no verificada, salvo dolo o culpa inexcusable."
+      },
+      "cambios": {
+        "titulo": "15. Cambios y ley aplicable",
+        "texto": "Si cambiamos estos términos publicaremos la nueva versión y pediremos al administrador de tu empresa que la acepte. Rigen las leyes del Perú."
+      }
+    }
+  },
+  "privacidad": {
+    "secciones": {
+      "titular": {
+        "titulo": "1. Quién es el responsable",
+        "texto": "{{razonSocial}}{{conRuc}}, con domicilio en {{domicilio}}. Contacto para temas de datos personales: {{correo}}, teléfono {{telefono}}."
+      },
+      "datos": {
+        "titulo": "2. Qué datos se tratan",
+        "texto": "De la empresa y sus usuarios: nombre, RUC y direcciones; nombres, correo, usuario, contraseña cifrada, permisos y registro de actividad con dirección IP.\n\nQue registra cada empresa: documento, nombre, fecha de nacimiento y contacto de sus pacientes; datos de médicos; recetas, citas, vacunas, ventas y direcciones de entrega."
+      },
+      "roles": {
+        "titulo": "3. Quién responde por qué",
+        "texto": "Somos responsables de los datos de las empresas y sus usuarios. Sobre los datos de pacientes, médicos y clientes, la responsable es la farmacia o botica que los registra y nosotros los tratamos por encargo suyo. Si eres paciente, dirige tu solicitud a ella."
+      },
+      "finalidades": {
+        "titulo": "4. Para qué se usan",
+        "texto": "Para prestar el servicio, autenticar usuarios, dar soporte, mantener la seguridad, avisar sobre la suscripción y cumplir obligaciones legales. También elaboramos estadísticas anonimizadas. No vendemos datos personales ni los usamos para publicidad."
+      },
+      "sensibles": {
+        "titulo": "5. Datos de salud y de menores",
+        "texto": "Las recetas, vacunas y atenciones son datos sensibles. La farmacia o botica que los registra debe contar con el consentimiento que exija la ley, incluido el de los padres o apoderados cuando se trate de menores."
+      },
+      "proveedores": {
+        "titulo": "6. Proveedores y transferencia fuera del Perú",
+        "texto": "Usamos Microsoft Azure para el alojamiento y el envío de correos, y Google para las fuentes tipográficas y, si tu empresa la activa, la lectura de recetas. Si activas la facturación electrónica, los comprobantes se envían a ese servicio y a SUNAT. Estos proveedores pueden tratar datos fuera del Perú."
+      },
+      "ia": {
+        "titulo": "7. Lectura de recetas con inteligencia artificial",
+        "texto": "Es opcional y está desactivada hasta que un administrador la activa. Al usarla, la foto completa de la receta se envía a Google (Gemini) antes de anonimizar nada, y puede mostrar datos personales y de salud."
+      },
+      "conservacion": {
+        "titulo": "8. Cuánto tiempo se conservan",
+        "texto": "Mientras la suscripción esté activa y durante 6 meses después de vencida. Luego se eliminan o anonimizan, salvo lo que la ley obligue a conservar."
+      },
+      "derechos": {
+        "titulo": "9. Tus derechos",
+        "texto": "Puedes pedir el acceso, rectificación, cancelación u oposición sobre tus datos, según la Ley N.º 29733, escribiendo a {{correo}}. También puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales."
+      },
+      "seguridad": {
+        "titulo": "10. Seguridad e incidentes",
+        "texto": "Aplicamos cifrado en la conexión, contraseñas protegidas, permisos por usuario, separación de datos entre empresas y registro de actividad. Ningún sistema es infalible; si un incidente afecta tus datos, te lo comunicaremos."
+      },
+      "cookies": {
+        "titulo": "11. Cookies y almacenamiento en el navegador",
+        "texto": "Usamos una cookie necesaria para mantener la sesión y el almacenamiento del navegador para preferencias y borradores de venta. No usamos cookies de publicidad ni herramientas de rastreo."
+      },
+      "cambios": {
+        "titulo": "12. Cambios",
+        "texto": "Publicaremos aquí cada nueva versión con su fecha."
+      }
+    }
+  },
+  "conRuc": ", RUC {{ruc}}"
+}

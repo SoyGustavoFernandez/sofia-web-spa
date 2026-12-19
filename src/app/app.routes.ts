@@ -31,6 +31,16 @@ export const appRoutes: Route[] = [
       import('./pages/auth/reset-password/reset-password.component').then(m => m.ResetPasswordComponent),
   },
   {
+    path: 'legal/terminos',
+    data: { documento: 'terminos' },
+    loadComponent: () => import('./pages/legal/legal-page.component').then(m => m.LegalPageComponent),
+  },
+  {
+    path: 'legal/privacidad',
+    data: { documento: 'privacidad' },
+    loadComponent: () => import('./pages/legal/legal-page.component').then(m => m.LegalPageComponent),
+  },
+  {
     path: '',
     component: FullComponent,
     canActivate: [authGuard],
