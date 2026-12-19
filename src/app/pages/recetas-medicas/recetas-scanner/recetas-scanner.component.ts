@@ -21,6 +21,7 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { RecetaMedicaService } from '../services/receta-medica.service';
 import { ItemSugerido } from '../models/receta-medica.model';
 import { AnalisisIaAvisoComponent } from '../analisis-ia-aviso/analisis-ia-aviso.component';
+import { planError } from '@shared/utils/plan-error.util';
 
 @Component({
   selector: 'app-recetas-scanner',
@@ -103,10 +104,13 @@ export class RecetasScannerComponent {
         this.resultados.set(items);
         this.loading.set(false);
       },
-      error: () => {
+      error: (err: unknown) => {
         this.loading.set(false);
+        const plan = planError(err);
         this.notifier.showError(
-          this.transloco.translate('recetasMedicas.scanner.error')
+          plan
+            ? this.transloco.translate(plan.key, plan.params)
+            : this.transloco.translate('recetasMedicas.scanner.error')
         );
       },
     });

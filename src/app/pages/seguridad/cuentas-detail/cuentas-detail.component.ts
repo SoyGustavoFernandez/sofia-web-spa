@@ -18,6 +18,7 @@ import { RolService } from '../../roles/services/rol.service';
 import { RolResponse } from '../../roles/models/rol.model';
 import { SucursalListItem } from '../../sucursales/models/sucursal.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { planError } from '@shared/utils/plan-error.util';
 import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
 
 // Backend business-rule codes that have a specific message instead of the generic error
@@ -226,6 +227,8 @@ export class CuentasDetailComponent implements OnInit {
   }
 
   private errorMessage(err: unknown, fallbackKey: string): string {
+    const plan = planError(err);
+    if (plan) return this.transloco.translate(plan.key, plan.params);
     const code: unknown = err instanceof HttpErrorResponse ? err.error?.code : undefined;
     const key = typeof code === 'string' ? ERROR_KEYS[code] : undefined;
     return this.transloco.translate(key ?? fallbackKey);

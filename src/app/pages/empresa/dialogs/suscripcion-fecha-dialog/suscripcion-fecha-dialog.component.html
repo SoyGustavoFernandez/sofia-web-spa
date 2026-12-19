@@ -5,6 +5,61 @@
     <p>{{ t(data.messageKey, { empresa: data.empresa }) }}</p>
 
     <form [formGroup]="form">
+      @if (data.plan) {
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ t('plan') }}</mat-label>
+          <mat-select formControlName="plan" data-testid="plan">
+            @for (plan of planes; track plan) {
+              <mat-option [value]="plan">{{ t('planes.' + plan) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        @if (pideLimites) {
+          <p>
+            {{
+              t(
+                limitesObligatorios
+                  ? 'limitesObligatorios'
+                  : 'limitesOpcionales'
+              )
+            }}
+          </p>
+          <div class="d-flex gap-2">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ t('sucursales') }}</mat-label>
+              <input
+                matInput
+                type="number"
+                min="1"
+                formControlName="limiteSucursales"
+                data-testid="limite-sucursales" />
+              <mat-error>{{ t('errorMinimoUno') }}</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ t('usuarios') }}</mat-label>
+              <input
+                matInput
+                type="number"
+                min="1"
+                formControlName="limiteUsuarios"
+                data-testid="limite-usuarios" />
+              <mat-error>{{ t('errorMinimoUno') }}</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ t('lecturasIa') }}</mat-label>
+              <input
+                matInput
+                type="number"
+                min="0"
+                formControlName="limiteLecturasIa"
+                data-testid="limite-lecturas" />
+              <mat-error>{{ t('errorMinimoCero') }}</mat-error>
+            </mat-form-field>
+          </div>
+        }
+      }
+
       <mat-form-field appearance="outline" class="w-100">
         <mat-label>{{ t('vigenteHasta') }}</mat-label>
         <input

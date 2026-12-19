@@ -1,0 +1,123 @@
+<ng-container *transloco="let t; scope: 'empresa'; read: 'empresa.suscripcion'">
+  <div class="sofia-detail-card mt-3" data-testid="plan-limites">
+    @let enPrueba = empresa().estado === estadoPrueba;
+    <div
+      class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>
+        <div class="search-info-text">
+          {{ t(enPrueba ? 'planElegidoTitulo' : 'planTitulo') }}
+        </div>
+        <h3 class="mb-0" data-testid="plan-nombre">
+          {{ t('planes.' + empresa().plan) }}
+        </h3>
+      </div>
+      @if (enPrueba) {
+        <span class="plan-prueba" data-testid="plan-prueba">{{
+          t('pruebaEtiqueta')
+        }}</span>
+      }
+    </div>
+    @if (enPrueba) {
+      <div class="search-info-text mt-1">{{ t('planPrueba') }}</div>
+    }
+
+    <div class="plan-indicadores" data-testid="limites-vigentes">
+      @for (indicador of indicadores; track indicador.clave) {
+        <div class="plan-indicador">
+          <mat-icon aria-hidden="true">{{ indicador.icono }}</mat-icon>
+          @let maximo = empresa().limites[indicador.clave];
+          @let usado = empresa().consumo?.[indicador.clave] ?? 0;
+          <div class="flex-grow-1">
+            <div class="plan-cifra">
+              {{ usado }}
+              <span class="plan-maximo">{{ t('deMaximo', { maximo }) }}</span>
+            </div>
+            <div class="search-info-text">{{ t(indicador.etiqueta) }}</div>
+            <div
+              class="plan-barra"
+              [class.plan-barra-llena]="usado >= maximo"
+              aria-hidden="true">
+              <span [style.width.%]="porcentaje(usado, maximo)"></span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (editable()) {
+      <hr />
+      <form [formGroup]="form" class="row g-3">
+        <div class="col-12 search-info-text">{{ t('limitesAyuda') }}</div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('sucursales') }}</mat-label>
+            <input
+              matInput
+              type="number"
+              min="1"
+              formControlName="limiteSucursales"
+              data-testid="limite-sucursales" />
+            <mat-error>{{ t('errorMinimoUno') }}</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('usuarios') }}</mat-label>
+            <input
+              matInput
+              type="number"
+              min="1"
+              formControlName="limiteUsuarios"
+              data-testid="limite-usuarios" />
+            <mat-error>{{ t('errorMinimoUno') }}</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('lecturasIa') }}</mat-label>
+            <input
+              matInput
+              type="number"
+              min="0"
+              formControlName="limiteLecturasIa"
+              data-testid="limite-lecturas" />
+            <mat-error>{{ t('errorMinimoCero') }}</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-12 d-flex justify-content-end">
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            data-testid="guardar-limites"
+            [disabled]="procesando()"
+            (click)="guardarLimites()">
+            {{ t('guardarLimites') }}
+          </button>
+        </div>
+      </form>
+
+      <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ t('paquetes') }}</mat-label>
+          <input
+            matInput
+            type="number"
+            min="1"
+            max="100"
+            [formControl]="paquetes"
+            data-testid="paquetes" />
+          <mat-error>{{ t('errorPaquetes') }}</mat-error>
+        </mat-form-field>
+        <button
+          mat-stroked-button
+          type="button"
+          data-testid="agregar-lecturas"
+          [disabled]="procesando()"
+          (click)="agregarLecturas()">
+          {{ t('agregarLecturas') }}
+        </button>
+      </div>
+    }
+  </div>
+</ng-container>

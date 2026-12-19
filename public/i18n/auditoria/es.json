@@ -61,6 +61,8 @@
     "EMPRESA_ACTIVAR": "Empresa activada",
     "EMPRESA_EXT_PRUEBA": "Prueba de empresa extendida",
     "EMPRESA_SUSPENDER": "Empresa suspendida",
+    "EMPRESA_LIMITES": "Límites de empresa ajustados",
+    "EMPRESA_PAQUETE_IA": "Lecturas con IA agregadas",
     "EMPRESA_CANCELAR": "Empresa cancelada",
     "PAGO_CONFIG_GUARDAR": "Configuración de pago guardada",
     "DATOS_TITULAR_GUARDAR": "Datos del titular guardados",

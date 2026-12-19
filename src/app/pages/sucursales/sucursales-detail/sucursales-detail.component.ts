@@ -21,6 +21,7 @@ import {
 } from '../models/sucursal.model';
 import { SUNAT_ERROR_KEYS } from '@shared/utils/sunat-error.util';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
+import { planError } from '@shared/utils/plan-error.util';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
@@ -172,7 +173,12 @@ export class SucursalesDetailComponent implements OnInit {
         },
         error: (err: unknown) => {
           this.saving.set(false);
-          this.notifier.showError(this.transloco.translate(saveErrorKey(err, SAVE_ERROR_KEYS, 'sucursales.detail.save-error')));
+          const plan = planError(err);
+          this.notifier.showError(
+            plan
+              ? this.transloco.translate(plan.key, plan.params)
+              : this.transloco.translate(saveErrorKey(err, SAVE_ERROR_KEYS, 'sucursales.detail.save-error')),
+          );
         },
       });
     } else {

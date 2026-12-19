@@ -12,11 +12,13 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { AuthService } from '@core/auth/auth.service';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { EmpresaService } from '../services/empresa.service';
-import { EmpresaDto, EstadoEmpresa } from '../models/empresa.model';
+import { ActivarSuscripcionRequest, EmpresaDto, EstadoEmpresa, PlanSuscripcion } from '../models/empresa.model';
+import { PlanLimitesComponent } from './plan-limites/plan-limites.component';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 import {
   SuscripcionFechaDialogComponent,
   SuscripcionFechaDialogData,
+  SuscripcionFechaResultado,
 } from '../dialogs/suscripcion-fecha-dialog/suscripcion-fecha-dialog.component';
 import { FacturacionSunatComponent } from './facturacion-sunat/facturacion-sunat.component';
 
@@ -44,6 +46,7 @@ const SUSCRIPCION_ERROR_KEYS: Record<string, string> = {
     PageHeaderComponent,
     PermisoDirective,
     FacturacionSunatComponent,
+    PlanLimitesComponent,
   ],
 })
 export class EmpresaDetailComponent implements OnInit {
@@ -64,7 +67,7 @@ export class EmpresaDetailComponent implements OnInit {
   readonly isNew = signal(false);
 
   entityId: string | null = null;
-  private readonly empresa = signal<EmpresaDto | null>(null);
+  readonly empresa = signal<EmpresaDto | null>(null);
 
   // Read-only display fields (not in form since they are not updatable); estadoDisplay holds the i18n key the template resolves
   readonly estadoDisplay = signal('');
@@ -103,7 +106,7 @@ export class EmpresaDetailComponent implements OnInit {
     }
   }
 
-  private load(): void {
+  load(): void {
     this.loading.set(true);
     this.service.getById(this.entityId!).subscribe({
       next: data => {
@@ -157,14 +160,15 @@ export class EmpresaDetailComponent implements OnInit {
   }
 
   activarSuscripcion(): void {
-    this.pedirFecha('activarTitulo', 'activarMensaje', fecha =>
-      this.ejecutar(this.service.activarSuscripcion(this.entityId!, fecha), 'activarOk'),
+    this.pedirFecha('activarTitulo', 'activarMensaje', datos =>
+      this.ejecutar(this.service.activarSuscripcion(this.entityId!, datos as ActivarSuscripcionRequest), 'activarOk'),
+      this.empresa()?.plan,
     );
   }
 
   extenderPrueba(): void {
     this.pedirFecha('extenderTitulo', 'extenderMensaje', fecha =>
-      this.ejecutar(this.service.extenderPrueba(this.entityId!, fecha), 'extenderOk'),
+      this.ejecutar(this.service.extenderPrueba(this.entityId!, fecha as string), 'extenderOk'),
     );
   }
 
@@ -180,17 +184,22 @@ export class EmpresaDetailComponent implements OnInit {
     );
   }
 
-  private pedirFecha(titleKey: string, messageKey: string, alElegir: (fecha: string) => void): void {
+  private pedirFecha(
+    titleKey: string,
+    messageKey: string,
+    alElegir: (resultado: SuscripcionFechaResultado) => void,
+    plan?: PlanSuscripcion,
+  ): void {
     const empresa = this.empresa();
     if (!empresa) return;
     this.dialog
-      .open<SuscripcionFechaDialogComponent, SuscripcionFechaDialogData, string>(SuscripcionFechaDialogComponent, {
+      .open<SuscripcionFechaDialogComponent, SuscripcionFechaDialogData, SuscripcionFechaResultado>(SuscripcionFechaDialogComponent, {
         width: '480px',
-        data: { titleKey, messageKey, empresa: empresa.nombre, fechaVencimiento: empresa.fechaVencimiento },
+        data: { titleKey, messageKey, empresa: empresa.nombre, fechaVencimiento: empresa.fechaVencimiento, plan },
       })
       .afterClosed()
-      .subscribe(fecha => {
-        if (fecha) alElegir(fecha);
+      .subscribe(resultado => {
+        if (resultado) alElegir(resultado);
       });
   }
 

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterModule, Router } from '@angular/router';
+import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -49,6 +49,7 @@ export class EmpresaRegisterComponent {
   readonly hasPasswordRuleError = hasPasswordRuleError;
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
+  private readonly planElegido = inject(ActivatedRoute).snapshot.queryParamMap.get('plan');
   private readonly service = inject(EmpresaService);
   private readonly auth = inject(AuthService);
   private readonly notifier = inject(ErrorNotifierService);
@@ -90,6 +91,7 @@ export class EmpresaRegisterComponent {
       usuario: v.usuario,
       password: v.password,
       aceptaTerminos: v.aceptaTerminos,
+      ...(this.planElegido ? { plan: this.planElegido } : {}),
     }).subscribe({
       next: res => {
         this.auth.storeToken(res.token);

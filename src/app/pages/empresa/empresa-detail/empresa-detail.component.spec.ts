@@ -14,7 +14,7 @@ import { activatedRouteStub } from '@shared/testing/activated-route-stub';
 import { stubRouterUrl } from '@shared/testing/router-url-stub';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
 import { SuscripcionFechaDialogComponent } from '../dialogs/suscripcion-fecha-dialog/suscripcion-fecha-dialog.component';
-import { EmpresaDto, EstadoEmpresa } from '../models/empresa.model';
+import { EmpresaDto, EstadoEmpresa, PlanSuscripcion } from '../models/empresa.model';
 import { EmpresaDetailComponent } from './empresa-detail.component';
 
 const PROPIA_ID = 'emp-propia';
@@ -33,6 +33,11 @@ function empresa(id: string, overrides: Partial<EmpresaDto> = {}): EmpresaDto {
     estaVigente: true,
     cantidadSucursales: 1,
     exigirRegistroReceta: false,
+    plan: PlanSuscripcion.Botica,
+    limites: { sucursales: 1, usuarios: 3, lecturasIa: 30 },
+    limiteSucursales: null,
+    limiteUsuarios: null,
+    limiteLecturasIa: null,
     ...overrides,
   };
 }
@@ -142,18 +147,19 @@ describe('EmpresaDetailComponent', () => {
     expect(suspendida.query('cancelar-suscripcion')).not.toBeNull();
   });
 
-  it('activates until the date chosen in the dialog and reloads', () => {
-    const { httpMock, notifier, dialog, query } = setup({ id: CLIENTE_ID, esAdminPlataforma: true, dialogResult: FECHA });
+  it('activates with the plan and date chosen in the dialog and reloads', () => {
+    const activacion = { fechaVencimiento: FECHA, plan: PlanSuscripcion.Cadena, limiteSucursales: null, limiteUsuarios: null, limiteLecturasIa: null };
+    const { httpMock, notifier, dialog, query } = setup({ id: CLIENTE_ID, esAdminPlataforma: true, dialogResult: activacion });
 
     query('activar-suscripcion')!.click();
 
     expect(dialog.open).toHaveBeenCalledOnceWith(
       SuscripcionFechaDialogComponent,
-      jasmine.objectContaining({ data: jasmine.objectContaining({ empresa: 'Botica Sol', fechaVencimiento: '2026-12-01T00:00:00Z' }) }),
+      jasmine.objectContaining({ data: jasmine.objectContaining({ empresa: 'Botica Sol', fechaVencimiento: '2026-12-01T00:00:00Z', plan: PlanSuscripcion.Botica }) }),
     );
     const req = httpMock.expectOne(`${BASE}/${CLIENTE_ID}/suscripcion/activar`);
     expect(req.request.method).toBe('PUT');
-    expect(req.request.body).toEqual({ fechaVencimiento: FECHA });
+    expect(req.request.body).toEqual(activacion);
     req.flush(null);
     httpMock.expectOne(`${BASE}/${CLIENTE_ID}`).flush(empresa(CLIENTE_ID, { estado: EstadoEmpresa.Activo }));
 

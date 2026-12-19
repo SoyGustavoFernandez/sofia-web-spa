@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { TranslocoModule, provideTranslocoScope } from '@jsverse/transloco';
 import { MaterialModule } from '@shared/material.module';
+import { ActivarSuscripcionRequest, PlanSuscripcion } from '../../models/empresa.model';
 
 export interface SuscripcionFechaDialogData {
   // i18n keys under the empresa scope
@@ -11,7 +12,11 @@ export interface SuscripcionFechaDialogData {
   empresa: string;
   // Current expiry of the company, used as the starting point when it is still in the future
   fechaVencimiento: string;
+  // Present only when activating: the current plan, preselected
+  plan?: PlanSuscripcion;
 }
+
+export type SuscripcionFechaResultado = string | ActivarSuscripcionRequest;
 
 // Shortcuts offered next to the date picker, in months
 export const ATAJOS_MESES: readonly number[] = [1, 3, 6, 12];
@@ -35,7 +40,7 @@ export function finDelDiaIso(fecha: Date): string {
   return new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate(), 23, 59, 59).toISOString();
 }
 
-// Asks until which day the company stays active; closes with that day's end as ISO, or undefined when cancelled
+// Closes with the chosen day's end as ISO, plus the plan when activating, or undefined when cancelled
 @Component({
   selector: 'app-suscripcion-fecha-dialog',
   standalone: true,
@@ -45,7 +50,7 @@ export function finDelDiaIso(fecha: Date): string {
 })
 export class SuscripcionFechaDialogComponent {
   private readonly fb = inject(FormBuilder);
-  private readonly dialogRef = inject<MatDialogRef<SuscripcionFechaDialogComponent, string>>(MatDialogRef);
+  private readonly dialogRef = inject<MatDialogRef<SuscripcionFechaDialogComponent, SuscripcionFechaResultado>>(MatDialogRef);
   readonly data = inject<SuscripcionFechaDialogData>(MAT_DIALOG_DATA);
 
   readonly atajos = ATAJOS_MESES;
@@ -54,19 +59,45 @@ export class SuscripcionFechaDialogComponent {
 
   readonly form = this.fb.group({
     fecha: [sumarMeses(this.base, 1) as Date | null, [Validators.required]],
+    plan: [this.data.plan ?? null],
+    limiteSucursales: [null as number | null, [Validators.min(1)]],
+    limiteUsuarios: [null as number | null, [Validators.min(1)]],
+    limiteLecturasIa: [null as number | null, [Validators.min(0)]],
   });
+
+  readonly planes = [PlanSuscripcion.Botica, PlanSuscripcion.Farmacia, PlanSuscripcion.Cadena, PlanSuscripcion.Corporativo];
+
+  get pideLimites(): boolean {
+    return this.form.controls.plan.value === PlanSuscripcion.Corporativo;
+  }
+
+  // Renewing corporativo keeps the stored limits, so they are only mandatory when switching to it
+  get limitesObligatorios(): boolean {
+    return this.pideLimites && this.data.plan !== PlanSuscripcion.Corporativo;
+  }
 
   aplicarAtajo(meses: number): void {
     this.form.controls.fecha.setValue(sumarMeses(this.base, meses));
   }
 
   confirmar(): void {
-    const fecha = this.form.controls.fecha.value;
-    if (this.form.invalid || !fecha) {
+    const { fecha, plan, limiteSucursales, limiteUsuarios, limiteLecturasIa } = this.form.getRawValue();
+    const faltanLimites = this.limitesObligatorios && [limiteSucursales, limiteUsuarios, limiteLecturasIa].some(v => v === null);
+    if (this.form.invalid || !fecha || faltanLimites) {
       this.form.markAllAsTouched();
       return;
     }
-    this.dialogRef.close(finDelDiaIso(fecha));
+    if (plan === null) {
+      this.dialogRef.close(finDelDiaIso(fecha));
+      return;
+    }
+    this.dialogRef.close({
+      fechaVencimiento: finDelDiaIso(fecha),
+      plan,
+      limiteSucursales: this.pideLimites ? limiteSucursales : null,
+      limiteUsuarios: this.pideLimites ? limiteUsuarios : null,
+      limiteLecturasIa: this.pideLimites ? limiteLecturasIa : null,
+    });
   }
 
   cancelar(): void {

@@ -157,6 +157,7 @@ const VENTA_ERROR_KEYS: Record<string, string> = {
 };
 import { AnalisisIaAvisoComponent } from '../../recetas-medicas/analisis-ia-aviso/analisis-ia-aviso.component';
 import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registro';
+import { planError } from '@shared/utils/plan-error.util';
 
 @Component({
   selector: 'app-nueva-venta',
@@ -1093,10 +1094,13 @@ export class NuevaVentaComponent implements OnInit {
         this.itemsDetectados.set(items);
         this.recetaLoading.set(false);
       },
-      error: () => {
+      error: (err: unknown) => {
         this.recetaLoading.set(false);
+        const plan = planError(err);
         this.notifier.showError(
-          this.transloco.translate('recetasMedicas.scanner.error')
+          plan
+            ? this.transloco.translate(plan.key, plan.params)
+            : this.transloco.translate('recetasMedicas.scanner.error')
         );
       },
     });

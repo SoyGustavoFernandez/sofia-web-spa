@@ -61,6 +61,8 @@
     "EMPRESA_ACTIVAR": "Company activated",
     "EMPRESA_EXT_PRUEBA": "Company trial extended",
     "EMPRESA_SUSPENDER": "Company suspended",
+    "EMPRESA_LIMITES": "Company limits changed",
+    "EMPRESA_PAQUETE_IA": "AI readings added",
     "EMPRESA_CANCELAR": "Company cancelled",
     "PAGO_CONFIG_GUARDAR": "Payment settings saved",
     "DATOS_TITULAR_GUARDAR": "Owner details saved",

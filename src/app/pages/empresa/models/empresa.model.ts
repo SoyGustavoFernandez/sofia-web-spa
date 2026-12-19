@@ -5,7 +5,37 @@ export enum EstadoEmpresa {
   Cancelado = 3,
 }
 
-export interface EmpresaDto {
+export enum PlanSuscripcion {
+  Botica = 1,
+  Farmacia = 2,
+  Cadena = 3,
+  Corporativo = 4,
+}
+
+export interface LimitesPlan {
+  sucursales: number;
+  usuarios: number;
+  lecturasIa: number;
+}
+
+// Company overrides of the plan limits; null uses the plan's default
+export interface LimitesPropios {
+  limiteSucursales: number | null;
+  limiteUsuarios: number | null;
+  limiteLecturasIa: number | null;
+}
+
+export interface ActivarSuscripcionRequest extends LimitesPropios {
+  fechaVencimiento: string;
+  plan: PlanSuscripcion;
+}
+
+export interface EmpresaDto extends LimitesPropios {
+  plan: PlanSuscripcion;
+  // Limits in force today
+  limites: LimitesPlan;
+  // What is used of each limit; only the single-company endpoint sends it
+  consumo?: LimitesPlan | null;
   id: string;
   nombre: string;
   ruc: string | null;
@@ -44,6 +74,7 @@ export interface RegistrarEmpresaRequest {
   usuario: string;
   password: string;
   aceptaTerminos: boolean;
+  plan?: string;
 }
 
 export interface RegistrarEmpresaResponse {

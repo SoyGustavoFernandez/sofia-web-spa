@@ -10,10 +10,11 @@ import {
   finDelDiaIso,
   sumarMeses,
 } from './suscripcion-fecha-dialog.component';
+import { PlanSuscripcion } from '../../models/empresa.model';
 
-function setup(fechaVencimiento: string) {
+function setup(fechaVencimiento: string, plan?: PlanSuscripcion) {
   const dialogRef = jasmine.createSpyObj<MatDialogRef<SuscripcionFechaDialogComponent, string>>('MatDialogRef', ['close']);
-  const data: SuscripcionFechaDialogData = { titleKey: 'activarTitulo', messageKey: 'activarMensaje', empresa: 'Botica Sol', fechaVencimiento };
+  const data: SuscripcionFechaDialogData = { titleKey: 'activarTitulo', messageKey: 'activarMensaje', empresa: 'Botica Sol', fechaVencimiento, plan };
   TestBed.configureTestingModule({
     imports: [SuscripcionFechaDialogComponent],
     providers: [
@@ -67,6 +68,29 @@ describe('SuscripcionFechaDialogComponent', () => {
     component.confirmar();
 
     expect(dialogRef.close).not.toHaveBeenCalled();
+  });
+
+  it('closes with the chosen plan when activating', () => {
+    const { component, dialogRef } = setup(new Date(2020, 0, 1).toISOString(), PlanSuscripcion.Botica);
+    component.form.controls.plan.setValue(PlanSuscripcion.Farmacia);
+
+    component.confirmar();
+
+    expect(dialogRef.close).toHaveBeenCalledOnceWith(
+      jasmine.objectContaining({ plan: PlanSuscripcion.Farmacia, limiteSucursales: null }) as never,
+    );
+  });
+
+  it('requires the three limits when switching to corporativo', () => {
+    const { component, dialogRef } = setup(new Date(2020, 0, 1).toISOString(), PlanSuscripcion.Botica);
+    component.form.patchValue({ plan: PlanSuscripcion.Corporativo, limiteSucursales: 20, limiteUsuarios: 50 });
+
+    component.confirmar();
+    expect(dialogRef.close).not.toHaveBeenCalled();
+
+    component.form.controls.limiteLecturasIa.setValue(900);
+    component.confirmar();
+    expect(dialogRef.close).toHaveBeenCalledOnceWith(jasmine.objectContaining({ limiteLecturasIa: 900 }) as never);
   });
 
   it('closes with nothing when cancelled', () => {

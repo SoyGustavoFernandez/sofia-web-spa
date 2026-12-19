@@ -10,6 +10,8 @@ import {
   EmpresaExportRequest,
   SearchEmpresaParams,
   PaginatedList,
+  ActivarSuscripcionRequest,
+  LimitesPropios,
 } from '../models/empresa.model';
 
 @Injectable({ providedIn: 'root' })
@@ -42,8 +44,16 @@ export class EmpresaService {
   }
 
   // Platform operator only: the API rejects these for every company user, Admin included
-  activarSuscripcion(id: string, fechaVencimiento: string): Observable<void> {
-    return this.http.put<void>(`${this.base}/${id}/suscripcion/activar`, { fechaVencimiento });
+  activarSuscripcion(id: string, body: ActivarSuscripcionRequest): Observable<void> {
+    return this.http.put<void>(`${this.base}/${id}/suscripcion/activar`, body);
+  }
+
+  ajustarLimites(id: string, body: LimitesPropios): Observable<void> {
+    return this.http.put<void>(`${this.base}/${id}/suscripcion/limites`, body);
+  }
+
+  agregarLecturasIa(id: string, paquetes: number): Observable<void> {
+    return this.http.post<void>(`${this.base}/${id}/suscripcion/lecturas-ia`, { paquetes });
   }
 
   extenderPrueba(id: string, fechaVencimiento: string): Observable<void> {

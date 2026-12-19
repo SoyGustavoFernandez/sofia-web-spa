@@ -169,6 +169,13 @@
         }
       </div>
 
+      @if (empresa(); as actual) {
+        <app-plan-limites
+          [empresa]="actual"
+          [editable]="esAdminPlataforma()"
+          (cambiado)="load()" />
+      }
+
       @if (esAdminPlataforma() && entityId) {
         <app-facturacion-sunat [empresaId]="entityId" />
       }

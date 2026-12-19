@@ -7,6 +7,7 @@ import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { MaterialModule } from '@shared/material.module';
 import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
+import { planError } from '@shared/utils/plan-error.util';
 import { CargaMasivaConfig, PreviewResult, PreviewRowResult, SaveResult, ValidationError } from '@shared/models/carga-masiva.model';
 
 // Mirrors backend ImportLimits (upload/body size and row cap)
@@ -159,6 +160,12 @@ export class CargaMasivaPageComponent {
   }
 
   private showUploadError(err: unknown, fallbackKey: string): void {
+    const plan = planError(err);
+    if (plan) {
+      // Loading a file over the plan limit saves nothing, so the message says so
+      this.notifier.showError(this.transloco.translate(`${plan.key}Archivo`, plan.params));
+      return;
+    }
     const key = cargaMasivaErrorKey(err);
     if (key) {
       this.notifier.showError(this.transloco.translate(key, this.limits));

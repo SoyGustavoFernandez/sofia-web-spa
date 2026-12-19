@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { environment } from '@environment/environment';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
@@ -23,10 +23,17 @@ const VALID = {
   aceptaTerminos: true,
 };
 
-function setup() {
+function setup(queryParams: Record<string, string> = {}) {
   TestBed.configureTestingModule({
     imports: [EmpresaRegisterComponent],
-    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideNoopAnimations(), provideTranslocoTesting()],
+    providers: [
+      provideHttpClient(),
+      provideHttpClientTesting(),
+      provideRouter([]),
+      provideNoopAnimations(),
+      provideTranslocoTesting(),
+      { provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: convertToParamMap(queryParams) } } },
+    ],
   });
   const notifier = TestBed.inject(ErrorNotifierService);
   spyOn(notifier, 'showError');
@@ -131,6 +138,15 @@ describe('EmpresaRegisterComponent', () => {
 
     expect(component.submitting()).toBeFalse();
     expect(notifier.showError).toHaveBeenCalledWith('empresa.notifications.rucDuplicado');
+  });
+
+  it('sends the plan received in the link', () => {
+    const { component, httpMock } = setup({ plan: 'cadena' });
+    component.form.setValue(VALID);
+
+    component.submit();
+
+    expect(httpMock.expectOne(URL).request.body.plan).toBe('cadena');
   });
 
   it('shows the generic error for unknown failures', () => {

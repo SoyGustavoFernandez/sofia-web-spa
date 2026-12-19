@@ -26,6 +26,11 @@ function empresa(overrides: Partial<EmpresaDto> = {}): EmpresaDto {
     estaVigente: true,
     cantidadSucursales: 1,
     exigirRegistroReceta: false,
+    plan: 2,
+    limites: { sucursales: 3, usuarios: 10, lecturasIa: 100 },
+    limiteSucursales: null,
+    limiteUsuarios: null,
+    limiteLecturasIa: null,
     ...overrides,
   };
 }

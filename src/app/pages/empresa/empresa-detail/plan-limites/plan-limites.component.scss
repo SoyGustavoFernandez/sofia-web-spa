@@ -1,0 +1,57 @@
+.plan-indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.plan-indicador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--mat-sys-outline-variant, #e5eaef);
+  border-radius: 12px;
+
+  mat-icon {
+    color: var(--mat-sys-primary, #2c5cbb);
+  }
+}
+
+.plan-cifra {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.plan-prueba {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--mat-sys-primary, #2c5cbb);
+  color: var(--mat-sys-primary, #2c5cbb);
+  font-size: 0.8rem;
+}
+
+.plan-maximo {
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.plan-barra {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--mat-sys-outline-variant, #e5eaef);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: var(--mat-sys-primary, #2c5cbb);
+  }
+}
+
+.plan-barra-llena span {
+  background: var(--mat-sys-error, #ba1a1a);
+}
