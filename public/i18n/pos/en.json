@@ -235,7 +235,9 @@
     "razonSocialLabel": "Legal name",
     "direccionLabel": "Address",
     "rucError": "Enter a valid 11-digit RUC",
-    "razonSocialError": "Enter the legal name"
+    "razonSocialError": "Enter the legal name",
+    "productoNuevo": "Sell a new product",
+    "sinControlStock": "Stock not tracked"
   },
   "comprobante": {
     "sunatEnviando": "Sending the receipt to SUNAT…",
@@ -383,6 +385,25 @@
       "Fallido": "Sending failed",
       "BajaEnCurso": "Cancellation in progress",
       "DadoDeBaja": "Cancelled"
+    }
+  },
+  "productoNuevo": {
+    "title": "New product",
+    "subtitle": "Find it in the DIGEMID catalog, set its price and sell it. No inventory needed.",
+    "nombre": "Product name",
+    "laboratorio": "Laboratory",
+    "codigo": "Code (optional)",
+    "unidad": "Sale unit",
+    "condicion": "Sale condition",
+    "precio": "Sale price (S/)",
+    "mayorQueCero": "Must be greater than 0.",
+    "guardar": "Save and sell",
+    "errors": {
+      "controlado": "Retained-prescription and narcotic products need a registered lot.",
+      "yaControlaStock": "This product already tracks stock: search for it and pick one of its lots.",
+      "sinPrecio": "That product already exists without a price. Set it in Medications.",
+      "cargar": "The form lists could not be loaded.",
+      "guardar": "The product could not be saved. Try again."
     }
   }
 }

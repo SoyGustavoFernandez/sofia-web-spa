@@ -81,6 +81,15 @@
                   }
                 </div>
 
+                <button
+                  mat-stroked-button
+                  type="button"
+                  class="m-b-12"
+                  *appPermiso="'Medicamentos:Crear'"
+                  (click)="abrirProductoNuevo()">
+                  <mat-icon>add</mat-icon>{{ t('checkout.productoNuevo') }}
+                </button>
+
                 @if (medicamentoOptions().length > 0) {
                   <div class="pos3-product-grid">
                     @for (m of medicamentoOptions(); track m.id) {
@@ -113,13 +122,19 @@
                           }
                         </div>
                         <div class="pos3-product-footer">
-                          <span
-                            class="pos3-badge"
-                            [class]="
-                              'badge-stock-' + stockBadgeClass(m.stockTotal)
-                            "
-                            >{{ stockBadgeLabel(m.stockTotal) }}</span
-                          >
+                          @if (m.sinControlStock) {
+                            <span class="pos3-badge badge-stock-ok">{{
+                              t('checkout.sinControlStock')
+                            }}</span>
+                          } @else {
+                            <span
+                              class="pos3-badge"
+                              [class]="
+                                'badge-stock-' + stockBadgeClass(m.stockTotal)
+                              "
+                              >{{ stockBadgeLabel(m.stockTotal) }}</span
+                            >
+                          }
                           @if (m.stockTotal) {
                             <span class="pos3-product-add"
                               ><mat-icon>add</mat-icon></span
@@ -148,11 +163,19 @@
                         <mat-icon>medication</mat-icon>
                       </div>
                       <div>
-                        <div class="pos3-sugg-name">{{ lote.numeroLote }}</div>
-                        <div class="pos3-sugg-sub">
-                          {{ t('checkout.stockAvailable') }}
-                          {{ lote.cantidadFisica }}
-                        </div>
+                        @if (lote.sinControlStock) {
+                          <div class="pos3-sugg-name">
+                            {{ t('checkout.sinControlStock') }}
+                          </div>
+                        } @else {
+                          <div class="pos3-sugg-name">
+                            {{ lote.numeroLote }}
+                          </div>
+                          <div class="pos3-sugg-sub">
+                            {{ t('checkout.stockAvailable') }}
+                            {{ lote.cantidadFisica }}
+                          </div>
+                        }
                       </div>
                       <div class="pos3-sugg-add"><mat-icon>add</mat-icon></div>
                     </div>
@@ -650,7 +673,12 @@
                           </div>
                         }
                         <div class="pos3-cart-item-sub">
-                          {{ line.numeroLote }} · S/
+                          {{
+                            line.numeroLote === 'SIN-CONTROL'
+                              ? t('checkout.sinControlStock')
+                              : line.numeroLote
+                          }}
+                          · S/
                           {{ line.precioUnitario | number: '1.2-2' }}
                           {{ t('checkout.precioCadaUno') }}
                         </div>

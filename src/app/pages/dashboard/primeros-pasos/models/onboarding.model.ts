@@ -7,6 +7,8 @@ export interface PrimerosPasos {
   equipoAgregado: boolean;
 }
 
+export type ProductoSinStockRequest = Omit<PrimerProductoRequest, 'numeroLote' | 'fechaCaducidad' | 'cantidad'>;
+
 export interface PrimerProductoRequest {
   codigoNacional: string;
   nombreComercial: string;

@@ -235,7 +235,9 @@
     "razonSocialLabel": "Razón social",
     "direccionLabel": "Dirección",
     "rucError": "Ingresa un RUC válido de 11 dígitos",
-    "razonSocialError": "Ingresa la razón social"
+    "razonSocialError": "Ingresa la razón social",
+    "productoNuevo": "Vender un producto nuevo",
+    "sinControlStock": "Sin control de stock"
   },
   "comprobante": {
     "sunatEnviando": "Enviando el comprobante a SUNAT…",
@@ -383,6 +385,25 @@
       "Fallido": "Falló el envío",
       "BajaEnCurso": "Baja en curso",
       "DadoDeBaja": "Dado de baja"
+    }
+  },
+  "productoNuevo": {
+    "title": "Producto nuevo",
+    "subtitle": "Búscalo en el catálogo DIGEMID, pon su precio y véndelo. No necesitas cargar inventario.",
+    "nombre": "Nombre del producto",
+    "laboratorio": "Laboratorio",
+    "codigo": "Código (opcional)",
+    "unidad": "Unidad de venta",
+    "condicion": "Condición de venta",
+    "precio": "Precio de venta (S/)",
+    "mayorQueCero": "Debe ser mayor que 0.",
+    "guardar": "Guardar y vender",
+    "errors": {
+      "controlado": "Los productos con receta retenida y los estupefacientes necesitan un lote registrado.",
+      "yaControlaStock": "Este producto ya controla stock: búscalo y elige uno de sus lotes.",
+      "sinPrecio": "Ese producto ya existe sin precio. Ponle precio en Medicamentos.",
+      "cargar": "No se pudieron cargar las listas del formulario.",
+      "guardar": "No se pudo guardar el producto. Inténtalo de nuevo."
     }
   }
 }

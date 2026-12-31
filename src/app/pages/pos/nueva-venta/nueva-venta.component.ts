@@ -158,6 +158,11 @@ const VENTA_ERROR_KEYS: Record<string, string> = {
 import { AnalisisIaAvisoComponent } from '../../recetas-medicas/analisis-ia-aviso/analisis-ia-aviso.component';
 import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registro';
 import { planError } from '@shared/utils/plan-error.util';
+import {
+  ProductoNuevo,
+  ProductoNuevoDialogComponent,
+  ProductoNuevoDialogData,
+} from '../dialogs/producto-nuevo-dialog/producto-nuevo-dialog.component';
 
 @Component({
   selector: 'app-nueva-venta',
@@ -900,6 +905,32 @@ export class NuevaVentaComponent implements OnInit {
             this.ventaErrorMessage(err, 'pos.messages.lotesError')
           );
         },
+      });
+  }
+
+  abrirProductoNuevo(): void {
+    const nombre = this.catalogoForm.controls.productoNombre.value;
+    this.dialog
+      .open<ProductoNuevoDialogComponent, ProductoNuevoDialogData, ProductoNuevo>(
+        ProductoNuevoDialogComponent,
+        { width: '640px', data: { nombre: typeof nombre === 'string' ? nombre : '' } }
+      )
+      .afterClosed()
+      .subscribe(producto => {
+        if (!producto) return;
+        this.catalogoForm.controls.productoNombre.setValue(producto.nombre);
+        this.buscarProductos$.next(producto.nombre);
+        this.selectedMedicamentoId.set(producto.id);
+        this.ventaService.lotesDisponibles({ productoId: producto.id }).subscribe({
+          next: lotes => {
+            this.loteOptions.set(lotes);
+            if (lotes.length > 0) this.selectLote(lotes[0]);
+          },
+          error: (err: unknown) =>
+            this.notifier.showError(
+              this.ventaErrorMessage(err, 'pos.messages.lotesError')
+            ),
+        });
       });
   }
 

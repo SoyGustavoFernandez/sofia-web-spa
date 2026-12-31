@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@environment/environment';
-import { PrimerProductoRequest, PrimerosPasos } from '../models/onboarding.model';
+import { PrimerProductoRequest, PrimerosPasos, ProductoSinStockRequest } from '../models/onboarding.model';
 
 @Injectable({ providedIn: 'root' })
 export class OnboardingService {
@@ -15,6 +15,10 @@ export class OnboardingService {
 
   registrarPrimerProducto(body: PrimerProductoRequest): Observable<string> {
     return this.http.post<string>(`${this.base}/primer-producto`, body);
+  }
+
+  registrarProductoSinStock(body: ProductoSinStockRequest): Observable<string> {
+    return this.http.post<string>(`${this.base}/producto-sin-stock`, body);
   }
 
   crearUnidadesBasicas(): Observable<number> {
