@@ -16,6 +16,8 @@ export interface MedicamentoListItem {
   condicionVenta: number;
   precioVentaBase: number | null;
   stockTotal: number | null;
+  // Sold before its inventory is loaded, so there is no quantity to show
+  sinControlStock?: boolean;
 }
 
 export interface StockSucursalDto {

@@ -233,6 +233,7 @@ export interface LoteDisponibleVenta {
   cantidadFisica: number;
   precioVentaBase: number | null;
   condicionVenta: CondicionVenta;
+  sinControlStock?: boolean;
 }
 
 // Company-level sale rules the POS mirrors; the backend is the one enforcing them
