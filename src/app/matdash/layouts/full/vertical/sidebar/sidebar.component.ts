@@ -17,6 +17,7 @@ import { visibleNavItems } from './visible-nav-items';
   selector: 'app-sidebar',
   imports: [TablerIconsModule, MaterialModule, NgScrollbarModule, RouterModule, AppNavItemComponent, BrandingComponent],
   templateUrl: './sidebar.component.html',
+  host: { style: 'display: flex; flex-direction: column; height: 100%' },
 })
 export class SidebarComponent {
   @Input() showToggle = true;
