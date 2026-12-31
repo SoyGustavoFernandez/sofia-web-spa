@@ -1,4 +1,4 @@
-@use "variables" as *;
+@use 'variables' as *;
 
 *,
 :after,
@@ -97,7 +97,7 @@ body {
   top: 0;
   z-index: 9;
   height: 100%;
-  background-color: var(--mat-sys-background);;
+  background-color: var(--mat-sys-background);
 }
 
 .rounded {
@@ -189,13 +189,13 @@ td.hljs-ln-line.hljs-ln-numbers {
 }
 
 .text-muted {
-  color: var(--mat-sys-surface-container-low);
+  color: var(--mat-sys-on-surface-variant, #5f6b7a);
 }
 
 .position-relative {
   position: relative;
 }
 
-.mat-drawer[style*="visibility: hidden"] {
+.mat-drawer[style*='visibility: hidden'] {
   display: none;
 }
