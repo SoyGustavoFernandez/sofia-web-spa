@@ -1,0 +1,5 @@
+// On narrow screens the breadcrumb moves under the title instead of squeezing it
+.custom-title-card-container > .d-flex {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}

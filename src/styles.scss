@@ -856,6 +856,15 @@ button:not([disabled]) .iconify.icon-delete {
     gap: 12px;
   }
 
+  // The title and its buttons stack when they do not fit side by side
+  .sofia-filter-header,
+  .sofia-filter-header > div,
+  .sofia-detail-card > .d-flex.border-bottom,
+  .sofia-detail-card > .d-flex.border-bottom > div {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .sofia-filter-card .sofia-filter-actions,
   .sofia-results-card .sofia-results-footer,
   .sofia-detail-card .sofia-detail-bottom-actions {
