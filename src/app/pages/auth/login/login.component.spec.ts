@@ -37,6 +37,33 @@ describe('LoginComponent', () => {
     httpMock.expectNone(URL);
   });
 
+  it('marks each missing field and explains it', () => {
+    const { fixture, component } = setup();
+    const element = fixture.nativeElement as HTMLElement;
+
+    component.submit();
+    fixture.detectChanges();
+
+    expect(element.querySelectorAll('input[aria-invalid="true"]').length).toBe(2);
+    expect(element.querySelector('#login-password-error')?.textContent).toContain('auth.errors.passwordRequired');
+  });
+
+  it('shows and hides the password with the eye button', () => {
+    const { fixture } = setup();
+    const element = fixture.nativeElement as HTMLElement;
+    const password = element.querySelector<HTMLInputElement>('#login-password')!;
+    const toggle = element.querySelector<HTMLButtonElement>('app-auth-password-toggle button')!;
+
+    toggle.click();
+    fixture.detectChanges();
+    expect(password.type).toBe('text');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+
+    toggle.click();
+    fixture.detectChanges();
+    expect(password.type).toBe('password');
+  });
+
   it('blames the credentials when the API rejects them with 401', () => {
     const { fixture, component, req } = submitLogin();
 

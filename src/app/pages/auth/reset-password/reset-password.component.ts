@@ -3,9 +3,6 @@ import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
@@ -14,6 +11,8 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
 import { AuthBrandPanelComponent } from '../auth-brand-panel/auth-brand-panel.component';
 import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
+import { KompilaFooterComponent } from '@shared/components/kompila-footer/kompila-footer.component';
+import { AuthPasswordToggleComponent } from '../auth-password-toggle/auth-password-toggle.component';
 
 export const RESET_PASSWORD_PATH = '/auth/reset-password';
 
@@ -33,12 +32,11 @@ const confirmationValidator: ValidatorFn = (group: AbstractControl): ValidationE
   imports: [ConfirmarDirective, 
     RouterModule,
     ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
     MatProgressSpinnerModule,
     MatIconModule,
     TranslocoModule,
+    KompilaFooterComponent,
+    AuthPasswordToggleComponent,
     AuthBrandPanelComponent,
   ],
   providers: [provideTranslocoScope('auth')],

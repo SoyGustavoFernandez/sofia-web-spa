@@ -1,0 +1,115 @@
+@use 'src/assets/scss/variables' as *;
+
+$blue: #046cb8;
+
+:host {
+  display: flex;
+  flex: 0 0 46%;
+  min-width: 0;
+}
+
+.panel {
+  // Width of the 610 units of the artwork that the offsets below refer to
+  --art: max(640px, 44vw);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  padding: 44px clamp(28px, 3.5vw, 48px);
+  background: $blue;
+  color: #fff;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: calc(-130px - var(--art) * 0.164);
+    right: calc(-22% - var(--art) * 0.164);
+    width: calc(var(--art) * 1.656);
+    aspect-ratio: 1010 / 1700;
+    background: url('/brand/blister.svg') 0 0 / 100% 100% no-repeat;
+  }
+
+  // Keeps the logo and the headline on plain blue
+  &::after {
+    inset: 0;
+    background:
+      linear-gradient(90deg, $blue 27%, rgba($blue, 0) 50%),
+      linear-gradient(28deg, $blue 34%, rgba($blue, 0) 62%);
+  }
+}
+
+p {
+  margin: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 24px/1 $font-display;
+  letter-spacing: 0.06em;
+}
+
+.headline {
+  max-width: 11em;
+  font: 600 clamp(28px, 2.8vw, 42px) / 1.12 $font-display;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tagline {
+  max-width: 36ch;
+  margin-top: 14px;
+  color: #e3f1fc;
+  font: 400 16px/1.5 $font-family;
+}
+
+@media (max-width: 900px) {
+  :host {
+    flex: none;
+  }
+
+  .panel {
+    --art: 330px;
+
+    min-height: 172px;
+    padding: 24px 20px;
+
+    &::before {
+      top: calc(-70px - var(--art) * 0.164);
+      right: calc(-118px - var(--art) * 0.164);
+    }
+
+    &::after {
+      background: linear-gradient(90deg, $blue 50%, rgba($blue, 0) 70%);
+    }
+  }
+
+  .headline {
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .tagline {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .panel {
+    min-height: 150px;
+  }
+}

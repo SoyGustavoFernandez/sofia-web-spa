@@ -1,13 +1,12 @@
 {
   "title": "Sign in",
-  "subtitle": "Enter your credentials to access the system",
+  "subtitle": "Use your SOFIA username",
   "usuario": "Username",
   "usuarioPlaceholder": "E.g. jsmith",
   "password": "Password",
-  "passwordPlaceholder": "••••••••",
+  "showPassword": "Show password",
   "submit": "Sign in",
   "forgot": "Forgot your password?",
-  "or": "or",
   "registerPrompt": "First time here?",
   "register": "Register new company",
   "system": "Optimized Pharmaceutical System with Artificial Intelligence",
@@ -17,12 +16,6 @@
   "errors": {
     "usuarioRequired": "Username is required",
     "passwordRequired": "Password is required"
-  },
-  "features": {
-    "inventory": "Medication and batch control",
-    "patients": "Prescription and patient management",
-    "digemid": "DIGEMID quarantine and records",
-    "security": "Roles, permissions and audit trail"
   },
   "panelTitle": "Complete management for your pharmacy",
   "forgotPage": {

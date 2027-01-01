@@ -2,15 +2,13 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
 import { AuthBrandPanelComponent } from '../auth-brand-panel/auth-brand-panel.component';
 import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
+import { KompilaFooterComponent } from '@shared/components/kompila-footer/kompila-footer.component';
 
 @Component({
   selector: 'app-forgot-password',
@@ -18,12 +16,10 @@ import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
   imports: [ConfirmarDirective, 
     RouterModule,
     ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
     MatProgressSpinnerModule,
     MatIconModule,
     TranslocoModule,
+    KompilaFooterComponent,
     AuthBrandPanelComponent,
   ],
   providers: [provideTranslocoScope('auth')],

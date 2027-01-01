@@ -2,16 +2,14 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterModule } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
-import { environment } from '@environment/environment';
 import { KompilaFooterComponent } from '@shared/components/kompila-footer/kompila-footer.component';
 import { PagoSuscripcionComponent } from '@shared/components/pago-suscripcion/pago-suscripcion.component';
+import { AuthBrandPanelComponent } from '../auth-brand-panel/auth-brand-panel.component';
+import { AuthPasswordToggleComponent } from '../auth-password-toggle/auth-password-toggle.component';
 
 const EMPRESA_NO_VIGENTE_KEY = 'auth.empresaNoVigente';
 
@@ -36,12 +34,11 @@ export function loginErrorKey(err: unknown): string {
   imports: [
     RouterModule,
     ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
     MatProgressSpinnerModule,
     MatIconModule,
     TranslocoModule,
+    AuthBrandPanelComponent,
+    AuthPasswordToggleComponent,
     PagoSuscripcionComponent,
     KompilaFooterComponent,
   ],
@@ -59,8 +56,6 @@ export class LoginComponent {
   readonly hidePassword = signal(true);
   readonly loginError = signal<string | null>(null);
   readonly usuarioSinSuscripcion = signal<string | null>(null);
-  readonly appVersion = environment.appVersion;
-  readonly currentYear = new Date().getFullYear();
 
   readonly form = this.fb.group({
     usuario: ['', [Validators.required]],

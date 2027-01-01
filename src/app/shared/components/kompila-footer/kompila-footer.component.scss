@@ -4,9 +4,9 @@ footer {
   align-items: center;
   justify-content: center;
   gap: 4px 10px;
-  margin-top: 24px;
+  margin-top: var(--kompila-footer-margin, 24px);
   padding: 16px 16px 8px;
-  border-top: 1px solid var(--mat-sys-outline-variant);
+  border-top: var(--kompila-footer-border, 1px solid var(--mat-sys-outline-variant));
   color: var(--mat-sys-on-surface-variant);
   font-size: 13px;
   line-height: 1.5;

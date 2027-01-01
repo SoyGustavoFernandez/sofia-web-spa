@@ -1,13 +1,12 @@
 {
   "title": "Iniciar sesión",
-  "subtitle": "Ingresa tus credenciales para acceder al sistema",
+  "subtitle": "Ingresa con tu usuario de SOFIA",
   "usuario": "Usuario",
   "usuarioPlaceholder": "Ej. jperez",
   "password": "Contraseña",
-  "passwordPlaceholder": "••••••••",
+  "showPassword": "Mostrar contraseña",
   "submit": "Ingresar",
   "forgot": "¿Olvidaste tu contraseña?",
-  "or": "o",
   "registerPrompt": "¿Primera vez?",
   "register": "Registrar empresa nueva",
   "system": "Sistema Optimizado Farmacéutico con Inteligencia Artificial",
@@ -17,12 +16,6 @@
   "errors": {
     "usuarioRequired": "El usuario es obligatorio",
     "passwordRequired": "La contraseña es obligatoria"
-  },
-  "features": {
-    "inventory": "Control de medicamentos y lotes",
-    "patients": "Gestión de recetas y pacientes",
-    "digemid": "Cuarentena y actas DIGEMID",
-    "security": "Roles, permisos y auditoría"
   },
   "panelTitle": "Gestión completa de tu farmacia",
   "forgotPage": {
