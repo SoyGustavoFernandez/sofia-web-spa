@@ -1,4 +1,7 @@
 {
+  "footer": {
+    "developedBy": "Developed by Kompila"
+  },
   "nav": {
     "cuentasPorPagar": "Accounts payable",
     "compras": "Purchases",

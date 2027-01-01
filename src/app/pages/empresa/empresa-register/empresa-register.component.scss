@@ -1,5 +1,5 @@
-$auth-dark: #0a2540;
-$auth-accent: #2979ff;
+$auth-dark: #063a64;
+$auth-accent: #046cb8;
 $auth-accent-soft: rgba(41, 121, 255, 0.12);
 
 .auth-layout {
@@ -138,7 +138,7 @@ $auth-accent-soft: rgba(41, 121, 255, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f4f7fb;
+  background: #f6fafd;
   padding: 40px 24px;
   overflow-y: auto;
 }
@@ -154,14 +154,14 @@ $auth-accent-soft: rgba(41, 121, 255, 0.12);
   h1 {
     font-size: 1.65rem;
     font-weight: 800;
-    color: #0a1929;
+    color: #0a1f36;
     margin-bottom: 6px;
     line-height: 1.2;
   }
 
   p {
     font-size: 0.9rem;
-    color: #64748b;
+    color: #3e5773;
     margin: 0;
   }
 }
@@ -192,7 +192,7 @@ form {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #3e5773;
 }
 
 .submit-btn {
@@ -225,7 +225,7 @@ form {
   gap: 6px;
   margin-top: 24px;
   font-size: 0.875rem;
-  color: #64748b;
+  color: #3e5773;
 
   a {
     color: $auth-accent;

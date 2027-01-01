@@ -28,10 +28,11 @@ import { RouterModule } from '@angular/router';
     }
 
     .branding-text {
+      font-family: 'Space Grotesk', Inter, sans-serif;
       font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: 0.1em;
-      color: #041033;
+      color: #063a64;
       white-space: nowrap;
     }
   `],

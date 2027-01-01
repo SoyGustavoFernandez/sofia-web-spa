@@ -18,6 +18,7 @@ import { AppBreadcrumbComponent } from './shared/breadcrumb/breadcrumb.component
 import { SidebarComponent } from './vertical/sidebar/sidebar.component';
 import { HeaderComponent } from './vertical/header/header.component';
 import { CSLoadingBarComponent } from '@shared/components/loading-bar/loading-bar.component';
+import { KompilaFooterComponent } from '@shared/components/kompila-footer/kompila-footer.component';
 import { TerminosGateService } from '@shared/services/terminos-gate.service';
 
 const MOBILE_VIEW = 'screen and (max-width: 1023px)';
@@ -37,6 +38,7 @@ const MOBILE_VIEW = 'screen and (max-width: 1023px)';
     SidebarComponent,
     HeaderComponent,
     CSLoadingBarComponent,
+    KompilaFooterComponent,
   ],
   templateUrl: './full.component.html',
   styleUrls: [],

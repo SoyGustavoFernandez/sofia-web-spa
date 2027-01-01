@@ -10,6 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
 import { environment } from '@environment/environment';
+import { KompilaFooterComponent } from '@shared/components/kompila-footer/kompila-footer.component';
 import { PagoSuscripcionComponent } from '@shared/components/pago-suscripcion/pago-suscripcion.component';
 
 const EMPRESA_NO_VIGENTE_KEY = 'auth.empresaNoVigente';
@@ -42,6 +43,7 @@ export function loginErrorKey(err: unknown): string {
     MatIconModule,
     TranslocoModule,
     PagoSuscripcionComponent,
+    KompilaFooterComponent,
   ],
   providers: [provideTranslocoScope('auth')],
   templateUrl: './login.component.html',

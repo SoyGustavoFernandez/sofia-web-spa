@@ -6,14 +6,14 @@
 .login-page {
   display: flex;
   min-height: 100vh;
-  background: #f4f7fb;
+  background: #f6fafd;
 }
 
 /* ── LEFT PANEL ─────────────────────────────── */
 .left-panel {
   width: 400px;
   flex-shrink: 0;
-  background: #0a2540;
+  background: #063a64;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -148,12 +148,12 @@
   font-size: 24px;
   font-weight: 700;
   margin-bottom: 6px;
-  color: #0f172a;
+  color: #0a1f36;
 }
 
 .login-sub {
   font-size: 14px;
-  color: #64748b;
+  color: #3e5773;
 }
 
 /* Error alert */
@@ -238,7 +238,7 @@
 .register-row {
   text-align: center;
   font-size: 13px;
-  color: #64748b;
+  color: #3e5773;
   margin: 0;
 
   a {

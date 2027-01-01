@@ -5,7 +5,7 @@ html {
   --csw-input-placeholder-color: #9ca3af;
   --csw-input-disabled-color: #6b7280;
   --csw-input-border-color: #d1d5db;
-  --csw-input-focus-border-color: #2563eb;
+  --csw-input-focus-border-color: var(--mat-sys-primary);
 }
 
 input::placeholder,
@@ -289,7 +289,7 @@ body.cs-loading-active
 }
 
 .custom-content {
-  background: #f4f7fb;
+  background: #f6fafd;
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 16px;
@@ -317,7 +317,7 @@ body.cs-loading-active
 }
 
 .icon-edit {
-  color: #0057dd !important;
+  color: var(--mat-sys-primary) !important;
 }
 
 .icon-delete {
@@ -382,7 +382,7 @@ body.cs-loading-active
   color: black;
 
   &.active {
-    color: #0057dd;
+    color: var(--mat-sys-primary);
   }
 }
 
@@ -479,7 +479,7 @@ button:not([disabled]) .iconify.icon-delete {
 }
 
 .statusContainer {
-  background-color: #f4f7fb;
+  background-color: #f6fafd;
   height: 64px;
   width: 219px;
   border-radius: 8px;
@@ -505,19 +505,19 @@ button:not([disabled]) .iconify.icon-delete {
   }
 
   &:hover {
-    background-color: #e8eef5;
+    background-color: #e8f2f9;
   }
 
   &.selected {
-    background-color: #e0e6f8;
+    background-color: #d4e6f3;
 
     .status-icon-button {
-      background-color: #0057dd;
+      background-color: var(--mat-sys-primary);
       color: white;
     }
 
     p.status-title {
-      color: #0057dd;
+      color: var(--mat-sys-primary);
     }
   }
 }
@@ -730,7 +730,7 @@ button:not([disabled]) .iconify.icon-delete {
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-  background: #eef2f7;
+  background: #f6fafd;
   min-height: 100%;
 }
 

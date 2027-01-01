@@ -9,7 +9,7 @@
     }
 
     .mat-checkbox-background {
-      background-color: #4285f4;
+      background-color: var(--mat-sys-primary);
       border-radius: 3px;
       width: 16px;
       height: 16px;
@@ -32,13 +32,13 @@
 
     &.mat-checkbox-checked {
       .mat-checkbox-frame {
-        border-color: #4285f4;
+        border-color: var(--mat-sys-primary);
       }
     }
 
     &:not(.mat-checkbox-disabled) {
       &:hover .mat-checkbox-frame {
-        border-color: #4285f4;
+        border-color: var(--mat-sys-primary);
       }
     }
   }
