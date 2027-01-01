@@ -38,6 +38,29 @@ export interface SunatEstadoComprobante {
   aceptadoUtc: string | null;
   puedeReintentar: boolean;
   documentoDisponible: boolean;
+  // Rejected by SUNAT and not issued again yet
+  puedeReemitir: boolean;
+  // The void came too late, so a credit note has to cancel the document
+  puedeEmitirNotaAnulacion: boolean;
+  // A newer document took the place of this rejected one
+  reemplazado: boolean;
+  clienteTipoDocumento: string;
+  clienteNumero: string;
+  clienteNombre: string;
+  clienteDireccion: string | null;
+}
+
+// Buyer to print on the document issued again, "-" is an anonymous boleta
+export interface SunatClienteCorregido {
+  tipoDocumento: string;
+  numero: string | null;
+  nombre: string | null;
+  direccion: string | null;
+}
+
+export interface SunatComprobanteReemitido {
+  comprobanteId: string;
+  numeroCompleto: string;
 }
 
 export interface SunatEstadoVenta {

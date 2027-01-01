@@ -119,7 +119,8 @@
       @if (v.comprobante) {
         <app-venta-sunat
           [ventaId]="v.id"
-          (documentoImprimible)="documentoSunatImprimible.set($event)" />
+          (documentoImprimible)="documentoSunatImprimible.set($event)"
+          (comprobanteEmitido)="load(v.id)" />
       }
 
       @if (v.servicios?.length) {

@@ -357,7 +357,14 @@
     "bajaSolicitada": "Se solicitó la baja del comprobante.",
     "bajaRechazada": "SUNAT rechazó la baja del comprobante.",
     "bajaSinDocumento": "No hay un documento registrado para dar de baja.",
-    "bajaEstadoInesperado": "La baja quedó en un estado inesperado."
+    "bajaEstadoInesperado": "La baja quedó en un estado inesperado.",
+    "reemisionNoPermitida": "Solo se puede emitir de nuevo un comprobante rechazado por SUNAT de una venta vigente.",
+    "yaReemitido": "Este comprobante ya se emitió de nuevo. Actualiza el estado.",
+    "clienteInvalido": "El documento del cliente no es válido para este comprobante.",
+    "serieNoActiva": "Tu sucursal no tiene una serie activa para este comprobante. Configúrala en Series Fiscales.",
+    "notaAnulacionNoPermitida": "Este comprobante no necesita una nota de crédito. Actualiza el estado.",
+    "bajaFueraDePlazo": "Venció el plazo de SUNAT para la baja. Emite una nota de crédito para anular el comprobante.",
+    "notaOrigenNoAceptado": "SUNAT todavía no acepta el comprobante que corrige esta nota."
   },
   "confirmar": {
     "guardar": {
@@ -483,6 +490,14 @@
     "importar": {
       "titulo": "Importar registros",
       "mensaje": "¿Guardar los registros válidos del archivo?"
+    },
+    "reemitir-nota": {
+      "titulo": "Emitir de nuevo",
+      "mensaje": "¿Emitir otra vez la nota de crédito con el número siguiente?"
+    },
+    "nota-anulacion": {
+      "titulo": "Emitir nota de crédito",
+      "mensaje": "Se emitirá una nota de crédito por el total del comprobante. ¿Continuar?"
     }
   }
 }

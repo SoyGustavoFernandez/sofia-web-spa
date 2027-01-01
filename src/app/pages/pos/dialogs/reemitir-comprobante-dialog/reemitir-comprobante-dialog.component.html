@@ -1,0 +1,71 @@
+<ng-container *transloco="let t; scope: 'pos'; read: 'pos'">
+  <h2 mat-dialog-title>{{ t('sunat.reemitirDialogo.titulo') }}</h2>
+
+  <mat-dialog-content>
+    <p>
+      {{
+        t('sunat.reemitirDialogo.detalle', {
+          numero: comprobante.numeroCompleto,
+        })
+      }}
+    </p>
+    @if (comprobante.sunatMensaje) {
+      <p class="search-info-text">
+        {{ t('sunat.respuesta') }} {{ comprobante.sunatMensaje }}
+      </p>
+    }
+
+    <form [formGroup]="form">
+      @if (!esFactura) {
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ t('sunat.reemitirDialogo.tipoDocumento') }}</mat-label>
+          <mat-select formControlName="tipoDocumento">
+            @for (tipo of tiposDocumento; track tipo) {
+              <mat-option [value]="tipo">{{
+                tipoDocumentoKey(tipo)! | transloco
+              }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+      @if (!anonimo) {
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{
+            esFactura ? 'RUC' : t('sunat.reemitirDialogo.numero')
+          }}</mat-label>
+          <input
+            matInput
+            formControlName="numero"
+            maxlength="15"
+            data-testid="reemitir-numero" />
+          <mat-error>{{ t('sunat.reemitirDialogo.numeroInvalido') }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ t('sunat.reemitirDialogo.nombre') }}</mat-label>
+          <input matInput formControlName="nombre" maxlength="200" />
+          <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+        </mat-form-field>
+      }
+      @if (esFactura) {
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ t('sunat.reemitirDialogo.direccion') }}</mat-label>
+          <input matInput formControlName="direccion" maxlength="200" />
+        </mat-form-field>
+      }
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="dialogRef.close(null)">
+      {{ 'actions.cancel' | transloco }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      data-testid="reemitir-confirmar"
+      (click)="onConfirm()">
+      {{ t('sunat.reemitir') }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

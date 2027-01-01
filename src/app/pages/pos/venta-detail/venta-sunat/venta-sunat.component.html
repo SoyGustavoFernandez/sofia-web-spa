@@ -62,6 +62,11 @@
                 {{ motivo }}
               </div>
             }
+            @if (c.reemplazado) {
+              <div class="search-info-text" data-testid="sunat-reemplazado">
+                {{ t('sunat.reemplazado') }}
+              </div>
+            }
             @if (c.advertencias.length) {
               <ul class="venta-sunat-advertencias">
                 @for (a of c.advertencias; track $index) {
@@ -76,7 +81,12 @@
               </div>
             }
 
-            @if (c.documentoDisponible || puedeReintentar(c)) {
+            @if (
+              c.documentoDisponible ||
+              puedeReintentar(c) ||
+              puedeReemitir(c) ||
+              puedeEmitirNota(c)
+            ) {
               <div class="venta-sunat-acciones">
                 @if (c.documentoDisponible) {
                   <button
@@ -123,6 +133,42 @@
                     appConfirmar="reintentar"
                     (confirmado)="reintentar(c)">
                     {{ t('sunat.reintentar') }}
+                  </button>
+                }
+                @if (puedeReemitir(c)) {
+                  @if (esNota(c)) {
+                    <button
+                      mat-flat-button
+                      color="primary"
+                      type="button"
+                      data-testid="sunat-reemitir"
+                      [disabled]="ocupado()"
+                      appConfirmar="reemitir-nota"
+                      (confirmado)="reemitir(c)">
+                      {{ t('sunat.reemitir') }}
+                    </button>
+                  } @else {
+                    <button
+                      mat-flat-button
+                      color="primary"
+                      type="button"
+                      data-testid="sunat-reemitir"
+                      [disabled]="ocupado()"
+                      (click)="corregirYReemitir(c)">
+                      {{ t('sunat.corregir') }}
+                    </button>
+                  }
+                }
+                @if (puedeEmitirNota(c)) {
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    type="button"
+                    data-testid="sunat-nota-anulacion"
+                    [disabled]="ocupado()"
+                    appConfirmar="nota-anulacion"
+                    (confirmado)="emitirNotaAnulacion(c)">
+                    {{ t('sunat.notaAnulacion') }}
                   </button>
                 }
               </div>

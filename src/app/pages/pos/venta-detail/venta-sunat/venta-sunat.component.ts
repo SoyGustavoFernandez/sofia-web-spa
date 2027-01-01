@@ -12,6 +12,7 @@ import {
   TranslocoService,
   provideTranslocoScope,
 } from '@jsverse/transloco';
+import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import { AuthService } from '@core/auth/auth.service';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
@@ -23,9 +24,12 @@ import {
   FORMATO_IMPRESION_DEFAULT,
   FormatoImpresion,
 } from '../../../sucursales/models/sucursal.model';
+import { ReemitirComprobanteDialogComponent } from '../../dialogs/reemitir-comprobante-dialog/reemitir-comprobante-dialog.component';
 import {
   EstadoEnvioSunat,
   SunatArchivo,
+  SunatClienteCorregido,
+  SunatComprobanteReemitido,
   SunatEstadoComprobante,
   SunatEstadoVenta,
 } from '../../models/sunat.model';
@@ -73,10 +77,13 @@ export class VentaSunatComponent implements OnInit {
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
   private readonly auth = inject(AuthService);
+  private readonly dialog = inject(MatDialog);
 
   readonly ventaId = input.required<string>();
   // True while this section offers to print the sale's own electronic document
   readonly documentoImprimible = output<boolean>();
+  // A new document was issued, so the sale may show another number
+  readonly comprobanteEmitido = output<void>();
 
   readonly estado = signal<SunatEstadoVenta | null>(null);
   readonly cargando = signal(false);
@@ -168,6 +175,50 @@ export class VentaSunatComponent implements OnInit {
     return c.puedeReintentar && this.auth.hasPermission('Ventas', 'Actualizar');
   }
 
+  puedeReemitir(c: SunatEstadoComprobante): boolean {
+    return c.puedeReemitir && this.auth.hasPermission('Ventas', 'Actualizar');
+  }
+
+  puedeEmitirNota(c: SunatEstadoComprobante): boolean {
+    return (
+      c.puedeEmitirNotaAnulacion &&
+      this.auth.hasPermission('Ventas', 'Actualizar')
+    );
+  }
+
+  // A credit note keeps its customer, so it only needs the confirmation of its button
+  esNota(c: SunatEstadoComprobante): boolean {
+    return c.tipoComprobante === TipoComprobante.NotaCredito;
+  }
+
+  corregirYReemitir(c: SunatEstadoComprobante): void {
+    this.dialog
+      .open<
+        ReemitirComprobanteDialogComponent,
+        SunatEstadoComprobante,
+        SunatClienteCorregido | null
+      >(ReemitirComprobanteDialogComponent, {
+        data: c,
+        width: '480px',
+        maxWidth: '95vw',
+      })
+      .afterClosed()
+      .subscribe(cliente => {
+        if (cliente) this.reemitir(c, cliente);
+      });
+  }
+
+  reemitir(
+    c: SunatEstadoComprobante,
+    cliente: SunatClienteCorregido | null = null
+  ): void {
+    this.emitir(this.service.reemitir(c.comprobanteId, cliente));
+  }
+
+  emitirNotaAnulacion(c: SunatEstadoComprobante): void {
+    this.emitir(this.service.notaAnulacion(c.comprobanteId));
+  }
+
   imprimir(c: SunatEstadoComprobante): void {
     this.pedirArchivo(this.service.pdf(c.comprobanteId, this.formato()), blob =>
       this.files.print(blob)
@@ -204,6 +255,27 @@ export class VentaSunatComponent implements OnInit {
       error: (err: unknown) => {
         this.ocupado.set(false);
         void this.mostrarError(err, 'pos.sunat.reintentoError');
+        this.cargar();
+      },
+    });
+  }
+
+  private emitir(peticion: Observable<SunatComprobanteReemitido>): void {
+    this.ocupado.set(true);
+    peticion.subscribe({
+      next: nuevo => {
+        this.ocupado.set(false);
+        this.notifier.showSuccess(
+          this.transloco.translate('pos.sunat.emitidoOk', {
+            numero: nuevo.numeroCompleto,
+          })
+        );
+        this.cargar();
+        this.comprobanteEmitido.emit();
+      },
+      error: (err: unknown) => {
+        this.ocupado.set(false);
+        void this.mostrarError(err, 'pos.sunat.emitidoError');
         this.cargar();
       },
     });

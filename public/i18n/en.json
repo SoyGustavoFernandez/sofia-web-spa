@@ -357,7 +357,14 @@
     "bajaSolicitada": "The receipt cancellation was requested.",
     "bajaRechazada": "SUNAT rejected the receipt cancellation.",
     "bajaSinDocumento": "There is no registered document to cancel.",
-    "bajaEstadoInesperado": "The cancellation ended in an unexpected state."
+    "bajaEstadoInesperado": "The cancellation ended in an unexpected state.",
+    "reemisionNoPermitida": "Only a receipt rejected by SUNAT, of a sale in force, can be issued again.",
+    "yaReemitido": "This receipt was already issued again. Refresh the status.",
+    "clienteInvalido": "The customer document is not valid for this receipt.",
+    "serieNoActiva": "Your branch has no active series for this receipt. Set it up in Fiscal Series.",
+    "notaAnulacionNoPermitida": "This receipt does not need a credit note. Refresh the status.",
+    "bajaFueraDePlazo": "The SUNAT deadline to cancel it has passed. Issue a credit note to void the receipt.",
+    "notaOrigenNoAceptado": "SUNAT has not accepted the receipt this note corrects yet."
   },
   "confirmar": {
     "guardar": {
@@ -483,6 +490,14 @@
     "importar": {
       "titulo": "Import records",
       "mensaje": "Save the valid rows of the file?"
+    },
+    "reemitir-nota": {
+      "titulo": "Issue again",
+      "mensaje": "Issue the credit note again with the next number?"
+    },
+    "nota-anulacion": {
+      "titulo": "Issue credit note",
+      "mensaje": "A credit note will be issued for the full amount of the receipt. Continue?"
     }
   }
 }

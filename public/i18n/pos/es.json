@@ -394,6 +394,21 @@
       "Fallido": "Falló el envío",
       "BajaEnCurso": "Baja en curso",
       "DadoDeBaja": "Dado de baja"
+    },
+    "reemitir": "Emitir de nuevo",
+    "corregir": "Corregir y emitir de nuevo",
+    "notaAnulacion": "Emitir nota de crédito",
+    "emitidoOk": "Se emitió {{numero}} y está en la cola de envío",
+    "emitidoError": "No se pudo emitir el comprobante",
+    "reemplazado": "SUNAT lo rechazó y se emitió otro en su lugar.",
+    "reemitirDialogo": {
+      "titulo": "Corregir y emitir de nuevo",
+      "detalle": "SUNAT rechazó {{numero}} y ese número ya no se puede usar. Revisa los datos del cliente: la misma venta se emitirá con el número siguiente.",
+      "tipoDocumento": "Tipo de documento",
+      "numero": "Número de documento",
+      "numeroInvalido": "El número no es válido",
+      "nombre": "Nombre o razón social",
+      "direccion": "Dirección (opcional)"
     }
   },
   "productoNuevo": {

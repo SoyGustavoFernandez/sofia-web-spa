@@ -256,6 +256,13 @@ describe('ComprobanteDialogComponent electronic receipt', () => {
     aceptadoUtc: null,
     puedeReintentar: false,
     documentoDisponible: true,
+    puedeReemitir: false,
+    puedeEmitirNotaAnulacion: false,
+    reemplazado: false,
+    clienteTipoDocumento: '-',
+    clienteNumero: '00000000',
+    clienteNombre: 'CLIENTE EVENTUAL',
+    clienteDireccion: null,
     ...cambios,
   });
   const enCola = enviado({ estadoEnvio: null, documentoDisponible: false });

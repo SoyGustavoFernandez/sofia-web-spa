@@ -3,7 +3,12 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@environment/environment';
 import { FormatoImpresion } from '../../sucursales/models/sucursal.model';
-import { SunatArchivo, SunatEstadoVenta } from '../models/sunat.model';
+import {
+  SunatArchivo,
+  SunatClienteCorregido,
+  SunatComprobanteReemitido,
+  SunatEstadoVenta,
+} from '../models/sunat.model';
 
 @Injectable({ providedIn: 'root' })
 export class SunatService {
@@ -32,6 +37,24 @@ export class SunatService {
   reintentar(comprobanteId: string): Observable<void> {
     return this.http.post<void>(
       `${this.comprobantes}/${comprobanteId}/reintentar`,
+      null
+    );
+  }
+
+  // Without a customer the new document keeps the one of the rejected document
+  reemitir(
+    comprobanteId: string,
+    cliente: SunatClienteCorregido | null
+  ): Observable<SunatComprobanteReemitido> {
+    return this.http.post<SunatComprobanteReemitido>(
+      `${this.comprobantes}/${comprobanteId}/reemitir`,
+      { cliente }
+    );
+  }
+
+  notaAnulacion(comprobanteId: string): Observable<SunatComprobanteReemitido> {
+    return this.http.post<SunatComprobanteReemitido>(
+      `${this.comprobantes}/${comprobanteId}/nota-anulacion`,
       null
     );
   }

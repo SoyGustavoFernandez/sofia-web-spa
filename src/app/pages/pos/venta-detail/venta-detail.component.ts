@@ -103,7 +103,7 @@ export class VentaDetailComponent implements OnInit {
     this.load(id);
   }
 
-  private load(id: string): void {
+  load(id: string): void {
     this.loading.set(true);
     this.documentoSunatImprimible.set(false);
     this.service.getById(id).subscribe({

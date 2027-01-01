@@ -394,6 +394,21 @@
       "Fallido": "Sending failed",
       "BajaEnCurso": "Cancellation in progress",
       "DadoDeBaja": "Cancelled"
+    },
+    "reemitir": "Issue again",
+    "corregir": "Correct and issue again",
+    "notaAnulacion": "Issue credit note",
+    "emitidoOk": "{{numero}} was issued and is in the sending queue",
+    "emitidoError": "The receipt could not be issued",
+    "reemplazado": "SUNAT rejected it and another one was issued in its place.",
+    "reemitirDialogo": {
+      "titulo": "Correct and issue again",
+      "detalle": "SUNAT rejected {{numero}} and that number can no longer be used. Check the customer details: the same sale will be issued with the next number.",
+      "tipoDocumento": "Document type",
+      "numero": "Document number",
+      "numeroInvalido": "The number is not valid",
+      "nombre": "Name or business name",
+      "direccion": "Address (optional)"
     }
   },
   "productoNuevo": {

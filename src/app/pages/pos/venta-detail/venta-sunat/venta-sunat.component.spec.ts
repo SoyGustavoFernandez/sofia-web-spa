@@ -4,7 +4,9 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { of } from 'rxjs';
 import { environment } from '@environment/environment';
 import { AuthService } from '@core/auth/auth.service';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
@@ -43,6 +45,13 @@ function comprobante(
     aceptadoUtc: null,
     puedeReintentar: false,
     documentoDisponible: true,
+    puedeReemitir: false,
+    puedeEmitirNotaAnulacion: false,
+    reemplazado: false,
+    clienteTipoDocumento: '-',
+    clienteNumero: '00000000',
+    clienteNombre: 'CLIENTE EVENTUAL',
+    clienteDireccion: null,
     ...overrides,
   };
 }
@@ -153,6 +162,86 @@ describe('VentaSunatComponent', () => {
     );
 
     expect(query('sunat-reintentar')).toBeNull();
+  });
+});
+
+describe('VentaSunatComponent corrections', () => {
+  afterEach(() => TestBed.inject(HttpTestingController).verify());
+
+  const recarga = {
+    ventaId: 'venta-1',
+    facturacionHabilitada: true,
+    formatoImpresion: 'ticket58',
+    comprobantes: [],
+  };
+  // setup() already spies the dialogs to answer yes
+  const cerrarCon = (valor: unknown) =>
+    (MatDialog.prototype.open as jasmine.Spy).and.returnValue({
+      afterClosed: () => of(valor),
+    } as MatDialogRef<unknown>);
+
+  it('issues a rejected boleta again with the corrected customer', () => {
+    const { fixture, http, query } = setup({
+      comprobantes: [
+        comprobante({
+          estadoEnvio: EstadoEnvioSunat.Rechazado,
+          puedeReemitir: true,
+        }),
+      ],
+    });
+    const cliente = {
+      tipoDocumento: '1',
+      numero: '12345678',
+      nombre: 'Persona Ficticia',
+      direccion: null,
+    };
+    cerrarCon(cliente);
+    let emitido = false;
+    fixture.componentInstance.comprobanteEmitido.subscribe(
+      () => (emitido = true)
+    );
+
+    query('sunat-reemitir')!.click();
+    const peticion = http.expectOne(`${API}/sunat/comprobantes/c-1/reemitir`);
+    expect(peticion.request.body).toEqual({ cliente });
+    peticion.flush({ comprobanteId: 'c-2', numeroCompleto: 'B001-00000002' });
+    http.expectOne(ESTADO_URL).flush(recarga);
+
+    expect(emitido).toBeTrue();
+  });
+
+  it('issues the credit note of a late void after the confirmation', () => {
+    const { http, query } = setup({
+      comprobantes: [
+        comprobante({
+          estadoEnvio: EstadoEnvioSunat.Fallido,
+          ultimoCodigo: 'Void.Document.DeadlineExceeded',
+          puedeEmitirNotaAnulacion: true,
+        }),
+      ],
+    });
+    expect(query('sunat-problema')!.textContent).toContain(
+      'sunatErrors.bajaFueraDePlazo'
+    );
+    query('sunat-nota-anulacion')!.click();
+    http
+      .expectOne(`${API}/sunat/comprobantes/c-1/nota-anulacion`)
+      .flush({ comprobanteId: 'n-1', numeroCompleto: 'BC01-00000001' });
+    http.expectOne(ESTADO_URL).flush(recarga);
+  });
+
+  it('offers no correction without Ventas:Actualizar', () => {
+    const { query } = setup(
+      {
+        comprobantes: [
+          comprobante({ puedeReemitir: true, puedeEmitirNotaAnulacion: true }),
+        ],
+      },
+      []
+    );
+
+    expect(query('sunat-reemitir')).toBeNull();
+    expect(query('sunat-nota-anulacion')).toBeNull();
   });
 });
 
