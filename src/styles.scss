@@ -804,6 +804,17 @@ button:not([disabled]) .iconify.icon-delete {
   }
 }
 
+// Export button and paginator under a results table
+.justify-content-between:has(> .mat-mdc-paginator) {
+  flex-wrap: wrap;
+  gap: 8px;
+
+  > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
 // Card for detail pages (view and edit mode)
 .sofia-detail-card {
   @extend %sofia-card-base;
@@ -879,6 +890,10 @@ button:not([disabled]) .iconify.icon-delete {
   .sofia-detail-card .sofia-detail-bottom-actions .sofia-detail-bottom-right {
     margin-left: 0;
     flex-direction: column;
+  }
+
+  .justify-content-between:has(> .mat-mdc-paginator) > * {
+    flex: 1 1 100%;
   }
 }
 
