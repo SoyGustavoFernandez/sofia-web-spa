@@ -20,6 +20,8 @@ import { Empleado } from '../../empleados/models/empleado.model';
 import { PacienteService } from '../../pacientes/services/paciente.service';
 import { PacienteListItem } from '../../pacientes/models/paciente.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { MatDialog } from '@angular/material/dialog';
+import { DescuentosDialogComponent } from '../descuentos-dialog/descuentos-dialog.component';
 
 @Component({
   selector: 'app-ventas-search',
@@ -38,6 +40,7 @@ import { PermisoDirective } from '@shared/directives/permiso.directive';
 })
 export class VentasSearchComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
+  private readonly dialog = inject(MatDialog);
   private readonly router = inject(Router);
   private readonly service = inject(VentaService);
   private readonly empleadoService = inject(EmpleadoService);
@@ -205,6 +208,10 @@ export class VentasSearchComponent implements OnInit {
     this.pageIndex.set(event.pageIndex);
     this.pageSize.set(event.pageSize);
     this.search();
+  }
+
+  verDescuentos(): void {
+    this.dialog.open(DescuentosDialogComponent, { width: '560px', maxWidth: '95vw' });
   }
 
   goToNew(): void {

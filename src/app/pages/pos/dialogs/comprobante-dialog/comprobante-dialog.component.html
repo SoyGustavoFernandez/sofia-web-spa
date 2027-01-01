@@ -168,6 +168,12 @@
       <span>{{ t('checkout.igvLabel') }}</span
       ><span>S/ {{ data.igv | number: '1.2-2' }}</span>
     </div>
+    @if (data.descuento) {
+      <div class="pos-print-row">
+        <span>{{ t('descuentos.linea') }}</span
+        ><span>S/ {{ data.descuento | number: '1.2-2' }}</span>
+      </div>
+    }
     <div class="pos-print-row pos-print-total">
       <span>{{ t('checkout.totalLabel') }}</span
       ><span>S/ {{ data.total | number: '1.2-2' }}</span>

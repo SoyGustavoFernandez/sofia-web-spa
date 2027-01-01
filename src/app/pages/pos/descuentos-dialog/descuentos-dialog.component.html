@@ -1,0 +1,72 @@
+<ng-container *transloco="let t; scope: 'pos'; read: 'pos'">
+  <h2 mat-dialog-title>{{ t('descuentos.titulo') }}</h2>
+
+  <mat-dialog-content>
+    <div class="ds-barra">
+      <mat-form-field appearance="outline" class="ds-fecha">
+        <mat-label>{{ t('descuentos.desde') }}</mat-label>
+        <input
+          matInput
+          [matDatepicker]="desdePicker"
+          [formControl]="desde"
+          (dateChange)="cargar()" />
+        <mat-datepicker-toggle matIconSuffix [for]="desdePicker" />
+        <mat-datepicker #desdePicker />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="ds-fecha">
+        <mat-label>{{ t('descuentos.hasta') }}</mat-label>
+        <input
+          matInput
+          [matDatepicker]="hastaPicker"
+          [formControl]="hasta"
+          (dateChange)="cargar()" />
+        <mat-datepicker-toggle matIconSuffix [for]="hastaPicker" />
+        <mat-datepicker #hastaPicker />
+      </mat-form-field>
+    </div>
+
+    @if (reporte(); as r) {
+      <p class="ds-total">
+        {{ t('descuentos.total') }}:
+        <strong>S/ {{ r.total | number: '1.2-2' }}</strong>
+      </p>
+      @for (c of r.cajeros; track c.empleadoId) {
+        <div class="ds-fila">
+          <div>
+            <strong>{{ c.empleado }}</strong>
+            <div class="ds-etiqueta">
+              {{ t('descuentos.ventas') }}: {{ c.ventas }}
+            </div>
+          </div>
+          <strong>S/ {{ c.descuento | number: '1.2-2' }}</strong>
+        </div>
+      } @empty {
+        <p class="ds-etiqueta">{{ t('descuentos.vacio') }}</p>
+      }
+    }
+
+    @if (puedeConfigurar) {
+      <div class="ds-barra ds-maximo">
+        <mat-form-field appearance="outline" class="ds-fecha">
+          <mat-label>{{ t('descuentos.maximo') }}</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            max="100"
+            [formControl]="maximo" />
+          <mat-error>0 – 100</mat-error>
+        </mat-form-field>
+        <button mat-stroked-button type="button" (click)="guardarMaximo()">
+          {{ 'actions.save' | transloco }}
+        </button>
+      </div>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>
+      {{ 'actions.close' | transloco }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

@@ -17,6 +17,7 @@ import {
   LotesDisponiblesVentaParams,
   PresentacionProductoVenta,
   ConfiguracionVenta,
+  ReporteDescuentos,
 } from '../models/venta.model';
 
 @Injectable({ providedIn: 'root' })
@@ -52,6 +53,14 @@ export class VentaService {
   presentacionesProducto(productoId: string): Observable<PresentacionProductoVenta[]> {
     const params = new HttpParams().set('productoId', productoId);
     return this.http.get<PresentacionProductoVenta[]>(`${this.base}/presentaciones`, { params });
+  }
+
+  reporteDescuentos(desde: string, hasta: string): Observable<ReporteDescuentos> {
+    return this.http.get<ReporteDescuentos>(`${this.base}/descuentos`, { params: { desde, hasta } });
+  }
+
+  guardarDescuentoMaximo(maximo: number): Observable<void> {
+    return this.http.put<void>(`${this.base}/descuentos/maximo`, { maximo });
   }
 
   configuracion(): Observable<ConfiguracionVenta> {

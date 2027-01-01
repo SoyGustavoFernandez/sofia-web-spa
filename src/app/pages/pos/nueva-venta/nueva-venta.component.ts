@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators, FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import {
   TranslocoModule,
@@ -36,6 +36,7 @@ import { AuthService } from '@core/auth/auth.service';
 import { POS_DRAFT_PREFIX, userStorageKey } from '@core/auth/user-storage';
 import { VentaService } from '../services/venta.service';
 import { loteQueVenceAntes, porVencer } from '../utils/lote-vencimiento.util';
+import { porcentajeDeDescuento, precioConDescuento } from '../utils/descuento.util';
 import { calcularVuelto, roundMoney } from '../utils/vuelto.util';
 import {
   CreateVentaRequest,
@@ -98,6 +99,15 @@ interface CartLine {
   presentacionCantidadUnidadesBase?: number;
   // Missing on drafts saved before the POS knew it: the line is then "unknown" and only the backend decides
   condicionVenta?: CondicionVenta;
+  // Present only on a discounted line: precioUnitario is then what is charged
+  precioLista?: number;
+  descuentoPorcentaje?: number;
+  descuentoMotivo?: string;
+}
+
+interface DescuentoLinea {
+  porcentaje: number;
+  motivo: string;
 }
 
 interface PagoLine {
@@ -266,6 +276,13 @@ export class NuevaVentaComponent implements OnInit {
     return elegido ? loteQueVenceAntes(this.loteOptions(), elegido) : null;
   });
   readonly porVencer = porVencer;
+  readonly puedeDescontar = signal(false);
+  readonly descuentoMaximo = signal(0);
+  readonly descuentoForm = new FormGroup({
+    valor: new FormControl<number | null>(null),
+    tipo: new FormControl<'porcentaje' | 'soles'>('porcentaje', { nonNullable: true }),
+    motivo: new FormControl('', { nonNullable: true }),
+  });
   readonly addForm = this.fb.group({ cantidad: [1], precio: [0] });
   readonly presentacionOptions = signal<PresentacionProductoVenta[]>([]);
   // '' (not null) marks "unidad base": mat-select's option-matching skips options whose value is null/undefined,
@@ -592,8 +609,11 @@ export class NuevaVentaComponent implements OnInit {
 
     this.checkSesionCaja();
     this.ventaService.configuracion().subscribe({
-      next: config =>
-        this.exigirRegistroReceta.set(config.exigirRegistroReceta),
+      next: config => {
+        this.exigirRegistroReceta.set(config.exigirRegistroReceta);
+        this.puedeDescontar.set(!!config.puedeDescontar);
+        this.descuentoMaximo.set(config.descuentoMaximo ?? 0);
+      },
       error: () => this.exigirRegistroReceta.set(true),
     });
     this.medicamentoService
@@ -704,6 +724,11 @@ export class NuevaVentaComponent implements OnInit {
                   ? d.cantidad / d.cantidadEnPresentacion!
                   : undefined,
                 condicionVenta: d.condicionVenta ?? undefined,
+                ...(d.precioLista && {
+                  precioLista: d.precioLista,
+                  descuentoPorcentaje: Math.floor((1 - d.precioUnitario / d.precioLista) * 1_000_000) / 10_000,
+                  descuentoMotivo: d.descuentoMotivo ?? '',
+                }),
               };
             });
             this.cart.set(cart);
@@ -1012,13 +1037,18 @@ export class NuevaVentaComponent implements OnInit {
       return;
     }
 
+    const descuento = this.descuentoDeLinea(cantidadBase * precioUnitarioBase);
+    if (descuento === undefined) return;
+
     this.pushCartLine(
       lote,
       cantidadBase,
       precioUnitarioBase,
       presentacion,
-      cantidadIngresada
+      cantidadIngresada,
+      descuento
     );
+    this.descuentoForm.reset({ valor: null, tipo: 'porcentaje', motivo: '' });
     this.selectedLote.set(null);
     this.selectedMedicamentoId.set(null);
     this.loteOptions.set([]);
@@ -1031,13 +1061,17 @@ export class NuevaVentaComponent implements OnInit {
     cantidad: number,
     precio: number,
     presentacion?: PresentacionProductoVenta | null,
-    cantidadEnPresentacion?: number
+    cantidadEnPresentacion?: number,
+    descuento: DescuentoLinea | null = null
   ): void {
-    const key = (l: { loteId: string; presentacionVentaId?: string }): string =>
-      `${l.loteId}|${l.presentacionVentaId ?? ''}`;
+    const precioCobrado = descuento ? precioConDescuento(precio, descuento.porcentaje) : precio;
+    // Lines with different discounts stay apart, each one keeps its own reason
+    const key = (l: { loteId: string; presentacionVentaId?: string; descuentoPorcentaje?: number }): string =>
+      `${l.loteId}|${l.presentacionVentaId ?? ''}|${l.descuentoPorcentaje ?? 0}`;
     const nuevaKey = key({
       loteId: lote.loteId,
       presentacionVentaId: presentacion?.id,
+      descuentoPorcentaje: descuento?.porcentaje,
     });
     const existente = this.cart().find(l => key(l) === nuevaKey);
     if (existente) {
@@ -1056,7 +1090,7 @@ export class NuevaVentaComponent implements OnInit {
             ? {
                 ...it,
                 cantidad: cantidadFinal,
-                precioUnitario: precio || it.precioUnitario,
+                precioUnitario: precioCobrado || it.precioUnitario,
                 cantidadEnPresentacion: presentacion
                   ? (it.cantidadEnPresentacion ?? 0) +
                     (cantidadEnPresentacion ?? 0)
@@ -1075,7 +1109,8 @@ export class NuevaVentaComponent implements OnInit {
         numeroLote: lote.numeroLote,
         cantidadDisponible: lote.cantidadFisica,
         cantidad,
-        precioUnitario: precio,
+        precioUnitario: precioCobrado,
+        ...(descuento && { precioLista: precio, descuentoPorcentaje: descuento.porcentaje, descuentoMotivo: descuento.motivo }),
         presentacionVentaId: presentacion?.id,
         presentacionDescripcion: presentacion?.descripcion,
         cantidadEnPresentacion: presentacion
@@ -1204,6 +1239,24 @@ export class NuevaVentaComponent implements OnInit {
             this.ventaErrorMessage(err, 'pos.messages.lotesError')
           ),
       });
+  }
+
+  // Null when there is no discount, undefined when what was typed cannot be applied
+  private descuentoDeLinea(bruto: number): DescuentoLinea | null | undefined {
+    const { valor, tipo, motivo } = this.descuentoForm.getRawValue();
+    const porcentaje = porcentajeDeDescuento(valor ?? 0, tipo, bruto);
+    if (!porcentaje) return null;
+    if (porcentaje > this.descuentoMaximo() || porcentaje >= 100) {
+      this.notifier.showError(
+        this.transloco.translate('pos.messages.descuentoTope', { max: this.descuentoMaximo() })
+      );
+      return undefined;
+    }
+    if (!motivo.trim()) {
+      this.notifier.showError(this.transloco.translate('pos.messages.descuentoMotivo'));
+      return undefined;
+    }
+    return { porcentaje, motivo: motivo.trim() };
   }
 
   // ── Cart ────────────────────────────────────────────────
@@ -1439,6 +1492,8 @@ export class NuevaVentaComponent implements OnInit {
       loteId: l.loteId,
       cantidad: l.presentacionVentaId ? l.cantidadEnPresentacion! : l.cantidad,
       presentacionVentaId: l.presentacionVentaId,
+      descuentoPorcentaje: l.descuentoPorcentaje,
+      descuentoMotivo: l.descuentoMotivo,
       recetaId:
         l.condicionVenta === CondicionVenta.VentaLibreOTC
           ? undefined
@@ -1594,6 +1649,7 @@ export class NuevaVentaComponent implements OnInit {
             monto: p.monto,
           })),
           vuelto: this.cambioAEntregar(),
+          descuento: this.cart().reduce((s, l) => s + (l.precioLista ? (l.precioLista - l.precioUnitario) * l.cantidad : 0), 0),
           // A factura is addressed to the company, not to the patient
           clienteNombre:
             (this.esFactura() ? res.comprobante?.clienteNombre : null) ??

@@ -1,0 +1,36 @@
+// Room for the floating labels above each field
+.ds-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.ds-fecha {
+  flex: 1 1 180px;
+}
+
+.ds-maximo {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.ds-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.ds-etiqueta {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.ds-total {
+  font-size: 16px;
+}

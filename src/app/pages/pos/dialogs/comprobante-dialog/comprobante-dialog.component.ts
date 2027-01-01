@@ -83,6 +83,8 @@ export interface ComprobanteDialogData {
   detalles: ComprobanteDialogLinea[];
   pagos: ComprobanteDialogPago[];
   vuelto: number;
+  // Total saved by line discounts, printed only when there were any
+  descuento?: number;
   clienteNombre: string;
   cajeroNombre: string | null;
   fecha: Date;

@@ -203,6 +203,7 @@ export class VentaDetailComponent implements OnInit {
       metodosPago: v.pagos
         .map(p => this.metodoPagoLabel(p.metodoPago))
         .join(', '),
+      descuento: v.detalles.reduce((total, d) => total + (d.precioLista ? (d.precioLista - d.precioUnitario) * d.cantidad : 0), 0),
       detalles: [
         ...v.detalles.map(d => ({
           productoNombre: d.productoNombre,

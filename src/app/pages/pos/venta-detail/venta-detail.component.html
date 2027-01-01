@@ -184,6 +184,12 @@
                 </th>
                 <td mat-cell *matCellDef="let row">
                   {{ row.precioUnitario | number: '1.2-2' }}
+                  @if (row.precioLista) {
+                    <div class="venta-descuento">
+                      <s>{{ row.precioLista | number: '1.2-2' }}</s> ·
+                      {{ row.descuentoMotivo }}
+                    </div>
+                  }
                 </td>
               </ng-container>
               <ng-container matColumnDef="subtotal">

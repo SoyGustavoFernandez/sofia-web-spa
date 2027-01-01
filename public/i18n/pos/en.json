@@ -241,7 +241,10 @@
     "vence": "Expires:",
     "porVencer": "Expiring soon",
     "loteAnterior": "Batch {{lote}} expires earlier ({{fecha}}).",
-    "usarLote": "Use that batch"
+    "usarLote": "Use that batch",
+    "descuentoLabel": "Discount",
+    "descuentoMotivo": "Discount reason",
+    "descuentoTope": "At most {{max}} % per line"
   },
   "comprobante": {
     "sunatEnviando": "Sending the receipt to SUNAT…",
@@ -349,7 +352,9 @@
     "empresaSinRuc": "Your company has no RUC registered, so it cannot issue receipts. Fill it in under Administration > Company to collect sales.",
     "atencionLote": "The applied medicine must be part of this sale.",
     "atencionVentaPrevia": "That earlier purchase does not hold this patient’s medicine.",
-    "atencionCerrada": "This appointment can no longer be charged."
+    "atencionCerrada": "This appointment can no longer be charged.",
+    "descuentoTope": "The discount cannot exceed {{max}} %.",
+    "descuentoMotivo": "Type the reason for the discount."
   },
   "estadoComprobante": {
     "NoEnviado": "Pending submission to SUNAT",
@@ -409,5 +414,19 @@
       "cargar": "The form lists could not be loaded.",
       "guardar": "The product could not be saved. Try again."
     }
+  },
+  "descuentos": {
+    "titulo": "Discounts by cashier",
+    "boton": "Discounts",
+    "desde": "From",
+    "hasta": "To",
+    "total": "Total discounted",
+    "ventas": "Sales",
+    "vacio": "No discounts in these dates.",
+    "maximo": "Limit per line (%)",
+    "maximo-guardado": "Limit saved",
+    "maximo-error": "The limit could not be saved",
+    "load-error": "The report could not be loaded",
+    "linea": "Discount"
   }
 }

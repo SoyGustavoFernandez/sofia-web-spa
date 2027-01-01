@@ -241,7 +241,10 @@
     "vence": "Vence:",
     "porVencer": "Por vencer",
     "loteAnterior": "El lote {{lote}} vence antes ({{fecha}}).",
-    "usarLote": "Usar ese lote"
+    "usarLote": "Usar ese lote",
+    "descuentoLabel": "Descuento",
+    "descuentoMotivo": "Motivo del descuento",
+    "descuentoTope": "Máximo {{max}} % por línea"
   },
   "comprobante": {
     "sunatEnviando": "Enviando el comprobante a SUNAT…",
@@ -349,7 +352,9 @@
     "empresaSinRuc": "Tu empresa no tiene RUC registrado, por lo que no puede emitir comprobantes. Complétalo en Administración > Empresa para poder cobrar.",
     "atencionLote": "El medicamento aplicado debe estar en esta venta.",
     "atencionVentaPrevia": "Esa compra anterior no tiene el medicamento de este paciente.",
-    "atencionCerrada": "Esta cita ya no se puede cobrar."
+    "atencionCerrada": "Esta cita ya no se puede cobrar.",
+    "descuentoTope": "El descuento no puede pasar de {{max}} %.",
+    "descuentoMotivo": "Escribe el motivo del descuento."
   },
   "estadoComprobante": {
     "NoEnviado": "Pendiente de envío a SUNAT",
@@ -409,5 +414,19 @@
       "cargar": "No se pudieron cargar las listas del formulario.",
       "guardar": "No se pudo guardar el producto. Inténtalo de nuevo."
     }
+  },
+  "descuentos": {
+    "titulo": "Descuentos por cajero",
+    "boton": "Descuentos",
+    "desde": "Desde",
+    "hasta": "Hasta",
+    "total": "Total descontado",
+    "ventas": "Ventas",
+    "vacio": "No hay descuentos en estas fechas.",
+    "maximo": "Tope por línea (%)",
+    "maximo-guardado": "Tope guardado",
+    "maximo-error": "No se pudo guardar el tope",
+    "load-error": "No se pudo cargar el reporte",
+    "linea": "Descuento"
   }
 }

@@ -273,6 +273,63 @@
                         </mat-form-field>
                       </div>
                     </div>
+                    @if (puedeDescontar() && descuentoMaximo() > 0) {
+                      <div class="pos3-descuento" [formGroup]="descuentoForm">
+                        <div class="pos3-descuento-fila">
+                          <div class="pos3-descuento-valor">
+                            <mat-form-field
+                              appearance="outline"
+                              class="w-100"
+                              subscriptSizing="dynamic">
+                              <mat-label>{{
+                                t('checkout.descuentoLabel')
+                              }}</mat-label>
+                              <input
+                                matInput
+                                type="number"
+                                min="0"
+                                formControlName="valor" />
+                            </mat-form-field>
+                          </div>
+                          <div class="pos3-descuento-tipo">
+                            <mat-form-field
+                              appearance="outline"
+                              class="w-100"
+                              subscriptSizing="dynamic">
+                              <mat-select
+                                formControlName="tipo"
+                                [attr.aria-label]="
+                                  t('checkout.descuentoLabel')
+                                ">
+                                <mat-option value="porcentaje">%</mat-option>
+                                <mat-option value="soles">S/</mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </div>
+                        </div>
+                        @if (descuentoForm.controls.valor.value) {
+                          <mat-form-field
+                            appearance="outline"
+                            class="w-100 pos3-motivo"
+                            subscriptSizing="dynamic">
+                            <mat-label>{{
+                              t('checkout.descuentoMotivo')
+                            }}</mat-label>
+                            <input
+                              matInput
+                              maxlength="100"
+                              formControlName="motivo" />
+                          </mat-form-field>
+                        }
+                        <div class="pos3-descuento-tope">
+                          {{
+                            t('checkout.descuentoTope', {
+                              max: descuentoMaximo(),
+                            })
+                          }}
+                        </div>
+                      </div>
+                    }
                     <button
                       mat-flat-button
                       color="primary"
@@ -706,6 +763,13 @@
                           {{ line.precioUnitario | number: '1.2-2' }}
                           {{ t('checkout.precioCadaUno') }}
                         </div>
+                        @if (line.precioLista) {
+                          <div class="pos3-cart-item-sub pos3-cart-descuento">
+                            <s>S/ {{ line.precioLista | number: '1.2-2' }}</s>
+                            −{{ line.descuentoPorcentaje | number: '1.0-2' }} %
+                            · {{ line.descuentoMotivo }}
+                          </div>
+                        }
                       </div>
                       <div class="pos3-cart-item-qty">
                         <button

@@ -59,6 +59,8 @@ export interface VentaDetalle {
   recetaId?: string | null;
   cantidadDevuelta: number;
   condicionVenta?: CondicionVenta | null;
+  precioLista?: number | null;
+  descuentoMotivo?: string | null;
 }
 
 // Only boletas and facturas can be issued from a sale
@@ -151,6 +153,8 @@ export interface CreateVentaDetalleRequest {
   cantidad: number;
   recetaId?: string;
   presentacionVentaId?: string;
+  descuentoPorcentaje?: number;
+  descuentoMotivo?: string;
 }
 
 export interface CreateVentaPagoRequest {
@@ -239,6 +243,14 @@ export interface LoteDisponibleVenta {
 // Company-level sale rules the POS mirrors; the backend is the one enforcing them
 export interface ConfiguracionVenta {
   exigirRegistroReceta: boolean;
+  puedeDescontar?: boolean;
+  descuentoMaximo?: number;
+}
+
+export interface ReporteDescuentos {
+  maximo: number;
+  total: number;
+  cajeros: { empleadoId: string; empleado: string; ventas: number; descuento: number }[];
 }
 
 export interface LotesDisponiblesVentaParams {
