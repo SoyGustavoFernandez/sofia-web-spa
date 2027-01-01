@@ -13,7 +13,8 @@
     "precommit:lint": "lint-staged",
     "lint:fast": "eslint --cache --cache-location node_modules/.cache/eslint --fix",
     "lint:ci": "node scripts/check-i18n.mjs && ESLINT_TYPEAWARE=true eslint --max-warnings=0 .",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@angular/animations": "~20.3.32",
@@ -43,6 +44,7 @@
     "@angular/compiler-cli": "~20.3.32",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@playwright/test": "^1.66.1",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^22.0.0",
     "angular-eslint": "^20.7.0",
