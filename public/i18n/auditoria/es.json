@@ -34,6 +34,7 @@
     "direccionIp": "Dirección IP"
   },
   "acciones": {
+    "VENTA_LOTE_OMITIDO": "Venta sin usar el lote que vencía primero",
     "VENTA_ANULAR": "Venta anulada",
     "DEVOLUCION_PROCESAR": "Devolución procesada",
     "STOCK_AJUSTAR": "Stock ajustado",

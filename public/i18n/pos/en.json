@@ -237,7 +237,11 @@
     "rucError": "Enter a valid 11-digit RUC",
     "razonSocialError": "Enter the legal name",
     "productoNuevo": "Sell a new product",
-    "sinControlStock": "Stock not tracked"
+    "sinControlStock": "Stock not tracked",
+    "vence": "Expires:",
+    "porVencer": "Expiring soon",
+    "loteAnterior": "Batch {{lote}} expires earlier ({{fecha}}).",
+    "usarLote": "Use that batch"
   },
   "comprobante": {
     "sunatEnviando": "Sending the receipt to SUNAT…",

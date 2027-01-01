@@ -35,6 +35,7 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { AuthService } from '@core/auth/auth.service';
 import { POS_DRAFT_PREFIX, userStorageKey } from '@core/auth/user-storage';
 import { VentaService } from '../services/venta.service';
+import { loteQueVenceAntes, porVencer } from '../utils/lote-vencimiento.util';
 import { calcularVuelto, roundMoney } from '../utils/vuelto.util';
 import {
   CreateVentaRequest,
@@ -259,6 +260,12 @@ export class NuevaVentaComponent implements OnInit {
   readonly selectedMedicamentoId = signal<string | null>(null);
   readonly loteOptions = signal<LoteDisponibleVenta[]>([]);
   readonly selectedLote = signal<LoteDisponibleVenta | null>(null);
+  // Warns, never blocks: at the counter the older lot is not always at hand
+  readonly loteAnterior = computed(() => {
+    const elegido = this.selectedLote();
+    return elegido ? loteQueVenceAntes(this.loteOptions(), elegido) : null;
+  });
+  readonly porVencer = porVencer;
   readonly addForm = this.fb.group({ cantidad: [1], precio: [0] });
   readonly presentacionOptions = signal<PresentacionProductoVenta[]>([]);
   // '' (not null) marks "unidad base": mat-select's option-matching skips options whose value is null/undefined,

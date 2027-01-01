@@ -168,7 +168,7 @@
     "precioPresentacionLabel": "Precio de la Presentación (S/)",
     "clienteTitle": "Datos del Cliente",
     "clienteEventual": "Cliente Eventual (Público General)",
-    "clienteSearchPlaceholder": "Buscar paciente por nombre o documento...",
+    "clienteSearchPlaceholder": "Nombre o documento",
     "clienteAutocompleteNoResults": "Sin resultados",
     "recetaLabel": "Receta médica",
     "sinReceta": "Sin receta",
@@ -237,7 +237,11 @@
     "rucError": "Ingresa un RUC válido de 11 dígitos",
     "razonSocialError": "Ingresa la razón social",
     "productoNuevo": "Vender un producto nuevo",
-    "sinControlStock": "Sin control de stock"
+    "sinControlStock": "Sin control de stock",
+    "vence": "Vence:",
+    "porVencer": "Por vencer",
+    "loteAnterior": "El lote {{lote}} vence antes ({{fecha}}).",
+    "usarLote": "Usar ese lote"
   },
   "comprobante": {
     "sunatEnviando": "Enviando el comprobante a SUNAT…",

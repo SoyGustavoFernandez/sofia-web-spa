@@ -173,8 +173,15 @@
                           </div>
                           <div class="pos3-sugg-sub">
                             {{ t('checkout.stockAvailable') }}
-                            {{ lote.cantidadFisica }}
+                            {{ lote.cantidadFisica }} ·
+                            {{ t('checkout.vence') }}
+                            {{ lote.fechaCaducidad | date: 'dd/MM/yyyy' }}
                           </div>
+                          @if (porVencer(lote)) {
+                            <span class="pos3-por-vencer">{{
+                              t('checkout.porVencer')
+                            }}</span>
+                          }
                         }
                       </div>
                       <div class="pos3-sugg-add"><mat-icon>add</mat-icon></div>
@@ -189,6 +196,23 @@
                 @if (selectedLote(); as lote) {
                   <form [formGroup]="addForm" class="pos3-add-form">
                     <div class="pos3-add-title">{{ lote.productoNombre }}</div>
+                    @if (loteAnterior(); as anterior) {
+                      <div class="pos3-aviso-lote" data-testid="lote-anterior">
+                        <mat-icon>warning</mat-icon>
+                        <span>{{
+                          t('checkout.loteAnterior', {
+                            lote: anterior.numeroLote,
+                            fecha: anterior.fechaCaducidad | date: 'dd/MM/yyyy',
+                          })
+                        }}</span>
+                        <button
+                          mat-button
+                          type="button"
+                          (click)="selectLote(anterior)">
+                          {{ t('checkout.usarLote') }}
+                        </button>
+                      </div>
+                    }
                     @if (presentacionOptions().length > 0) {
                       <mat-form-field appearance="outline" class="w-100">
                         <mat-label>{{

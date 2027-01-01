@@ -34,6 +34,7 @@
     "direccionIp": "IP address"
   },
   "acciones": {
+    "VENTA_LOTE_OMITIDO": "Sale skipped the batch expiring first",
     "VENTA_ANULAR": "Sale voided",
     "DEVOLUCION_PROCESAR": "Return processed",
     "STOCK_AJUSTAR": "Stock adjusted",
