@@ -1,3 +1,5 @@
+@use 'src/assets/scss/variables' as *;
+
 $auth-dark: #063a64;
 $auth-accent: #046cb8;
 $auth-accent-soft: rgba(41, 121, 255, 0.12);
@@ -65,15 +67,10 @@ $auth-accent-soft: rgba(41, 121, 255, 0.12);
   gap: 12px;
   margin-bottom: 56px;
 
-  .logo-icon {
-    font-size: 2rem;
-    filter: drop-shadow(0 0 12px rgba(41, 121, 255, 0.6));
-  }
-
   .logo-text {
+    font-family: $font-display;
     font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
+    font-weight: 700;
     color: #fff;
   }
 }

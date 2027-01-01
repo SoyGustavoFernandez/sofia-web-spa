@@ -7,7 +7,7 @@ import { RouterModule } from '@angular/router';
   imports: [RouterModule],
   template: `
     <a [routerLink]="['/']" class="branding-link">
-      <span class="branding-icon">⚕</span>
+      <img class="branding-icon" src="/brand/sofia.svg" width="32" height="32" alt="" />
       <span class="branding-text">SOFIA</span>
     </a>
   `,
@@ -21,18 +21,14 @@ import { RouterModule } from '@angular/router';
     }
 
     .branding-icon {
-      font-size: 1.75rem;
-      line-height: 1;
-      color: var(--mat-sys-primary, #1976d2);
       flex-shrink: 0;
     }
 
     .branding-text {
       font-family: 'Space Grotesk', Inter, sans-serif;
       font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #063a64;
+      font-weight: 700;
+      color: #0a1f36;
       white-space: nowrap;
     }
   `],
