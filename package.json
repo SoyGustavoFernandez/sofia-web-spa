@@ -46,7 +46,7 @@
     "@commitlint/config-conventional": "^19.8.1",
     "@playwright/test": "^1.66.1",
     "@types/jasmine": "~5.1.0",
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.12",
     "angular-eslint": "^20.7.0",
     "eslint": "^9.39.3",
     "eslint-config-prettier": "^10.1.5",
