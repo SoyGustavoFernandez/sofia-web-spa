@@ -11,6 +11,7 @@ import { MedicamentoService } from '../../medicamentos/services/medicamento.serv
 import { PaginatedList, UnidadMedidaListItem } from '../../unidades-medida/models/unidad-medida.model';
 import { UnidadMedidaService } from '../../unidades-medida/services/unidad-medida.service';
 import { OnboardingService } from './services/onboarding.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const PRODUCTO_ERROR_KEYS: Record<string, string> = {
   'Medicamento.CodigoNacional.Duplicado': 'primerosPasos.producto.errors.codigoDuplicado',
@@ -28,7 +29,7 @@ const UNIDADES = { pageNumber: 1, pageSize: 100 };
   templateUrl: './primer-producto-dialog.component.html',
   styleUrl: './primer-producto-dialog.component.scss',
   providers: [provideTranslocoScope('primerosPasos')],
-  imports: [ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
+  imports: [ConfirmarDirective, ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
 })
 export class PrimerProductoDialogComponent implements OnInit {
   private readonly service = inject(OnboardingService);

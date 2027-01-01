@@ -688,7 +688,10 @@
                 <div class="pos3-card-header">
                   <mat-icon>vaccines</mat-icon>
                   <span>{{ t('checkout.servicioTitle') }}</span>
-                  <button class="pos3-link-clear" (click)="descartarAtencion()">
+                  <button
+                    class="pos3-link-clear"
+                    appConfirmar="descartar-atencion"
+                    (confirmado)="descartarAtencion()">
                     {{ t('checkout.descartarAtencion') }}
                   </button>
                 </div>
@@ -725,7 +728,10 @@
                 <mat-icon>shopping_cart</mat-icon>
                 <span>{{ t('checkout.cartTitle') }} · {{ cart().length }}</span>
                 @if (cart().length > 0) {
-                  <button class="pos3-link-clear" (click)="vaciarCarrito()">
+                  <button
+                    class="pos3-link-clear"
+                    appConfirmar="vaciar-carrito"
+                    (confirmado)="vaciarCarrito()">
                     {{ t('checkout.vaciarCart') }}
                   </button>
                 }
@@ -792,7 +798,8 @@
                       </div>
                       <button
                         class="pos3-cart-item-remove"
-                        (click)="quitarDelCarrito($index)">
+                        appConfirmar="quitar-carrito"
+                        (confirmado)="quitarDelCarrito($index)">
                         <mat-icon>close</mat-icon>
                       </button>
                     </div>
@@ -1008,7 +1015,10 @@
                           " />
                       }
                       @if (pagos().length > 1) {
-                        <div class="pos3-token-x" (click)="quitarPago($index)">
+                        <div
+                          class="pos3-token-x"
+                          appConfirmar="quitar-pago"
+                          (confirmado)="quitarPago($index)">
                           <mat-icon>close</mat-icon>
                         </div>
                       }
@@ -1048,7 +1058,9 @@
                 <button
                   class="pos3-btn-secondary"
                   [disabled]="!puedeGuardarPendiente()"
-                  (click)="guardarPendiente()">
+                  appConfirmar="guardar-pendiente"
+                  [confirmarSi]="puedeGuardarPendiente()"
+                  (confirmado)="guardarPendiente()">
                   @if (guardandoPendiente()) {
                     <mat-spinner diameter="16" />
                   } @else {

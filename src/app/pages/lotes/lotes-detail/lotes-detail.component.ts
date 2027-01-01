@@ -19,6 +19,7 @@ import { Lote } from '../models/lote.model';
 import { MedicamentoService } from '../../medicamentos/services/medicamento.service';
 import { MedicamentoListItem } from '../../medicamentos/models/medicamento.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 interface Ref {
   id: string;
@@ -34,7 +35,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './lotes-detail.component.html',
   providers: [provideTranslocoScope('lotes')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

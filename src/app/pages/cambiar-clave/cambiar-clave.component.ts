@@ -8,6 +8,7 @@ import { PageHeaderComponent, BreadcrumbItem } from '@shared/components/page-hea
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { AuthService } from '@core/auth/auth.service';
 import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Backend codes that have a specific message instead of the generic error
 const ERROR_KEYS: Record<string, string> = {
@@ -34,7 +35,7 @@ const passwordsValidator: ValidatorFn = (group: AbstractControl): ValidationErro
     .field-error { display: block; font-size: 12px; margin-top: -12px; }
   `],
   providers: [provideTranslocoScope('cambiar-clave')],
-  imports: [ReactiveFormsModule, TranslocoModule, MaterialModule, PageHeaderComponent],
+  imports: [ConfirmarDirective, ReactiveFormsModule, TranslocoModule, MaterialModule, PageHeaderComponent],
 })
 export class CambiarClaveComponent {
   private readonly fb = inject(FormBuilder);

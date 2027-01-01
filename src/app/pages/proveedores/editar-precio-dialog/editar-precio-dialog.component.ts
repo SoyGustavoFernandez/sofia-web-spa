@@ -16,6 +16,7 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { ProveedorService } from '../services/proveedor.service';
 import { PrecioProveedor } from '../models/proveedor.model';
 import { PRECIO_COMPRA_MAX } from '../precio-proveedor-dialog/precio-proveedor-dialog.component';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'PrecioProveedor.NotFound': 'proveedores.precios.editar.errors.no-existe',
@@ -27,7 +28,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './editar-precio-dialog.component.html',
   providers: [provideTranslocoScope('proveedores')],
-  imports: [
+  imports: [ConfirmarDirective, 
     ReactiveFormsModule,
     TranslocoModule,
     MatDialogModule,

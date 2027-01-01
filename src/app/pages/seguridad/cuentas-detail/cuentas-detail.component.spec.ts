@@ -16,6 +16,7 @@ import { CuentaDto } from '../models/cuenta.model';
 import { RolResponse } from '../../roles/models/rol.model';
 import { SucursalListItem } from '../../sucursales/models/sucursal.model';
 import { CuentasDetailComponent } from './cuentas-detail.component';
+import { aceptarConfirmaciones } from '@shared/testing/confirmacion-testing.providers';
 
 const BASE = `${environment.api.baseurl}/api/v1/cuentas`;
 
@@ -42,6 +43,7 @@ function cuenta(overrides: Partial<CuentaDto> = {}): CuentaDto {
 const ALL_PERMISSIONS = ['Seguridad:Leer', 'Seguridad:Actualizar', 'Seguridad:Eliminar', 'Seguridad:AsignarRoles'];
 
 function setup(permisos: string[] = ALL_PERMISSIONS, routeParams: Record<string, string> = { id: 'cta-1' }) {
+  aceptarConfirmaciones();
   TestBed.configureTestingModule({
     imports: [CuentasDetailComponent],
     providers: [

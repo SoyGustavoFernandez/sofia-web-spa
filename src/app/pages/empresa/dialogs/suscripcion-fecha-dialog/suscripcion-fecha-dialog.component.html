@@ -97,7 +97,9 @@
       color="primary"
       type="button"
       data-testid="confirmar"
-      (click)="confirmar()">
+      appConfirmar="suscripcion"
+      [confirmarSi]="form.valid"
+      (confirmado)="confirmar()">
       {{ 'actions.confirm' | transloco }}
     </button>
   </mat-dialog-actions>

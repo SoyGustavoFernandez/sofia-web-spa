@@ -30,7 +30,9 @@
     <button
       mat-flat-button
       color="primary"
-      (click)="aperturar()"
+      appConfirmar="abrir-caja"
+      [confirmarSi]="montoCtrl.valid"
+      (confirmado)="aperturar()"
       [disabled]="saving()">
       @if (saving()) {
         <mat-spinner diameter="18" />

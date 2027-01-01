@@ -15,13 +15,14 @@ import { toDateOnly } from '@shared/utils/date-only.util';
 import { EmpleadoService } from '../../empleados/services/empleado.service';
 import { Empleado } from '../../empleados/models/empleado.model';
 import { ActaDestruccionDatos } from '../models/cuarentena.model';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 @Component({
   selector: 'app-acta-destruccion-dialog',
   standalone: true,
   templateUrl: './acta-destruccion-dialog.component.html',
   providers: [provideTranslocoScope('cuarentena')],
-  imports: [
+  imports: [ConfirmarDirective, 
     ReactiveFormsModule,
     TranslocoModule,
     MatDialogModule,

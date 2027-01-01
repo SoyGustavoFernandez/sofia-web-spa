@@ -20,6 +20,7 @@ import { MedicamentoListItem } from '../../medicamentos/models/medicamento.model
 import { JerarquiaUoMService } from '../../jerarquias/services/jerarquia-uom.service';
 import { UnidadVendible } from '../../jerarquias/models/jerarquia-uom.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 interface Ref {
   id: string;
@@ -31,7 +32,7 @@ interface Ref {
   standalone: true,
   templateUrl: './presentaciones-venta-detail.component.html',
   providers: [provideTranslocoScope('presentaciones-venta')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

@@ -5,12 +5,13 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { MaterialModule } from '@shared/material.module';
 import { DatosTitular } from '@shared/models/legal.model';
 import { LegalService } from '@shared/services/legal.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Single record owned by the platform operator, published in the legal pages
 @Component({
   selector: 'app-datos-titular',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslocoModule, MaterialModule],
+  imports: [ConfirmarDirective, ReactiveFormsModule, TranslocoModule, MaterialModule],
   providers: [provideTranslocoScope('legal')],
   templateUrl: './datos-titular.component.html',
 })

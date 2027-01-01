@@ -10,11 +10,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
 import { AuthBrandPanelComponent } from '../auth-brand-panel/auth-brand-panel.component';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
-  imports: [
+  imports: [ConfirmarDirective, 
     RouterModule,
     ReactiveFormsModule,
     MatFormFieldModule,

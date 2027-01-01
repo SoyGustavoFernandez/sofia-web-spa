@@ -16,6 +16,7 @@ import {
 } from '../../models/sunat.model';
 import { FileOutputService } from '../../services/file-output.service';
 import { VentaSunatComponent } from './venta-sunat.component';
+import { aceptarConfirmaciones } from '@shared/testing/confirmacion-testing.providers';
 
 const API = `${environment.api.baseurl}/api/v1`;
 const ESTADO_URL = `${API}/ventas/venta-1/sunat`;
@@ -58,6 +59,7 @@ function setup(
     'ErrorNotifierService',
     ['showError', 'showSuccess']
   );
+  aceptarConfirmaciones();
   TestBed.configureTestingModule({
     imports: [VentaSunatComponent],
     providers: [

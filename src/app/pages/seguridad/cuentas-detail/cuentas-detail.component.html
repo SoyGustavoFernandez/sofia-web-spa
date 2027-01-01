@@ -80,7 +80,9 @@
             <button
               mat-flat-button
               color="primary"
-              (click)="save()"
+              appConfirmar="guardar"
+              [confirmarSi]="!isNew() || createForm.valid"
+              (confirmado)="save()"
               [disabled]="saving()">
               @if (saving()) {
                 <mat-spinner diameter="18" />
@@ -266,7 +268,9 @@
               <button
                 mat-flat-button
                 color="primary"
-                (click)="save()"
+                appConfirmar="guardar"
+                [confirmarSi]="!isNew() || createForm.valid"
+                (confirmado)="save()"
                 [disabled]="saving()">
                 @if (saving()) {
                   <mat-spinner diameter="18" />
@@ -344,7 +348,8 @@
                 [attr.aria-label]="t('sucursales.remove-tooltip')"
                 [matTooltip]="t('sucursales.remove-tooltip')"
                 [disabled]="removingSucursalId() === sucursal.id"
-                (click)="removeSucursal(sucursal.id)">
+                appConfirmar="quitar-sucursal"
+                (confirmado)="removeSucursal(sucursal.id)">
                 <mat-icon>delete</mat-icon>
               </button>
             }

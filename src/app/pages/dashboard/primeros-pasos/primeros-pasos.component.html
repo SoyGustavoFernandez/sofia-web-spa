@@ -25,7 +25,8 @@
             mat-button
             type="button"
             data-testid="ocultar-guia"
-            (click)="ocultar(true)">
+            appConfirmar="ocultar-guia"
+            (confirmado)="ocultar(true)">
             {{ t('ocultar') }}
           </button>
         </header>

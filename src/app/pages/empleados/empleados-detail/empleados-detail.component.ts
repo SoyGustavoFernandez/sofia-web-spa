@@ -24,6 +24,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
 import { SucursalService } from '../../sucursales/services/sucursal.service';
 import { SucursalListItem } from '../../sucursales/models/sucursal.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 interface Ref {
   id: string;
@@ -40,7 +41,7 @@ const DELETE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './empleados-detail.component.html',
   providers: [provideTranslocoScope('empleados')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

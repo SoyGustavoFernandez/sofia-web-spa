@@ -11,10 +11,12 @@ import {
   sumarMeses,
 } from './suscripcion-fecha-dialog.component';
 import { PlanSuscripcion } from '../../models/empresa.model';
+import { aceptarConfirmaciones } from '@shared/testing/confirmacion-testing.providers';
 
 function setup(fechaVencimiento: string, plan?: PlanSuscripcion) {
   const dialogRef = jasmine.createSpyObj<MatDialogRef<SuscripcionFechaDialogComponent, string>>('MatDialogRef', ['close']);
   const data: SuscripcionFechaDialogData = { titleKey: 'activarTitulo', messageKey: 'activarMensaje', empresa: 'Botica Sol', fechaVencimiento, plan };
+  aceptarConfirmaciones();
   TestBed.configureTestingModule({
     imports: [SuscripcionFechaDialogComponent],
     providers: [

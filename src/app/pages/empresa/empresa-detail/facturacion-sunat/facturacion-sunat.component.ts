@@ -13,6 +13,7 @@ import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { SUNAT_ERROR_KEYS } from '@shared/utils/sunat-error.util';
 import { ConfiguracionSunat } from '../../models/facturacion-sunat.model';
 import { FacturacionSunatService } from '../../services/facturacion-sunat.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // The API takes printable ASCII without spaces, up to 500 characters
 const SECRETO = [
@@ -25,7 +26,7 @@ const SECRETO = [
   standalone: true,
   templateUrl: './facturacion-sunat.component.html',
   providers: [provideTranslocoScope('empresa')],
-  imports: [CommonModule, ReactiveFormsModule, TranslocoModule, MaterialModule],
+  imports: [ConfirmarDirective, CommonModule, ReactiveFormsModule, TranslocoModule, MaterialModule],
 })
 export class FacturacionSunatComponent implements OnInit {
   private readonly fb = inject(FormBuilder);

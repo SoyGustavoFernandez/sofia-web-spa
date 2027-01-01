@@ -9,6 +9,7 @@ import { PageHeaderComponent } from '@shared/components/page-header/page-header.
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { planError } from '@shared/utils/plan-error.util';
 import { CargaMasivaConfig, PreviewResult, PreviewRowResult, SaveResult, ValidationError } from '@shared/models/carga-masiva.model';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Mirrors backend ImportLimits (upload/body size and row cap)
 export const MAX_UPLOAD_MB = 5;
@@ -38,7 +39,7 @@ export function cargaMasivaErrorKey(err: unknown): string | undefined {
   selector: 'app-carga-masiva-page',
   templateUrl: './carga-masiva-page.component.html',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent],
+  imports: [ConfirmarDirective, CommonModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent],
 })
 export class CargaMasivaPageComponent {
   // Required configuration input provided by the entity wrapper component

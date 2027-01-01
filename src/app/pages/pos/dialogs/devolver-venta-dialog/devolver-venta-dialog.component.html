@@ -160,7 +160,9 @@
     <button
       mat-flat-button
       color="primary"
-      (click)="onConfirm()"
+      appConfirmar="devolver-venta"
+      [confirmarSi]="form.valid && lineasForm.valid && hayCantidades()"
+      (confirmado)="onConfirm()"
       [disabled]="saving()">
       @if (saving()) {
         <mat-spinner diameter="18" />

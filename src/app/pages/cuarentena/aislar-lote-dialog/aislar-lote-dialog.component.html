@@ -35,7 +35,9 @@
       color="primary"
       data-testid="confirmar-aislar"
       [disabled]="saving()"
-      (click)="confirmar()">
+      appConfirmar="aislar"
+      [confirmarSi]="form.valid"
+      (confirmado)="confirmar()">
       {{ t('actions.aislar') }}
     </button>
   </mat-dialog-actions>

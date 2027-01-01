@@ -8,6 +8,7 @@ import { ConfiguracionPago, QR_ACCEPTED_TYPES, QR_MAX_BYTES } from '@shared/mode
 import { PagoSuscripcionService } from '@shared/services/pago-suscripcion.service';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { DatosTitularComponent } from '../datos-titular/datos-titular.component';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // API rejections of this screen that have a specific message; the validator and the entity name the same rule differently
 const SAVE_ERROR_KEYS: Record<string, string> = {
@@ -27,7 +28,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   templateUrl: './configuracion-pago.component.html',
   styleUrl: './configuracion-pago.component.scss',
   providers: [provideTranslocoScope('suscripcion')],
-  imports: [ReactiveFormsModule, TranslocoModule, MaterialModule, PageHeaderComponent, DatosTitularComponent],
+  imports: [ConfirmarDirective, ReactiveFormsModule, TranslocoModule, MaterialModule, PageHeaderComponent, DatosTitularComponent],
 })
 export class ConfiguracionPagoComponent implements OnInit {
   private readonly fb = inject(FormBuilder);

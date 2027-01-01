@@ -11,6 +11,7 @@ import { PrimerosPasos } from './models/onboarding.model';
 import { PrimerProductoDialogComponent } from './primer-producto-dialog.component';
 import { SerieBoletaDialogComponent } from './serie-boleta-dialog.component';
 import { OnboardingService } from './services/onboarding.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 export type PasoId = 'local' | 'serie' | 'producto' | 'caja' | 'venta';
 
@@ -45,7 +46,7 @@ function claveOculto(empresaId: string): string {
   templateUrl: './primeros-pasos.component.html',
   styleUrl: './primeros-pasos.component.scss',
   providers: [provideTranslocoScope('primerosPasos')],
-  imports: [RouterModule, MatButtonModule, MatIconModule, TranslocoModule],
+  imports: [ConfirmarDirective, RouterModule, MatButtonModule, MatIconModule, TranslocoModule],
 })
 export class PrimerosPasosComponent implements OnInit {
   private readonly auth = inject(AuthService);

@@ -24,6 +24,7 @@ const APERTURA_ERROR_KEYS: Record<string, string> = {
   'Concurrency.Conflict': 'errors.concurrencyConflict',
 };
 import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registro';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 @Component({
   selector: 'app-sesiones-detail',
@@ -36,7 +37,7 @@ import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registr
     .lote-option__sub { font-size: 0.8em; opacity: 0.65; }
   `],
   providers: [provideTranslocoScope('sesiones-caja')],
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective],
+  imports: [ConfirmarDirective, CommonModule, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective],
 })
 export class SesionesDetailComponent implements OnInit {
   private readonly fb = inject(FormBuilder);

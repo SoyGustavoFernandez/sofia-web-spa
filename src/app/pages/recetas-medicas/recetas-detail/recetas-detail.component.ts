@@ -20,6 +20,7 @@ import { ProfesionalSaludService } from '../../profesionales-salud/services/prof
 import { ProfesionalSaludListItem } from '../../profesionales-salud/models/profesional-salud.model';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Mirrors RecetaMedica.NumeroRecetaMaxLength in the backend
 const NUMERO_RECETA_MAX_LENGTH = 30;
@@ -46,7 +47,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './recetas-detail.component.html',
   providers: [provideTranslocoScope('recetas-medicas')],
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective],
+  imports: [ConfirmarDirective, CommonModule, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective],
 })
 export class RecetasDetailComponent implements OnInit {
   private readonly fb = inject(FormBuilder);

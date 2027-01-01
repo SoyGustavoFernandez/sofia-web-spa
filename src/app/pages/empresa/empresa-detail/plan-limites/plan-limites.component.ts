@@ -7,6 +7,7 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { EmpresaService } from '../../services/empresa.service';
 import { EmpresaDto, EstadoEmpresa } from '../../models/empresa.model';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const ERROR_KEYS: Record<string, string> = {
   'Empresa.Plan.LimitesRequeridos': 'empresa.suscripcion.errorLimitesRequeridos',
@@ -19,7 +20,7 @@ const ERROR_KEYS: Record<string, string> = {
   templateUrl: './plan-limites.component.html',
   styleUrl: './plan-limites.component.scss',
   providers: [provideTranslocoScope('empresa')],
-  imports: [ReactiveFormsModule, TranslocoModule, MaterialModule],
+  imports: [ConfirmarDirective, ReactiveFormsModule, TranslocoModule, MaterialModule],
 })
 export class PlanLimitesComponent {
   private readonly fb = inject(FormBuilder);

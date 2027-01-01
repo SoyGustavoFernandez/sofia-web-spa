@@ -27,7 +27,8 @@
             type="button"
             data-testid="analisis-ia-activar"
             [disabled]="!acepta() || guardando()"
-            (click)="configurar(true)">
+            appConfirmar="activar-ia"
+            (confirmado)="configurar(true)">
             {{ t('analisisIa.activate') }}
           </button>
         } @else {
@@ -42,7 +43,8 @@
           type="button"
           data-testid="analisis-ia-desactivar"
           [disabled]="guardando()"
-          (click)="configurar(false)">
+          appConfirmar="desactivar-ia"
+          (confirmado)="configurar(false)">
           {{ t('analisisIa.deactivate') }}
         </button>
       </div>

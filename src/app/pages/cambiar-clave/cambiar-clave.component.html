@@ -121,6 +121,9 @@
             mat-flat-button
             color="primary"
             type="submit"
+            appConfirmar="cambiar-clave"
+            [confirmarSi]="form.valid"
+            (confirmado)="save()"
             style="margin-left: 0.5rem"
             [disabled]="saving()">
             @if (saving()) {

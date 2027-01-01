@@ -64,7 +64,9 @@
       mat-flat-button
       color="primary"
       data-testid="confirmar-acta"
-      (click)="confirmar()">
+      appConfirmar="destruir"
+      [confirmarSi]="form.valid"
+      (confirmado)="confirmar()">
       {{ t('actions.destruir') }}
     </button>
   </mat-dialog-actions>

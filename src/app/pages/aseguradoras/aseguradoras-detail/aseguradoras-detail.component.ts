@@ -12,6 +12,7 @@ import { AseguradoraService } from '../services/aseguradora.service';
 import { AseguradoraDetail } from '../models/aseguradora.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'Aseguradora.Codigo.Duplicado': 'aseguradoras.detail.duplicate-code',
@@ -22,7 +23,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './aseguradoras-detail.component.html',
   providers: [provideTranslocoScope('aseguradoras')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

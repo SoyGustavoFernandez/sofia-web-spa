@@ -13,6 +13,7 @@ import { AuthService } from '@core/auth/auth.service';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
 import { AuthBrandPanelComponent } from '../auth-brand-panel/auth-brand-panel.component';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 export const RESET_PASSWORD_PATH = '/auth/reset-password';
 
@@ -29,7 +30,7 @@ const confirmationValidator: ValidatorFn = (group: AbstractControl): ValidationE
 @Component({
   selector: 'app-reset-password',
   standalone: true,
-  imports: [
+  imports: [ConfirmarDirective, 
     RouterModule,
     ReactiveFormsModule,
     MatFormFieldModule,

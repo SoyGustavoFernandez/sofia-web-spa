@@ -13,6 +13,7 @@ import { UnidadMedidaService } from '../services/unidad-medida.service';
 import { UnidadMedidaDetail } from '../models/unidad-medida.model';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'UnidadMedida.Codigo.Duplicado': 'unidadesMedida.detail.duplicate-codigo',
@@ -23,7 +24,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './unidades-medida-detail.component.html',
   providers: [provideTranslocoScope('unidadesMedida')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

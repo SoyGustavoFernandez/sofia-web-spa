@@ -13,6 +13,7 @@ import { EmpresaService } from '../services/empresa.service';
 import { AuthService } from '@core/auth/auth.service';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Mirrors the backend limits of the employee record created for the admin
 const NAME_MAX_LENGTH = 75;
@@ -30,7 +31,7 @@ const ERROR_KEYS: Record<string, string> = {
 @Component({
   selector: 'app-empresa-register',
   standalone: true,
-  imports: [
+  imports: [ConfirmarDirective, 
     RouterModule,
     ReactiveFormsModule,
     MatFormFieldModule,

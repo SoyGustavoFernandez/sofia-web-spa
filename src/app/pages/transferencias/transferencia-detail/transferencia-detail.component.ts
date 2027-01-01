@@ -29,6 +29,7 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { AuthService } from '@core/auth/auth.service';
 import { TransferenciaService } from '../services/transferencia.service';
 import { Opcion, Transferencia } from '../models/transferencia.model';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Backend error code -> key of transferencias.messages
 const MENSAJES_ERROR: Record<string, string> = {
@@ -55,7 +56,7 @@ const MENSAJES_ERROR: Record<string, string> = {
 
 @Component({
   standalone: true,
-  imports: [
+  imports: [ConfirmarDirective, 
     PageHeaderComponent,
     DatePipe,
     RouterLink,

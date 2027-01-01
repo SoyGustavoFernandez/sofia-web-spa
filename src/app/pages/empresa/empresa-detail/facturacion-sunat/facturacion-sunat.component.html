@@ -115,7 +115,9 @@
             type="button"
             data-testid="facturacion-guardar"
             [disabled]="guardando()"
-            (click)="guardar()">
+            appConfirmar="guardar"
+            [confirmarSi]="form.valid"
+            (confirmado)="guardar()">
             @if (guardando()) {
               <mat-spinner diameter="18" />
             } @else {

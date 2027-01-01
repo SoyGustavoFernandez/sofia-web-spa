@@ -174,6 +174,7 @@ import {
   ProductoNuevoDialogComponent,
   ProductoNuevoDialogData,
 } from '../dialogs/producto-nuevo-dialog/producto-nuevo-dialog.component';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 @Component({
   selector: 'app-nueva-venta',
@@ -184,7 +185,7 @@ import {
     provideTranslocoScope('pos'),
     provideTranslocoScope('recetas-medicas'),
   ],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

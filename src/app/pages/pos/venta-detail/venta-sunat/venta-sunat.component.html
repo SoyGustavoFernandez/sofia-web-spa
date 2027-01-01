@@ -120,7 +120,8 @@
                     type="button"
                     data-testid="sunat-reintentar"
                     [disabled]="ocupado()"
-                    (click)="reintentar(c)">
+                    appConfirmar="reintentar"
+                    (confirmado)="reintentar(c)">
                     {{ t('sunat.reintentar') }}
                   </button>
                 }

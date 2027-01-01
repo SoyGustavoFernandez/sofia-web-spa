@@ -20,6 +20,7 @@ import { Lote } from '../../lotes/models/lote.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 import { AuthService } from '@core/auth/auth.service';
 import { AislarLoteDialogComponent, AislarLoteDialogData } from '../../cuarentena/aislar-lote-dialog/aislar-lote-dialog.component';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 @Component({
   selector: 'app-stock-detail',
@@ -31,7 +32,7 @@ import { AislarLoteDialogComponent, AislarLoteDialogData } from '../../cuarenten
     .lote-option__producto { font-size: 0.8em; opacity: 0.65; }
   `],
   providers: [provideTranslocoScope('stock-por-sucursal')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

@@ -13,6 +13,7 @@ import { LaboratorioService } from '../services/laboratorio.service';
 import { LaboratorioDetail } from '../models/laboratorio.model';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'Laboratorio.NombreCompania.Duplicado': 'laboratorios.detail.duplicate-nombre',
@@ -24,7 +25,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './laboratorios-detail.component.html',
   providers: [provideTranslocoScope('laboratorios')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

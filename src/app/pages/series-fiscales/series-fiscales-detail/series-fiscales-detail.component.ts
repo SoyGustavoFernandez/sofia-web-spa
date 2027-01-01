@@ -29,6 +29,7 @@ import {
 import { SucursalService } from '../../sucursales/services/sucursal.service';
 import { SucursalListItem } from '../../sucursales/models/sucursal.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Backend business-rule codes that have a specific message instead of the generic save error
 const SAVE_ERROR_KEYS: Record<string, string> = {
@@ -55,7 +56,7 @@ const prefijoPorTipoValidator: ValidatorFn = (group: AbstractControl): Validatio
   templateUrl: './series-fiscales-detail.component.html',
   styleUrl: './series-fiscales-detail.component.scss',
   providers: [provideTranslocoScope('series-fiscales')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

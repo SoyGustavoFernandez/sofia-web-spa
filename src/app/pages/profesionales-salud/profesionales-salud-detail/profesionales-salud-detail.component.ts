@@ -13,6 +13,7 @@ import { ProfesionalSaludService } from '../services/profesional-salud.service';
 import { ProfesionalSaludDetail } from '../models/profesional-salud.model';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'ProfesionalSalud.NumeroRegistro.Duplicado': 'profesionalesSalud.detail.duplicate-registro',
@@ -23,7 +24,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './profesionales-salud-detail.component.html',
   providers: [provideTranslocoScope('profesionalesSalud')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

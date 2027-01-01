@@ -17,6 +17,7 @@ import {
 } from '@shared/models/afectacion-igv.model';
 import { PRECIO_MAXIMO, ServicioCatalogo } from '../models/servicio-catalogo.model';
 import { ServicioCatalogoService } from '../services/servicio-catalogo.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'ServicioCatalogo.Nombre.Duplicado': 'catalogoServicios.detail.duplicate-nombre',
@@ -33,7 +34,7 @@ const DELETE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './catalogo-servicios-detail.component.html',
   providers: [provideTranslocoScope('catalogo-servicios')],
-  imports: [ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective],
+  imports: [ConfirmarDirective, ReactiveFormsModule, RouterModule, TranslocoModule, MaterialModule, PageHeaderComponent, PermisoDirective],
 })
 export class CatalogoServiciosDetailComponent implements OnInit {
   private readonly router = inject(Router);

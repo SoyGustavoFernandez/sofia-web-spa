@@ -155,7 +155,9 @@
               color="primary"
               type="button"
               data-testid="guardar"
-              (click)="save()"
+              appConfirmar="guardar"
+              [confirmarSi]="form.valid"
+              (confirmado)="save()"
               [disabled]="saving()">
               @if (saving()) {
                 <mat-spinner diameter="18" />

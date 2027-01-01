@@ -14,6 +14,7 @@ import { MaterialModule } from '@shared/material.module';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { CuarentenaService } from '../services/cuarentena.service';
 import { cuarentenaErrorKey } from '../cuarentena-error.util';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 export interface AislarLoteDialogData {
   loteId: string;
@@ -27,7 +28,7 @@ export interface AislarLoteDialogData {
   standalone: true,
   templateUrl: './aislar-lote-dialog.component.html',
   providers: [provideTranslocoScope('cuarentena')],
-  imports: [
+  imports: [ConfirmarDirective, 
     ReactiveFormsModule,
     TranslocoModule,
     MatDialogModule,

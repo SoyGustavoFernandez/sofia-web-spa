@@ -152,7 +152,9 @@
             <button
               mat-flat-button
               color="primary"
-              (click)="save()"
+              appConfirmar="guardar"
+              [confirmarSi]="form.valid"
+              (confirmado)="save()"
               [disabled]="saving()">
               {{ 'actions.save' | transloco }}
             </button>

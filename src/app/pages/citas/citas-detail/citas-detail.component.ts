@@ -33,6 +33,7 @@ import { PacienteListItem } from '../../pacientes/models/paciente.model';
 import { PacienteService } from '../../pacientes/services/paciente.service';
 import { Cita, EstadoCita, unirFechaHora } from '../models/cita.model';
 import { CitaService } from '../services/cita.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'CitaServicio.FechaPasada': 'citas.detail.fecha-pasada',
@@ -45,7 +46,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './citas-detail.component.html',
   providers: [provideTranslocoScope('citas')],
-  imports: [
+  imports: [ConfirmarDirective, 
     ReactiveFormsModule,
     RouterModule,
     TranslocoModule,

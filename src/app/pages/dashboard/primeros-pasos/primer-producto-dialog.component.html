@@ -119,6 +119,9 @@
         mat-flat-button
         color="primary"
         type="submit"
+        appConfirmar="guardar"
+        [confirmarSi]="form.valid"
+        (confirmado)="guardar()"
         [disabled]="saving()">
         {{ t('guardar') }}
       </button>

@@ -47,7 +47,9 @@
           <button
             mat-flat-button
             color="primary"
-            (click)="aperturar()"
+            appConfirmar="abrir-caja"
+            [confirmarSi]="form.valid"
+            (confirmado)="aperturar()"
             [disabled]="saving()">
             @if (saving()) {
               <mat-spinner diameter="18" />
@@ -224,7 +226,9 @@
               <button
                 mat-flat-button
                 color="primary"
-                (click)="confirmarCierre()"
+                appConfirmar="cerrar-caja"
+                [confirmarSi]="cierreForm.valid"
+                (confirmado)="confirmarCierre()"
                 [disabled]="saving()">
                 @if (saving()) {
                   <mat-spinner diameter="18" />

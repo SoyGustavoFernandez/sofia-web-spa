@@ -358,5 +358,131 @@
     "bajaRechazada": "SUNAT rejected the receipt cancellation.",
     "bajaSinDocumento": "There is no registered document to cancel.",
     "bajaEstadoInesperado": "The cancellation ended in an unexpected state."
+  },
+  "confirmar": {
+    "guardar": {
+      "titulo": "Save",
+      "mensaje": "Save the changes?"
+    },
+    "limites": {
+      "titulo": "Change limits",
+      "mensaje": "Save the new plan limits?"
+    },
+    "lecturas": {
+      "titulo": "Add readings",
+      "mensaje": "Add these AI readings to the company?"
+    },
+    "suscripcion": {
+      "titulo": "Confirm subscription",
+      "mensaje": "Apply this date to the subscription?"
+    },
+    "registrar-empresa": {
+      "titulo": "Register company",
+      "mensaje": "Create the company with these details?"
+    },
+    "cambiar-clave": {
+      "titulo": "Change password",
+      "mensaje": "Change the password?"
+    },
+    "enviar-enlace": {
+      "titulo": "Recover password",
+      "mensaje": "Send the password reset link?"
+    },
+    "ocultar-guia": {
+      "titulo": "Hide guide",
+      "mensaje": "Hide the first steps?"
+    },
+    "destruir": {
+      "titulo": "Destroy lots",
+      "mensaje": "The lots will be written off as destroyed and cannot be recovered. Continue?"
+    },
+    "aislar": {
+      "titulo": "Quarantine",
+      "mensaje": "The lot will no longer be available for sale. Continue?"
+    },
+    "abrir-caja": {
+      "titulo": "Open drawer",
+      "mensaje": "Open the drawer with this opening amount?"
+    },
+    "cerrar-caja": {
+      "titulo": "Close drawer",
+      "mensaje": "A closed drawer cannot be reopened. Close it with the counted amount?"
+    },
+    "devolver-venta": {
+      "titulo": "Register return",
+      "mensaje": "Register the return of these products?"
+    },
+    "guardar-pendiente": {
+      "titulo": "Park sale",
+      "mensaje": "Save the sale to collect it later?"
+    },
+    "vaciar-carrito": {
+      "titulo": "Empty cart",
+      "mensaje": "Remove every product from the sale?"
+    },
+    "quitar-carrito": {
+      "titulo": "Remove product",
+      "mensaje": "Remove this product from the sale?"
+    },
+    "quitar-pago": {
+      "titulo": "Remove payment",
+      "mensaje": "Remove this payment method?"
+    },
+    "descartar-atencion": {
+      "titulo": "Discard visit",
+      "mensaje": "The current sale will be lost. Continue?"
+    },
+    "reintentar": {
+      "titulo": "Retry sending",
+      "mensaje": "Send the document to SUNAT again?"
+    },
+    "activar-ia": {
+      "titulo": "Enable AI analysis",
+      "mensaje": "Enable AI prescription analysis?"
+    },
+    "desactivar-ia": {
+      "titulo": "Disable AI analysis",
+      "mensaje": "Disable AI prescription analysis?"
+    },
+    "asignar-sucursal": {
+      "titulo": "Assign branch",
+      "mensaje": "Give this account access to the branch?"
+    },
+    "quitar-sucursal": {
+      "titulo": "Remove branch",
+      "mensaje": "Remove this account access to the branch?"
+    },
+    "quitar-linea": {
+      "titulo": "Remove product",
+      "mensaje": "Remove this product from the transfer?"
+    },
+    "quitar-lote": {
+      "titulo": "Remove lot",
+      "mensaje": "Remove this lot from the shipment?"
+    },
+    "retorno": {
+      "titulo": "Request return",
+      "mensaje": "Request the goods back?"
+    },
+    "despachar": {
+      "titulo": "Dispatch",
+      "mensaje": "The goods will leave this branch stock. Dispatch?"
+    },
+    "aceptar-transferencia": {
+      "titulo": "Accept transfer",
+      "mensaje": "Accept the transfer with these quantities?"
+    },
+    "recibir-transferencia": {
+      "titulo": "Receive transfer",
+      "mensaje": "Register the reception with these quantities?"
+    },
+    "cerrar-transferencia": {
+      "titulo": "Close transfer",
+      "mensaje": "Close the transfer? It cannot be reopened."
+    },
+    "importar": {
+      "titulo": "Import records",
+      "mensaje": "Save the valid rows of the file?"
+    }
   }
 }

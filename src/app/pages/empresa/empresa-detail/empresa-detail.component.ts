@@ -21,6 +21,7 @@ import {
   SuscripcionFechaResultado,
 } from '../dialogs/suscripcion-fecha-dialog/suscripcion-fecha-dialog.component';
 import { FacturacionSunatComponent } from './facturacion-sunat/facturacion-sunat.component';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Subscription rejections of the API that have a specific message
 const SUSCRIPCION_ERROR_KEYS: Record<string, string> = {
@@ -37,7 +38,7 @@ const SUSCRIPCION_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './empresa-detail.component.html',
   providers: [provideTranslocoScope('empresa')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

@@ -31,13 +31,14 @@ import { UnidadMedidaService } from '../../unidades-medida/services/unidad-medid
 import { UnidadMedidaListItem } from '../../unidades-medida/models/unidad-medida.model';
 import { PresentacionesVentaModalComponent } from '../../presentaciones-venta/presentaciones-venta-modal/presentaciones-venta-modal.component';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 @Component({
   selector: 'app-medicamentos-detail',
   standalone: true,
   templateUrl: './medicamentos-detail.component.html',
   providers: [provideTranslocoScope('medicamentos')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

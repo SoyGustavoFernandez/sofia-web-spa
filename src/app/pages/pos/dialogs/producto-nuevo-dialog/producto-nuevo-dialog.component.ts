@@ -13,6 +13,7 @@ import { DigemidCatalogoService } from '../../../digemid-catalogo/services/digem
 import { MedicamentoService } from '../../../medicamentos/services/medicamento.service';
 import { PaginatedList, UnidadMedidaListItem } from '../../../unidades-medida/models/unidad-medida.model';
 import { UnidadMedidaService } from '../../../unidades-medida/services/unidad-medida.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 export interface ProductoNuevoDialogData {
   nombre: string;
@@ -39,7 +40,7 @@ const CONDICIONES_PERMITIDAS = 2;
   standalone: true,
   templateUrl: './producto-nuevo-dialog.component.html',
   providers: [provideTranslocoScope('pos')],
-  imports: [ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
+  imports: [ConfirmarDirective, ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
 })
 export class ProductoNuevoDialogComponent implements OnInit {
   private readonly service = inject(OnboardingService);

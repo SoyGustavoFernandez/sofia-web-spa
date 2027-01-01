@@ -15,6 +15,7 @@ import { PacienteDetail } from '../models/paciente.model';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { TIPOS_DOCUMENTO_IDENTIDAD, documentoIdentidadValidator, tipoDocumentoKey } from '@shared/utils/tipo-documento.util';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'Paciente.DocIdentidadGub.Duplicado': 'pacientes.detail.duplicate-documento',
@@ -31,7 +32,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './pacientes-detail.component.html',
   providers: [provideTranslocoScope('pacientes')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

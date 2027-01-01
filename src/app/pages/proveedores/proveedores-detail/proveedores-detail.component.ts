@@ -16,6 +16,7 @@ import { PermisoDirective } from '@shared/directives/permiso.directive';
 import { PageEvent } from '@angular/material/paginator';
 import { EditarPrecioDialogComponent } from '../editar-precio-dialog/editar-precio-dialog.component';
 import { PrecioProveedorDialogComponent, PrecioProveedorDialogData } from '../precio-proveedor-dialog/precio-proveedor-dialog.component';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'Proveedor.TaxId.Duplicado': 'proveedores.detail.duplicate-tax-id',
@@ -27,7 +28,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './proveedores-detail.component.html',
   providers: [provideTranslocoScope('proveedores')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

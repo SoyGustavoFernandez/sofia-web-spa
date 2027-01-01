@@ -126,7 +126,8 @@
         <button
           mat-flat-button
           color="primary"
-          (click)="saveValid()"
+          appConfirmar="importar"
+          (confirmado)="saveValid()"
           [disabled]="saving() || validRows().length === 0">
           @if (saving()) {
             <mat-spinner diameter="18" />

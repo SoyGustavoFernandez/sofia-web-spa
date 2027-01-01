@@ -23,6 +23,7 @@ import { SUNAT_ERROR_KEYS } from '@shared/utils/sunat-error.util';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { planError } from '@shared/utils/plan-error.util';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SAVE_ERROR_KEYS: Record<string, string> = {
   'Sucursal.NumeroLicencia.Duplicado': 'sucursales.detail.duplicate-licencia',
@@ -35,7 +36,7 @@ const SAVE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './sucursales-detail.component.html',
   providers: [provideTranslocoScope('sucursales')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

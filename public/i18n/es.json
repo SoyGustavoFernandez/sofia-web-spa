@@ -358,5 +358,131 @@
     "bajaRechazada": "SUNAT rechazó la baja del comprobante.",
     "bajaSinDocumento": "No hay un documento registrado para dar de baja.",
     "bajaEstadoInesperado": "La baja quedó en un estado inesperado."
+  },
+  "confirmar": {
+    "guardar": {
+      "titulo": "Guardar",
+      "mensaje": "¿Guardar los cambios?"
+    },
+    "limites": {
+      "titulo": "Cambiar límites",
+      "mensaje": "¿Guardar los nuevos límites del plan?"
+    },
+    "lecturas": {
+      "titulo": "Agregar lecturas",
+      "mensaje": "¿Agregar estas lecturas de IA a la empresa?"
+    },
+    "suscripcion": {
+      "titulo": "Confirmar suscripción",
+      "mensaje": "¿Aplicar esta fecha a la suscripción?"
+    },
+    "registrar-empresa": {
+      "titulo": "Registrar empresa",
+      "mensaje": "¿Crear la empresa con estos datos?"
+    },
+    "cambiar-clave": {
+      "titulo": "Cambiar contraseña",
+      "mensaje": "¿Cambiar la contraseña?"
+    },
+    "enviar-enlace": {
+      "titulo": "Recuperar contraseña",
+      "mensaje": "¿Enviar el enlace para restablecer la contraseña?"
+    },
+    "ocultar-guia": {
+      "titulo": "Ocultar guía",
+      "mensaje": "¿Ocultar los primeros pasos?"
+    },
+    "destruir": {
+      "titulo": "Destruir lotes",
+      "mensaje": "Los lotes se darán de baja como destruidos y no se podrán recuperar. ¿Continuar?"
+    },
+    "aislar": {
+      "titulo": "Aislar en cuarentena",
+      "mensaje": "El lote dejará de estar disponible para la venta. ¿Continuar?"
+    },
+    "abrir-caja": {
+      "titulo": "Abrir caja",
+      "mensaje": "¿Abrir la caja con este monto inicial?"
+    },
+    "cerrar-caja": {
+      "titulo": "Cerrar caja",
+      "mensaje": "Una caja cerrada no se puede volver a abrir. ¿Cerrarla con el monto contado?"
+    },
+    "devolver-venta": {
+      "titulo": "Registrar devolución",
+      "mensaje": "¿Registrar la devolución de estos productos?"
+    },
+    "guardar-pendiente": {
+      "titulo": "Guardar venta en espera",
+      "mensaje": "¿Guardar la venta para cobrarla después?"
+    },
+    "vaciar-carrito": {
+      "titulo": "Vaciar carrito",
+      "mensaje": "¿Quitar todos los productos de la venta?"
+    },
+    "quitar-carrito": {
+      "titulo": "Quitar producto",
+      "mensaje": "¿Quitar este producto de la venta?"
+    },
+    "quitar-pago": {
+      "titulo": "Quitar pago",
+      "mensaje": "¿Quitar esta forma de pago?"
+    },
+    "descartar-atencion": {
+      "titulo": "Descartar atención",
+      "mensaje": "Se perderá la venta en curso. ¿Continuar?"
+    },
+    "reintentar": {
+      "titulo": "Reintentar envío",
+      "mensaje": "¿Volver a enviar el comprobante a SUNAT?"
+    },
+    "activar-ia": {
+      "titulo": "Activar análisis con IA",
+      "mensaje": "¿Activar el análisis de recetas con IA?"
+    },
+    "desactivar-ia": {
+      "titulo": "Desactivar análisis con IA",
+      "mensaje": "¿Desactivar el análisis de recetas con IA?"
+    },
+    "asignar-sucursal": {
+      "titulo": "Asignar sucursal",
+      "mensaje": "¿Dar a esta cuenta acceso a la sucursal?"
+    },
+    "quitar-sucursal": {
+      "titulo": "Quitar sucursal",
+      "mensaje": "¿Quitar a esta cuenta el acceso a la sucursal?"
+    },
+    "quitar-linea": {
+      "titulo": "Quitar producto",
+      "mensaje": "¿Quitar este producto de la transferencia?"
+    },
+    "quitar-lote": {
+      "titulo": "Quitar lote",
+      "mensaje": "¿Quitar este lote del despacho?"
+    },
+    "retorno": {
+      "titulo": "Solicitar retorno",
+      "mensaje": "¿Solicitar el retorno de la mercadería?"
+    },
+    "despachar": {
+      "titulo": "Despachar",
+      "mensaje": "La mercadería saldrá del stock de la sede. ¿Despachar?"
+    },
+    "aceptar-transferencia": {
+      "titulo": "Aceptar transferencia",
+      "mensaje": "¿Aceptar la transferencia con estas cantidades?"
+    },
+    "recibir-transferencia": {
+      "titulo": "Recibir transferencia",
+      "mensaje": "¿Registrar la recepción con estas cantidades?"
+    },
+    "cerrar-transferencia": {
+      "titulo": "Cerrar transferencia",
+      "mensaje": "¿Cerrar la transferencia? No se podrá reabrir."
+    },
+    "importar": {
+      "titulo": "Importar registros",
+      "mensaje": "¿Guardar los registros válidos del archivo?"
+    }
   }
 }

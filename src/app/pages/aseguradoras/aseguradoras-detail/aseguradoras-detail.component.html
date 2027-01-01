@@ -69,7 +69,9 @@
               mat-flat-button
               color="primary"
               style="margin-left: 0.5rem"
-              (click)="save()"
+              appConfirmar="guardar"
+              [confirmarSi]="form.valid"
+              (confirmado)="save()"
               [disabled]="saving()">
               @if (saving()) {
                 <mat-spinner diameter="18" />

@@ -18,6 +18,7 @@ import { RolResponse, PermisoCatalogGroup, PermisoRolDto, SucursalRolItem } from
 import { buildMenuPreview } from '../models/menu-preview';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Backend business-rule codes that have a specific message instead of the generic save error
 const SAVE_ERROR_KEYS: Record<string, string> = {
@@ -37,7 +38,7 @@ const DELETE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './roles-detail.component.html',
   providers: [provideTranslocoScope('roles')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

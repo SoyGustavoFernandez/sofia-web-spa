@@ -85,7 +85,9 @@
           color="primary"
           type="button"
           data-testid="titular-guardar"
-          (click)="save()"
+          appConfirmar="guardar"
+          [confirmarSi]="form.valid"
+          (confirmado)="save()"
           [disabled]="saving()">
           {{ 'actions.save' | transloco }}
         </button>

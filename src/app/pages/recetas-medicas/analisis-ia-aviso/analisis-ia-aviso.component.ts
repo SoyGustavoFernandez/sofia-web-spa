@@ -11,6 +11,7 @@ import { MaterialModule } from '@shared/material.module';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { AnalisisRecetaIa } from '../models/receta-medica.model';
 import { RecetaMedicaService } from '../services/receta-medica.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Gate of the AI prescription reading: the company must accept that the image is sent to Google before anything can be analyzed
 @Component({
@@ -18,7 +19,7 @@ import { RecetaMedicaService } from '../services/receta-medica.service';
   standalone: true,
   templateUrl: './analisis-ia-aviso.component.html',
   styleUrl: './analisis-ia-aviso.component.scss',
-  imports: [TranslocoModule, MaterialModule],
+  imports: [ConfirmarDirective, TranslocoModule, MaterialModule],
 })
 export class AnalisisIaAvisoComponent implements OnInit {
   private readonly service = inject(RecetaMedicaService);

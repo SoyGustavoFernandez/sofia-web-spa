@@ -46,7 +46,9 @@
       type="button"
       data-testid="guardar-precio"
       [disabled]="saving()"
-      (click)="save()">
+      appConfirmar="guardar"
+      [confirmarSi]="form.valid"
+      (confirmado)="save()">
       {{ 'actions.save' | transloco }}
     </button>
   </mat-dialog-actions>

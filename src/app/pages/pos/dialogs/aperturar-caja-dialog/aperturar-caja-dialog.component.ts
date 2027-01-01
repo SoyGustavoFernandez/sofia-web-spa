@@ -8,6 +8,7 @@ import { MaterialModule } from '@shared/material.module';
 import { AuthService } from '@core/auth/auth.service';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { SesionCajaService } from '../../../sesiones-caja/services/sesion-caja.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Backend opening-rule codes that have a specific message instead of the generic opening error
 const APERTURA_ERROR_KEYS: Record<string, string> = {
@@ -20,7 +21,7 @@ const APERTURA_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './aperturar-caja-dialog.component.html',
   providers: [provideTranslocoScope('pos')],
-  imports: [CommonModule, ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
+  imports: [ConfirmarDirective, CommonModule, ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
 })
 export class AperturarCajaDialogComponent {
   private readonly authService = inject(AuthService);

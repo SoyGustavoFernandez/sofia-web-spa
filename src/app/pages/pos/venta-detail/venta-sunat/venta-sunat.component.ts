@@ -31,6 +31,7 @@ import {
 } from '../../models/sunat.model';
 import { FileOutputService } from '../../services/file-output.service';
 import { SunatService } from '../../services/sunat.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const ESTADO_ICONOS: Record<EstadoEnvioSunat, string> = {
   [EstadoEnvioSunat.Pendiente]: 'schedule',
@@ -64,7 +65,7 @@ const EXTENSIONES: Record<SunatArchivo, string> = { xml: 'xml', cdr: 'zip' };
   templateUrl: './venta-sunat.component.html',
   styleUrl: './venta-sunat.component.scss',
   providers: [provideTranslocoScope('pos')],
-  imports: [CommonModule, MaterialModule, TranslocoModule],
+  imports: [ConfirmarDirective, CommonModule, MaterialModule, TranslocoModule],
 })
 export class VentaSunatComponent implements OnInit {
   private readonly service = inject(SunatService);

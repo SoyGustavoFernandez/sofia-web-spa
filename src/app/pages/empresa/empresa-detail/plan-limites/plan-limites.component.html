@@ -91,7 +91,9 @@
             type="button"
             data-testid="guardar-limites"
             [disabled]="procesando()"
-            (click)="guardarLimites()">
+            appConfirmar="limites"
+            [confirmarSi]="form.valid"
+            (confirmado)="guardarLimites()">
             {{ t('guardarLimites') }}
           </button>
         </div>
@@ -114,7 +116,9 @@
           type="button"
           data-testid="agregar-lecturas"
           [disabled]="procesando()"
-          (click)="agregarLecturas()">
+          appConfirmar="lecturas"
+          [confirmarSi]="paquetes.valid"
+          (confirmado)="agregarLecturas()">
           {{ t('agregarLecturas') }}
         </button>
       </div>

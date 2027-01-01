@@ -7,6 +7,7 @@ import { MaterialModule } from '@shared/material.module';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { TipoComprobante } from '../../series-fiscales/models/serie-fiscal.model';
 import { SerieFiscalService } from '../../series-fiscales/services/serie-fiscal.service';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 const SERIE_ERROR_KEYS: Record<string, string> = {
   'SerieFiscal.PrefijoDuplicado': 'primerosPasos.serie.errors.prefijoDuplicado',
@@ -19,7 +20,7 @@ const SERIE_ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './serie-boleta-dialog.component.html',
   providers: [provideTranslocoScope('primerosPasos')],
-  imports: [ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
+  imports: [ConfirmarDirective, ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
 })
 export class SerieBoletaDialogComponent {
   private readonly service = inject(SerieFiscalService);

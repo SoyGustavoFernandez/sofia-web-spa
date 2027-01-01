@@ -11,6 +11,7 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { ProveedorService } from '../services/proveedor.service';
 import { MedicamentoService } from '../../medicamentos/services/medicamento.service';
 import { MedicamentoListItem } from '../../medicamentos/models/medicamento.model';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 export interface PrecioProveedorDialogData {
   proveedorId: string;
@@ -48,7 +49,7 @@ export function costoNeto(precioCompra: number, descuentoPorcentaje: number): nu
   standalone: true,
   templateUrl: './precio-proveedor-dialog.component.html',
   providers: [provideTranslocoScope('proveedores')],
-  imports: [CommonModule, ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
+  imports: [ConfirmarDirective, CommonModule, ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
 })
 export class PrecioProveedorDialogComponent {
   private readonly service = inject(ProveedorService);

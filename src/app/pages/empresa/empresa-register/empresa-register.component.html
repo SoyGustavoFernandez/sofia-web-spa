@@ -223,6 +223,9 @@
             mat-flat-button
             color="primary"
             type="submit"
+            appConfirmar="registrar-empresa"
+            [confirmarSi]="form.valid"
+            (confirmado)="submit()"
             class="submit-btn"
             [disabled]="submitting()">
             @if (submitting()) {

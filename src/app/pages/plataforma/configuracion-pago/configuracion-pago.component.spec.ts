@@ -8,6 +8,7 @@ import { ErrorNotifierService } from '@core/services/shared/error-notifier.servi
 import { ConfiguracionPago, QR_MAX_BYTES } from '@shared/models/pago-suscripcion.model';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
 import { ConfiguracionPagoComponent } from './configuracion-pago.component';
+import { aceptarConfirmaciones } from '@shared/testing/confirmacion-testing.providers';
 
 const URL = `${environment.api.baseurl}/api/v1/plataforma/pago`;
 const QR = 'data:image/png;base64,iVBORw0KGgo=';
@@ -16,6 +17,7 @@ const VACIA: ConfiguracionPago = { whatsappNumero: null, yapeNumero: null, instr
 
 function setup(inicial: ConfiguracionPago = GUARDADA) {
   const notifier = jasmine.createSpyObj<ErrorNotifierService>('ErrorNotifierService', ['showError', 'showSuccess', 'showServerError']);
+  aceptarConfirmaciones();
   TestBed.configureTestingModule({
     imports: [ConfiguracionPagoComponent],
     providers: [

@@ -24,6 +24,7 @@ import { MedicamentoListItem } from '../../medicamentos/models/medicamento.model
 import { UnidadMedidaService } from '../../unidades-medida/services/unidad-medida.service';
 import { UnidadMedidaListItem } from '../../unidades-medida/models/unidad-medida.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 interface Ref {
   id: string;
@@ -35,7 +36,7 @@ interface Ref {
   standalone: true,
   templateUrl: './jerarquias-detail.component.html',
   providers: [provideTranslocoScope('jerarquias')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

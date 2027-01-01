@@ -4,6 +4,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { TranslocoModule, provideTranslocoScope } from '@jsverse/transloco';
 import { MaterialModule } from '@shared/material.module';
 import { ActivarSuscripcionRequest, PlanSuscripcion } from '../../models/empresa.model';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 export interface SuscripcionFechaDialogData {
   // i18n keys under the empresa scope
@@ -46,7 +47,7 @@ export function finDelDiaIso(fecha: Date): string {
   standalone: true,
   templateUrl: './suscripcion-fecha-dialog.component.html',
   providers: [provideTranslocoScope('empresa')],
-  imports: [ReactiveFormsModule, TranslocoModule, MaterialModule],
+  imports: [ConfirmarDirective, ReactiveFormsModule, TranslocoModule, MaterialModule],
 })
 export class SuscripcionFechaDialogComponent {
   private readonly fb = inject(FormBuilder);

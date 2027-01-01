@@ -51,13 +51,14 @@ export function cantidadDevolvible(detalle: VentaDetalle): number {
   return Math.max(0, detalle.cantidad - detalle.cantidadDevuelta);
 }
 import { mensajeStockSinRegistro } from '@core/services/shared/stock-sin-registro';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 @Component({
   selector: 'app-devolver-venta-dialog',
   standalone: true,
   templateUrl: './devolver-venta-dialog.component.html',
   providers: [provideTranslocoScope('pos')],
-  imports: [CommonModule, ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
+  imports: [ConfirmarDirective, CommonModule, ReactiveFormsModule, MatDialogActions, MatDialogContent, MatDialogTitle, MaterialModule, TranslocoModule],
 })
 export class DevolverVentaDialogComponent {
   private readonly service = inject(VentaService);

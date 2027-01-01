@@ -20,6 +20,8 @@ import { SucursalListItem } from '../../sucursales/models/sucursal.model';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 import { planError } from '@shared/utils/plan-error.util';
 import { PASSWORD_VALIDATORS, hasPasswordRuleError } from '@shared/utils/password-rules.util';
+import { pedirConfirmacion } from '@shared/utils/confirmar.util';
+import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
 
 // Backend business-rule codes that have a specific message instead of the generic error
 const ERROR_KEYS: Record<string, string> = {
@@ -37,7 +39,7 @@ const ERROR_KEYS: Record<string, string> = {
   standalone: true,
   templateUrl: './cuentas-detail.component.html',
   providers: [provideTranslocoScope('cuentas')],
-  imports: [
+  imports: [ConfirmarDirective, 
     CommonModule,
     ReactiveFormsModule,
     RouterModule,
@@ -275,6 +277,15 @@ export class CuentasDetailComponent implements OnInit {
 
   onSucursalSelected(sucursal: SucursalListItem | null): void {
     if (!sucursal || !this.entityId) return;
+    pedirConfirmacion(
+      this.dialog,
+      this.transloco.translate('confirmar.asignar-sucursal.titulo'),
+      this.transloco.translate('confirmar.asignar-sucursal.mensaje'),
+    ).subscribe(() => this.asignarSucursal(sucursal));
+  }
+
+  private asignarSucursal(sucursal: SucursalListItem): void {
+    if (!this.entityId) return;
     this.assigningSucursal.set(true);
     this.service.assignSucursal(this.entityId, sucursal.id).subscribe({
       next: () => {
