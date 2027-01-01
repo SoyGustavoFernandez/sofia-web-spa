@@ -103,5 +103,26 @@
       "titulo": "Update prices",
       "mensaje": "Some costs differ from the order. Update this supplier's prices? Future sales will use the new cost."
     }
+  },
+  "reponer": {
+    "titulo": "To restock",
+    "ayuda": "Products whose stock, plus what is already ordered, reached the minimum. The default minimum is 10 units.",
+    "generar": "Create orders",
+    "definir": "Set a product's minimum",
+    "minimo": "Minimum",
+    "stock": "Stock",
+    "vendido": "Sold 30 days",
+    "pendiente": "On order",
+    "sugerido": "Order",
+    "sin-proveedor": "No supplier price",
+    "vacio": "Nothing to restock.",
+    "load-error": "The products could not be loaded",
+    "minimo-guardado": "Minimum saved",
+    "minimo-error": "The minimum could not be saved",
+    "minimo-invalido": "The minimum must be 0 or more",
+    "elegir-producto": "Choose a product and type its minimum",
+    "nada-marcado": "Select at least one product",
+    "generados": "Draft orders created: {{total}}",
+    "generar-error": "The orders could not be created"
   }
 }

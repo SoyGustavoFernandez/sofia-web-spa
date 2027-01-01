@@ -103,5 +103,26 @@
       "titulo": "Actualizar precios",
       "mensaje": "Algunos costos difieren de la orden. ¿Actualizar los precios de este proveedor? Las próximas ventas usarán el nuevo costo."
     }
+  },
+  "reponer": {
+    "titulo": "Por reponer",
+    "ayuda": "Productos cuyo stock, sumado a lo ya pedido, llegó al mínimo. El mínimo por defecto es 10 unidades.",
+    "generar": "Generar pedidos",
+    "definir": "Definir mínimo de un producto",
+    "minimo": "Mínimo",
+    "stock": "Stock",
+    "vendido": "Vendido 30 días",
+    "pendiente": "Ya pedido",
+    "sugerido": "Pedir",
+    "sin-proveedor": "Sin precio de proveedor",
+    "vacio": "No hay productos por reponer.",
+    "load-error": "No se pudieron cargar los productos",
+    "minimo-guardado": "Mínimo guardado",
+    "minimo-error": "No se pudo guardar el mínimo",
+    "minimo-invalido": "El mínimo debe ser 0 o más",
+    "elegir-producto": "Elige un producto y escribe su mínimo",
+    "nada-marcado": "Marca al menos un producto",
+    "generados": "Pedidos creados en borrador: {{total}}",
+    "generar-error": "No se pudieron generar los pedidos"
   }
 }

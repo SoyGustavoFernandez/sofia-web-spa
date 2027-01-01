@@ -94,3 +94,20 @@ export interface SugerenciaProducto {
   productoId: string;
   proveedores: ProveedorSugerido[];
 }
+
+export interface ProductoPorReponer {
+  productoId: string;
+  productoNombre: string;
+  unidad: string;
+  stock: number;
+  minimo: number;
+  vendido30Dias: number;
+  pendiente: number;
+  cantidadSugerida: number;
+  presentacionId: string | null;
+  presentacionDescripcion: string | null;
+  factorUnidadBase: number;
+  proveedorId: string | null;
+  proveedorNombre: string | null;
+  cumplimiento: number | null;
+}

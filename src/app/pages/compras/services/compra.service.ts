@@ -7,6 +7,7 @@ import {
   GuardarOrdenRequest,
   OrdenCompra,
   OrdenCompraResumen,
+  ProductoPorReponer,
   RecibirOrdenRequest,
   SugerenciaProducto,
 } from '../models/compra.model';
@@ -30,6 +31,18 @@ export class CompraService {
     let params = new HttpParams();
     for (const id of productoIds) params = params.append('productoIds', id);
     return this.http.get<SugerenciaProducto[]>(`${this.base}/sugerencias`, { params });
+  }
+
+  porReponer(sucursalId: string): Observable<ProductoPorReponer[]> {
+    return this.http.get<ProductoPorReponer[]>(`${this.base}/por-reponer`, { params: new HttpParams().set('sucursalId', sucursalId) });
+  }
+
+  generarPedidos(body: { sucursalId: string; productoIds: string[] }): Observable<string[]> {
+    return this.http.post<string[]>(`${this.base}/por-reponer/generar`, body);
+  }
+
+  guardarMinimo(body: { sucursalId: string; productoId: string; minimo: number }): Observable<void> {
+    return this.http.put<void>(`${this.base}/stock-minimo`, body);
   }
 
   create(body: GuardarOrdenRequest): Observable<string> {

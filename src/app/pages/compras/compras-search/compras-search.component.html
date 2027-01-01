@@ -18,15 +18,24 @@
             }
           </mat-select>
         </mat-form-field>
-        <button
-          *appPermiso="'Crear'"
-          mat-flat-button
-          color="primary"
-          data-testid="nueva-orden"
-          [routerLink]="['nueva']">
-          <mat-icon>add</mat-icon>
-          {{ t('search.nueva') }}
-        </button>
+        <div class="d-flex flex-wrap gap-2">
+          <button
+            mat-stroked-button
+            data-testid="por-reponer"
+            [routerLink]="['reponer']">
+            <mat-icon>inventory</mat-icon>
+            {{ t('reponer.titulo') }}
+          </button>
+          <button
+            *appPermiso="'Crear'"
+            mat-flat-button
+            color="primary"
+            data-testid="nueva-orden"
+            [routerLink]="['nueva']">
+            <mat-icon>add</mat-icon>
+            {{ t('search.nueva') }}
+          </button>
+        </div>
       </div>
     </div>
 

@@ -1,0 +1,77 @@
+.rp-ayuda {
+  margin: 0 0 16px;
+  color: #6b7280;
+}
+
+.rp-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rp-definir {
+  justify-content: flex-start;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.rp-producto {
+  flex: 1 1 260px;
+}
+
+.rp-cantidad {
+  width: 150px;
+}
+
+.sofia-table-container {
+  padding-bottom: 8px;
+}
+
+th.mat-mdc-header-cell {
+  white-space: nowrap;
+}
+
+th.mat-mdc-header-cell,
+td.mat-mdc-cell {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+td.mat-mdc-cell {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+th.rp-num,
+td.rp-num {
+  text-align: right;
+}
+
+.rp-nombre {
+  min-width: 160px;
+
+  small {
+    color: #6b7280;
+  }
+}
+
+.rp-input {
+  width: 72px;
+  padding: 6px 8px;
+  text-align: right;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.rp-sin {
+  color: #9a3412 !important;
+}
+
+.rp-vacio {
+  padding: 32px !important;
+  text-align: center;
+}

@@ -9,6 +9,10 @@ export const COMPRAS_ROUTES: Routes = [
   },
   { path: 'nueva', loadComponent: formulario },
   {
+    path: 'reponer',
+    loadComponent: () => import('./compras-reponer/compras-reponer.component').then(m => m.ComprasReponerComponent),
+  },
+  {
     path: ':id',
     loadComponent: () => import('./compras-detail/compras-detail.component').then(m => m.ComprasDetailComponent),
   },

@@ -1,0 +1,169 @@
+<ng-container *transloco="let t; scope: 'compras'; read: 'compras'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('reponer.titulo')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="true"
+      backRoute="/compras" />
+
+    <div class="sofia-filter-card">
+      <p class="rp-ayuda">{{ t('reponer.ayuda') }}</p>
+      <div class="rp-barra">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t('fields.sucursal') }}</mat-label>
+          <mat-select
+            [value]="sucursalId()"
+            (selectionChange)="elegirSucursal($event.value)">
+            @for (s of sucursales(); track s.id) {
+              <mat-option [value]="s.id">{{ s.nombre }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <button
+          *appPermiso="'Crear'"
+          mat-flat-button
+          color="primary"
+          data-testid="generar-pedidos"
+          [disabled]="generando() || marcados().size === 0"
+          (click)="generar()">
+          <mat-icon>add_shopping_cart</mat-icon>
+          {{ t('reponer.generar') }} ({{ marcados().size }})
+        </button>
+      </div>
+
+      @if (puedeEditarMinimo) {
+        <div class="rp-barra rp-definir">
+          <mat-form-field
+            appearance="outline"
+            subscriptSizing="dynamic"
+            class="rp-producto">
+            <mat-label>{{ t('reponer.definir') }}</mat-label>
+            <input matInput [formControl]="buscador" [matAutocomplete]="auto" />
+            <mat-autocomplete #auto="matAutocomplete" [displayWith]="nombre">
+              @for (m of opciones(); track m.id) {
+                <mat-option [value]="m">{{ m.nombreComercial }}</mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+          <mat-form-field
+            appearance="outline"
+            subscriptSizing="dynamic"
+            class="rp-cantidad">
+            <mat-label>{{ t('reponer.minimo') }}</mat-label>
+            <input matInput type="number" min="0" [formControl]="minimoNuevo" />
+          </mat-form-field>
+          <button mat-stroked-button (click)="definirMinimo()">
+            {{ 'actions.save' | transloco }}
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="sofia-results-card">
+      @if (loading()) {
+        <div class="d-flex justify-content-center p-4">
+          <mat-spinner diameter="40" />
+        </div>
+      }
+      <div class="sofia-table-container" [hidden]="loading()">
+        <table mat-table [dataSource]="items()">
+          <ng-container matColumnDef="marcar">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <mat-checkbox
+                [checked]="marcados().has(row.productoId)"
+                [disabled]="!row.proveedorId"
+                [aria-label]="row.productoNombre"
+                (change)="alternar(row.productoId)" />
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="producto">
+            <th mat-header-cell *matHeaderCellDef>
+              {{ t('fields.producto') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="rp-nombre">
+              <div>{{ row.productoNombre }}</div>
+              <small>{{ row.unidad }}</small>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="stock">
+            <th mat-header-cell *matHeaderCellDef class="rp-num">
+              {{ t('reponer.stock') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="rp-num">
+              {{ row.stock }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="minimo">
+            <th mat-header-cell *matHeaderCellDef class="rp-num">
+              {{ t('reponer.minimo') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="rp-num">
+              @if (puedeEditarMinimo) {
+                <input
+                  #minimo
+                  class="rp-input"
+                  type="number"
+                  min="0"
+                  [value]="row.minimo"
+                  [attr.aria-label]="t('reponer.minimo')"
+                  (change)="guardarMinimo(row.productoId, minimo.value)" />
+              } @else {
+                {{ row.minimo }}
+              }
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="vendido">
+            <th mat-header-cell *matHeaderCellDef class="rp-num">
+              {{ t('reponer.vendido') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="rp-num">
+              {{ row.vendido30Dias }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="pendiente">
+            <th mat-header-cell *matHeaderCellDef class="rp-num">
+              {{ t('reponer.pendiente') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="rp-num">
+              {{ row.pendiente }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="sugerido">
+            <th mat-header-cell *matHeaderCellDef class="rp-num">
+              {{ t('reponer.sugerido') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="rp-num">
+              <strong>{{ enCompra(row) }}</strong>
+              {{ row.presentacionDescripcion || row.unidad }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="proveedor">
+            <th mat-header-cell *matHeaderCellDef>
+              {{ t('fields.proveedor') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="rp-nombre">
+              @if (row.proveedorId) {
+                <div>{{ row.proveedorNombre }}</div>
+                <small>{{
+                  row.cumplimiento === null
+                    ? t('sin-historial')
+                    : row.cumplimiento + ' %'
+                }}</small>
+              } @else {
+                <small class="rp-sin">{{ t('reponer.sin-proveedor') }}</small>
+              }
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+          <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell rp-vacio" [attr.colspan]="columnas.length">
+              {{ t('reponer.vacio') }}
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</ng-container>
