@@ -65,16 +65,10 @@ $auth-accent-soft: rgba(41, 121, 255, 0.12);
   gap: 12px;
   margin-bottom: 56px;
 
-  .logo-icon {
-    color: #fff;
-    font-size: 2rem;
-    filter: drop-shadow(0 0 12px rgba(41, 121, 255, 0.6));
-  }
-
   .logo-text {
+    font-family: var(--font-display);
     font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
+    font-weight: 700;
     color: #fff;
   }
 }
