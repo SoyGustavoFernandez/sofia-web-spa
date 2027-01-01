@@ -1,0 +1,107 @@
+{
+  "title": "Órdenes de compra",
+  "sin-historial": "sin historial",
+  "estados": {
+    "Borrador": "Borrador",
+    "Enviada": "Enviada",
+    "RecibidaParcial": "Recibida parcial",
+    "Recibida": "Recibida",
+    "CerradaConFaltantes": "Cerrada con faltantes",
+    "Anulada": "Anulada"
+  },
+  "fields": {
+    "numero": "Número",
+    "fecha": "Fecha",
+    "proveedor": "Proveedor",
+    "sucursal": "Sucursal",
+    "entrega": "Entrega esperada",
+    "total": "Total esperado",
+    "estado": "Estado",
+    "notas": "Notas para el proveedor",
+    "producto": "Producto",
+    "unidad": "Unidad",
+    "cantidad": "Cantidad",
+    "recibido": "Recibido",
+    "costo": "Costo (S/)",
+    "subtotal": "Subtotal (S/)"
+  },
+  "search": {
+    "todos": "Todos",
+    "nueva": "Nueva orden",
+    "empty": "No hay órdenes de compra.",
+    "error": "Error al buscar las órdenes"
+  },
+  "form": {
+    "titulo-nueva": "Nueva orden de compra",
+    "titulo-editar": "Editar orden de compra",
+    "agregar-producto": "Buscar medicamento para agregar",
+    "sugerido": "Proveedor sugerido",
+    "usar": "Usar",
+    "unidad-base": "Unidad base",
+    "costo-auto": "Último precio",
+    "cantidad-invalida": "Debe ser mayor que 0",
+    "producto-repetido": "Ese producto ya está en la orden.",
+    "sin-lineas": "Agrega al menos un producto.",
+    "guardada": "Orden guardada",
+    "save-error": "No se pudo guardar la orden",
+    "load-error": "No se pudieron cargar los datos",
+    "datos": "Datos del pedido",
+    "vacio": "Busca un medicamento para empezar el pedido."
+  },
+  "detail": {
+    "titulo": "Orden de compra",
+    "pdf": "Descargar PDF",
+    "enviar": "Marcar como enviada",
+    "recibir": "Registrar recepción",
+    "cerrar": "Cerrar con faltantes",
+    "anular": "Anular",
+    "recepciones": "Recepciones",
+    "enviar-ok": "Orden marcada como enviada",
+    "anular-ok": "Orden anulada",
+    "cerrar-ok": "Orden cerrada",
+    "accion-error": "No se pudo completar la acción",
+    "load-error": "Error al cargar la orden",
+    "pdf-error": "No se pudo generar el PDF",
+    "precios-actualizados": "Precios del proveedor actualizados",
+    "precios-error": "No se pudieron actualizar los precios",
+    "productos": "Productos"
+  },
+  "recepcion": {
+    "titulo": "Recepción de",
+    "ayuda": "Anota lo que llegó. Deja en 0 lo que todavía no recibes.",
+    "documento": "Factura o guía",
+    "pedido": "Pedido",
+    "ya-recibido": "Ya recibido",
+    "lote": "Lote",
+    "vence": "Vence",
+    "quitar-lote": "Quitar lote",
+    "otro-lote": "Otro lote",
+    "confirmar": "Confirmar recepción",
+    "incompleta": "Completa cantidad, lote, vencimiento y costo de lo que recibiste.",
+    "guardada": "Recepción registrada y stock actualizado",
+    "save-error": "No se pudo registrar la recepción",
+    "errores": {
+      "caducidad-distinta": "Ese lote ya existe con otra fecha de vencimiento.",
+      "vencido": "No se puede recibir un lote vencido.",
+      "cuarentena": "Ese lote está en cuarentena.",
+      "estado": "La orden ya no admite recepciones. Recarga la página."
+    },
+    "falta": "Falta este dato",
+    "vencido": "Ya está vencido",
+    "completo": "Ya recibiste todo lo pedido de este producto. Si llegó más, igual puedes registrarlo."
+  },
+  "confirmar": {
+    "anular": {
+      "titulo": "Anular orden",
+      "mensaje": "La orden quedará anulada y no se podrá recuperar."
+    },
+    "cerrar": {
+      "titulo": "Cerrar con faltantes",
+      "mensaje": "Lo que no llegó ya no se recibirá y bajará el cumplimiento del proveedor."
+    },
+    "precios": {
+      "titulo": "Actualizar precios",
+      "mensaje": "Algunos costos difieren de la orden. ¿Actualizar los precios de este proveedor? Las próximas ventas usarán el nuevo costo."
+    }
+  }
+}

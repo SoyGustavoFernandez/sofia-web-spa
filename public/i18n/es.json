@@ -1,5 +1,6 @@
 {
   "nav": {
+    "compras": "Compras",
     "dashboard": "Dashboard",
     "empresa": "Empresa",
     "sucursales": "Sucursales",
@@ -34,6 +35,7 @@
     "auditoria": "Auditoría"
   },
   "breadcrumbs": {
+    "compras": "Compras",
     "home": "Inicio",
     "administracion": "Administración",
     "catalogos": "Catálogos",

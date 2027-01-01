@@ -1004,3 +1004,36 @@ button:not([disabled]) .iconify.icon-delete {
 .pos-print-receipt {
   display: none;
 }
+
+// Status pill shared by the purchase screens
+.sofia-estado {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #e5e7eb;
+  color: #374151;
+
+  &[data-estado='Enviada'] {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  &[data-estado='RecibidaParcial'] {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  &[data-estado='Recibida'] {
+    background: #dcfce7;
+    color: #166534;
+  }
+  &[data-estado='CerradaConFaltantes'] {
+    background: #ffedd5;
+    color: #9a3412;
+  }
+  &[data-estado='Anulada'] {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}

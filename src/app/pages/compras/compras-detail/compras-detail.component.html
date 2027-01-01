@@ -1,0 +1,201 @@
+<ng-container *transloco="let t; scope: 'compras'; read: 'compras'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('detail.titulo')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="true"
+      backRoute="/compras" />
+
+    @if (orden(); as o) {
+      <div class="sofia-detail-card">
+        <div class="oc-cabecera">
+          <div>
+            <div class="oc-titulo">
+              <h3 class="oc-numero">{{ o.numero }}</h3>
+              <span class="sofia-estado" [attr.data-estado]="o.estado">{{
+                t('estados.' + o.estado)
+              }}</span>
+            </div>
+            <div class="oc-etiqueta">
+              {{ t('fields.fecha') }}: {{ o.fecha | date: 'dd/MM/yyyy' }}
+            </div>
+          </div>
+          <div class="oc-acciones">
+            @if (o.estado !== 'Anulada') {
+              <button
+                mat-stroked-button
+                data-testid="pdf"
+                (click)="descargarPdf()">
+                <mat-icon>picture_as_pdf</mat-icon>
+                {{ t('detail.pdf') }}
+              </button>
+            }
+            @if (o.estado === 'Borrador') {
+              <button
+                *appPermiso="'Actualizar'"
+                mat-stroked-button
+                [routerLink]="['editar']">
+                <mat-icon>edit</mat-icon>
+                {{ 'actions.edit' | transloco }}
+              </button>
+              <button
+                *appPermiso="'Actualizar'"
+                mat-flat-button
+                color="primary"
+                data-testid="enviar"
+                [disabled]="working()"
+                (click)="enviar()">
+                <mat-icon>send</mat-icon>
+                {{ t('detail.enviar') }}
+              </button>
+            }
+            @if (o.estado === 'Enviada' || o.estado === 'RecibidaParcial') {
+              <button
+                *appPermiso="'Recibir'"
+                mat-stroked-button
+                data-testid="cerrar"
+                [disabled]="working()"
+                (click)="cerrar()">
+                {{ t('detail.cerrar') }}
+              </button>
+              <button
+                *appPermiso="'Recibir'"
+                mat-flat-button
+                color="primary"
+                data-testid="recibir"
+                (click)="recibir()">
+                <mat-icon>inventory_2</mat-icon>
+                {{ t('detail.recibir') }}
+              </button>
+            }
+            @if (o.estado === 'Borrador' || o.estado === 'Enviada') {
+              <button
+                *appPermiso="'Anular'"
+                mat-button
+                class="oc-anular"
+                data-testid="anular"
+                [disabled]="working()"
+                (click)="anular()">
+                {{ t('detail.anular') }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="oc-datos">
+          <div>
+            <div class="oc-etiqueta">{{ t('fields.proveedor') }}</div>
+            <div class="oc-valor">{{ o.proveedorNombre }}</div>
+          </div>
+          <div>
+            <div class="oc-etiqueta">{{ t('fields.sucursal') }}</div>
+            <div class="oc-valor">{{ o.sucursalNombre }}</div>
+          </div>
+          <div>
+            <div class="oc-etiqueta">{{ t('fields.entrega') }}</div>
+            <div class="oc-valor">
+              {{ (o.fechaEntregaEsperada | date: 'dd/MM/yyyy') || '—' }}
+            </div>
+          </div>
+          @if (o.notas) {
+            <div class="oc-notas">
+              <div class="oc-etiqueta">{{ t('fields.notas') }}</div>
+              <div class="oc-valor">{{ o.notas }}</div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="sofia-results-card">
+        <div class="sofia-results-header">
+          {{ t('detail.productos') }} ({{ o.lineas.length }})
+        </div>
+        <div class="sofia-table-container">
+          <table mat-table [dataSource]="o.lineas">
+            <ng-container matColumnDef="producto">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('fields.producto') }}
+              </th>
+              <td mat-cell *matCellDef="let l">{{ l.productoNombre }}</td>
+            </ng-container>
+            <ng-container matColumnDef="unidad">
+              <th mat-header-cell *matHeaderCellDef>
+                {{ t('fields.unidad') }}
+              </th>
+              <td mat-cell *matCellDef="let l">{{ l.unidadDescripcion }}</td>
+            </ng-container>
+            <ng-container matColumnDef="cantidad">
+              <th mat-header-cell *matHeaderCellDef class="oc-num">
+                {{ t('fields.cantidad') }}
+              </th>
+              <td mat-cell *matCellDef="let l" class="oc-num">
+                {{ l.cantidad }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="recibido">
+              <th mat-header-cell *matHeaderCellDef class="oc-num">
+                {{ t('fields.recibido') }}
+              </th>
+              <td mat-cell *matCellDef="let l" class="oc-num">
+                {{ l.cantidadRecibida }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="costo">
+              <th mat-header-cell *matHeaderCellDef class="oc-num">
+                {{ t('fields.costo') }}
+              </th>
+              <td mat-cell *matCellDef="let l" class="oc-num">
+                {{ l.costoUnitario | number: '1.2-4' }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="subtotal">
+              <th mat-header-cell *matHeaderCellDef class="oc-num">
+                {{ t('fields.subtotal') }}
+              </th>
+              <td mat-cell *matCellDef="let l" class="oc-num">
+                {{ l.cantidad * l.costoUnitario | number: '1.2-2' }}
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+            <tr mat-row *matRowDef="let l; columns: columnas"></tr>
+          </table>
+        </div>
+        <div class="oc-total">
+          <span class="oc-etiqueta">{{ t('fields.total') }}</span>
+          <strong>S/ {{ o.totalEsperado | number: '1.2-2' }}</strong>
+        </div>
+      </div>
+
+      @if (o.recepciones.length) {
+        <div class="sofia-results-card">
+          <div class="sofia-results-header">{{ t('detail.recepciones') }}</div>
+          @for (r of o.recepciones; track r.id) {
+            <div class="oc-recepcion">
+              <div class="oc-valor">
+                {{ r.fecha | date: 'dd/MM/yyyy HH:mm' }}
+                @if (r.documento) {
+                  · {{ r.documento }}
+                }
+              </div>
+              @for (l of r.lineas; track $index) {
+                <div class="oc-recibido">
+                  <span>{{ l.productoNombre }}</span>
+                  <span class="oc-etiqueta">
+                    {{ t('fields.cantidad') }}: {{ l.cantidad }} ·
+                    {{ t('recepcion.lote') }}: {{ l.numeroLote }} ·
+                    {{ t('recepcion.vence') }}:
+                    {{ l.fechaCaducidad | date: 'dd/MM/yyyy' }}
+                  </span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    } @else {
+      <div class="d-flex justify-content-center p-4">
+        <mat-spinner diameter="40" />
+      </div>
+    }
+  </div>
+</ng-container>

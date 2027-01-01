@@ -59,6 +59,9 @@ export class ProveedoresDetailComponent implements OnInit {
   readonly loadingPrecios = signal(false);
   readonly preciosColumns = ['producto', 'costo', 'plazo', 'minimo', 'desde', 'hasta', 'acciones'];
 
+  // Calculated by the server from closed purchase orders, so it is shown and never edited
+  readonly cumplimiento = signal<number | null>(null);
+
   private entityId: string | null = null;
   private snapshot: ProveedorDetail | null = null;
 
@@ -67,7 +70,6 @@ export class ProveedoresDetailComponent implements OnInit {
     taxId: ['', [Validators.required, Validators.pattern(/^\d{11}$/)]],
     terminosFinancieros: [null as string | null, [Validators.maxLength(100)]],
     calificacionEsg: [null as number | null, [Validators.min(0), Validators.max(100)]],
-    tasaCumplimiento: [100 as number, [Validators.required, Validators.min(0), Validators.max(100)]],
   });
 
   readonly breadcrumbs: BreadcrumbItem[] = [
@@ -137,12 +139,12 @@ export class ProveedoresDetailComponent implements OnInit {
     this.service.getById(this.entityId!).subscribe({
       next: data => {
         this.snapshot = data;
+        this.cumplimiento.set(data.tieneHistorial ? data.tasaCumplimiento : null);
         this.form.patchValue({
           razonSocial: data.razonSocial,
           taxId: data.taxId,
           terminosFinancieros: data.terminosFinancieros,
           calificacionEsg: data.calificacionEsg,
-          tasaCumplimiento: data.tasaCumplimiento,
         });
         this.loading.set(false);
       },
@@ -168,7 +170,6 @@ export class ProveedoresDetailComponent implements OnInit {
         taxId: this.snapshot?.taxId ?? '',
         terminosFinancieros: this.snapshot?.terminosFinancieros ?? null,
         calificacionEsg: this.snapshot?.calificacionEsg ?? null,
-        tasaCumplimiento: this.snapshot?.tasaCumplimiento ?? 100,
       });
       this.form.disable();
     }
@@ -180,14 +181,13 @@ export class ProveedoresDetailComponent implements OnInit {
       return;
     }
     this.saving.set(true);
-    const { razonSocial, taxId, terminosFinancieros, calificacionEsg, tasaCumplimiento } = this.form.value;
+    const { razonSocial, taxId, terminosFinancieros, calificacionEsg } = this.form.value;
     if (this.isNew()) {
       this.service.create({
         razonSocial: razonSocial!,
         taxId: taxId!,
         terminosFinancieros: terminosFinancieros ?? undefined,
         calificacionEsg: calificacionEsg ?? undefined,
-        tasaCumplimiento: tasaCumplimiento!,
       }).subscribe({
         next: () => {
           this.notifier.showSuccess(this.transloco.translate('proveedores.detail.save-success'));
@@ -206,7 +206,6 @@ export class ProveedoresDetailComponent implements OnInit {
         taxId: taxId!,
         terminosFinancieros: terminosFinancieros ?? undefined,
         calificacionEsg: calificacionEsg ?? undefined,
-        tasaCumplimiento: tasaCumplimiento!,
       }).subscribe({
         next: () => {
           this.notifier.showSuccess(this.transloco.translate('proveedores.detail.save-success'));
