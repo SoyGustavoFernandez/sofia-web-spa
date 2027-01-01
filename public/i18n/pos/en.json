@@ -416,6 +416,10 @@
     }
   },
   "descuentos": {
+    "confirmar-maximo": {
+      "titulo": "Change maximum discount",
+      "mensaje": "Set the maximum discount per line to {{maximo}} %?"
+    },
     "titulo": "Discounts by cashier",
     "boton": "Discounts",
     "desde": "From",

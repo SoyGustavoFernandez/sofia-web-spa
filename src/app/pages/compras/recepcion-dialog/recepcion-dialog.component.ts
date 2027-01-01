@@ -9,6 +9,8 @@ import { toLocalMidnightIso } from '@shared/utils/date-only.util';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { OrdenCompra, OrdenCompraLinea, RecibirOrdenRequest } from '../models/compra.model';
 import { CompraService } from '../services/compra.service';
+import { MatDialog } from '@angular/material/dialog';
+import { pedirConfirmacion } from '@shared/utils/confirmar.util';
 
 const ERRORES: Record<string, string> = {
   'OrdenCompra.Lote.CaducidadDistinta': 'compras.recepcion.errores.caducidad-distinta',
@@ -43,6 +45,7 @@ export class RecepcionDialogComponent {
   private readonly service = inject(CompraService);
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
+  private readonly dialog = inject(MatDialog);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly dialogRef = inject(MatDialogRef<RecepcionDialogComponent, RecibirOrdenRequest>);
   readonly orden = inject<OrdenCompra>(MAT_DIALOG_DATA);
@@ -62,7 +65,9 @@ export class RecepcionDialogComponent {
 
   // The last row of a product stays, so it can always be received
   quitarLote(grupo: Grupo, index: number): void {
-    if (grupo.filas.length > 1) grupo.filas.removeAt(index);
+    if (grupo.filas.length <= 1) return;
+    const fila = grupo.filas.at(index);
+    pedirConfirmacion(this.dialog, this.transloco.translate('compras.confirmar.quitar-lote.titulo'), this.transloco.translate('compras.confirmar.quitar-lote.mensaje')).subscribe(() => grupo.filas.removeAt(grupo.filas.controls.indexOf(fila)));
   }
 
   completo(linea: OrdenCompraLinea): boolean {
@@ -89,6 +94,10 @@ export class RecepcionDialogComponent {
       return;
     }
     const body: RecibirOrdenRequest = { documento: this.documento.value || null, lineas };
+    pedirConfirmacion(this.dialog, this.transloco.translate('compras.confirmar.recibir.titulo'), this.transloco.translate('compras.confirmar.recibir.mensaje')).subscribe(() => this.registrar(body));
+  }
+
+  private registrar(body: RecibirOrdenRequest): void {
     this.saving.set(true);
     this.service.recibir(this.orden.id, body).subscribe({
       next: () => {

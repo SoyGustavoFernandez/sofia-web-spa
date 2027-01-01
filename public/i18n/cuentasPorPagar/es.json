@@ -34,6 +34,12 @@
     "Transferencia": "Transferencia"
   },
   "pago": {
+    "disponible": "Efectivo en tu caja",
+    "sin-efectivo": "Tu caja no tiene tanto efectivo. Paga menos o desmarca la casilla si pagas con otro dinero.",
+    "de-caja": "Sacar el efectivo de mi caja abierta",
+    "sin-caja": "No tienes una caja abierta en esta sede: el pago no afectará ningún cierre.",
+    "caja-solo-hoy": "Solo los pagos con fecha de hoy salen de la caja.",
+    "desde-caja": "De caja",
     "titulo": "Pagos al proveedor",
     "monto": "Monto a pagar (S/)",
     "monto-invalido": "Mayor que 0 y no más que el saldo",
@@ -50,5 +56,15 @@
     "error": "No se pudo registrar el pago",
     "anulado-ok": "Pago anulado",
     "anular-error": "No se pudo anular el pago"
+  },
+  "confirmar": {
+    "pagar": {
+      "titulo": "Registrar pago",
+      "mensaje": "¿Registrar un pago de S/ {{monto}} en {{metodo}}?"
+    },
+    "anular": {
+      "titulo": "Anular pago",
+      "mensaje": "Se anulará el pago de S/ {{monto}} y la deuda volverá a subir. ¿Continuar?"
+    }
   }
 }

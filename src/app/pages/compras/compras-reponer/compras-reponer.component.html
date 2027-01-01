@@ -7,7 +7,6 @@
       backRoute="/compras" />
 
     <div class="sofia-filter-card">
-      <p class="rp-ayuda">{{ t('reponer.ayuda') }}</p>
       <div class="rp-barra">
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
           <mat-label>{{ t('fields.sucursal') }}</mat-label>
@@ -24,7 +23,9 @@
           mat-flat-button
           color="primary"
           data-testid="generar-pedidos"
-          [disabled]="generando() || marcados().size === 0"
+          [disabled]="
+            generando() || marcados().size === 0 || cambios().size > 0
+          "
           (click)="generar()">
           <mat-icon>add_shopping_cart</mat-icon>
           {{ t('reponer.generar') }} ({{ marcados().size }})
@@ -60,6 +61,25 @@
     </div>
 
     <div class="sofia-results-card">
+      @if (cambios().size) {
+        <div class="rp-pendientes">
+          <span>{{ t('reponer.sin-guardar') }}</span>
+          <div class="rp-acciones">
+            <button mat-button type="button" (click)="descartarCambios()">
+              {{ t('reponer.descartar') }}
+            </button>
+            <button
+              mat-flat-button
+              color="primary"
+              type="button"
+              data-testid="guardar-minimos"
+              [disabled]="guardando()"
+              (click)="guardarCambios()">
+              {{ t('reponer.guardar-cambios') }} ({{ cambios().size }})
+            </button>
+          </div>
+        </div>
+      }
       @if (loading()) {
         <div class="d-flex justify-content-center p-4">
           <mat-spinner diameter="40" />
@@ -105,9 +125,9 @@
                   class="rp-input"
                   type="number"
                   min="0"
-                  [value]="row.minimo"
+                  [value]="cambios().get(row.productoId) ?? row.minimo"
                   [attr.aria-label]="t('reponer.minimo')"
-                  (change)="guardarMinimo(row.productoId, minimo.value)" />
+                  (input)="anotarMinimo(row, minimo.value)" />
               } @else {
                 {{ row.minimo }}
               }

@@ -80,6 +80,34 @@
               <input matInput maxlength="100" formControlName="referencia" />
             </mat-form-field>
           </div>
+          @if (esEfectivo()) {
+            <div class="col-12">
+              @if (puedeSalirDeCaja()) {
+                <mat-checkbox formControlName="deCaja">{{
+                  t('pago.de-caja')
+                }}</mat-checkbox>
+                <p class="cp-etiqueta mb-0">
+                  {{ t('pago.disponible') }}: S/
+                  {{ efectivoCaja() | number: '1.2-2' }}
+                </p>
+                @if (faltaEfectivo()) {
+                  <p class="cp-falta" role="alert">
+                    {{ t('pago.sin-efectivo') }}
+                  </p>
+                }
+              } @else {
+                <p class="cp-etiqueta mb-0">
+                  {{
+                    t(
+                      d.efectivoCaja !== null
+                        ? 'pago.caja-solo-hoy'
+                        : 'pago.sin-caja'
+                    )
+                  }}
+                </p>
+              }
+            </div>
+          }
           <div class="col-12 d-flex justify-content-end">
             <button
               mat-flat-button
@@ -103,6 +131,9 @@
               <div class="cp-etiqueta">
                 {{ p.fecha | date: 'dd/MM/yyyy' }} ·
                 {{ t('metodos.' + p.metodo) }}
+                @if (p.deCaja) {
+                  · {{ t('pago.desde-caja') }}
+                }
                 @if (p.referencia) {
                   · {{ p.referencia }}
                 }

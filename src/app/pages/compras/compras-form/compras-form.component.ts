@@ -18,8 +18,10 @@ import { ProveedorListItem } from '../../proveedores/models/proveedor.model';
 import { ProveedorService } from '../../proveedores/services/proveedor.service';
 import { SucursalPermitida } from '../../sucursales/models/sucursal.model';
 import { SucursalService } from '../../sucursales/services/sucursal.service';
-import { OrdenCompraLinea, ProveedorSugerido } from '../models/compra.model';
+import { GuardarOrdenRequest, OrdenCompraLinea, ProveedorSugerido } from '../models/compra.model';
 import { CompraService } from '../services/compra.service';
+import { MatDialog } from '@angular/material/dialog';
+import { pedirConfirmacion } from '@shared/utils/confirmar.util';
 
 export type LineaForm = FormGroup<{
   productoId: FormControl<string>;
@@ -49,6 +51,7 @@ export class ComprasFormComponent implements OnInit {
   private readonly presentacionService = inject(PresentacionVentaService);
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
+  private readonly dialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly saving = signal(false);
@@ -117,7 +120,8 @@ export class ComprasFormComponent implements OnInit {
   }
 
   quitar(index: number): void {
-    this.lineas.removeAt(index);
+    const linea = this.lineas.at(index);
+    pedirConfirmacion(this.dialog, this.transloco.translate('compras.confirmar.quitar-linea.titulo'), this.transloco.translate('compras.confirmar.quitar-linea.mensaje', { producto: linea.controls.producto.value })).subscribe(() => this.lineas.removeAt(this.lineas.controls.indexOf(linea)));
   }
 
   mejor(productoId: string): ProveedorSugerido | null {
@@ -146,6 +150,10 @@ export class ComprasFormComponent implements OnInit {
         return { productoId: v.productoId, presentacionId: v.presentacionId, cantidad: v.cantidad!, costoUnitario: v.costoUnitario };
       }),
     };
+    pedirConfirmacion(this.dialog, this.transloco.translate('compras.confirmar.guardar.titulo'), this.transloco.translate('compras.confirmar.guardar.mensaje')).subscribe(() => this.enviarOrden(body));
+  }
+
+  private enviarOrden(body: GuardarOrdenRequest): void {
     this.saving.set(true);
     const id = this.ordenId;
     const peticion = id ? this.service.update(id, body).pipe(map(() => id)) : this.service.create(body);

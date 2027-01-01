@@ -93,6 +93,42 @@
     "completo": "You already received everything ordered for this product. If more arrived, you can still record it."
   },
   "confirmar": {
+    "enviar": {
+      "titulo": "Mark as sent",
+      "mensaje": "The order can no longer be edited. Mark it as sent to the supplier?"
+    },
+    "guardar": {
+      "titulo": "Save order",
+      "mensaje": "Save the purchase order?"
+    },
+    "quitar-linea": {
+      "titulo": "Remove product",
+      "mensaje": "Remove {{producto}} from the order?"
+    },
+    "quitar-lote": {
+      "titulo": "Remove lot",
+      "mensaje": "Remove this lot row?"
+    },
+    "recibir": {
+      "titulo": "Confirm reception",
+      "mensaje": "What you entered will be added to stock and owed to the supplier. Register the reception?"
+    },
+    "devolver": {
+      "titulo": "Confirm return",
+      "mensaje": "The goods will leave stock and lower the debt. Register the return?"
+    },
+    "guardar-minimos": {
+      "titulo": "Save minimums",
+      "mensaje": "Save the minimum stock of {{total}} product(s)?"
+    },
+    "descartar-minimos": {
+      "titulo": "Discard changes",
+      "mensaje": "The minimums you typed will be lost. Discard them?"
+    },
+    "generar": {
+      "titulo": "Generate orders",
+      "mensaje": "Draft orders will be created for {{total}} product(s). Continue?"
+    },
     "anular": {
       "titulo": "Void order",
       "mensaje": "The order will be voided and cannot be restored."
@@ -107,8 +143,10 @@
     }
   },
   "reponer": {
+    "guardar-cambios": "Save minimums",
+    "descartar": "Discard",
+    "sin-guardar": "Save or discard the minimums before generating orders",
     "titulo": "To restock",
-    "ayuda": "Products whose stock, plus what is already ordered, reached the minimum. The default minimum is 10 units.",
     "generar": "Create orders",
     "definir": "Set a product's minimum",
     "minimo": "Minimum",

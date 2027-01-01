@@ -97,7 +97,7 @@ export class ComprasDetailComponent implements OnInit {
   }
 
   enviar(): void {
-    this.ejecutar('enviar', this.service.enviar(this.id));
+    this.confirmar('enviar', () => this.ejecutar('enviar', this.service.enviar(this.id)));
   }
 
   anular(): void {

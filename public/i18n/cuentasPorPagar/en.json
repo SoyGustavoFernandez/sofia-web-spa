@@ -34,6 +34,12 @@
     "Transferencia": "Bank transfer"
   },
   "pago": {
+    "disponible": "Cash in your drawer",
+    "sin-efectivo": "Your drawer does not hold that much cash. Pay less, or untick the box if you pay with other money.",
+    "de-caja": "Take the cash from my open drawer",
+    "sin-caja": "You have no open drawer in this branch: the payment will not affect any cash count.",
+    "caja-solo-hoy": "Only today's payments come out of the drawer.",
+    "desde-caja": "From drawer",
     "titulo": "Supplier payments",
     "monto": "Amount to pay (S/)",
     "monto-invalido": "Above 0 and not over the balance",
@@ -50,5 +56,15 @@
     "error": "The payment could not be recorded",
     "anulado-ok": "Payment voided",
     "anular-error": "The payment could not be voided"
+  },
+  "confirmar": {
+    "pagar": {
+      "titulo": "Register payment",
+      "mensaje": "Register a payment of S/ {{monto}} by {{metodo}}?"
+    },
+    "anular": {
+      "titulo": "Void payment",
+      "mensaje": "The payment of S/ {{monto}} will be voided and the debt will go back up. Continue?"
+    }
   }
 }

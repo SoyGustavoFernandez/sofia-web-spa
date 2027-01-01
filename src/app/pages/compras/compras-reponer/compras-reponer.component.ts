@@ -9,13 +9,15 @@ import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsver
 import { BreadcrumbItem, PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { PermisoDirective } from '@shared/directives/permiso.directive';
 import { MaterialModule } from '@shared/material.module';
-import { catchError, debounceTime, distinctUntilChanged, map, of, switchMap } from 'rxjs';
+import { catchError, concatMap, debounceTime, distinctUntilChanged, from, map, of, switchMap, toArray } from 'rxjs';
 import { MedicamentoListItem } from '../../medicamentos/models/medicamento.model';
 import { MedicamentoService } from '../../medicamentos/services/medicamento.service';
 import { SucursalPermitida } from '../../sucursales/models/sucursal.model';
 import { SucursalService } from '../../sucursales/services/sucursal.service';
 import { ProductoPorReponer } from '../models/compra.model';
 import { CompraService } from '../services/compra.service';
+import { MatDialog } from '@angular/material/dialog';
+import { pedirConfirmacion } from '@shared/utils/confirmar.util';
 
 // The suggested quantity in the unit the order will use
 export function cantidadEnCompra(fila: ProductoPorReponer): number {
@@ -38,6 +40,7 @@ export class ComprasReponerComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
+  private readonly dialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly sucursales = signal<SucursalPermitida[]>([]);
@@ -45,6 +48,9 @@ export class ComprasReponerComponent implements OnInit {
   readonly items = signal<ProductoPorReponer[]>([]);
   readonly marcados = signal<ReadonlySet<string>>(new Set());
   readonly loading = signal(false);
+  readonly guardando = signal(false);
+  // Minimums typed in the table and not saved yet, by product
+  readonly cambios = signal<ReadonlyMap<string, string>>(new Map());
   readonly generando = signal(false);
   readonly opciones = signal<MedicamentoListItem[]>([]);
   readonly puedeEditarMinimo = this.auth.hasPermission('Inventarios', 'Actualizar');
@@ -89,6 +95,7 @@ export class ComprasReponerComponent implements OnInit {
   }
 
   elegirSucursal(id: string): void {
+    this.cambios.set(new Map());
     this.sucursalId.set(id);
     this.cargar();
   }
@@ -99,19 +106,20 @@ export class ComprasReponerComponent implements OnInit {
     this.marcados.set(marcados);
   }
 
-  guardarMinimo(productoId: string, valor: string): void {
-    const minimo = Number(valor);
-    if (valor.trim() === '' || !Number.isFinite(minimo) || minimo < 0) {
-      this.error('compras.reponer.minimo-invalido');
-      return;
-    }
-    this.service.guardarMinimo({ sucursalId: this.sucursalId(), productoId, minimo }).subscribe({
-      next: () => {
-        this.notifier.showSuccess(this.transloco.translate('compras.reponer.minimo-guardado'));
-        this.cargar();
-      },
-      error: () => this.error('compras.reponer.minimo-error'),
-    });
+  anotarMinimo(fila: ProductoPorReponer, valor: string): void {
+    const cambios = new Map(this.cambios());
+    if (valor === String(fila.minimo)) cambios.delete(fila.productoId);
+    else cambios.set(fila.productoId, valor);
+    this.cambios.set(cambios);
+  }
+
+  guardarCambios(): void {
+    const entradas = [...this.cambios()];
+    pedirConfirmacion(this.dialog, this.transloco.translate('compras.confirmar.guardar-minimos.titulo'), this.transloco.translate('compras.confirmar.guardar-minimos.mensaje', { total: entradas.length })).subscribe(() => this.guardar(entradas));
+  }
+
+  descartarCambios(): void {
+    pedirConfirmacion(this.dialog, this.transloco.translate('compras.confirmar.descartar-minimos.titulo'), this.transloco.translate('compras.confirmar.descartar-minimos.mensaje')).subscribe(() => this.cambios.set(new Map()));
   }
 
   definirMinimo(): void {
@@ -121,9 +129,12 @@ export class ComprasReponerComponent implements OnInit {
       this.error('compras.reponer.elegir-producto');
       return;
     }
-    this.guardarMinimo(producto.id, String(this.minimoNuevo.value));
-    this.buscador.setValue('');
-    this.minimoNuevo.reset();
+    const minimo = String(this.minimoNuevo.value);
+    pedirConfirmacion(this.dialog, this.transloco.translate('compras.confirmar.guardar-minimos.titulo'), this.transloco.translate('compras.confirmar.guardar-minimos.mensaje', { total: 1 })).subscribe(() => {
+      this.guardar([[producto.id, minimo]]);
+      this.buscador.setValue('');
+      this.minimoNuevo.reset();
+    });
   }
 
   generar(): void {
@@ -132,6 +143,10 @@ export class ComprasReponerComponent implements OnInit {
       this.error('compras.reponer.nada-marcado');
       return;
     }
+    pedirConfirmacion(this.dialog, this.transloco.translate('compras.confirmar.generar.titulo'), this.transloco.translate('compras.confirmar.generar.mensaje', { total: ids.length })).subscribe(() => this.pedir(ids));
+  }
+
+  private pedir(ids: string[]): void {
     this.generando.set(true);
     this.service.generarPedidos({ sucursalId: this.sucursalId(), productoIds: ids }).subscribe({
       next: ordenes => {
@@ -144,6 +159,34 @@ export class ComprasReponerComponent implements OnInit {
         this.cargar();
       },
     });
+  }
+
+  private guardar(entradas: [string, string][]): void {
+    if (entradas.some(([, valor]) => valor.trim() === '' || !(Number(valor) >= 0))) {
+      this.error('compras.reponer.minimo-invalido');
+      return;
+    }
+    const sucursalId = this.sucursalId();
+    this.guardando.set(true);
+    from(entradas)
+      .pipe(
+        concatMap(([productoId, valor]) => this.service.guardarMinimo({ sucursalId, productoId, minimo: Number(valor) })),
+        toArray(),
+      )
+      .subscribe({
+        next: () => {
+          this.guardando.set(false);
+          this.notifier.showSuccess(this.transloco.translate('compras.reponer.minimo-guardado'));
+          const cambios = new Map(this.cambios());
+          for (const [productoId] of entradas) cambios.delete(productoId);
+          this.cambios.set(cambios);
+          this.cargar();
+        },
+        error: () => {
+          this.guardando.set(false);
+          this.error('compras.reponer.minimo-error');
+        },
+      });
   }
 
   private cargar(): void {

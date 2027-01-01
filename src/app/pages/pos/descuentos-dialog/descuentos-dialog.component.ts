@@ -9,6 +9,8 @@ import { MaterialModule } from '@shared/material.module';
 import { toDateOnly } from '@shared/utils/date-only.util';
 import { ReporteDescuentos } from '../models/venta.model';
 import { VentaService } from '../services/venta.service';
+import { MatDialog } from '@angular/material/dialog';
+import { pedirConfirmacion } from '@shared/utils/confirmar.util';
 
 // What each cashier discounted in a period, and the company limit per line
 @Component({
@@ -24,6 +26,7 @@ export class DescuentosDialogComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
+  private readonly dialog = inject(MatDialog);
 
   readonly reporte = signal<ReporteDescuentos | null>(null);
   readonly puedeConfigurar = this.auth.hasPermission('Empresas', 'Actualizar');
@@ -53,7 +56,12 @@ export class DescuentosDialogComponent implements OnInit {
       this.maximo.markAsTouched();
       return;
     }
-    this.service.guardarDescuentoMaximo(this.maximo.value!).subscribe({
+    const maximo = this.maximo.value!;
+    pedirConfirmacion(this.dialog, this.transloco.translate('pos.descuentos.confirmar-maximo.titulo'), this.transloco.translate('pos.descuentos.confirmar-maximo.mensaje', { maximo })).subscribe(() => this.aplicarMaximo(maximo));
+  }
+
+  private aplicarMaximo(maximo: number): void {
+    this.service.guardarDescuentoMaximo(maximo).subscribe({
       next: () => this.notifier.showSuccess(this.transloco.translate('pos.descuentos.maximo-guardado')),
       error: () => this.notifier.showError(this.transloco.translate('pos.descuentos.maximo-error')),
     });

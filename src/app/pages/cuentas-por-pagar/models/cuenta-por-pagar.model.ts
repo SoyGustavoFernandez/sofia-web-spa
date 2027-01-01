@@ -22,11 +22,13 @@ export interface Pago {
   metodo: string;
   referencia: string | null;
   anulado: boolean;
+  deCaja: boolean;
 }
 
 export interface CuentaDetalle {
   cuenta: CuentaPorPagar;
   pagos: Pago[];
+  efectivoCaja: number | null;
 }
 
 export interface ResumenPorPagar {
@@ -40,6 +42,7 @@ export interface RegistrarPagoRequest {
   fecha: string;
   metodo: number;
   referencia: string | null;
+  descontarDeCaja: boolean;
 }
 
 // Same order as the backend MetodoPago enum

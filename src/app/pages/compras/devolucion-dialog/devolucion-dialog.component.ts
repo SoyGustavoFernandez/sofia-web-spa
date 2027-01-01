@@ -7,6 +7,8 @@ import { TranslocoModule, TranslocoService, provideTranslocoScope } from '@jsver
 import { MaterialModule } from '@shared/material.module';
 import { Devolvible, MOTIVOS_DEVOLUCION } from '../models/compra.model';
 import { CompraService } from '../services/compra.service';
+import { MatDialog } from '@angular/material/dialog';
+import { pedirConfirmacion } from '@shared/utils/confirmar.util';
 
 export interface DevolucionDialogData {
   ordenId: string;
@@ -26,6 +28,7 @@ export class DevolucionDialogComponent {
   private readonly service = inject(CompraService);
   private readonly transloco = inject(TranslocoService);
   private readonly notifier = inject(ErrorNotifierService);
+  private readonly dialog = inject(MatDialog);
   private readonly dialogRef = inject(MatDialogRef<DevolucionDialogComponent, boolean>);
   private readonly data = inject<DevolucionDialogData>(MAT_DIALOG_DATA);
 
@@ -47,6 +50,10 @@ export class DevolucionDialogComponent {
       this.notifier.showError(this.transloco.translate('compras.devolucion.incompleta'));
       return;
     }
+    pedirConfirmacion(this.dialog, this.transloco.translate('compras.confirmar.devolver.titulo'), this.transloco.translate('compras.confirmar.devolver.mensaje')).subscribe(() => this.registrar(lineas));
+  }
+
+  private registrar(lineas: { recepcionDetalleId: string; cantidadBase: number }[]): void {
     this.saving.set(true);
     this.service
       .devolver(this.data.ordenId, { motivo: this.motivo.value, notas: this.notas.value || null, lineas })

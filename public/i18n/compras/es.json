@@ -93,6 +93,42 @@
     "completo": "Ya recibiste todo lo pedido de este producto. Si llegó más, igual puedes registrarlo."
   },
   "confirmar": {
+    "enviar": {
+      "titulo": "Marcar como enviada",
+      "mensaje": "La orden ya no se podrá editar. ¿Marcarla como enviada al proveedor?"
+    },
+    "guardar": {
+      "titulo": "Guardar orden",
+      "mensaje": "¿Guardar la orden de compra?"
+    },
+    "quitar-linea": {
+      "titulo": "Quitar producto",
+      "mensaje": "¿Quitar {{producto}} de la orden?"
+    },
+    "quitar-lote": {
+      "titulo": "Quitar lote",
+      "mensaje": "¿Quitar esta fila de lote?"
+    },
+    "recibir": {
+      "titulo": "Confirmar recepción",
+      "mensaje": "Se sumará al stock lo que escribiste y se generará la deuda con el proveedor. ¿Registrar la recepción?"
+    },
+    "devolver": {
+      "titulo": "Confirmar devolución",
+      "mensaje": "La mercadería saldrá del stock y se descontará de la deuda. ¿Registrar la devolución?"
+    },
+    "guardar-minimos": {
+      "titulo": "Guardar mínimos",
+      "mensaje": "¿Guardar el stock mínimo de {{total}} producto(s)?"
+    },
+    "descartar-minimos": {
+      "titulo": "Descartar cambios",
+      "mensaje": "Se perderán los mínimos que escribiste sin guardar. ¿Descartarlos?"
+    },
+    "generar": {
+      "titulo": "Generar pedidos",
+      "mensaje": "Se crearán órdenes en borrador para {{total}} producto(s). ¿Continuar?"
+    },
     "anular": {
       "titulo": "Anular orden",
       "mensaje": "La orden quedará anulada y no se podrá recuperar."
@@ -107,8 +143,10 @@
     }
   },
   "reponer": {
+    "guardar-cambios": "Guardar mínimos",
+    "descartar": "Descartar",
+    "sin-guardar": "Guarda o descarta los mínimos antes de generar pedidos",
     "titulo": "Por reponer",
-    "ayuda": "Productos cuyo stock, sumado a lo ya pedido, llegó al mínimo. El mínimo por defecto es 10 unidades.",
     "generar": "Generar pedidos",
     "definir": "Definir mínimo de un producto",
     "minimo": "Mínimo",

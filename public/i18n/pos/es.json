@@ -416,6 +416,10 @@
     }
   },
   "descuentos": {
+    "confirmar-maximo": {
+      "titulo": "Cambiar descuento máximo",
+      "mensaje": "¿Dejar el descuento máximo por línea en {{maximo}} %?"
+    },
     "titulo": "Descuentos por cajero",
     "boton": "Descuentos",
     "desde": "Desde",

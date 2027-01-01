@@ -67,9 +67,8 @@ export class CuentasSearchComponent implements OnInit {
     this.dialog
       .open(PagoDialogComponent, { data: cuenta.id, width: '640px', maxWidth: '95vw' })
       .afterClosed()
-      .subscribe((cambiado?: boolean) => {
-        if (cambiado) this.recargar();
-      });
+      // Escape and a click outside close without a result, so the balance is read again however it closed
+      .subscribe(() => this.recargar());
   }
 
   private recargar(): void {
