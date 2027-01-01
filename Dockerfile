@@ -13,4 +13,7 @@ COPY --from=build --chown=nginx:nginx /app/dist/sofia-web-spa /usr/share/nginx/h
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --chmod=755 nginx/40-runtime-env.sh /docker-entrypoint.d/40-runtime-env.sh
 
+# Set to "noindex, nofollow" in environments that search engines must not show
+ENV ROBOTS_TAG="all"
+
 EXPOSE 8080

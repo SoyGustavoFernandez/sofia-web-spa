@@ -60,6 +60,8 @@ jobs:
       # QA keeps the resources created as UAT
       RESOURCE_GROUP: ${{ github.ref_name == 'main' && 'rg-sofia-prod' || 'rg-sofia-uat' }}
       WEB_APP: ${{ github.ref_name == 'main' && 'ca-sofia-web-prod' || 'ca-sofia-web' }}
+      # Search engines must not show QA
+      ROBOTS_TAG: ${{ github.ref_name == 'qa' && 'noindex, nofollow' || 'all' }}
     steps:
       - name: Log in to Azure
         uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
@@ -73,7 +75,7 @@ jobs:
         run: az extension add --name containerapp --yes --only-show-errors
 
       - name: Deploy sofia-web
-        run: az containerapp update --resource-group "$RESOURCE_GROUP" --name "$WEB_APP" --image "ghcr.io/soygustavofernandez/sofia-web:${{ github.sha }}" --output none
+        run: az containerapp update --resource-group "$RESOURCE_GROUP" --name "$WEB_APP" --image "ghcr.io/soygustavofernandez/sofia-web:${{ github.sha }}" --set-env-vars "ROBOTS_TAG=$ROBOTS_TAG" --output none
 
       - name: Check health
         run: |
