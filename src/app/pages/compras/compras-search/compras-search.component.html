@@ -1,0 +1,114 @@
+<ng-container *transloco="let t; scope: 'compras'; read: 'compras'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('title')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="false" />
+
+    <div class="sofia-filter-card">
+      <div class="d-flex justify-content-between align-items-center gap-3">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t('fields.estado') }}</mat-label>
+          <mat-select
+            [value]="estado()"
+            (selectionChange)="filtrar($event.value)">
+            <mat-option value="">{{ t('search.todos') }}</mat-option>
+            @for (e of estados; track e) {
+              <mat-option [value]="e">{{ t('estados.' + e) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <button
+          *appPermiso="'Crear'"
+          mat-flat-button
+          color="primary"
+          data-testid="nueva-orden"
+          [routerLink]="['nueva']">
+          <mat-icon>add</mat-icon>
+          {{ t('search.nueva') }}
+        </button>
+      </div>
+    </div>
+
+    <div class="sofia-results-card">
+      @if (loading()) {
+        <div class="d-flex justify-content-center p-4">
+          <mat-spinner diameter="40" />
+        </div>
+      }
+      <div class="sofia-table-container" [hidden]="loading()">
+        <table mat-table [dataSource]="items()">
+          <ng-container matColumnDef="numero">
+            <th mat-header-cell *matHeaderCellDef class="text-nowrap">
+              {{ t('fields.numero') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="text-nowrap">
+              <a [routerLink]="[row.id]" class="link-no-underline">{{
+                row.numero
+              }}</a>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="fecha">
+            <th mat-header-cell *matHeaderCellDef class="text-nowrap">
+              {{ t('fields.fecha') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="text-nowrap">
+              {{ row.fecha | date: 'dd/MM/yyyy' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="proveedor">
+            <th mat-header-cell *matHeaderCellDef class="text-nowrap">
+              {{ t('fields.proveedor') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="oc-proveedor">
+              <div>{{ row.proveedorNombre }}</div>
+              <small>{{ row.sucursalNombre }}</small>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="entrega">
+            <th mat-header-cell *matHeaderCellDef class="text-nowrap">
+              {{ t('fields.entrega') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="text-nowrap">
+              {{ (row.fechaEntregaEsperada | date: 'dd/MM/yyyy') || '—' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef class="text-nowrap">
+              {{ t('fields.total') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="text-nowrap">
+              S/ {{ row.totalEsperado | number: '1.2-2' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="estado">
+            <th mat-header-cell *matHeaderCellDef class="text-nowrap">
+              {{ t('fields.estado') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="text-nowrap">
+              <span class="sofia-estado" [attr.data-estado]="row.estado">{{
+                t('estados.' + row.estado)
+              }}</span>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          <tr class="mat-row" *matNoDataRow>
+            <td
+              class="mat-cell"
+              [attr.colspan]="displayedColumns.length"
+              style="text-align: center; padding: 2rem">
+              {{ t('search.empty') }}
+            </td>
+          </tr>
+        </table>
+      </div>
+      <mat-paginator
+        [length]="totalCount()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="[10, 25, 50]"
+        (page)="onPageChange($event)" />
+    </div>
+  </div>
+</ng-container>

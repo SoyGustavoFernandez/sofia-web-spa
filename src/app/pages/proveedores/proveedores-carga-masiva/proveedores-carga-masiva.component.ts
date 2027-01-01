@@ -31,7 +31,6 @@ export class ProveedoresCargaMasivaComponent {
       { key: 'taxId', label: 'fields.taxId', required: true },
       { key: 'terminosFinancieros', label: 'fields.terminosFinancieros', required: false },
       { key: 'calificacionEsg', label: 'fields.calificacionEsg', required: false },
-      { key: 'tasaCumplimiento', label: 'fields.tasaCumplimiento', required: true },
     ],
   }));
 }

@@ -1,0 +1,172 @@
+<ng-container *transloco="let t; scope: 'compras'; read: 'compras'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="ordenId ? t('form.titulo-editar') : t('form.titulo-nueva')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="true"
+      backRoute="/compras" />
+
+    <div class="sofia-detail-card">
+      <h4 class="oc-seccion">{{ t('form.datos') }}</h4>
+      <form [formGroup]="form" class="row g-3">
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.sucursal') }}</mat-label>
+            <mat-select formControlName="sucursalId">
+              @for (s of sucursales(); track s.id) {
+                <mat-option [value]="s.id">{{ s.nombre }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-md-5">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.proveedor') }}</mat-label>
+            <mat-select formControlName="proveedorId">
+              @for (p of proveedores(); track p.id) {
+                <mat-option [value]="p.id">
+                  {{ p.razonSocial }} ·
+                  {{
+                    p.tieneHistorial
+                      ? p.tasaCumplimiento + ' %'
+                      : t('sin-historial')
+                  }}
+                </mat-option>
+              }
+            </mat-select>
+            <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.entrega') }}</mat-label>
+            <input
+              matInput
+              [matDatepicker]="entrega"
+              formControlName="fechaEntregaEsperada" />
+            <mat-datepicker-toggle matIconSuffix [for]="entrega" />
+            <mat-datepicker #entrega />
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>{{ t('fields.notas') }}</mat-label>
+            <textarea
+              matInput
+              rows="2"
+              maxlength="500"
+              formControlName="notas"></textarea>
+          </mat-form-field>
+        </div>
+      </form>
+    </div>
+
+    <div class="sofia-detail-card">
+      <h4 class="oc-seccion">{{ t('detail.productos') }}</h4>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>{{ t('form.agregar-producto') }}</mat-label>
+        <input matInput [formControl]="buscador" [matAutocomplete]="auto" />
+        <mat-icon matSuffix>search</mat-icon>
+        <mat-autocomplete
+          #auto="matAutocomplete"
+          (optionSelected)="agregar($event.option.value)">
+          @for (m of opciones(); track m.id) {
+            <mat-option [value]="m">{{ m.nombreComercial }}</mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+
+      @for (linea of lineas.controls; track linea) {
+        @let productoId = linea.controls.productoId.value;
+        @let sugerido = mejor(productoId);
+        <div [formGroup]="linea" class="row g-2 align-items-start oc-linea">
+          <div class="col-12">
+            <strong>{{ linea.controls.producto.value }}</strong>
+            @if (sugerido) {
+              <div class="search-info-text">
+                {{ t('form.sugerido') }}: {{ sugerido.razonSocial }} ({{
+                  sugerido.cumplimiento === null
+                    ? t('sin-historial')
+                    : sugerido.cumplimiento + ' %'
+                }})
+                @if (sugerido.proveedorId !== form.controls.proveedorId.value) {
+                  <button
+                    mat-button
+                    type="button"
+                    data-testid="usar-sugerido"
+                    (click)="usarProveedor(sugerido.proveedorId)">
+                    {{ t('form.usar') }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+          <div class="col-md-5">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.unidad') }}</mat-label>
+              <mat-select formControlName="presentacionId">
+                <mat-option [value]="null">{{
+                  linea.controls.unidadBase.value || t('form.unidad-base')
+                }}</mat-option>
+                @for (p of presentaciones()[productoId]; track p.id) {
+                  <mat-option [value]="p.id">{{ p.descripcion }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-5 col-md-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.cantidad') }}</mat-label>
+              <input
+                matInput
+                type="number"
+                min="0"
+                formControlName="cantidad" />
+              <mat-error>{{ t('form.cantidad-invalida') }}</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-5 col-md-3">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('fields.costo') }}</mat-label>
+              <input
+                matInput
+                type="number"
+                min="0"
+                formControlName="costoUnitario"
+                [placeholder]="t('form.costo-auto')" />
+            </mat-form-field>
+          </div>
+          <div class="col-2 col-md-1">
+            <button
+              mat-icon-button
+              type="button"
+              [attr.aria-label]="'actions.delete' | transloco"
+              (click)="quitar($index)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (lineas.length === 0) {
+        <div class="oc-vacio">{{ t('form.vacio') }}</div>
+      }
+
+      <div class="sofia-detail-bottom-actions justify-content-end">
+        <button mat-button type="button" routerLink="/compras">
+          {{ 'actions.cancel' | transloco }}
+        </button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          data-testid="guardar-orden"
+          [disabled]="saving()"
+          (click)="guardar()">
+          {{ 'actions.save' | transloco }}
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-container>

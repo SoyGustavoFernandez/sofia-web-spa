@@ -12,6 +12,7 @@ export interface ProveedorListItem {
   terminosFinancieros: string | null;
   calificacionEsg: number | null;
   tasaCumplimiento: number;
+  tieneHistorial?: boolean;
 }
 
 export interface ProveedorDetail {
@@ -21,6 +22,7 @@ export interface ProveedorDetail {
   terminosFinancieros: string | null;
   calificacionEsg: number | null;
   tasaCumplimiento: number;
+  tieneHistorial?: boolean;
 }
 
 export interface CreateProveedorRequest {
@@ -28,7 +30,6 @@ export interface CreateProveedorRequest {
   taxId: string;
   terminosFinancieros?: string;
   calificacionEsg?: number;
-  tasaCumplimiento: number;
 }
 
 export interface UpdateProveedorRequest {
@@ -37,7 +38,6 @@ export interface UpdateProveedorRequest {
   taxId: string;
   terminosFinancieros?: string;
   calificacionEsg?: number;
-  tasaCumplimiento: number;
 }
 
 export interface SearchProveedorParams {

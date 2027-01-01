@@ -1,0 +1,20 @@
+// Room for the floating labels, which stick out above each field
+.oc-fila {
+  padding-top: 12px;
+}
+
+.oc-aviso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eaf2fb;
+  color: #1e40af;
+  font-size: 13px;
+
+  mat-icon {
+    flex-shrink: 0;
+  }
+}

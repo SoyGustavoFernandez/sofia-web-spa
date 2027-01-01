@@ -1,0 +1,107 @@
+{
+  "title": "Purchase orders",
+  "sin-historial": "no history",
+  "estados": {
+    "Borrador": "Draft",
+    "Enviada": "Sent",
+    "RecibidaParcial": "Partially received",
+    "Recibida": "Received",
+    "CerradaConFaltantes": "Closed with shortages",
+    "Anulada": "Voided"
+  },
+  "fields": {
+    "numero": "Number",
+    "fecha": "Date",
+    "proveedor": "Supplier",
+    "sucursal": "Branch",
+    "entrega": "Expected delivery",
+    "total": "Expected total",
+    "estado": "Status",
+    "notas": "Notes for the supplier",
+    "producto": "Product",
+    "unidad": "Unit",
+    "cantidad": "Quantity",
+    "recibido": "Received",
+    "costo": "Cost (S/)",
+    "subtotal": "Subtotal (S/)"
+  },
+  "search": {
+    "todos": "All",
+    "nueva": "New order",
+    "empty": "There are no purchase orders.",
+    "error": "Error searching orders"
+  },
+  "form": {
+    "titulo-nueva": "New purchase order",
+    "titulo-editar": "Edit purchase order",
+    "agregar-producto": "Search a medicine to add",
+    "sugerido": "Suggested supplier",
+    "usar": "Use",
+    "unidad-base": "Base unit",
+    "costo-auto": "Latest price",
+    "cantidad-invalida": "Must be greater than 0",
+    "producto-repetido": "That product is already in the order.",
+    "sin-lineas": "Add at least one product.",
+    "guardada": "Order saved",
+    "save-error": "The order could not be saved",
+    "load-error": "The data could not be loaded",
+    "datos": "Order details",
+    "vacio": "Search a medicine to start the order."
+  },
+  "detail": {
+    "titulo": "Purchase order",
+    "pdf": "Download PDF",
+    "enviar": "Mark as sent",
+    "recibir": "Record reception",
+    "cerrar": "Close with shortages",
+    "anular": "Void",
+    "recepciones": "Receptions",
+    "enviar-ok": "Order marked as sent",
+    "anular-ok": "Order voided",
+    "cerrar-ok": "Order closed",
+    "accion-error": "The action could not be completed",
+    "load-error": "Error loading the order",
+    "pdf-error": "The PDF could not be generated",
+    "precios-actualizados": "Supplier prices updated",
+    "precios-error": "Prices could not be updated",
+    "productos": "Products"
+  },
+  "recepcion": {
+    "titulo": "Reception of",
+    "ayuda": "Record what arrived. Leave 0 for what you have not received yet.",
+    "documento": "Invoice or delivery note",
+    "pedido": "Ordered",
+    "ya-recibido": "Already received",
+    "lote": "Batch",
+    "vence": "Expires",
+    "quitar-lote": "Remove batch",
+    "otro-lote": "Another batch",
+    "confirmar": "Confirm reception",
+    "incompleta": "Fill in quantity, batch, expiry and cost of what you received.",
+    "guardada": "Reception recorded and stock updated",
+    "save-error": "The reception could not be recorded",
+    "errores": {
+      "caducidad-distinta": "That batch already exists with another expiry date.",
+      "vencido": "An expired batch cannot be received.",
+      "cuarentena": "That batch is in quarantine.",
+      "estado": "The order no longer accepts receptions. Reload the page."
+    },
+    "falta": "Required",
+    "vencido": "Already expired",
+    "completo": "You already received everything ordered for this product. If more arrived, you can still record it."
+  },
+  "confirmar": {
+    "anular": {
+      "titulo": "Void order",
+      "mensaje": "The order will be voided and cannot be restored."
+    },
+    "cerrar": {
+      "titulo": "Close with shortages",
+      "mensaje": "What did not arrive will no longer be received and lowers the supplier's compliance."
+    },
+    "precios": {
+      "titulo": "Update prices",
+      "mensaje": "Some costs differ from the order. Update this supplier's prices? Future sales will use the new cost."
+    }
+  }
+}

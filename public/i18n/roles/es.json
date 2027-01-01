@@ -84,6 +84,7 @@
       "POS": "Sesiones de Caja",
       "PresentacionesVenta": "Presentaciones de Venta",
       "ProfesionalesSalud": "Profesionales de Salud",
+      "Compras": "Compras",
       "Proveedores": "Proveedores",
       "Recetas": "Recetas Médicas",
       "Seguridad": "Roles y Cuentas de Usuario",
@@ -116,6 +117,7 @@
       "ProcesarDevolucion": "Procesar devolución",
       "ProgramarDelivery": "Programar delivery",
       "RegistrarInmunizacion": "Registrar inmunización",
+      "Recibir": "Recibir",
       "RegistrarPrecioProveedor": "Registrar precio de proveedor"
     }
   }

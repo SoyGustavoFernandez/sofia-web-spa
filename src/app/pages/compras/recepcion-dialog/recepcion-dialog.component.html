@@ -1,0 +1,114 @@
+<ng-container *transloco="let t; scope: 'compras'; read: 'compras'">
+  <h2 mat-dialog-title>{{ t('recepcion.titulo') }} {{ orden.numero }}</h2>
+
+  <mat-dialog-content>
+    <p class="search-info-text">{{ t('recepcion.ayuda') }}</p>
+    <mat-form-field appearance="outline" class="w-100 mt-2">
+      <mat-label>{{ t('recepcion.documento') }}</mat-label>
+      <input matInput maxlength="50" [formControl]="documento" />
+    </mat-form-field>
+
+    @for (grupo of grupos; track grupo.linea.id) {
+      <div class="border-top pt-2">
+        <strong>{{ grupo.linea.productoNombre }}</strong>
+        <div class="search-info-text">
+          {{ grupo.linea.unidadDescripcion }} · {{ t('recepcion.pedido') }}:
+          {{ grupo.linea.cantidad }} · {{ t('recepcion.ya-recibido') }}:
+          {{ grupo.linea.cantidadRecibida }}
+        </div>
+        @if (completo(grupo.linea)) {
+          <div class="oc-aviso" data-testid="ya-recibido">
+            <mat-icon>info</mat-icon>
+            <span>{{ t('recepcion.completo') }}</span>
+          </div>
+        }
+        @for (fila of grupo.filas.controls; track fila) {
+          <div [formGroup]="fila" class="row g-2 oc-fila">
+            <div class="col-6 col-md-2">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>{{ t('fields.cantidad') }}</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  min="0"
+                  formControlName="cantidad" />
+                <mat-error>{{ t('recepcion.falta') }}</mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-6 col-md-3">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>{{ t('recepcion.lote') }}</mat-label>
+                <input matInput maxlength="100" formControlName="numeroLote" />
+                <mat-error>{{ t('recepcion.falta') }}</mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-12 col-md-4">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>{{ t('recepcion.vence') }}</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="vence"
+                  [min]="hoy"
+                  formControlName="fechaCaducidad" />
+                <mat-datepicker-toggle matIconSuffix [for]="vence" />
+                <mat-datepicker #vence />
+                <mat-error>
+                  @if (
+                    fila.controls.fechaCaducidad.hasError('matDatepickerMin')
+                  ) {
+                    {{ t('recepcion.vencido') }}
+                  } @else {
+                    {{ t('recepcion.falta') }}
+                  }
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-10 col-md-2">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>{{ t('fields.costo') }}</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  min="0"
+                  formControlName="costoUnitario" />
+                <mat-error>{{ t('recepcion.falta') }}</mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-2 col-md-1">
+              @if (grupo.filas.length > 1) {
+                <button
+                  mat-icon-button
+                  type="button"
+                  data-testid="quitar-lote"
+                  [attr.aria-label]="t('recepcion.quitar-lote')"
+                  [title]="t('recepcion.quitar-lote')"
+                  (click)="quitarLote(grupo, $index)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              }
+            </div>
+          </div>
+        }
+        <button mat-button type="button" (click)="agregarLote(grupo)">
+          <mat-icon>add</mat-icon>
+          {{ t('recepcion.otro-lote') }}
+        </button>
+      </div>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancelar()" [disabled]="saving()">
+      {{ 'actions.cancel' | transloco }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      data-testid="confirmar-recepcion"
+      [disabled]="saving()"
+      (click)="guardar()">
+      {{ t('recepcion.confirmar') }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

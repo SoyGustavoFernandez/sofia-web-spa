@@ -139,7 +139,13 @@
               <th mat-header-cell *matHeaderCellDef>
                 {{ t('table.tasaCumplimiento') }}
               </th>
-              <td mat-cell *matCellDef="let row">{{ row.tasaCumplimiento }}</td>
+              <td mat-cell *matCellDef="let row">
+                {{
+                  row.tieneHistorial
+                    ? row.tasaCumplimiento + ' %'
+                    : t('sin-historial')
+                }}
+              </td>
             </ng-container>
 
             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

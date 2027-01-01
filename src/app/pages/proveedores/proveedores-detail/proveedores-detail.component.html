@@ -61,18 +61,20 @@
             </mat-form-field>
           </div>
 
-          <div class="col-md-4">
-            <mat-form-field appearance="outline" class="w-100">
-              <mat-label>{{ t('fields.tasaCumplimiento') }}</mat-label>
-              <input
-                matInput
-                type="number"
-                formControlName="tasaCumplimiento"
-                min="0"
-                max="100" />
-              <mat-error>{{ 'general.errors.required' | transloco }}</mat-error>
-            </mat-form-field>
-          </div>
+          @if (!isNew()) {
+            <div class="col-md-4">
+              <div class="search-info-text">
+                {{ t('fields.tasaCumplimiento') }}
+              </div>
+              <strong data-testid="cumplimiento">
+                {{
+                  cumplimiento() === null
+                    ? t('sin-historial')
+                    : cumplimiento() + ' %'
+                }}
+              </strong>
+            </div>
+          }
 
           <div class="col-md-4">
             <mat-form-field appearance="outline" class="w-100">

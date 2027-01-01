@@ -113,6 +113,11 @@ export const navItems: NavItem[] = [
     children: [
       { navCap: 'breadcrumbs.inventario' },
       {
+        displayName: 'nav.compras',
+        iconName: 'solar:cart-large-2-line-duotone',
+        route: '/compras',
+      },
+      {
         displayName: 'nav.lotes',
         iconName: 'solar:box-line-duotone',
         route: '/lotes',
