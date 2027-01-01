@@ -151,6 +151,10 @@ export const appRoutes: Route[] = [
       },
       // Inventario
       {
+        path: 'cuentas-por-pagar',
+        loadChildren: () => import('./pages/cuentas-por-pagar/cuentas-por-pagar.routes').then(m => m.CUENTAS_POR_PAGAR_ROUTES),
+      },
+      {
         path: 'compras',
         loadChildren: () => import('./pages/compras/compras.routes').then(m => m.COMPRAS_ROUTES),
       },

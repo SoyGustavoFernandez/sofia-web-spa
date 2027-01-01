@@ -70,6 +70,7 @@ export class ProveedoresDetailComponent implements OnInit {
     taxId: ['', [Validators.required, Validators.pattern(/^\d{11}$/)]],
     terminosFinancieros: [null as string | null, [Validators.maxLength(100)]],
     calificacionEsg: [null as number | null, [Validators.min(0), Validators.max(100)]],
+    diasCredito: [0 as number, [Validators.required, Validators.min(0), Validators.max(365), Validators.pattern(/^\d+$/)]],
   });
 
   readonly breadcrumbs: BreadcrumbItem[] = [
@@ -145,6 +146,7 @@ export class ProveedoresDetailComponent implements OnInit {
           taxId: data.taxId,
           terminosFinancieros: data.terminosFinancieros,
           calificacionEsg: data.calificacionEsg,
+          diasCredito: data.diasCredito ?? 0,
         });
         this.loading.set(false);
       },
@@ -170,6 +172,7 @@ export class ProveedoresDetailComponent implements OnInit {
         taxId: this.snapshot?.taxId ?? '',
         terminosFinancieros: this.snapshot?.terminosFinancieros ?? null,
         calificacionEsg: this.snapshot?.calificacionEsg ?? null,
+        diasCredito: this.snapshot?.diasCredito ?? 0,
       });
       this.form.disable();
     }
@@ -181,13 +184,14 @@ export class ProveedoresDetailComponent implements OnInit {
       return;
     }
     this.saving.set(true);
-    const { razonSocial, taxId, terminosFinancieros, calificacionEsg } = this.form.value;
+    const { razonSocial, taxId, terminosFinancieros, calificacionEsg, diasCredito } = this.form.value;
     if (this.isNew()) {
       this.service.create({
         razonSocial: razonSocial!,
         taxId: taxId!,
         terminosFinancieros: terminosFinancieros ?? undefined,
         calificacionEsg: calificacionEsg ?? undefined,
+        diasCredito: diasCredito ?? 0,
       }).subscribe({
         next: () => {
           this.notifier.showSuccess(this.transloco.translate('proveedores.detail.save-success'));
@@ -206,6 +210,7 @@ export class ProveedoresDetailComponent implements OnInit {
         taxId: taxId!,
         terminosFinancieros: terminosFinancieros ?? undefined,
         calificacionEsg: calificacionEsg ?? undefined,
+        diasCredito: diasCredito ?? 0,
       }).subscribe({
         next: () => {
           this.notifier.showSuccess(this.transloco.translate('proveedores.detail.save-success'));

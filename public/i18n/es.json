@@ -1,5 +1,6 @@
 {
   "nav": {
+    "cuentasPorPagar": "Cuentas por pagar",
     "compras": "Compras",
     "dashboard": "Dashboard",
     "empresa": "Empresa",
@@ -35,6 +36,7 @@
     "auditoria": "Auditoría"
   },
   "breadcrumbs": {
+    "cuentasPorPagar": "Cuentas por pagar",
     "compras": "Compras",
     "home": "Inicio",
     "administracion": "Administración",

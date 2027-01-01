@@ -1037,3 +1037,18 @@ button:not([disabled]) .iconify.icon-delete {
     color: #991b1b;
   }
 }
+
+.sofia-estado {
+  &[data-estado='Pendiente'] {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  &[data-estado='Vencida'] {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  &[data-estado='Pagada'] {
+    background: #dcfce7;
+    color: #166534;
+  }
+}

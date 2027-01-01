@@ -95,7 +95,8 @@
     "delete-in-use": "No puedes eliminar este proveedor porque tiene precios u órdenes de compra registrados.",
     "delete-confirm-title": "Confirmar eliminación",
     "delete-confirm-message": "¿Estás seguro de que deseas eliminar este proveedor?",
-    "load-error": "Error al cargar el proveedor"
+    "load-error": "Error al cargar el proveedor",
+    "dias-rango": "Un número entero de 0 a 365"
   },
   "sin-historial": "sin historial",
   "fields": {
@@ -103,7 +104,8 @@
     "taxId": "RUC / Tax ID",
     "terminosFinancieros": "Términos Financieros",
     "calificacionEsg": "Calificación ESG",
-    "tasaCumplimiento": "Tasa de Cumplimiento"
+    "tasaCumplimiento": "Tasa de Cumplimiento",
+    "diasCredito": "Días de crédito"
   },
   "table": {
     "razonSocial": "Razón Social",

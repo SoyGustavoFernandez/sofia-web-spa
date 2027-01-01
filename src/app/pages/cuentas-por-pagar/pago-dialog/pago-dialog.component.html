@@ -1,0 +1,138 @@
+<ng-container
+  *transloco="let t; scope: 'cuentasPorPagar'; read: 'cuentasPorPagar'">
+  <h2 mat-dialog-title>{{ t('pago.titulo') }}</h2>
+
+  <mat-dialog-content>
+    @if (detalle(); as d) {
+      <div class="cp-resumen">
+        <div>
+          <div class="cp-etiqueta">{{ t('fields.proveedor') }}</div>
+          <strong>{{ d.cuenta.proveedorNombre }}</strong>
+        </div>
+        <div>
+          <div class="cp-etiqueta">{{ t('fields.orden') }}</div>
+          <strong
+            >{{ d.cuenta.ordenNumero }}
+            {{ d.cuenta.documento ? '· ' + d.cuenta.documento : '' }}</strong
+          >
+        </div>
+        <div>
+          <div class="cp-etiqueta">{{ t('fields.monto') }}</div>
+          <strong>S/ {{ d.cuenta.monto | number: '1.2-2' }}</strong>
+        </div>
+        <div>
+          <div class="cp-etiqueta">{{ t('fields.saldo') }}</div>
+          <strong class="cp-saldo"
+            >S/ {{ d.cuenta.saldo | number: '1.2-2' }}</strong
+          >
+        </div>
+      </div>
+
+      @if (d.cuenta.montoAcreditado > 0) {
+        <p class="cp-etiqueta">
+          {{ t('pago.acreditado') }}: S/
+          {{ d.cuenta.montoAcreditado | number: '1.2-2' }}
+        </p>
+      }
+
+      @if (puedePagar && d.cuenta.saldo > 0) {
+        <form [formGroup]="form" class="row g-2 cp-form">
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('pago.monto') }}</mat-label>
+              <input
+                matInput
+                type="number"
+                min="0"
+                step="0.01"
+                formControlName="monto" />
+              <mat-error>{{ t('pago.monto-invalido') }}</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('pago.fecha') }}</mat-label>
+              <input
+                matInput
+                [matDatepicker]="fecha"
+                [max]="hoy"
+                formControlName="fecha" />
+              <mat-datepicker-toggle matIconSuffix [for]="fecha" />
+              <mat-datepicker #fecha />
+              <mat-error>{{ t('pago.fecha-invalida') }}</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('pago.metodo') }}</mat-label>
+              <mat-select formControlName="metodo">
+                @for (m of metodos; track m) {
+                  <mat-option [value]="$index">{{
+                    t('metodos.' + m)
+                  }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('pago.referencia') }}</mat-label>
+              <input matInput maxlength="100" formControlName="referencia" />
+            </mat-form-field>
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button
+              mat-flat-button
+              color="primary"
+              type="button"
+              data-testid="registrar-pago"
+              [disabled]="saving()"
+              (click)="pagar()">
+              {{ t('pago.registrar') }}
+            </button>
+          </div>
+        </form>
+      }
+
+      @if (d.pagos.length) {
+        <h4 class="cp-titulo">{{ t('pago.historial') }}</h4>
+        @for (p of d.pagos; track p.id) {
+          <div class="cp-pago" [class.cp-anulado]="p.anulado">
+            <div>
+              <strong>S/ {{ p.monto | number: '1.2-2' }}</strong>
+              <div class="cp-etiqueta">
+                {{ p.fecha | date: 'dd/MM/yyyy' }} ·
+                {{ t('metodos.' + p.metodo) }}
+                @if (p.referencia) {
+                  · {{ p.referencia }}
+                }
+              </div>
+            </div>
+            @if (p.anulado) {
+              <span class="cp-etiqueta">{{ t('pago.anulado') }}</span>
+            } @else if (puedeAnular) {
+              <button
+                mat-button
+                type="button"
+                class="cp-anular"
+                [disabled]="saving()"
+                (click)="anular(p)">
+                {{ t('pago.anular') }}
+              </button>
+            }
+          </div>
+        }
+      }
+    } @else {
+      <div class="d-flex justify-content-center p-4">
+        <mat-spinner diameter="40" />
+      </div>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cerrar()">
+      {{ 'actions.close' | transloco }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

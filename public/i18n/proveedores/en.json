@@ -95,7 +95,8 @@
     "delete-in-use": "You cannot delete this supplier because it has purchase prices or orders.",
     "delete-confirm-title": "Confirm deletion",
     "delete-confirm-message": "Are you sure you want to delete this supplier?",
-    "load-error": "Error loading supplier"
+    "load-error": "Error loading supplier",
+    "dias-rango": "A whole number from 0 to 365"
   },
   "sin-historial": "no history",
   "fields": {
@@ -103,7 +104,8 @@
     "taxId": "Tax ID / RUC",
     "terminosFinancieros": "Financial Terms",
     "calificacionEsg": "ESG Rating",
-    "tasaCumplimiento": "Compliance Rate"
+    "tasaCumplimiento": "Compliance Rate",
+    "diasCredito": "Credit days"
   },
   "table": {
     "razonSocial": "Business Name",

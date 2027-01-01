@@ -1,0 +1,54 @@
+{
+  "titulo": "Accounts payable",
+  "por-pagar": "To pay",
+  "vencido": "Overdue",
+  "pagos": "Payments",
+  "vacio": "No accounts match this filter.",
+  "load-error": "The accounts could not be loaded",
+  "fields": {
+    "proveedor": "Supplier",
+    "orden": "Order and document",
+    "vence": "Due",
+    "saldo": "Balance",
+    "monto": "Amount",
+    "estado": "Status",
+    "filtro": "Show"
+  },
+  "filtros": {
+    "pendientes": "Open",
+    "vencidas": "Overdue",
+    "por-vencer": "Due in 7 days",
+    "pagadas": "Paid",
+    "todas": "All",
+    "todos": "All"
+  },
+  "estados": {
+    "Pendiente": "Open",
+    "Vencida": "Overdue",
+    "Pagada": "Paid"
+  },
+  "metodos": {
+    "Efectivo": "Cash",
+    "YapePlin": "Yape or Plin",
+    "Tarjeta": "Card",
+    "Transferencia": "Bank transfer"
+  },
+  "pago": {
+    "titulo": "Supplier payments",
+    "monto": "Amount to pay (S/)",
+    "monto-invalido": "Above 0 and not over the balance",
+    "fecha": "Payment date",
+    "fecha-invalida": "Missing or future date",
+    "metodo": "Method",
+    "referencia": "Reference",
+    "registrar": "Record payment",
+    "historial": "Recorded payments",
+    "anular": "Void",
+    "anulado": "Voided",
+    "acreditado": "Credited for returns",
+    "guardado": "Payment recorded",
+    "error": "The payment could not be recorded",
+    "anulado-ok": "Payment voided",
+    "anular-error": "The payment could not be voided"
+  }
+}

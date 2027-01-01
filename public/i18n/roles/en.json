@@ -84,6 +84,7 @@
       "POS": "Cash Register Sessions",
       "PresentacionesVenta": "Sale Presentations",
       "ProfesionalesSalud": "Health Professionals",
+      "CuentasPorPagar": "Accounts payable",
       "Compras": "Purchases",
       "Proveedores": "Suppliers",
       "Recetas": "Medical Prescriptions",
@@ -117,6 +118,8 @@
       "ProcesarDevolucion": "Process return",
       "ProgramarDelivery": "Schedule delivery",
       "RegistrarInmunizacion": "Record immunization",
+      "RegistrarPago": "Record payment",
+      "AnularPago": "Void payment",
       "Recibir": "Receive",
       "RegistrarPrecioProveedor": "Record supplier price"
     }

@@ -1,0 +1,130 @@
+<ng-container
+  *transloco="let t; scope: 'cuentasPorPagar'; read: 'cuentasPorPagar'">
+  <div class="sofia-page">
+    <csw-page-header
+      [title]="t('titulo')"
+      [breadcrumbItems]="breadcrumbs"
+      [showBackButton]="false" />
+
+    <div class="sofia-filter-card">
+      <div class="cp-totales">
+        <div class="cp-total">
+          <div class="cp-etiqueta">{{ t('por-pagar') }}</div>
+          <strong>S/ {{ resumen()?.saldo ?? 0 | number: '1.2-2' }}</strong>
+        </div>
+        <div class="cp-total cp-total-vencido">
+          <div class="cp-etiqueta">{{ t('vencido') }}</div>
+          <strong>S/ {{ resumen()?.vencido ?? 0 | number: '1.2-2' }}</strong>
+        </div>
+      </div>
+      <div class="cp-filtros">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t('fields.filtro') }}</mat-label>
+          <mat-select
+            [value]="filtro()"
+            (selectionChange)="filtrar($event.value)">
+            @for (f of filtros; track f) {
+              <mat-option [value]="f">{{ t('filtros.' + f) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field
+          appearance="outline"
+          subscriptSizing="dynamic"
+          class="cp-proveedor">
+          <mat-label>{{ t('fields.proveedor') }}</mat-label>
+          <mat-select
+            [value]="proveedorId()"
+            (selectionChange)="filtrarProveedor($event.value)">
+            <mat-option value="">{{ t('filtros.todos') }}</mat-option>
+            @for (p of resumen()?.proveedores ?? []; track p.proveedorId) {
+              <mat-option [value]="p.proveedorId"
+                >{{ p.proveedorNombre }} · S/
+                {{ p.saldo | number: '1.2-2' }}</mat-option
+              >
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="sofia-results-card">
+      @if (loading()) {
+        <div class="d-flex justify-content-center p-4">
+          <mat-spinner diameter="40" />
+        </div>
+      }
+      <div class="sofia-table-container" [hidden]="loading()">
+        <table mat-table [dataSource]="items()">
+          <ng-container matColumnDef="proveedor">
+            <th mat-header-cell *matHeaderCellDef>
+              {{ t('fields.proveedor') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="cp-nombre">
+              <div>{{ row.proveedorNombre }}</div>
+              <small
+                >{{ row.ordenNumero }}
+                {{ row.documento ? '· ' + row.documento : '' }}</small
+              >
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="vence">
+            <th mat-header-cell *matHeaderCellDef>{{ t('fields.vence') }}</th>
+            <td mat-cell *matCellDef="let row" class="text-nowrap">
+              {{ row.fechaVencimiento | date: 'dd/MM/yyyy' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="saldo">
+            <th mat-header-cell *matHeaderCellDef class="cp-num">
+              {{ t('fields.saldo') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="cp-num">
+              <strong>S/ {{ row.saldo | number: '1.2-2' }}</strong>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="estado">
+            <th mat-header-cell *matHeaderCellDef>{{ t('fields.estado') }}</th>
+            <td mat-cell *matCellDef="let row">
+              <span class="sofia-estado" [attr.data-estado]="row.estado">{{
+                t('estados.' + row.estado)
+              }}</span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="monto">
+            <th mat-header-cell *matHeaderCellDef class="cp-num">
+              {{ t('fields.monto') }}
+            </th>
+            <td mat-cell *matCellDef="let row" class="cp-num">
+              S/ {{ row.monto | number: '1.2-2' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="accion">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <button
+                mat-stroked-button
+                type="button"
+                data-testid="ver-pagos"
+                (click)="abrir(row)">
+                {{ t('pagos') }}
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+          <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell cp-vacio" [attr.colspan]="columnas.length">
+              {{ t('vacio') }}
+            </td>
+          </tr>
+        </table>
+      </div>
+      <mat-paginator
+        [length]="totalCount()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="[10, 25, 50]"
+        (page)="onPageChange($event)" />
+    </div>
+  </div>
+</ng-container>

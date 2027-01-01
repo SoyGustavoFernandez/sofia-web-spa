@@ -1,0 +1,54 @@
+{
+  "titulo": "Cuentas por pagar",
+  "por-pagar": "Por pagar",
+  "vencido": "Vencido",
+  "pagos": "Pagos",
+  "vacio": "No hay cuentas con este filtro.",
+  "load-error": "No se pudieron cargar las cuentas",
+  "fields": {
+    "proveedor": "Proveedor",
+    "orden": "Orden y documento",
+    "vence": "Vence",
+    "saldo": "Saldo",
+    "monto": "Monto",
+    "estado": "Estado",
+    "filtro": "Mostrar"
+  },
+  "filtros": {
+    "pendientes": "Pendientes",
+    "vencidas": "Vencidas",
+    "por-vencer": "Vencen en 7 días",
+    "pagadas": "Pagadas",
+    "todas": "Todas",
+    "todos": "Todos"
+  },
+  "estados": {
+    "Pendiente": "Pendiente",
+    "Vencida": "Vencida",
+    "Pagada": "Pagada"
+  },
+  "metodos": {
+    "Efectivo": "Efectivo",
+    "YapePlin": "Yape o Plin",
+    "Tarjeta": "Tarjeta",
+    "Transferencia": "Transferencia"
+  },
+  "pago": {
+    "titulo": "Pagos al proveedor",
+    "monto": "Monto a pagar (S/)",
+    "monto-invalido": "Mayor que 0 y no más que el saldo",
+    "fecha": "Fecha del pago",
+    "fecha-invalida": "Falta la fecha o es futura",
+    "metodo": "Método",
+    "referencia": "Referencia",
+    "registrar": "Registrar pago",
+    "historial": "Pagos registrados",
+    "anular": "Anular",
+    "anulado": "Anulado",
+    "acreditado": "Descontado por devoluciones",
+    "guardado": "Pago registrado",
+    "error": "No se pudo registrar el pago",
+    "anulado-ok": "Pago anulado",
+    "anular-error": "No se pudo anular el pago"
+  }
+}

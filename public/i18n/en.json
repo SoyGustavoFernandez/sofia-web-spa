@@ -1,5 +1,6 @@
 {
   "nav": {
+    "cuentasPorPagar": "Accounts payable",
     "compras": "Purchases",
     "dashboard": "Dashboard",
     "empresa": "Company",
@@ -35,6 +36,7 @@
     "auditoria": "Audit Trail"
   },
   "breadcrumbs": {
+    "cuentasPorPagar": "Accounts payable",
     "compras": "Purchases",
     "home": "Home",
     "administracion": "Administration",

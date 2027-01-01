@@ -118,6 +118,11 @@ export const navItems: NavItem[] = [
         route: '/compras',
       },
       {
+        displayName: 'nav.cuentasPorPagar',
+        iconName: 'solar:wallet-money-line-duotone',
+        route: '/cuentas-por-pagar',
+      },
+      {
         displayName: 'nav.lotes',
         iconName: 'solar:box-line-duotone',
         route: '/lotes',
