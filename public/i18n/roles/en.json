@@ -120,6 +120,7 @@
       "RegistrarInmunizacion": "Record immunization",
       "RegistrarPago": "Record payment",
       "AnularPago": "Void payment",
+      "Devolver": "Return",
       "Recibir": "Receive",
       "RegistrarPrecioProveedor": "Record supplier price"
     }

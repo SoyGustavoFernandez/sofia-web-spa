@@ -64,7 +64,9 @@
     "pdf-error": "No se pudo generar el PDF",
     "precios-actualizados": "Precios del proveedor actualizados",
     "precios-error": "No se pudieron actualizar los precios",
-    "productos": "Productos"
+    "productos": "Productos",
+    "devolver": "Devolver",
+    "devoluciones": "Devoluciones al proveedor"
   },
   "recepcion": {
     "titulo": "Recepción de",
@@ -124,5 +126,25 @@
     "nada-marcado": "Marca al menos un producto",
     "generados": "Pedidos creados en borrador: {{total}}",
     "generar-error": "No se pudieron generar los pedidos"
+  },
+  "motivos": {
+    "Danado": "Producto dañado",
+    "PorVencer": "Por vencer",
+    "Vencido": "Vencido",
+    "ErrorEnvio": "Error de envío",
+    "Otro": "Otro"
+  },
+  "devolucion": {
+    "titulo": "Devolver al proveedor",
+    "ayuda": "Las cantidades van en unidad base. El stock baja al confirmar.",
+    "motivo": "Motivo",
+    "notas": "Notas",
+    "disponible": "Puedes devolver",
+    "maximo": "Máximo {{max}}",
+    "confirmar": "Confirmar devolución",
+    "incompleta": "Escribe cuánto devuelves, sin pasar el máximo.",
+    "guardada": "Devolución registrada",
+    "error": "No se pudo registrar la devolución",
+    "saldo-favor": "Saldo a favor pendiente"
   }
 }

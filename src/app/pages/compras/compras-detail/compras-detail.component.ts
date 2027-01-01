@@ -12,7 +12,8 @@ import { MaterialModule } from '@shared/material.module';
 import { saveErrorKey } from '@shared/utils/save-error-key.util';
 import { Observable, forkJoin } from 'rxjs';
 import { ProveedorService } from '../../proveedores/services/proveedor.service';
-import { OrdenCompra, RecibirOrdenRequest } from '../models/compra.model';
+import { DevolucionDialogComponent } from '../devolucion-dialog/devolucion-dialog.component';
+import { DevolucionProveedor, DevolucionesDeOrden, OrdenCompra, RecibirOrdenRequest } from '../models/compra.model';
 import { RecepcionDialogComponent } from '../recepcion-dialog/recepcion-dialog.component';
 import { CompraService } from '../services/compra.service';
 
@@ -51,6 +52,7 @@ export class ComprasDetailComponent implements OnInit {
 
   readonly orden = signal<OrdenCompra | null>(null);
   readonly working = signal(false);
+  readonly devoluciones = signal<DevolucionesDeOrden | null>(null);
   readonly columnas = ['producto', 'unidad', 'cantidad', 'recibido', 'costo', 'subtotal'];
 
   readonly breadcrumbs: BreadcrumbItem[] = [
@@ -68,14 +70,28 @@ export class ComprasDetailComponent implements OnInit {
 
   descargarPdf(): void {
     this.service.pdf(this.id).subscribe({
-      next: blob => {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${this.orden()?.numero ?? 'orden'}.pdf`;
-        a.click();
-        URL.revokeObjectURL(url);
-      },
+      next: blob => this.guardarArchivo(blob, `${this.orden()?.numero ?? 'orden'}.pdf`),
+      error: err => this.notifier.showServerError(err, this.transloco.translate('compras.detail.pdf-error')),
+    });
+  }
+
+  devolver(): void {
+    const devolvibles = this.devoluciones()?.devolvibles.filter(d => d.disponible > 0) ?? [];
+    this.dialog
+      .open(DevolucionDialogComponent, { data: { ordenId: this.id, devolvibles }, width: '680px', maxWidth: '95vw' })
+      .afterClosed()
+      .subscribe((devuelto?: boolean) => {
+        if (devuelto) this.cargar();
+      });
+  }
+
+  puedeDevolver(): boolean {
+    return this.devoluciones()?.devolvibles.some(d => d.disponible > 0) ?? false;
+  }
+
+  descargarDevolucion(devolucion: DevolucionProveedor): void {
+    this.service.devolucionPdf(devolucion.id).subscribe({
+      next: blob => this.guardarArchivo(blob, `devolucion-${this.orden()?.numero ?? ''}.pdf`),
       error: err => this.notifier.showServerError(err, this.transloco.translate('compras.detail.pdf-error')),
     });
   }
@@ -158,9 +174,26 @@ export class ComprasDetailComponent implements OnInit {
     });
   }
 
+  private guardarArchivo(blob: Blob, nombre: string): void {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   private cargar(): void {
     this.service.getById(this.id).subscribe({
-      next: orden => this.orden.set(orden),
+      next: orden => {
+        this.orden.set(orden);
+        if (orden.recepciones.length) {
+          this.service.devoluciones(this.id).subscribe({
+            next: devoluciones => this.devoluciones.set(devoluciones),
+            error: () => this.devoluciones.set(null),
+          });
+        }
+      },
       error: err => this.notifier.showServerError(err, this.transloco.translate('compras.detail.load-error')),
     });
   }

@@ -64,7 +64,9 @@
     "pdf-error": "The PDF could not be generated",
     "precios-actualizados": "Supplier prices updated",
     "precios-error": "Prices could not be updated",
-    "productos": "Products"
+    "productos": "Products",
+    "devolver": "Return",
+    "devoluciones": "Returns to supplier"
   },
   "recepcion": {
     "titulo": "Reception of",
@@ -124,5 +126,25 @@
     "nada-marcado": "Select at least one product",
     "generados": "Draft orders created: {{total}}",
     "generar-error": "The orders could not be created"
+  },
+  "motivos": {
+    "Danado": "Damaged",
+    "PorVencer": "Expiring soon",
+    "Vencido": "Expired",
+    "ErrorEnvio": "Shipping error",
+    "Otro": "Other"
+  },
+  "devolucion": {
+    "titulo": "Return to supplier",
+    "ayuda": "Quantities are in base units. Stock goes down on confirmation.",
+    "motivo": "Reason",
+    "notas": "Notes",
+    "disponible": "You can return",
+    "maximo": "At most {{max}}",
+    "confirmar": "Confirm return",
+    "incompleta": "Type how much you return, within the maximum.",
+    "guardada": "Return recorded",
+    "error": "The return could not be recorded",
+    "saldo-favor": "Credit still available"
   }
 }

@@ -4,6 +4,7 @@ import { environment } from '@environment/environment';
 import { Observable } from 'rxjs';
 import { PaginatedList } from '../../proveedores/models/proveedor.model';
 import {
+  DevolucionesDeOrden,
   GuardarOrdenRequest,
   OrdenCompra,
   OrdenCompraResumen,
@@ -43,6 +44,21 @@ export class CompraService {
 
   guardarMinimo(body: { sucursalId: string; productoId: string; minimo: number }): Observable<void> {
     return this.http.put<void>(`${this.base}/stock-minimo`, body);
+  }
+
+  devoluciones(id: string): Observable<DevolucionesDeOrden> {
+    return this.http.get<DevolucionesDeOrden>(`${this.base}/${id}/devoluciones`);
+  }
+
+  devolver(
+    id: string,
+    body: { motivo: number; notas: string | null; lineas: { recepcionDetalleId: string; cantidadBase: number }[] },
+  ): Observable<string> {
+    return this.http.post<string>(`${this.base}/${id}/devoluciones`, { ordenId: id, ...body });
+  }
+
+  devolucionPdf(devolucionId: string): Observable<Blob> {
+    return this.http.get(`${this.base}/devoluciones/${devolucionId}/pdf`, { responseType: 'blob' });
   }
 
   create(body: GuardarOrdenRequest): Observable<string> {

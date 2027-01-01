@@ -68,6 +68,16 @@
                 {{ t('detail.recibir') }}
               </button>
             }
+            @if (puedeDevolver()) {
+              <button
+                *appPermiso="'Devolver'"
+                mat-stroked-button
+                data-testid="devolver"
+                (click)="devolver()">
+                <mat-icon>assignment_return</mat-icon>
+                {{ t('detail.devolver') }}
+              </button>
+            }
             @if (o.estado === 'Borrador' || o.estado === 'Enviada') {
               <button
                 *appPermiso="'Anular'"
@@ -186,6 +196,45 @@
                     {{ t('recepcion.vence') }}:
                     {{ l.fechaCaducidad | date: 'dd/MM/yyyy' }}
                   </span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (devoluciones()?.devoluciones?.length) {
+        <div class="sofia-results-card">
+          <div class="sofia-results-header">{{ t('detail.devoluciones') }}</div>
+          @for (d of devoluciones()!.devoluciones; track d.id) {
+            <div class="oc-recepcion">
+              <div class="oc-recibido">
+                <div class="oc-valor">
+                  {{ d.fecha | date: 'dd/MM/yyyy HH:mm' }} ·
+                  {{ t('motivos.' + d.motivo) }} · S/
+                  {{ d.monto | number: '1.2-2' }}
+                </div>
+                <button
+                  mat-button
+                  type="button"
+                  (click)="descargarDevolucion(d)">
+                  <mat-icon>picture_as_pdf</mat-icon>
+                  {{ t('detail.pdf') }}
+                </button>
+              </div>
+              @for (l of d.lineas; track $index) {
+                <div class="oc-recibido">
+                  <span>{{ l.productoNombre }}</span>
+                  <span class="oc-etiqueta"
+                    >{{ t('fields.cantidad') }}: {{ l.cantidadBase }} ·
+                    {{ t('recepcion.lote') }}: {{ l.numeroLote }}</span
+                  >
+                </div>
+              }
+              @if (d.saldoFavor > 0) {
+                <div class="oc-etiqueta">
+                  {{ t('devolucion.saldo-favor') }}: S/
+                  {{ d.saldoFavor | number: '1.2-2' }}
                 </div>
               }
             </div>

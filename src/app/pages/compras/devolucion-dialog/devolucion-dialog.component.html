@@ -1,0 +1,66 @@
+<ng-container *transloco="let t; scope: 'compras'; read: 'compras'">
+  <h2 mat-dialog-title>{{ t('devolucion.titulo') }}</h2>
+
+  <mat-dialog-content>
+    <p class="dv-ayuda">{{ t('devolucion.ayuda') }}</p>
+    <div class="row g-2 dv-form">
+      <div class="col-md-5">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ t('devolucion.motivo') }}</mat-label>
+          <mat-select [formControl]="motivo">
+            @for (m of motivos; track m) {
+              <mat-option [value]="$index">{{ t('motivos.' + m) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-md-7">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>{{ t('devolucion.notas') }}</mat-label>
+          <input matInput maxlength="500" [formControl]="notas" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    @for (f of filas; track f.linea.recepcionDetalleId) {
+      <div class="dv-fila">
+        <div class="dv-lote">
+          <strong>{{ f.linea.productoNombre }}</strong>
+          <div class="dv-ayuda">
+            {{ t('recepcion.lote') }}: {{ f.linea.numeroLote }} ·
+            {{ t('recepcion.vence') }}:
+            {{ f.linea.fechaCaducidad | date: 'dd/MM/yyyy' }} ·
+            {{ t('devolucion.disponible') }}: {{ f.linea.disponible }}
+          </div>
+        </div>
+        <mat-form-field appearance="outline" class="dv-cantidad">
+          <mat-label>{{ t('fields.cantidad') }}</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            [max]="f.linea.disponible"
+            [formControl]="f.cantidad" />
+          <mat-error>{{
+            t('devolucion.maximo', { max: f.linea.disponible })
+          }}</mat-error>
+        </mat-form-field>
+      </div>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancelar()" [disabled]="saving()">
+      {{ 'actions.cancel' | transloco }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      data-testid="confirmar-devolucion"
+      [disabled]="saving()"
+      (click)="guardar()">
+      {{ t('devolucion.confirmar') }}
+    </button>
+  </mat-dialog-actions>
+</ng-container>

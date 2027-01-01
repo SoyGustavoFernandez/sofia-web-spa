@@ -111,3 +111,33 @@ export interface ProductoPorReponer {
   proveedorNombre: string | null;
   cumplimiento: number | null;
 }
+
+// Same order as the backend MotivoDevolucionProveedor enum
+export const MOTIVOS_DEVOLUCION = ['Danado', 'PorVencer', 'Vencido', 'ErrorEnvio', 'Otro'];
+
+export interface Devolvible {
+  recepcionDetalleId: string;
+  loteId: string;
+  productoNombre: string;
+  numeroLote: string;
+  fechaCaducidad: string;
+  recibido: number;
+  devuelto: number;
+  stock: number;
+  disponible: number;
+}
+
+export interface DevolucionProveedor {
+  id: string;
+  fecha: string;
+  motivo: string;
+  notas: string | null;
+  monto: number;
+  saldoFavor: number;
+  lineas: { productoNombre: string; numeroLote: string; cantidadBase: number }[];
+}
+
+export interface DevolucionesDeOrden {
+  devolvibles: Devolvible[];
+  devoluciones: DevolucionProveedor[];
+}
