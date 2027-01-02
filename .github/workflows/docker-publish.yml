@@ -47,7 +47,7 @@ jobs:
     name: Deploy to ${{ github.ref_name == 'main' && 'production' || 'QA' }}
     environment:
       name: ${{ github.ref_name == 'main' && 'production' || 'qa' }}
-      url: ${{ github.ref_name == 'main' && 'https://sofia.kompila.pe' || 'https://sofiaqa.kompila.pe' }}
+      url: ${{ github.ref_name == 'main' && 'https://farmacia.kompila.pe' || 'https://farmaciaqa.kompila.pe' }}
     needs: publish
     runs-on: ubuntu-latest
     permissions:
@@ -75,7 +75,11 @@ jobs:
         run: az extension add --name containerapp --yes --only-show-errors
 
       - name: Deploy sofia-web
-        run: az containerapp update --resource-group "$RESOURCE_GROUP" --name "$WEB_APP" --image "ghcr.io/soygustavofernandez/sofia-web:${{ github.sha }}" --set-env-vars "ROBOTS_TAG=$ROBOTS_TAG" --output none
+        run: |
+          settings=("ROBOTS_TAG=$ROBOTS_TAG")
+          # Production keeps its current API address until api-farmacia.kompila.pe opens to the public
+          if [ "$GITHUB_REF_NAME" = qa ]; then settings+=("API_BASE_URL=https://api-farmaciaqa.kompila.pe"); fi
+          az containerapp update --resource-group "$RESOURCE_GROUP" --name "$WEB_APP" --image "ghcr.io/soygustavofernandez/sofia-web:${{ github.sha }}" --set-env-vars "${settings[@]}" --output none
 
       - name: Check health
         run: |
