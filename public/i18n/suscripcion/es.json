@@ -6,9 +6,9 @@
     "yapeNumeroAlternativa": "Si no puedes escanear el código, yapea al número",
     "enviarCapturaAyuda": "Después de pagar, envíanos la captura por WhatsApp y activaremos tu acceso.",
     "enviarCaptura": "Enviar captura por WhatsApp",
-    "mensaje": "Hola, adjunto la captura del pago de mi suscripción de SOFIA.",
-    "mensajeEmpresa": "Hola, adjunto la captura del pago de mi suscripción de SOFIA. Empresa: {{empresa}}",
-    "mensajeUsuario": "Hola, adjunto la captura del pago de mi suscripción de SOFIA. Usuario: {{usuario}}",
+    "mensaje": "Hola, adjunto la captura del pago de mi suscripción de Kompila Farmacia.",
+    "mensajeEmpresa": "Hola, adjunto la captura del pago de mi suscripción de Kompila Farmacia. Empresa: {{empresa}}",
+    "mensajeUsuario": "Hola, adjunto la captura del pago de mi suscripción de Kompila Farmacia. Usuario: {{usuario}}",
     "sinConfigurar": "Todavía no hay datos de pago publicados. Comunícate con soporte para reactivar tu suscripción.",
     "loadError": "No pudimos cargar los datos de pago.",
     "retry": "Reintentar"

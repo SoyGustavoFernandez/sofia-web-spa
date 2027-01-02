@@ -8,7 +8,7 @@ import { TranslocoModule } from '@jsverse/transloco';
   imports: [TranslocoModule],
   template: `
     <footer data-testid="kompila-footer">
-      <span>© {{ year }} SOFIA</span>
+      <span>© {{ year }} Kompila Farmacia</span>
       <a href="https://kompila.pe" target="_blank" rel="noopener">
         <img src="/brand/kompi.webp" width="24" height="24" alt="" />
         {{ 'footer.developedBy' | transloco }}

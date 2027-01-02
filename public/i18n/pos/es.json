@@ -276,7 +276,7 @@
   "reportDialog": {
     "title": "Reporte de Cierre de Caja",
     "subtitle": "Resumen consolidado de arqueo de terminal POS",
-    "companyTitle": "SISTEMA SOFIA - FARMACIA",
+    "companyTitle": "KOMPILA FARMACIA",
     "rucSubheader": "RUC: 20601234567 • Comprobante Interno de Arqueo",
     "cajeroLabel": "Cajero:",
     "sesionNumeroLabel": "Nº Sesión:",

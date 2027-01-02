@@ -6,9 +6,9 @@
     "yapeNumeroAlternativa": "If you cannot scan the code, send your Yape payment to",
     "enviarCapturaAyuda": "After paying, send us the screenshot on WhatsApp and we will activate your access.",
     "enviarCaptura": "Send screenshot on WhatsApp",
-    "mensaje": "Hello, I am attaching the payment screenshot for my SOFIA subscription.",
-    "mensajeEmpresa": "Hello, I am attaching the payment screenshot for my SOFIA subscription. Company: {{empresa}}",
-    "mensajeUsuario": "Hello, I am attaching the payment screenshot for my SOFIA subscription. Username: {{usuario}}",
+    "mensaje": "Hello, I am attaching the payment screenshot for my Kompila Farmacia subscription.",
+    "mensajeEmpresa": "Hello, I am attaching the payment screenshot for my Kompila Farmacia subscription. Company: {{empresa}}",
+    "mensajeUsuario": "Hello, I am attaching the payment screenshot for my Kompila Farmacia subscription. Username: {{usuario}}",
     "sinConfigurar": "No payment details have been published yet. Contact support to reactivate your subscription.",
     "loadError": "We could not load the payment details.",
     "retry": "Retry"

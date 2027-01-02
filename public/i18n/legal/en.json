@@ -15,7 +15,7 @@
     "privacidad": "privacy policy",
     "requerido": "You must accept them to continue",
     "titulo": "Before you continue",
-    "mensaje": "We published the SOFIA terms and privacy policy. As administrator, read and accept them on behalf of your company.",
+    "mensaje": "We published the Kompila Farmacia terms and privacy policy. As administrator, read and accept them on behalf of your company.",
     "aceptar": "Accept",
     "salir": "Sign out",
     "error": "We could not record your acceptance. Reload the page and try again."
@@ -39,7 +39,7 @@
     "secciones": {
       "titular": {
         "titulo": "1. Who provides the service",
-        "texto": "SOFIA is a management system for pharmacies provided by {{razonSocial}}{{conRuc}}, located at {{domicilio}}. Contact: {{correo}}, phone {{telefono}}."
+        "texto": "Kompila Farmacia is a management system for pharmacies provided by {{razonSocial}}{{conRuc}}, located at {{domicilio}}. Contact: {{correo}}, phone {{telefono}}."
       },
       "registro": {
         "titulo": "2. Registration and acceptance",
@@ -55,11 +55,11 @@
       },
       "cancelacion": {
         "titulo": "5. Cancellation",
-        "texto": "To stop using SOFIA you only need not to renew. There is no penalty or minimum term."
+        "texto": "To stop using Kompila Farmacia you only need not to renew. There is no penalty or minimum term."
       },
       "reembolsos": {
         "titulo": "6. Refunds",
-        "texto": "We do not refund periods already activated, except for a duplicate charge or a failure attributable to SOFIA, in which case we refund the proportional part. Request it at {{correo}}."
+        "texto": "We do not refund periods already activated, except for a duplicate charge or a failure attributable to Kompila Farmacia, in which case we refund the proportional part. Request it at {{correo}}."
       },
       "vencimiento": {
         "titulo": "7. Expiry, retention and deletion",
@@ -71,11 +71,11 @@
       },
       "ia": {
         "titulo": "9. Artificial intelligence features",
-        "texto": "SOFIA does not offer prescription reading with artificial intelligence for now. If we enable it, it will be optional and only an aid: it may be wrong or incomplete, and a professional must verify every prescription, medicine, dose and quantity before dispensing. SOFIA does not replace the judgment of the pharmacist or the doctor."
+        "texto": "Kompila Farmacia does not offer prescription reading with artificial intelligence for now. If we enable it, it will be optional and only an aid: it may be wrong or incomplete, and a professional must verify every prescription, medicine, dose and quantity before dispensing. Kompila Farmacia does not replace the judgment of the pharmacist or the doctor."
       },
       "sunat": {
         "titulo": "10. SUNAT and DIGEMID",
-        "texto": "SOFIA is a support tool. It does not replace the tax or health obligations of your company, which remains responsible for what it declares and files."
+        "texto": "Kompila Farmacia is a support tool. It does not replace the tax or health obligations of your company, which remains responsible for what it declares and files."
       },
       "disponibilidad": {
         "titulo": "11. Availability and support",
@@ -83,11 +83,11 @@
       },
       "propiedad": {
         "titulo": "12. Ownership and use of data",
-        "texto": "SOFIA, its software, design and brand belong to {{razonSocial}}. The data your company records remains your company's, without prejudice to the rights of the people it refers to.\n\nYou authorize us to process it to provide the service, support you, keep it secure and meet legal obligations.\n\nYou also authorize us to produce aggregated and anonymized statistics, which cannot identify your company or any person, and to use them to improve SOFIA and analyse the market. Those statistics belong to us.\n\nWe do not sell personal data or use your customers' data to contact them."
+        "texto": "Kompila Farmacia, its software, design and brand belong to {{razonSocial}}. The data your company records remains your company's, without prejudice to the rights of the people it refers to.\n\nYou authorize us to process it to provide the service, support you, keep it secure and meet legal obligations.\n\nYou also authorize us to produce aggregated and anonymized statistics, which cannot identify your company or any person, and to use them to improve Kompila Farmacia and analyse the market. Those statistics belong to us.\n\nWe do not sell personal data or use your customers' data to contact them."
       },
       "encargo": {
         "titulo": "13. Data processing on your behalf",
-        "texto": "For the data of patients, doctors and customers, your company is the controller and SOFIA acts as processor.\n\nWe commit to process it only to provide the service following your instructions and these terms, keep it confidential, apply security measures, disclose the providers we use, tell you about incidents affecting your data, help you with requests from individuals and delete it as set out in section 7."
+        "texto": "For the data of patients, doctors and customers, your company is the controller and Kompila Farmacia acts as processor.\n\nWe commit to process it only to provide the service following your instructions and these terms, keep it confidential, apply security measures, disclose the providers we use, tell you about incidents affecting your data, help you with requests from individuals and delete it as set out in section 7."
       },
       "responsabilidad": {
         "titulo": "14. Liability",
@@ -127,7 +127,7 @@
       },
       "ia": {
         "titulo": "7. Prescription reading with artificial intelligence",
-        "texto": "This feature is not available for now: SOFIA sends no prescription photos to any artificial intelligence provider. Before enabling it we will update this policy to explain what data it uses and who receives it, and it will only work if an administrator of your company turns it on."
+        "texto": "This feature is not available for now: Kompila Farmacia sends no prescription photos to any artificial intelligence provider. Before enabling it we will update this policy to explain what data it uses and who receives it, and it will only work if an administrator of your company turns it on."
       },
       "conservacion": {
         "titulo": "8. How long it is kept",
