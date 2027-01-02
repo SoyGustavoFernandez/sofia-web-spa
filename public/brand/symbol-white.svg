@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
 <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><g fill="none" stroke="#FFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M48 26h112l39 39v91q0 13-13 13H48q-13 0-13-13V39q0-13 13-13Z"/><path d="M160 27v37h37"/></g>
-<path d="M67 107h80M67 126h59M67 145h42" fill="none" stroke="#FFF" stroke-width="11" stroke-linecap="round"/>
-<path d="M71 53h16v12h12v16H87v12H71V81H59V65h12z" fill="#FFF"/>
+<path d="M67 74h52M67 98h80M67 122h62M67 146h42" fill="none" stroke="#FFF" stroke-width="11" stroke-linecap="round"/>
 <path d="m133 170 57-30 55 28v48l-57 32-55-31Z" fill="#FFF" stroke="#FFF" stroke-width="11" stroke-linejoin="round"/>
 <path d="m133 170 55 30 57-32M188 200v47" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></mask>
 <path d="M0 0h256v256H0z" fill="#FFFFFF" mask="url(#m)"/>
