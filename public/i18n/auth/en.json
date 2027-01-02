@@ -1,6 +1,6 @@
 {
   "title": "Sign in",
-  "subtitle": "Use your SOFIA username",
+  "subtitle": "Use your Kompila Farmacia username",
   "usuario": "Username",
   "usuarioPlaceholder": "E.g. jsmith",
   "password": "Password",
@@ -9,7 +9,7 @@
   "forgot": "Forgot your password?",
   "registerPrompt": "First time here?",
   "register": "Register new company",
-  "system": "Optimized Pharmaceutical System with Artificial Intelligence",
+  "system": "Management system for pharmacies",
   "invalidCredentials": "Invalid credentials. Check your username and password.",
   "empresaNoVigente": "Your company's subscription is inactive or has expired. Pay it to reactivate your access.",
   "serviceUnavailable": "We could not reach the server. Check your internet connection and try again in a few minutes.",

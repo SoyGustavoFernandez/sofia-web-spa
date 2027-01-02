@@ -93,7 +93,7 @@ describe('ComprobanteDialogComponent', () => {
     expect(text).toContain('Botica QA');
     expect(text).toContain('20212971893');
     expect(text).toContain('Av. Arequipa 123');
-    expect(text).not.toContain('SOFIA');
+    expect(text).not.toContain('Kompila');
     expect(component.clienteDocumento()).toBe('tipos-documento.1 45781236');
   });
 

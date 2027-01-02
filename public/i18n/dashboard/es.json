@@ -2,7 +2,7 @@
   "loading": "Cargando",
   "header": {
     "greeting": "Hola, {{nombre}}",
-    "welcome": "Bienvenido a SOFIA",
+    "welcome": "Bienvenido a Kompila Farmacia",
     "subtitle": "Este es el resumen de hoy.",
     "updatedAt": "Actualizado a las {{hora}}",
     "refresh": "Actualizar",

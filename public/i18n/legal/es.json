@@ -15,7 +15,7 @@
     "privacidad": "política de privacidad",
     "requerido": "Debes aceptarlos para continuar",
     "titulo": "Antes de continuar",
-    "mensaje": "Publicamos los términos y la política de privacidad de SOFIA. Como administrador, léelos y acéptalos en nombre de tu empresa.",
+    "mensaje": "Publicamos los términos y la política de privacidad de Kompila Farmacia. Como administrador, léelos y acéptalos en nombre de tu empresa.",
     "aceptar": "Aceptar",
     "salir": "Cerrar sesión",
     "error": "No pudimos registrar tu aceptación. Recarga la página e inténtalo de nuevo."
@@ -39,7 +39,7 @@
     "secciones": {
       "titular": {
         "titulo": "1. Quién ofrece el servicio",
-        "texto": "SOFIA es un sistema de gestión para farmacias y boticas ofrecido por {{razonSocial}}{{conRuc}}, con domicilio en {{domicilio}}. Contacto: {{correo}}, teléfono {{telefono}}."
+        "texto": "Kompila Farmacia es un sistema de gestión para farmacias y boticas ofrecido por {{razonSocial}}{{conRuc}}, con domicilio en {{domicilio}}. Contacto: {{correo}}, teléfono {{telefono}}."
       },
       "registro": {
         "titulo": "2. Registro y aceptación",
@@ -55,11 +55,11 @@
       },
       "cancelacion": {
         "titulo": "5. Cancelación",
-        "texto": "Para dejar de usar SOFIA basta con no renovar. No hay penalidad ni plazo mínimo."
+        "texto": "Para dejar de usar Kompila Farmacia basta con no renovar. No hay penalidad ni plazo mínimo."
       },
       "reembolsos": {
         "titulo": "6. Reembolsos",
-        "texto": "No devolvemos periodos ya activados, salvo cobro duplicado o una falla atribuible a SOFIA, en cuyo caso devolvemos la parte proporcional. Pídelo escribiendo a {{correo}}."
+        "texto": "No devolvemos periodos ya activados, salvo cobro duplicado o una falla atribuible a Kompila Farmacia, en cuyo caso devolvemos la parte proporcional. Pídelo escribiendo a {{correo}}."
       },
       "vencimiento": {
         "titulo": "7. Vencimiento, conservación y eliminación",
@@ -71,11 +71,11 @@
       },
       "ia": {
         "titulo": "9. Funciones con inteligencia artificial",
-        "texto": "Por ahora, SOFIA no ofrece la lectura de recetas con inteligencia artificial. Si la habilitamos, será opcional y solo una ayuda: puede equivocarse u omitir información, y un profesional debe verificar cada receta, medicamento, dosis y cantidad antes de dispensar. SOFIA no reemplaza el criterio del químico farmacéutico ni del médico."
+        "texto": "Por ahora, Kompila Farmacia no ofrece la lectura de recetas con inteligencia artificial. Si la habilitamos, será opcional y solo una ayuda: puede equivocarse u omitir información, y un profesional debe verificar cada receta, medicamento, dosis y cantidad antes de dispensar. Kompila Farmacia no reemplaza el criterio del químico farmacéutico ni del médico."
       },
       "sunat": {
         "titulo": "10. SUNAT y DIGEMID",
-        "texto": "SOFIA es una herramienta de apoyo. No reemplaza las obligaciones tributarias ni sanitarias de tu empresa, que sigue siendo responsable de lo que declara y presenta."
+        "texto": "Kompila Farmacia es una herramienta de apoyo. No reemplaza las obligaciones tributarias ni sanitarias de tu empresa, que sigue siendo responsable de lo que declara y presenta."
       },
       "disponibilidad": {
         "titulo": "11. Disponibilidad y soporte",
@@ -83,11 +83,11 @@
       },
       "propiedad": {
         "titulo": "12. Propiedad y uso de los datos",
-        "texto": "SOFIA, su software, diseño y marca pertenecen a {{razonSocial}}. Los datos que tu empresa registra siguen siendo de tu empresa, sin perjuicio de los derechos de las personas a las que se refieren.\n\nNos autorizas a tratarlos para prestar el servicio, darte soporte, mantener la seguridad y cumplir obligaciones legales.\n\nTambién nos autorizas a elaborar estadísticas agregadas y anonimizadas, que no permitan identificar a tu empresa ni a ninguna persona, y a usarlas para mejorar SOFIA y analizar el mercado. Esas estadísticas nos pertenecen.\n\nNo vendemos datos personales ni usamos los datos de tus clientes para contactarlos."
+        "texto": "Kompila Farmacia, su software, diseño y marca pertenecen a {{razonSocial}}. Los datos que tu empresa registra siguen siendo de tu empresa, sin perjuicio de los derechos de las personas a las que se refieren.\n\nNos autorizas a tratarlos para prestar el servicio, darte soporte, mantener la seguridad y cumplir obligaciones legales.\n\nTambién nos autorizas a elaborar estadísticas agregadas y anonimizadas, que no permitan identificar a tu empresa ni a ninguna persona, y a usarlas para mejorar Kompila Farmacia y analizar el mercado. Esas estadísticas nos pertenecen.\n\nNo vendemos datos personales ni usamos los datos de tus clientes para contactarlos."
       },
       "encargo": {
         "titulo": "13. Encargo de tratamiento de datos",
-        "texto": "Sobre los datos de pacientes, médicos y clientes, tu empresa es la responsable y SOFIA actúa como encargada.\n\nNos comprometemos a tratarlos solo para prestar el servicio según tus instrucciones y lo previsto en estos términos, guardar confidencialidad, aplicar medidas de seguridad, informar los proveedores que usamos, avisarte de incidentes que afecten tus datos, apoyarte con las solicitudes de las personas y eliminarlos según la sección 7."
+        "texto": "Sobre los datos de pacientes, médicos y clientes, tu empresa es la responsable y Kompila Farmacia actúa como encargada.\n\nNos comprometemos a tratarlos solo para prestar el servicio según tus instrucciones y lo previsto en estos términos, guardar confidencialidad, aplicar medidas de seguridad, informar los proveedores que usamos, avisarte de incidentes que afecten tus datos, apoyarte con las solicitudes de las personas y eliminarlos según la sección 7."
       },
       "responsabilidad": {
         "titulo": "14. Responsabilidad",
@@ -127,7 +127,7 @@
       },
       "ia": {
         "titulo": "7. Lectura de recetas con inteligencia artificial",
-        "texto": "Esta función no está disponible por ahora: SOFIA no envía fotos de recetas a ningún proveedor de inteligencia artificial. Antes de habilitarla actualizaremos esta política para explicar qué datos usa y quién los recibe, y solo funcionará si un administrador de tu empresa la activa."
+        "texto": "Esta función no está disponible por ahora: Kompila Farmacia no envía fotos de recetas a ningún proveedor de inteligencia artificial. Antes de habilitarla actualizaremos esta política para explicar qué datos usa y quién los recibe, y solo funcionará si un administrador de tu empresa la activa."
       },
       "conservacion": {
         "titulo": "8. Cuánto tiempo se conservan",

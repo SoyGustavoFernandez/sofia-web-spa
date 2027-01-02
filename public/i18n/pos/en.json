@@ -276,7 +276,7 @@
   "reportDialog": {
     "title": "Cash Register Closing Report",
     "subtitle": "Consolidated summary of POS terminal reconciliation",
-    "companyTitle": "SOFIA SYSTEM - PHARMACY",
+    "companyTitle": "KOMPILA FARMACIA",
     "rucSubheader": "RUC: 20601234567 • Internal Reconciliation Voucher",
     "cajeroLabel": "Cashier:",
     "sesionNumeroLabel": "Session No:",

@@ -14,9 +14,9 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'SOFIA'`, () => {
+  it(`should have as title 'Kompila Farmacia'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('SOFIA');
+    expect(app.title).toEqual('Kompila Farmacia');
   });
 });

@@ -1,6 +1,6 @@
-# SOFIA — Frontend SPA
+# Kompila Farmacia — Frontend SPA
 
-> Aplicación web cliente (Single Page Application) de **SOFIA** (Sistema Optimizado Farmacéutico con Inteligencia Artificial), plataforma SaaS de gestión para farmacias y cadenas de boticas en Perú.
+> Aplicación web cliente (Single Page Application) de **Kompila Farmacia** (antes SOFIA; los nombres técnicos lo conservan), plataforma SaaS de gestión para farmacias y cadenas de boticas en Perú.
 > Diseñada para arquitectura multiempresa (cada empresa es un tenant aislado) y multisucursal.
 > Consume la API REST del repositorio hermano [sofia-apis](https://github.com/SoyGustavoFernandez/sofia-apis).
 
