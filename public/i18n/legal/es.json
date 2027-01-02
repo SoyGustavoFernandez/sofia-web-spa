@@ -28,7 +28,6 @@
     "domicilio": "Domicilio",
     "correo": "Correo de contacto",
     "telefono": "Teléfono",
-    "telefonoHint": "Con código de país, solo dígitos. Ej. 51987654321",
     "rucInvalido": "El RUC tiene 11 dígitos",
     "telefonoInvalido": "Ingresa de 8 a 15 dígitos, sin espacios ni signos",
     "correoInvalido": "Ingresa un correo válido",

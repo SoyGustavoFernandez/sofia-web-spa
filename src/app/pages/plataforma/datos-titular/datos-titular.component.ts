@@ -14,6 +14,7 @@ import { ConfirmarDirective } from '@shared/directives/confirmar.directive';
   imports: [ConfirmarDirective, ReactiveFormsModule, TranslocoModule, MaterialModule],
   providers: [provideTranslocoScope('legal')],
   templateUrl: './datos-titular.component.html',
+  styleUrl: './datos-titular.component.scss',
 })
 export class DatosTitularComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
