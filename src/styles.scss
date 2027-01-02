@@ -1,233 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
-html {
-  --csw-input-value-color: #1f2937;
-  --csw-input-label-color: #111827;
-  --csw-input-placeholder-color: #9ca3af;
-  --csw-input-disabled-color: #6b7280;
-  --csw-input-border-color: #d1d5db;
-  --csw-input-focus-border-color: var(--mat-sys-primary);
-}
-
-input::placeholder,
-textarea::placeholder,
-html .mat-mdc-form-field .mat-mdc-select-placeholder {
-  color: var(--csw-input-placeholder-color) !important;
-  opacity: 1;
-}
-
-html .mat-mdc-form-field .mat-mdc-input-element,
-html .mat-mdc-form-field .mat-mdc-select-value-text,
-html .mat-mdc-form-field .mat-mdc-select-min-line,
-html input:not([type='checkbox']):not([type='radio']),
-html textarea {
-  color: var(--csw-input-value-color) !important;
-}
-
-html .mat-mdc-form-field .mat-mdc-floating-label,
-html .mat-mdc-form-field .mdc-floating-label {
-  color: var(--csw-input-label-color) !important;
-}
-
-html
-  .mat-mdc-form-field
-  .mat-mdc-select.mat-mdc-select-empty
-  .mat-mdc-select-min-line,
-html
-  .mat-mdc-form-field
-  .mat-mdc-select.mat-mdc-select-empty
-  .mat-mdc-select-placeholder {
-  color: var(--csw-input-placeholder-color) !important;
-}
-
-html
-  .mat-mdc-form-field
-  .mdc-text-field--outlined:not(.mdc-text-field--disabled)
-  .mdc-notched-outline__leading,
-html
-  .mat-mdc-form-field
-  .mdc-text-field--outlined:not(.mdc-text-field--disabled)
-  .mdc-notched-outline__notch,
-html
-  .mat-mdc-form-field
-  .mdc-text-field--outlined:not(.mdc-text-field--disabled)
-  .mdc-notched-outline__trailing {
-  border-color: var(--csw-input-border-color) !important;
-}
-
-html
-  .mat-mdc-form-field.mat-focused
-  .mdc-text-field--outlined:not(.mdc-text-field--disabled)
-  .mdc-notched-outline__leading,
-html
-  .mat-mdc-form-field.mat-focused
-  .mdc-text-field--outlined:not(.mdc-text-field--disabled)
-  .mdc-notched-outline__notch,
-html
-  .mat-mdc-form-field.mat-focused
-  .mdc-text-field--outlined:not(.mdc-text-field--disabled)
-  .mdc-notched-outline__trailing,
-html
-  .mat-mdc-form-field
-  .mdc-text-field--focused:not(.mdc-text-field--disabled)
-  .mdc-notched-outline__leading,
-html
-  .mat-mdc-form-field
-  .mdc-text-field--focused:not(.mdc-text-field--disabled)
-  .mdc-notched-outline__notch,
-html
-  .mat-mdc-form-field
-  .mdc-text-field--focused:not(.mdc-text-field--disabled)
-  .mdc-notched-outline__trailing {
-  border-color: var(--csw-input-focus-border-color) !important;
-}
-
-html .mat-mdc-form-field.mat-form-field-invalid .mat-mdc-floating-label,
-html .mat-mdc-form-field.mat-form-field-invalid .mdc-floating-label,
-html .mat-mdc-form-field .mdc-text-field--invalid .mdc-floating-label {
-  color: var(--mat-sys-error, #f44336) !important;
-}
-
-html
-  .mat-mdc-form-field.mat-form-field-invalid
-  .mdc-text-field--outlined
-  .mdc-notched-outline__leading,
-html
-  .mat-mdc-form-field.mat-form-field-invalid
-  .mdc-text-field--outlined
-  .mdc-notched-outline__notch,
-html
-  .mat-mdc-form-field.mat-form-field-invalid
-  .mdc-text-field--outlined
-  .mdc-notched-outline__trailing,
-html
-  .mat-mdc-form-field
-  .mdc-text-field--invalid.mdc-text-field--outlined
-  .mdc-notched-outline__leading,
-html
-  .mat-mdc-form-field
-  .mdc-text-field--invalid.mdc-text-field--outlined
-  .mdc-notched-outline__notch,
-html
-  .mat-mdc-form-field
-  .mdc-text-field--invalid.mdc-text-field--outlined
-  .mdc-notched-outline__trailing {
-  border-color: var(--mat-sys-error, #f44336) !important;
-}
-
-html .mat-mdc-form-field.mat-form-field-disabled .mat-mdc-input-element,
-html .mat-mdc-form-field.mat-form-field-disabled .mat-mdc-select-value-text,
-html .mat-mdc-form-field.mat-form-field-disabled .mat-mdc-select-min-line,
-html .mat-mdc-form-field.mat-form-field-disabled .mat-mdc-floating-label,
-html .mat-mdc-form-field.mat-form-field-disabled .mdc-floating-label,
-html input:disabled:not([type='checkbox']):not([type='radio']),
-html textarea:disabled {
-  color: var(--csw-input-disabled-color) !important;
-  -webkit-text-fill-color: var(--csw-input-disabled-color) !important;
-  opacity: 1 !important;
-}
-
-body.cs-loading-active .mat-mdc-paginator .mat-mdc-paginator-navigation-first,
-body.cs-loading-active
-  .mat-mdc-paginator
-  .mat-mdc-paginator-navigation-previous,
-body.cs-loading-active .mat-mdc-paginator .mat-mdc-paginator-navigation-next,
-body.cs-loading-active .mat-mdc-paginator .mat-mdc-paginator-navigation-last {
-  pointer-events: none;
-  opacity: 0.45;
-}
-
-body.cs-loading-active
-  .mat-mdc-paginator
-  .mat-mdc-paginator-page-size
-  .mat-mdc-form-field,
-body.cs-loading-active
-  .mat-mdc-paginator
-  .mat-mdc-paginator-page-size
-  .mat-mdc-select-trigger {
-  pointer-events: none;
-  opacity: 0.45;
-}
-
-.mdc-button {
-  padding: 25px 30px 25px 30px !important;
-}
-
-.mdc-button[disabled] {
-  background-color: #e0e6eb !important;
-  color: #b9c3cc !important;
-}
+// Styles shared by the SOFIA screens; the base of the app is in src/styles
 
 .mat-mdc-button-base.sofia-btn-delete:not([disabled]) {
-  background-color: #d32f2f !important;
-  color: #ffffff !important;
+  background-color: #d32f2f;
+  color: #ffffff;
 }
 
-.custom-title-card {
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 2px 4px -1px rgba(175, 182, 201, 0.3);
-}
-
-.custom-title-card-container {
-  background-color: transparent;
-  padding: 14px 20px;
-  border-radius: 12px;
-}
-
-.mdc-notched-outline__leading {
-  border-radius: 5px 0px 0px 5px !important;
-}
-
-.mdc-notched-outline__trailing {
-  border-radius: 0px 5px 5px 0px !important;
-}
-
-.link-no-underline {
-  cursor: pointer !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
-  color: var(--mat-sys-primary) !important;
-}
-
+// Whether a record is still in force
 .sofia-vigente-icon {
-  font-size: 20px;
   width: 20px;
   height: 20px;
+  font-size: 20px;
+
   &.vigente {
-    color: #43a047;
+    color: var(--color-success);
   }
+
   &.no-vigente {
-    color: #e53935;
+    color: var(--mat-sys-error);
   }
-}
-
-.search-info-text {
-  font-weight: 400 !important;
-  font-size: 13px !important;
-  color: #98a4ae !important;
-}
-
-.breadcrumb-item {
-  padding: 0px !important;
-  font-size: 14px;
-  color: black;
-
-  &.active {
-    color: var(--mat-sys-primary);
-  }
-}
-
-.breadcrumb-title {
-  font-weight: 700;
-  font-size: 16px;
-}
-
-.pre-line,
-.mat-mdc-snack-bar-label {
-  white-space: pre-line !important;
-  max-height: 60vh !important;
-  overflow-y: auto !important;
-  padding-right: 12px !important;
 }
 
 // ── SOFIA table container ────────────────────────────────────────────────────
@@ -263,7 +53,7 @@ body.cs-loading-active
   background: #ffffff;
   border-radius: 12px;
   padding: 24px 28px;
-  box-shadow: 0 2px 4px -1px rgba(175, 182, 201, 0.3);
+  box-shadow: var(--shadow-card);
 }
 
 // Card 2 — filters + action buttons

@@ -1,7 +1,7 @@
 <ng-container
   *transloco="let t; scope: 'suscripcion'; read: 'suscripcion.config'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -18,7 +18,7 @@
           style="margin-bottom: 1rem">
           <div>
             <h4 class="mb-1">{{ t('title') }}</h4>
-            <div class="search-info-text">{{ t('subtitle') }}</div>
+            <div class="card-hint">{{ t('subtitle') }}</div>
           </div>
           @if (!isEditMode()) {
             <button

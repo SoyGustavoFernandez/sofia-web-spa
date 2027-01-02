@@ -123,3 +123,24 @@ $steps: (
 .rounded {
   border-radius: var(--radius-card) !important;
 }
+
+.pre-line {
+  white-space: pre-line;
+}
+
+// Second line under the title of a card
+.card-hint {
+  color: var(--color-hint);
+  font-size: 13px;
+}
+
+// Opens a record from its row in a table
+.record-link {
+  color: var(--mat-sys-primary);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

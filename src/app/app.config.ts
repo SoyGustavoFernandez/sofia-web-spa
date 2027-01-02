@@ -10,7 +10,7 @@ import {
   isDevMode,
 } from '@angular/core';
 import { MatPaginatorIntl } from '@angular/material/paginator';
-import { MatPaginatorIntlTransloco } from '@shared/components/paginator-internationalization/mat-paginator-intl.component';
+import { PaginatorLabelsService } from '@shared/services/paginator-labels.service';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
@@ -22,7 +22,7 @@ import { provideSofiaDates } from '@shared/date/provide-sofia-dates';
 import { TranslocoHttpLoader } from '@core/transloco/transloco-loader';
 import { authInterceptor } from '@core/interceptors/auth.interceptor';
 import { exportLimitInterceptor } from '@core/interceptors/export-limit.interceptor';
-import { CSLoadingInterceptor } from '@shared/services/loading/loading.interceptor';
+import { pendingRequestsInterceptor } from '@shared/services/pending-requests.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -40,10 +40,10 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(
       withFetch(),
-      withInterceptors([authInterceptor, exportLimitInterceptor, CSLoadingInterceptor])
+      withInterceptors([authInterceptor, exportLimitInterceptor, pendingRequestsInterceptor])
     ),
     provideAnimationsAsync(),
-    { provide: MatPaginatorIntl, useClass: MatPaginatorIntlTransloco },
+    { provide: MatPaginatorIntl, useClass: PaginatorLabelsService },
     provideTransloco({
       config: {
         availableLangs: ['es', 'en'],

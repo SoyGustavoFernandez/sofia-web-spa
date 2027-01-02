@@ -1,30 +1,26 @@
-<mat-form-field
-  appearance="outline"
-  style="width: 100%"
-  [class.mat-form-field-invalid]="externalErrorOutline"
-  [class.mat-mdc-form-field-invalid]="externalErrorOutline"
-  [class.csw-autocomplete--external-error]="externalErrorOutline">
+<mat-form-field appearance="outline" class="w-100">
   <input
-    type="search"
     matInput
-    [formControl]="inputCtrl"
-    [matAutocomplete]="auto"
-    [placeholder]="placeholder ?? ''"
-    [attr.maxLength]="maxLength || null"
-    inputmode="text"
+    type="search"
     autocomplete="off"
-    (blur)="onBlur($event)" />
+    [formControl]="text"
+    [matAutocomplete]="panel"
+    [placeholder]="placeholder()"
+    [attr.aria-label]="placeholder()"
+    (focus)="onFocus()"
+    (input)="onInput()"
+    (blur)="onBlur()" />
   <mat-autocomplete
-    #auto="matAutocomplete"
-    [displayWith]="displayValue"
-    (optionSelected)="onOptionSelected($event.option.value)">
-    <mat-option *ngIf="loading" disabled>
-      <span>Cargando...</span>
-    </mat-option>
-    <ng-container *ngIf="filtered$ | async as options">
-      <mat-option *ngFor="let option of options" [value]="option">
-        {{ displayValue(option) }}
-      </mat-option>
-    </ng-container>
+    #panel="matAutocomplete"
+    [displayWith]="label"
+    (optionSelected)="onSelected($event.option.value)">
+    @if (searching()) {
+      <mat-option disabled>{{
+        'generic-labels.searching' | transloco
+      }}</mat-option>
+    }
+    @for (option of options(); track option) {
+      <mat-option [value]="option">{{ label(option) }}</mat-option>
+    }
   </mat-autocomplete>
 </mat-form-field>

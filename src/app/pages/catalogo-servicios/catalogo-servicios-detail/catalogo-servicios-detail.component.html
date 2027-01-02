@@ -1,7 +1,7 @@
 <ng-container
   *transloco="let t; scope: 'catalogo-servicios'; read: 'catalogoServicios'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -61,13 +61,13 @@
             <mat-checkbox formControlName="aplicaMedicamento">{{
               t('fields.aplicaMedicamento')
             }}</mat-checkbox>
-            <div class="search-info-text">{{ t('detail.aplica-hint') }}</div>
+            <div class="card-hint">{{ t('detail.aplica-hint') }}</div>
           </div>
           <div class="col-12">
             <mat-checkbox formControlName="registraResultado">{{
               t('fields.registraResultado')
             }}</mat-checkbox>
-            <div class="search-info-text">{{ t('detail.resultado-hint') }}</div>
+            <div class="card-hint">{{ t('detail.resultado-hint') }}</div>
           </div>
         </form>
 

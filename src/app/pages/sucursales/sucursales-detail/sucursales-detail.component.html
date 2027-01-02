@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'sucursales'; read: 'sucursales'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -18,7 +18,7 @@
             style="margin-bottom: 1rem">
             <div>
               <h4 class="mb-1">{{ t('title') }}</h4>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ 'generic-labels.detail-subtitle' | transloco }}
               </div>
             </div>
@@ -92,13 +92,12 @@
 
           <div class="col-md-4">
             @if (isEditMode()) {
-              <csw-autocomplete-input
+              <app-autocomplete-input
                 [fetch]="fetchEmpleados"
                 [displayWith]="displayEmpleado"
                 [initialText]="gerenteNombreInicial()"
                 [placeholder]="t('fields.gerente')"
                 [minLength]="2"
-                [clearOnInvalidSelection]="true"
                 (selectedChanges)="onGerenteSelected($event)" />
             } @else {
               <mat-form-field appearance="outline" class="w-100">

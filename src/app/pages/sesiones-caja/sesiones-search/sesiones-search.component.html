@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'sesiones-caja'; read: 'sesionesCaja'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="false" />
@@ -11,7 +11,7 @@
         class="sofia-filter-header d-flex justify-content-between align-items-center">
         <div>
           <h4 class="mb-1">{{ t('search.title') }}</h4>
-          <div class="search-info-text">
+          <div class="card-hint">
             {{ 'generic-labels.search-subtitle' | transloco }}
           </div>
         </div>
@@ -133,7 +133,7 @@
                 {{ t('table.sucursal') }}
               </th>
               <td mat-cell *matCellDef="let row">
-                <a [routerLink]="[row.id]" class="link-no-underline">{{
+                <a [routerLink]="[row.id]" class="record-link">{{
                   row.sucursalNombre
                 }}</a>
               </td>

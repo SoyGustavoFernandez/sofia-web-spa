@@ -1,236 +1,133 @@
-import { CommonModule } from '@angular/common';
 import {
   Component,
-  EventEmitter,
-  Input,
-  OnChanges,
+  DestroyRef,
   OnInit,
-  Output,
-  SimpleChanges,
-  ViewChild,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
 } from '@angular/core';
-import { AbstractControl, FormControl, ReactiveFormsModule } from '@angular/forms';
-import { MatAutocompleteTrigger } from '@angular/material/autocomplete';
-import { MaterialModule } from '@shared/material.module';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { TranslocoModule } from '@jsverse/transloco';
 import {
-  debounceTime,
-  distinctUntilChanged,
   Observable,
+  Subject,
+  catchError,
+  map,
+  of,
   switchMap,
   tap,
-  of,
-  startWith,
-  EMPTY,
+  timer,
 } from 'rxjs';
 
-type FetchFn<T> = (query: string) => Observable<T[]>;
+const TYPING_PAUSE_MS = 400;
 
+// Text field that searches while the person types and only accepts a record of the list
 @Component({
-  selector: 'csw-autocomplete-input',
+  selector: 'app-autocomplete-input',
+  standalone: true,
+  imports: [
+    MatAutocompleteModule,
+    MatFormFieldModule,
+    MatInputModule,
+    ReactiveFormsModule,
+    TranslocoModule,
+  ],
   templateUrl: './autocomplete-input.component.html',
-  styleUrl: './autocomplete-input.component.css',
-  imports: [MaterialModule, CommonModule, ReactiveFormsModule],
 })
-export class AutocompleteInputComponent<T> implements OnInit, OnChanges {
-  @Input() fetch?: FetchFn<T>;
-  @Input() displayWith?: (option: T) => string;
-  @Input() control?: FormControl;
-  @Input() placeholder?: string;
-  @Input() initialText?: string;
-  @Input() autoSelectOnExact = true;
-  @Input() allowFreeText = true;
-  @Input() maxLength?: number;
-  @Input() minLength = 2;
-  @Input() clearOnInvalidSelection = false;
-  /** Control cuyo `invalid`/`touched` se refleja en el borde del campo (p. ej. `depotId` en el padre). */
-  @Input() errorSource?: AbstractControl | null;
+export class AutocompleteInputComponent<T> implements OnInit {
+  readonly fetch = input.required<(query: string) => Observable<T[]>>();
+  readonly displayWith = input.required<(option: T) => string>();
+  readonly placeholder = input('');
+  // Name of the record that is already saved; showing it does not count as a selection
+  readonly initialText = input('');
+  readonly minLength = input(2);
 
-  @Output() selectedChanges = new EventEmitter<T | null>();
-  @Output() blurEvent = new EventEmitter<FocusEvent>();
+  // The chosen record, or null once the text stops being the one of a record
+  readonly selectedChanges = output<T | null>();
 
-  @ViewChild(MatAutocompleteTrigger) private readonly trigger?: MatAutocompleteTrigger;
+  protected readonly text = new FormControl<T | string>('', {
+    nonNullable: true,
+  });
+  protected readonly options = signal<T[]>([]);
+  protected readonly searching = signal(false);
 
-  private pendingInitial?: string;
-  inputCtrl!: FormControl;
-  filtered$!: Observable<T[]>;
-  private readonly lastResults: T[] = [];
-  private inputText?: string;
-  private hasValidSelection = false;
-  loading = false;
-  private _isRestoring = false;
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly queries = new Subject<string>();
+  // Text of the record in use; anything else in the field is unfinished typing
+  private accepted = '';
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (!changes['initialText'] || !this.inputCtrl) {
-      return;
-    }
-    const next = (this.initialText ?? '').trim();
-    if (!next) {
-      return;
-    }
-    const prevRaw = changes['initialText'].previousValue;
-    const prev =
-      typeof prevRaw === 'string' ? prevRaw.trim() : '';
-
-    if (prev === next) {
-      return;
-    }
-
-    const cur =
-      typeof this.inputCtrl.value === 'string'
-        ? (this.inputCtrl.value as string).trim()
-        : '';
-
-    if (this.inputCtrl.dirty && cur !== '' && cur !== next) {
-      return;
-    }
-
-    this.pendingInitial = next;
-    this.hasValidSelection = false;
-    this.inputCtrl.setValue(next as unknown as T, { emitEvent: true });
+  constructor() {
+    effect(() => this.show(this.initialText()));
   }
 
   ngOnInit(): void {
-    this.inputCtrl = (this.control as FormControl<T | null>) ?? new FormControl<T | null>('' as T);
-
-    this.pendingInitial = this.initialText?.trim() || undefined;
-    if (this.pendingInitial) {
-      this.inputCtrl.setValue(this.pendingInitial as T, { emitEvent: true });
-    }
-
-    this.filtered$ = this.inputCtrl.valueChanges.pipe(
-      startWith(this.inputCtrl.value),
-      debounceTime(500),
-      distinctUntilChanged(),
-      switchMap(value => {
-        if (this._isRestoring) {
-          this._isRestoring = false;
-          return EMPTY;
-        }
-
-        if (typeof value !== 'string') {
-          return of([] as T[]);
-        }
-
-        const term = value.trim();
-        this.inputText = term;
-        if (term.length < this.minLength) {
-          // No emitir null en el arranque (texto vacío o corto): padres que sincronizan
-          // un id fuera de este control (p. ej. depotId en formulario de instrucción) lo
-          // borrarían al ~debounce sin que el usuario haya interactuado.
-          if (this.inputCtrl.dirty || this.hasValidSelection) {
-            this.selectedChanges.emit(null);
-          }
-          this.loading = false;
-          return of([] as T[]);
-        }
-
-        this.loading = !!this.fetch;
-        this.hasValidSelection = false;
-        return this.fetch ? this.fetch(term) : of([] as T[]);
-      }),
-      tap(items => {
-        this.lastResults.splice(0, this.lastResults.length, ...items);
-
-        if (this.pendingInitial && this.autoSelectOnExact) {
-          const match = items.find(
-            it => this.displayValue(it) === this.pendingInitial
-          );
-          if (match) {
-            this.inputCtrl.setValue(match as T, { emitEvent: false });
-            this.selectedChanges.emit(match);
-            this.hasValidSelection = true;
-            this.pendingInitial = undefined;
-          }
-        }
-      }),
-      tap(() => (this.loading = false))
-    );
+    this.queries
+      .pipe(
+        tap(() => this.options.set([])),
+        switchMap(query => this.search(query)),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(found => {
+        this.searching.set(false);
+        this.options.set(found);
+      });
   }
 
-  onOptionSelected(option: T) {
-    const text = this.displayValue(option);
-    // No emitir valueChanges aquí: el texto mostrado suele no coincidir con el criterio del fetch
-    // (p. ej. "número - nave - puerto") y dispara otra búsqueda vacía que emite objetos espurios
-    // en el tap de items.length === 0, borrando datos ya aplicados en el padre.
-    this.inputCtrl.setValue(text as unknown as T, { emitEvent: false });
-    this.hasValidSelection = true;
-    this.selectedChanges.emit(option);
-    this.trigger?.closePanel();
+  // Empties the field for the next record without reporting a change
+  clear(): void {
+    this.show('');
   }
 
-  commitFreeText() {
-    if (!this.allowFreeText) return;
-    const raw = this.inputCtrl.value;
-    if (typeof raw !== 'string') return;
-
-    const exact = this.lastResults.some(it => this.displayValue(it) === raw);
-    if (!exact) {
-      this.selectedChanges.emit(null);
-      this.trigger?.closePanel();
-    }
-  }
-
-  onBlur(event: FocusEvent) {
-    this.blurEvent.emit(event);
-
-    if (this.clearOnInvalidSelection) {
-      const raw = this.inputCtrl.value;
-
-      // If the value is an object (already selected), it's valid
-      if (typeof raw !== 'string') {
-        return;
-      }
-
-      // If it's a string, check if it matches a valid option
-      const isValid = this.hasValidSelection ||
-        this.lastResults.some(it => this.displayValue(it) === raw);
-
-      if (!isValid) {
-        this.inputCtrl.setValue('', { emitEvent: true });
-        this.selectedChanges.emit(null);
-      }
-    }
-  }
-
-  /** Borde de error Material cuando el padre marca `required` en otro control (p. ej. id sin matInput propio). */
-  get externalErrorOutline(): boolean {
-    const c = this.errorSource;
-    if (!c) {
-      return false;
-    }
-    return c.invalid && (c.touched || c.dirty);
-  }
-
-  displayValue = (v: T | string | null | undefined): string => {
-    if (typeof v === 'string') return v;
-    if (v == null) return '';
-    return this.displayWith ? this.displayWith(v as T) : v.toString();
+  protected readonly label = (value: T | string | null): string => {
+    if (typeof value === 'string') return value;
+    return value === null ? '' : this.displayWith()(value);
   };
 
-  clear(): void {
-    this.trigger?.closePanel();
-
-    this.pendingInitial = undefined;
-    this.hasValidSelection = false;
-
-    this.inputCtrl.setValue('', { emitEvent: true });
-    this.inputCtrl.markAsPristine();
-    this.inputCtrl.markAsUntouched();
-    this.inputCtrl.updateValueAndValidity({ onlySelf: true, emitEvent: false });
-
-    this.selectedChanges.emit(null);
-
-    this.control?.setValue(null, { emitEvent: false });
-    this.control?.markAsPristine();
-    this.control?.markAsUntouched();
-
-    this.loading = false;
+  protected onFocus(): void {
+    if (this.minLength() === 0 && !this.searching()) this.queries.next('');
   }
 
-  restoreValue(value: T | null): void {
-    this._isRestoring = true;
-    const text = value ? this.displayValue(value) : '';
-    this.inputCtrl.setValue(text as unknown as T, { emitEvent: true }); // cancels pending debounce
-    this.hasValidSelection = !!value;
+  protected onInput(): void {
+    if (this.accepted) {
+      this.accepted = '';
+      this.selectedChanges.emit(null);
+    }
+    this.queries.next(this.typed());
+  }
+
+  protected onSelected(option: T): void {
+    this.accepted = this.label(option);
+    this.selectedChanges.emit(option);
+  }
+
+  protected onBlur(): void {
+    if (this.typed() !== this.accepted) this.show('');
+  }
+
+  private show(text: string): void {
+    this.accepted = text;
+    this.text.setValue(text);
+    this.options.set([]);
+  }
+
+  private typed(): string {
+    return this.label(this.text.value).trim();
+  }
+
+  private search(query: string): Observable<T[]> {
+    const enough = query.length >= this.minLength();
+    this.searching.set(enough);
+    if (!enough) return of([]);
+    return timer(query ? TYPING_PAUSE_MS : 0).pipe(
+      switchMap(() => this.fetch()(query)),
+      map(found => found ?? []),
+      catchError(() => of([]))
+    );
   }
 }

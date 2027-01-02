@@ -1,11 +1,7 @@
 import { Component, inject } from '@angular/core';
-import {
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatDialogActions,
-} from '@angular/material/dialog';
-import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { MaterialModule } from '@shared/material.module';
+import { MatButton } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { TranslocoModule } from '@jsverse/transloco';
 
 export interface ConfirmDialogData {
   title: string;
@@ -14,32 +10,29 @@ export interface ConfirmDialogData {
   cancelButtonText?: string;
 }
 
+// Asks before an action; closes with true only when the person accepts
 @Component({
-  selector: 'csw-confirm-dialog',
-  templateUrl: './confirm-dialog.component.html',
-  imports: [MatDialogActions, MaterialModule, TranslocoModule],
+  selector: 'app-confirm-dialog',
+  standalone: true,
+  imports: [MatButton, MatDialogModule, TranslocoModule],
+  template: `
+    <h2 mat-dialog-title>{{ data.title }}</h2>
+    <mat-dialog-content class="message">{{ data.message }}</mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-button type="button" [mat-dialog-close]="false">
+        {{ data.cancelButtonText || ('actions.cancel' | transloco) }}
+      </button>
+      <button mat-flat-button type="button" [mat-dialog-close]="true">
+        {{ data.confirmButtonText || ('actions.confirm' | transloco) }}
+      </button>
+    </mat-dialog-actions>
+  `,
+  styles: `
+    .message {
+      white-space: pre-line;
+    }
+  `,
 })
 export class ConfirmDialogComponent {
-  public dialogRef = inject(MatDialogRef<ConfirmDialogComponent>);
-  transloco = inject(TranslocoService);
-  public data = inject(MAT_DIALOG_DATA) as ConfirmDialogData;
-
-  confirmButtonText = this.data.confirmButtonText;
-  cancelButtonText = this.data.cancelButtonText;
-
-  constructor() {
-    this.confirmButtonText =
-      this.data.confirmButtonText ||
-      this.transloco.translate('actions.confirm');
-    this.cancelButtonText =
-      this.data.cancelButtonText || this.transloco.translate('actions.cancel') ;
-  }
-  
-  onConfirm(): void {
-    this.dialogRef.close(true); // 👈 Devuelve true si confirma
-  }
-
-  onCancel(): void {
-    this.dialogRef.close(false); // 👈 Devuelve false si cancela
-  }
+  readonly data = inject<ConfirmDialogData>(MAT_DIALOG_DATA);
 }

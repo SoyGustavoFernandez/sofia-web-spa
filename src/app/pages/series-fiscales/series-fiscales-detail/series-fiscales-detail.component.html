@@ -1,7 +1,7 @@
 <ng-container
   *transloco="let t; scope: 'series-fiscales'; read: 'seriesFiscales'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -19,7 +19,7 @@
             style="margin-bottom: 1rem">
             <div>
               <h4 class="mb-1">{{ t('title') }}</h4>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ 'generic-labels.detail-subtitle' | transloco }}
               </div>
             </div>
@@ -36,7 +36,7 @@
         }
 
         @if (isEditMode() && tieneComprobantes()) {
-          <div class="search-info-text mb-3">
+          <div class="card-hint mb-3">
             {{ t('detail.locked-hint') }}
           </div>
         }

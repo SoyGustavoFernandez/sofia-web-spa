@@ -5,7 +5,7 @@
       style="margin-bottom: 1rem">
       <div>
         <h4 class="mb-1">{{ t('title') }}</h4>
-        <div class="search-info-text">{{ t('subtitle') }}</div>
+        <div class="card-hint">{{ t('subtitle') }}</div>
       </div>
       @if (config() && !editando()) {
         <button
@@ -40,7 +40,7 @@
           <span>{{ t('integracionNoDisponible') }}</span>
         </p>
       }
-      <p class="search-info-text">
+      <p class="card-hint">
         {{ t(c.configurada ? 'configurada' : 'sinConfigurar') }}
       </p>
 
@@ -99,7 +99,7 @@
         </div>
 
         <div class="col-12">
-          <div class="search-info-text">{{ t('rutaWebhook') }}</div>
+          <div class="card-hint">{{ t('rutaWebhook') }}</div>
           <code>{{ c.rutaWebhook }}</code>
         </div>
       </form>

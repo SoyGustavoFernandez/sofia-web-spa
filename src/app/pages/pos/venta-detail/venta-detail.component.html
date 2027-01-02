@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'pos'; read: 'pos'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('ventasDetail.title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -16,7 +16,7 @@
         <div class="venta-encabezado">
           <div>
             <h4 class="mb-2">{{ v.codigoVenta }}</h4>
-            <div class="search-info-text">
+            <div class="card-hint">
               {{ v.fechaHora | date: 'dd/MM/yyyy HH:mm' }} —
               {{ estadoLabel(v.estado) }}
             </div>
@@ -65,7 +65,7 @@
 
         <div class="venta-datos">
           <div>
-            <div class="search-info-text">
+            <div class="card-hint">
               {{ t('ventasTable.colCliente') }}
             </div>
             <div class="venta-valor">
@@ -73,24 +73,24 @@
             </div>
           </div>
           <div>
-            <div class="search-info-text">
+            <div class="card-hint">
               {{ t('ventasTable.colEmpleado') }}
             </div>
             <div class="venta-valor">{{ v.empleadoNombre }}</div>
           </div>
           <div>
-            <div class="search-info-text">{{ t('ventasTable.colTotal') }}</div>
+            <div class="card-hint">{{ t('ventasTable.colTotal') }}</div>
             <div class="venta-valor">S/ {{ v.total | number: '1.2-2' }}</div>
           </div>
           @if (v.comprobante; as c) {
             <div>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ t('comprobante.boletaNumero') }}
               </div>
               <div class="venta-valor">{{ c.tipo }} {{ c.numero }}</div>
             </div>
             <div>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ t('comprobante.estadoSunat') }}
               </div>
               <div class="venta-valor">
@@ -100,7 +100,7 @@
           }
           @if (v.recetaVerificadaPor) {
             <div class="venta-dato-ancho">
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ t('ventasDetail.recetaVerificadaLabel') }}
               </div>
               <div class="venta-valor">
@@ -270,7 +270,7 @@
                 <td mat-cell *matCellDef="let row">
                   @if (puedeVerDevoluciones()) {
                     <a
-                      class="link-no-underline"
+                      class="record-link"
                       data-testid="ver-devolucion"
                       [routerLink]="['/devoluciones', row.id]"
                       >{{ row.numeroNotaCredito ?? '—' }}</a

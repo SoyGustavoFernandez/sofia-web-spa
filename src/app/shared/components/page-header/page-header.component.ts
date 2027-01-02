@@ -1,8 +1,9 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, inject, input } from '@angular/core';
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { Location } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
-import { MaterialModule } from '@shared/material.module';
 
 export interface BreadcrumbItem {
   label: string;
@@ -10,32 +11,27 @@ export interface BreadcrumbItem {
   isActive?: boolean;
 }
 
+// Title of a page with the path that leads to it
 @Component({
-  selector: 'csw-page-header',
-  templateUrl: './page-header.component.html',
-  styleUrls: ['./page-header.component.scss'],
-  imports: [CommonModule, TranslocoModule, MaterialModule],
+  selector: 'app-page-header',
   standalone: true,
+  imports: [MatIcon, MatIconButton, RouterLink, TranslocoModule],
+  templateUrl: './page-header.component.html',
+  styleUrl: './page-header.component.scss',
 })
 export class PageHeaderComponent {
-  @Input() title!: string;
-  @Input() breadcrumbItems: BreadcrumbItem[] = [];
-  @Input() showBackButton = true;
-  @Input() backRoute?: string;
+  readonly title = input.required<string>();
+  readonly breadcrumbItems = input<BreadcrumbItem[]>([]);
+  readonly showBackButton = input(true);
+  // Without a route, the button returns to the previous page of the browser
+  readonly backRoute = input<string>();
 
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
-  onBack(): void {
-    if (this.backRoute) {
-      this.router.navigate([this.backRoute]);
-    } else {
-      window.history.back();
-    }
-  }
-
-  onBreadcrumbClick(item: BreadcrumbItem): void {
-    if (item.route && !item.isActive) {
-      this.router.navigate([item.route]);
-    }
+  goBack(): void {
+    const route = this.backRoute();
+    if (route) void this.router.navigateByUrl(route);
+    else this.location.back();
   }
 }

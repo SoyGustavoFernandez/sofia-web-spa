@@ -99,9 +99,6 @@ label {
 }
 
 .control {
-  // Read by the global placeholder rule; the default gray is too light on white
-  --csw-input-placeholder-color: #5b728b;
-
   display: flex;
   align-items: center;
   box-sizing: border-box;

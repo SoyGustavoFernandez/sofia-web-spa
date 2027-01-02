@@ -16,7 +16,7 @@
     (change)="onFileSelected($event)" />
 
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('scanner.title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -38,7 +38,7 @@
               {{ t('scanner.ai-label') }}
             </span>
           </div>
-          <div class="search-info-text mt-1">
+          <div class="card-hint mt-1">
             {{ t('scanner.card-subtitle') }}
           </div>
         </div>
@@ -224,7 +224,7 @@
                                 eq.nombreComercial
                               }}</span>
                               @if (eq.laboratorio) {
-                                <span class="search-info-text">
+                                <span class="card-hint">
                                   — {{ eq.laboratorio }}</span
                                 >
                               }

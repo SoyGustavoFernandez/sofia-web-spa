@@ -25,7 +25,7 @@
         <div class="fila" data-testid="servicio-hoy">
           <strong class="hora">{{ cita.fechaHora | date: 'HH:mm' }}</strong>
           <div class="datos">
-            <a class="link-no-underline" [routerLink]="['/citas', cita.id]">{{
+            <a class="record-link" [routerLink]="['/citas', cita.id]">{{
               cita.pacienteNombre ??
                 ('dashboard.serviciosHoy.sinPaciente' | transloco)
             }}</a>

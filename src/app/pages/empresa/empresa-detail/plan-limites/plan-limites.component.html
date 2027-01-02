@@ -4,7 +4,7 @@
     <div
       class="d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div>
-        <div class="search-info-text">
+        <div class="card-hint">
           {{ t(enPrueba ? 'planElegidoTitulo' : 'planTitulo') }}
         </div>
         <h3 class="mb-0" data-testid="plan-nombre">
@@ -18,7 +18,7 @@
       }
     </div>
     @if (enPrueba) {
-      <div class="search-info-text mt-1">{{ t('planPrueba') }}</div>
+      <div class="card-hint mt-1">{{ t('planPrueba') }}</div>
     }
 
     <div class="plan-indicadores" data-testid="limites-vigentes">
@@ -32,7 +32,7 @@
               {{ usado }}
               <span class="plan-maximo">{{ t('deMaximo', { maximo }) }}</span>
             </div>
-            <div class="search-info-text">{{ t(indicador.etiqueta) }}</div>
+            <div class="card-hint">{{ t(indicador.etiqueta) }}</div>
             <div
               class="plan-barra"
               [class.plan-barra-llena]="usado >= maximo"
@@ -47,7 +47,7 @@
     @if (editable()) {
       <hr />
       <form [formGroup]="form" class="row g-3">
-        <div class="col-12 search-info-text">{{ t('limitesAyuda') }}</div>
+        <div class="col-12 card-hint">{{ t('limitesAyuda') }}</div>
         <div class="col-md-4">
           <mat-form-field appearance="outline" class="w-100">
             <mat-label>{{ t('sucursales') }}</mat-label>

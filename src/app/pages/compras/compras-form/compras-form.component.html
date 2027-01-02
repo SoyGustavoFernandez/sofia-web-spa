@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'compras'; read: 'compras'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="ordenId ? t('form.titulo-editar') : t('form.titulo-nueva')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -84,7 +84,7 @@
           <div class="col-12">
             <strong>{{ linea.controls.producto.value }}</strong>
             @if (sugerido) {
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ t('form.sugerido') }}: {{ sugerido.razonSocial }} ({{
                   sugerido.cumplimiento === null
                     ? t('sin-historial')

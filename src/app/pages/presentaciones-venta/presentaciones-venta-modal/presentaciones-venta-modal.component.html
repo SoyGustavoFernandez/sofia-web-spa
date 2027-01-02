@@ -5,7 +5,7 @@
     read: 'presentacionesVenta'
   ">
   <h2 mat-dialog-title style="margin-bottom: 4px">{{ t('modal.title') }}</h2>
-  <div class="search-info-text" style="margin: 0 24px 20px">
+  <div class="card-hint" style="margin: 0 24px 20px">
     {{ data.productoNombre }}
   </div>
 
@@ -15,7 +15,7 @@
         <mat-spinner diameter="32" />
       </div>
     } @else if (unidadesVendibles().length === 0) {
-      <div class="search-info-text" style="margin-bottom: 16px">
+      <div class="card-hint" style="margin-bottom: 16px">
         {{ t('modal.sin-jerarquia') }}
       </div>
       <button
@@ -28,7 +28,7 @@
       </button>
     } @else {
       @if (items().length === 0 && !showForm()) {
-        <div class="search-info-text py-3">{{ t('modal.empty') }}</div>
+        <div class="card-hint py-3">{{ t('modal.empty') }}</div>
       } @else if (items().length > 0) {
         <div class="sofia-table-container">
           <table mat-table [dataSource]="items()">

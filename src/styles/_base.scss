@@ -79,3 +79,8 @@ img {
 .mat-icon {
   flex-shrink: 0;
 }
+
+::placeholder {
+  color: var(--color-hint);
+  opacity: 1;
+}

@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'devoluciones'; read: 'devoluciones'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('detail.title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -20,7 +20,7 @@
             <h4 class="mb-1" data-testid="nota-credito">
               {{ d.numeroNotaCredito ?? t('detail.sinNotaCredito') }}
             </h4>
-            <div class="search-info-text">
+            <div class="card-hint">
               {{ d.fechaDevolucion | date: 'dd/MM/yyyy HH:mm' }}
             </div>
           </div>
@@ -37,31 +37,31 @@
 
         <div class="row g-3 mb-3">
           <div class="col-md-4">
-            <div class="search-info-text">{{ t('table.colVenta') }}</div>
+            <div class="card-hint">{{ t('table.colVenta') }}</div>
             <div data-testid="codigo-venta">{{ d.codigoVenta ?? '—' }}</div>
           </div>
           <div class="col-md-4">
-            <div class="search-info-text">{{ t('table.colCliente') }}</div>
+            <div class="card-hint">{{ t('table.colCliente') }}</div>
             <div>{{ d.clienteNombre }}</div>
           </div>
           <div class="col-md-4">
-            <div class="search-info-text">{{ t('table.colAutoriza') }}</div>
+            <div class="card-hint">{{ t('table.colAutoriza') }}</div>
             <div>{{ d.empleadoAutorizaNombre }}</div>
           </div>
           <div class="col-md-4">
-            <div class="search-info-text">{{ t('table.colSucursal') }}</div>
+            <div class="card-hint">{{ t('table.colSucursal') }}</div>
             <div>{{ d.sucursalNombre ?? '—' }}</div>
           </div>
           <div class="col-md-4">
-            <div class="search-info-text">{{ t('table.colMotivo') }}</div>
+            <div class="card-hint">{{ t('table.colMotivo') }}</div>
             <div>{{ t('motivo.' + d.motivoSunatCatalogo) }}</div>
           </div>
           <div class="col-md-4">
-            <div class="search-info-text">{{ t('table.colMetodo') }}</div>
+            <div class="card-hint">{{ t('table.colMetodo') }}</div>
             <div>{{ metodoLabel(d.metodoReembolso) }}</div>
           </div>
           <div class="col-md-4">
-            <div class="search-info-text">
+            <div class="card-hint">
               {{ t('table.colMontoNotaCredito') }}
             </div>
             <div data-testid="monto-nota-credito">
@@ -69,7 +69,7 @@
             </div>
           </div>
           <div class="col-md-4">
-            <div class="search-info-text">
+            <div class="card-hint">
               {{ t('table.colMontoReembolsado') }}
             </div>
             <div data-testid="monto-reembolsado">
@@ -77,7 +77,7 @@
             </div>
           </div>
           <div class="col-12">
-            <div class="search-info-text">{{ t('detail.sustento') }}</div>
+            <div class="card-hint">{{ t('detail.sustento') }}</div>
             <div class="pre-line" data-testid="sustento">
               {{ d.sustentoDescriptivo }}
             </div>

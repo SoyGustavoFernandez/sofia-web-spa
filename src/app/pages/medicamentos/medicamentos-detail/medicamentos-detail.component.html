@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'medicamentos'; read: 'medicamentos'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -18,7 +18,7 @@
             style="margin-bottom: 1rem">
             <div>
               <h4 class="mb-1">{{ t('title') }}</h4>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ 'generic-labels.detail-subtitle' | transloco }}
               </div>
             </div>
@@ -217,7 +217,7 @@
         <div class="sofia-detail-card">
           <div class="pb-3 border-bottom" style="margin-bottom: 1rem">
             <h4 class="mb-1">{{ t('detail.stock-section') }}</h4>
-            <div class="search-info-text">
+            <div class="card-hint">
               {{ t('detail.stock-total') }}:
               <strong>{{ snapshot?.stockTotal ?? 0 }}</strong>
             </div>
@@ -259,7 +259,7 @@
               </table>
             </div>
           } @else {
-            <div class="search-info-text">{{ t('detail.sin-stock') }}</div>
+            <div class="card-hint">{{ t('detail.sin-stock') }}</div>
           }
         </div>
       }

@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'sesiones-caja'; read: 'sesionesCaja'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -15,7 +15,7 @@
     <!-- CREATE MODE -->
     @if (isNew()) {
       <div class="sofia-detail-card">
-        <p class="search-info-text">{{ t('create.subtitle') }}</p>
+        <p class="card-hint">{{ t('create.subtitle') }}</p>
         <div class="row g-3">
           <!-- Cajero: always the logged-in user -->
           <div class="col-md-6">
@@ -69,7 +69,7 @@
           style="margin-bottom: 1rem">
           <div>
             <h4 class="mb-1">{{ t('detail.title') }}</h4>
-            <div class="search-info-text">
+            <div class="card-hint">
               {{ 'generic-labels.detail-subtitle' | transloco }}
             </div>
           </div>

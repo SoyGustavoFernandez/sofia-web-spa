@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'roles'; read: 'roles'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -18,7 +18,7 @@
             style="margin-bottom: 1rem">
             <div>
               <h4 class="mb-1">{{ t('title') }}</h4>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ 'generic-labels.detail-subtitle' | transloco }}
               </div>
             </div>
@@ -75,7 +75,7 @@
             style="margin-bottom: 1rem">
             <div>
               <h4 class="mb-1">{{ t('configuracion.title') }}</h4>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ t('configuracion.subtitle') }}
               </div>
             </div>
@@ -108,7 +108,7 @@
                     <mat-spinner diameter="32" />
                   </div>
                 } @else {
-                  <div class="search-info-text mb-3">
+                  <div class="card-hint mb-3">
                     {{ t('configuracion.menu-preview-hint') }}
                   </div>
                   <div class="row g-3">
@@ -263,7 +263,7 @@
                     <mat-spinner diameter="32" />
                   </div>
                 } @else if (sucursales().length === 0) {
-                  <div class="search-info-text">
+                  <div class="card-hint">
                     {{ t('configuracion.sucursales-no-data') }}
                   </div>
                 } @else {

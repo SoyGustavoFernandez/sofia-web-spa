@@ -49,7 +49,7 @@
             </div>
 
             @if (c.sunatMensaje) {
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ t('sunat.respuesta') }}
                 @if (c.sunatCodigo) {
                   {{ c.sunatCodigo }} —
@@ -58,12 +58,12 @@
               </div>
             }
             @if (problema(c); as motivo) {
-              <div class="search-info-text" data-testid="sunat-problema">
+              <div class="card-hint" data-testid="sunat-problema">
                 {{ motivo }}
               </div>
             }
             @if (c.reemplazado) {
-              <div class="search-info-text" data-testid="sunat-reemplazado">
+              <div class="card-hint" data-testid="sunat-reemplazado">
                 {{ t('sunat.reemplazado') }}
               </div>
             }
@@ -75,7 +75,7 @@
               </ul>
             }
             @if (c.proximoIntentoUtc) {
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ t('sunat.proximoIntento') }}
                 {{ c.proximoIntentoUtc | date: 'dd/MM/yyyy HH:mm' }}
               </div>
