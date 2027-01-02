@@ -1,0 +1,13 @@
+export interface NavLink {
+  // Translation key of the screen name
+  label: string;
+  // Iconify name, such as solar:pill-line-duotone
+  icon: string;
+  route: string;
+}
+
+export interface NavGroup {
+  // Translation key of the section title
+  caption: string;
+  items: readonly NavLink[];
+}

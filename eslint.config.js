@@ -17,6 +17,7 @@ module.exports = tseslint.config(
       "src/app/pages/**/*.ts",
       "src/app/shared/**/*.ts",
       "src/app/core/**/*.ts",
+      "src/app/layout/**/*.ts",
     ],
     languageOptions: {
       parser: tsParser,
@@ -48,16 +49,10 @@ module.exports = tseslint.config(
     },
   },
   {
-    files: ["src/app/matdash/**/*.ts"],
-    ignores: [
-      "src/app/matdash/**/*.ts"
-    ],
-    rules: {},
-  },
-  {
     files: [
       "src/app/pages/**/*.html",
-      "src/app/shared/**/*.html"
+      "src/app/shared/**/*.html",
+      "src/app/layout/**/*.html"
     ],
     languageOptions: {
       parser: templateParser,              // clave para evitar “Unexpected token <”
@@ -77,8 +72,7 @@ module.exports = tseslint.config(
       "node_modules",
       "**/*.generated.ts",
       "**/environments/**",
-      "**/*.d.ts",
-      "src/app/matdash/**"
+      "**/*.d.ts"
     ],
   }
 );

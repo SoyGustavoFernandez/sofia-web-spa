@@ -17,9 +17,6 @@ import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { appRoutes } from './app.routes';
 import { MaterialModule } from '@shared/material.module';
-import { TablerIconsModule } from 'angular-tabler-icons';
-import * as TablerIcons from 'angular-tabler-icons/icons';
-import { NgScrollbarModule } from 'ngx-scrollbar';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { provideSofiaDates } from '@shared/date/provide-sofia-dates';
 import { TranslocoHttpLoader } from '@core/transloco/transloco-loader';
@@ -38,9 +35,7 @@ export const appConfig: ApplicationConfig = {
     importProvidersFrom(
       FormsModule,
       ReactiveFormsModule,
-      MaterialModule,
-      TablerIconsModule.pick(TablerIcons),
-      NgScrollbarModule
+      MaterialModule
     ),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(

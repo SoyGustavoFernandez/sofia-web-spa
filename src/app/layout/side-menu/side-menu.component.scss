@@ -1,0 +1,125 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--top-bar-height);
+  padding: 0 12px 0 20px;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-radius: 8px;
+  color: var(--mat-sys-on-surface);
+  font: 700 1.35rem var(--font-display);
+  text-decoration: none;
+}
+
+// Only the list scrolls, so the brand stays in sight
+nav {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 12px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mat-sys-outline-variant) transparent;
+}
+
+section + section {
+  margin-top: 20px;
+}
+
+// Keeps its height while the texts load, so the list does not move afterwards
+h2 {
+  min-height: 20px;
+  margin: 0 0 6px;
+  padding: 0 12px;
+  font: 600 12px/20px var(--font-text);
+}
+
+ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: inherit;
+  font: 500 14px/20px var(--font-text);
+  text-decoration: none;
+  transition: background-color 120ms ease-out;
+
+  &:hover {
+    background: var(--mat-sys-surface-bright);
+    color: var(--mat-sys-on-surface);
+  }
+
+  &.current {
+    background: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+    font-weight: 600;
+  }
+}
+
+a:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: -2px;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+:host(.compact) {
+  .brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  h2,
+  .label {
+    display: none;
+  }
+
+  section + section {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  li a {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+// Fingers need a taller target than a mouse pointer
+@media (pointer: coarse) {
+  li a {
+    min-height: 44px;
+  }
+}

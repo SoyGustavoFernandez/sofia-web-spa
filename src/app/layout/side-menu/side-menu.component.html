@@ -1,0 +1,50 @@
+<div class="brand">
+  <a
+    routerLink="/"
+    class="brand-link"
+    aria-label="SOFIA"
+    (click)="closed.emit()">
+    <img src="/brand/sofia.svg" width="32" height="32" alt="" />
+    @if (!compact()) {
+      <span>SOFIA</span>
+    }
+  </a>
+  @if (closable()) {
+    <button
+      mat-icon-button
+      [attr.aria-label]="'header.closeMenu' | transloco"
+      (click)="closed.emit()">
+      <mat-icon>close</mat-icon>
+    </button>
+  }
+</div>
+
+<nav [attr.aria-label]="'header.mainMenu' | transloco">
+  @for (group of groups(); track group.caption) {
+    <section>
+      <h2>{{ group.caption | transloco }}</h2>
+      <ul>
+        @for (item of group.items; track item.route) {
+          <li>
+            <a
+              #link
+              [routerLink]="item.route"
+              routerLinkActive="current"
+              ariaCurrentWhenActive="page"
+              (isActiveChange)="$event && reveal(link)"
+              [attr.aria-label]="item.label | transloco"
+              [matTooltip]="item.label | transloco"
+              [matTooltipDisabled]="!compact()"
+              matTooltipPosition="right"
+              (click)="closed.emit()">
+              <span class="icon"
+                ><span class="iconify" [attr.data-icon]="item.icon"></span
+              ></span>
+              <span class="label">{{ item.label | transloco }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</nav>

@@ -1,0 +1,41 @@
+@use 'sass:math';
+
+// Twelve columns. The class names follow the common Bootstrap vocabulary that the pages already use.
+$gutter: 24px;
+$sizes: (
+  '': 0,
+  'sm-': 600px,
+  'md-': 768px,
+  'lg-': 1024px,
+);
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: math.div($gutter, -2);
+}
+
+// Full width until a wider size says otherwise
+[class^='col-'],
+[class*=' col-'] {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  padding-inline: math.div($gutter, 2);
+}
+
+.col {
+  flex: 1 0 0;
+  min-width: 0;
+  padding-inline: math.div($gutter, 2);
+}
+
+@each $name, $from in $sizes {
+  @media (min-width: $from) {
+    @for $columns from 1 through 12 {
+      .col-#{$name}#{$columns} {
+        width: math.percentage(math.div($columns, 12));
+      }
+    }
+  }
+}

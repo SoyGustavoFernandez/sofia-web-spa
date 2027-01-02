@@ -1,0 +1,13 @@
+// Design tokens shared by the whole app; the colors are the health blue of Kompila
+html {
+  --font-text: Inter, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --top-bar-height: 64px;
+
+  --color-success: #1e7d46;
+  --color-warning: #8a5a00;
+  --color-warning-fill: #ffd466;
+}
