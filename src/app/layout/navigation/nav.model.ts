@@ -4,6 +4,8 @@ export interface NavLink {
   // Iconify name, such as solar:pill-line-duotone
   icon: string;
   route: string;
+  // Shown locked, as something to come; it opens nothing
+  soon?: boolean;
 }
 
 export interface NavGroup {

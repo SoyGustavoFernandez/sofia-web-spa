@@ -259,10 +259,10 @@ export class NuevaVentaComponent implements OnInit {
   // ── Column A: catalog tabs ────────────────────────────
   readonly activeTab = signal<CatalogTab>('buscar');
   readonly analisisIaActivo = signal(false);
-  private readonly lecturaIaDisponible = inject(LECTURA_RECETAS_IA);
-  // Without Recetas:Analizar, or while prescription reading is off, the scan tab is hidden and only the catalog search remains
-  readonly puedeEscanearReceta = computed(() =>
-    this.lecturaIaDisponible && this.authService.hasPermission('Recetas', 'Analizar')
+  readonly lecturaIaDisponible = inject(LECTURA_RECETAS_IA);
+  // Without Recetas:Analizar the scan tab is hidden; while prescription reading is off it is shown locked
+  readonly tienePermisoEscanear = computed(() =>
+    this.authService.hasPermission('Recetas', 'Analizar')
   );
 
   readonly catalogoForm = this.fb.group({ productoNombre: [''] });

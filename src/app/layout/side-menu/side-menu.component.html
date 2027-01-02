@@ -26,22 +26,42 @@
       <ul>
         @for (item of group.items; track item.route) {
           <li>
-            <a
-              #link
-              [routerLink]="item.route"
-              routerLinkActive="current"
-              ariaCurrentWhenActive="page"
-              (isActiveChange)="$event && reveal(link)"
-              [attr.aria-label]="item.label | transloco"
-              [matTooltip]="item.label | transloco"
-              [matTooltipDisabled]="!compact()"
-              matTooltipPosition="right"
-              (click)="closed.emit()">
-              <span class="icon"
-                ><span class="iconify" [attr.data-icon]="item.icon"></span
-              ></span>
-              <span class="label">{{ item.label | transloco }}</span>
-            </a>
+            @if (item.soon) {
+              @let soonLabel =
+                (item.label | transloco) +
+                ': ' +
+                ('generic-labels.soon' | transloco);
+              <span
+                class="locked"
+                [matTooltip]="soonLabel"
+                [matTooltipDisabled]="!compact()"
+                matTooltipPosition="right">
+                <span class="icon"
+                  ><span class="iconify" [attr.data-icon]="item.icon"></span
+                ></span>
+                <span class="label">{{ item.label | transloco }}</span>
+                <span class="label soon-badge">{{
+                  'generic-labels.soon' | transloco
+                }}</span>
+              </span>
+            } @else {
+              <a
+                #link
+                [routerLink]="item.route"
+                routerLinkActive="current"
+                ariaCurrentWhenActive="page"
+                (isActiveChange)="$event && reveal(link)"
+                [attr.aria-label]="item.label | transloco"
+                [matTooltip]="item.label | transloco"
+                [matTooltipDisabled]="!compact()"
+                matTooltipPosition="right"
+                (click)="closed.emit()">
+                <span class="icon"
+                  ><span class="iconify" [attr.data-icon]="item.icon"></span
+                ></span>
+                <span class="label">{{ item.label | transloco }}</span>
+              </a>
+            }
           </li>
         }
       </ul>

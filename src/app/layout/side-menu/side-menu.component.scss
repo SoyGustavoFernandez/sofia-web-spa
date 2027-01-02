@@ -56,7 +56,8 @@ ul {
   list-style: none;
 }
 
-li a {
+li a,
+.locked {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -77,6 +78,15 @@ li a {
     background: var(--mat-sys-secondary-container);
     color: var(--mat-sys-on-secondary-container);
     font-weight: 600;
+  }
+}
+
+.locked {
+  cursor: default;
+  opacity: 0.75;
+
+  .soon-badge {
+    margin-left: auto;
   }
 }
 
@@ -111,7 +121,8 @@ a:focus-visible {
     border-top: 1px solid var(--mat-sys-outline-variant);
   }
 
-  li a {
+  li a,
+  .locked {
     justify-content: center;
     padding: 0;
   }
@@ -119,7 +130,8 @@ a:focus-visible {
 
 // Fingers need a taller target than a mouse pointer
 @media (pointer: coarse) {
-  li a {
+  li a,
+  .locked {
     min-height: 44px;
   }
 }

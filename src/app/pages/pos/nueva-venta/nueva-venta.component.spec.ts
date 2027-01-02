@@ -323,8 +323,14 @@ describe('NuevaVentaComponent — prescription scan tab', () => {
     expect(host.querySelectorAll('.pos3-product-card').length).toBe(1);
   }));
 
-  it('hides the scan tab while prescription reading is off, even with the permission', fakeAsync(() => {
-    expect(renderToggle(['Recetas:Analizar'], false)).toBeNull();
+  it('shows the scan tab locked while prescription reading is off', fakeAsync(() => {
+    const receta = renderToggle(
+      ['Recetas:Analizar'],
+      false
+    )?.querySelectorAll('button')[1];
+
+    expect(receta?.disabled).toBeTrue();
+    expect(receta?.textContent).toContain('generic-labels.soon');
   }));
 
   it('offers the scan tab with Recetas:Analizar', fakeAsync(() => {

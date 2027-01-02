@@ -16,9 +16,9 @@ export interface MenuPreviewGroup {
 export function buildMenuPreview(groups: readonly NavGroup[], canOpen: (route: string) => boolean): MenuPreviewGroup[] {
   return groups.map(({ caption, items }) => ({
     label: caption,
-    // Platform screens are left out: no role of a company can ever grant them
+    // Platform screens and the ones still to come are left out: no role can grant them
     items: items
-      .filter(({ route }) => !isPlatformRoute(route))
+      .filter(({ route, soon }) => !soon && !isPlatformRoute(route))
       .map(({ label, route }) => ({ label, route, visible: canOpen(route) })),
   }));
 }

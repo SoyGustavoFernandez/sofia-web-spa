@@ -35,11 +35,11 @@ export class PlanLimitesComponent {
   readonly cambiado = output<void>();
   readonly procesando = signal(false);
   readonly estadoPrueba = EstadoEmpresa.TrialActivo;
-  readonly indicadores = ([
+  readonly indicadores = [
     { clave: 'sucursales', icono: 'store', etiqueta: 'sucursales' },
     { clave: 'usuarios', icono: 'group', etiqueta: 'usuarios' },
     { clave: 'lecturasIa', icono: 'document_scanner', etiqueta: 'lecturasPorPeriodo' },
-  ] as const).filter(i => this.lecturaIaDisponible || i.clave !== 'lecturasIa');
+  ] as const;
 
   readonly form = this.fb.group({
     limiteSucursales: [null as number | null, [Validators.min(1)]],

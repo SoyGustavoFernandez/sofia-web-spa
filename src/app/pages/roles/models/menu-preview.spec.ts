@@ -43,6 +43,12 @@ describe('buildMenuPreview', () => {
       },
     ]);
   });
+
+  it('leaves out the screens still to come', () => {
+    const soon: NavGroup[] = [{ caption: 'cap', items: [{ label: 'nav.x', icon: 'i', route: '/x', soon: true }] }];
+
+    expect(buildMenuPreview(soon, () => true)).toEqual([{ label: 'cap', items: [] }]);
+  });
 });
 
 describe('menu preview over the real sidebar', () => {
