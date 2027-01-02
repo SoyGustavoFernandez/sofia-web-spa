@@ -1,5 +1,5 @@
 {
-  "version": "Version of 2026-12-17",
+  "version": "Version of 2027-01-01",
   "titulos": {
     "terminos": "Terms and conditions",
     "privacidad": "Privacy policy"
@@ -72,7 +72,7 @@
       },
       "ia": {
         "titulo": "9. Artificial intelligence features",
-        "texto": "Prescription reading and product suggestions are generated automatically and may be wrong or incomplete. They are an aid: a professional must verify every prescription, medicine, dose and quantity before dispensing. SOFIA does not replace the judgment of the pharmacist or the doctor."
+        "texto": "SOFIA does not offer prescription reading with artificial intelligence for now. If we enable it, it will be optional and only an aid: it may be wrong or incomplete, and a professional must verify every prescription, medicine, dose and quantity before dispensing. SOFIA does not replace the judgment of the pharmacist or the doctor."
       },
       "sunat": {
         "titulo": "10. SUNAT and DIGEMID",
@@ -124,11 +124,11 @@
       },
       "proveedores": {
         "titulo": "6. Providers and transfers outside Peru",
-        "texto": "We use Microsoft Azure for hosting and email, and Google for fonts and, if your company turns it on, prescription reading. If you turn on electronic invoicing, receipts are sent to that service and to SUNAT. These providers may process data outside Peru."
+        "texto": "We use Microsoft Azure for hosting and email, and Google for fonts. If you turn on electronic invoicing, receipts are sent to that service and to SUNAT. These providers may process data outside Peru."
       },
       "ia": {
         "titulo": "7. Prescription reading with artificial intelligence",
-        "texto": "It is optional and stays off until an administrator turns it on. When used, the full photo of the prescription is sent to Google (Gemini) before anything is anonymized, and it may show personal and health data."
+        "texto": "This feature is not available for now: SOFIA sends no prescription photos to any artificial intelligence provider. Before enabling it we will update this policy to explain what data it uses and who receives it, and it will only work if an administrator of your company turns it on."
       },
       "conservacion": {
         "titulo": "8. How long it is kept",

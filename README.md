@@ -61,7 +61,7 @@
   - **Caja**: solo se vende con una sesión de caja propia abierta en la sucursal base; la apertura registra el monto inicial y el cierre compara el monto declarado contra el calculado por el servidor.
 - **Devoluciones de Venta:**
   - Modal integrado `DevolverVentaDialogComponent` en el detalle de la venta (`/pos/:id`), permitiendo devoluciones totales o parciales con emisión de nota de crédito y reembolso desde la caja activa vía `POST /api/v1/devoluciones`. Requiere el permiso `Devoluciones:ProcesarDevolucion`, una caja propia abierta y una serie de Nota de Crédito activa; por cada línea se elige reingreso a stock o cuarentena DIGEMID, y se indica el medio de reembolso.
-- **Recetas Médicas con IA:**
+- **Recetas Médicas con IA** (lectura apagada por defecto: `LECTURA_RECETAS_IA` en `core/config/lectura-recetas-ia.token.ts`, junto con `LecturaRecetas:Habilitada` en la API; mientras esté apagada no se muestran el escáner, las lecturas del plan ni el permiso `Analizar`)**:**
   - Búsqueda y listado paginado en `/recetas-medicas`.
   - Escáner de recetas en `/recetas-medicas/escanear`: Carga de fotografías de recetas médicas procesadas por Gemini + Presidio API en el backend para reconocimiento de texto y sugerencia de fármacos.
 - **Carga Masiva y Exportación:**

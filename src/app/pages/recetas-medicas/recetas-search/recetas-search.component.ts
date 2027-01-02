@@ -11,6 +11,7 @@ import { MaterialModule } from '@shared/material.module';
 import { PageHeaderComponent, BreadcrumbItem } from '@shared/components/page-header/page-header.component';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { SearchStateService } from '@core/services/shared/search-state.service';
+import { LECTURA_RECETAS_IA } from '@core/config/lectura-recetas-ia.token';
 import { RecetaMedicaService } from '../services/receta-medica.service';
 import { RecetaListItem } from '../models/receta-medica.model';
 import { PacienteService } from '../../pacientes/services/paciente.service';
@@ -37,6 +38,7 @@ export class RecetasSearchComponent implements OnInit {
   private readonly notifier = inject(ErrorNotifierService);
   private readonly searchState = inject(SearchStateService);
 
+  readonly lecturaIaDisponible = inject(LECTURA_RECETAS_IA);
   readonly displayedColumns = ['clienteNombre', 'medicoNombre', 'fechaExpedicion', 'repeticionesMax', 'indicacionesUso'];
 
   readonly loading = signal(false);

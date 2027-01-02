@@ -8,6 +8,7 @@ import { provideTranslocoTesting } from '@shared/testing/transloco-testing.provi
 import { answerRecordCheck } from '@shared/testing/record-check';
 import { stubRouterUrl } from '@shared/testing/router-url-stub';
 import { AuthService, UserPermission } from '@core/auth/auth.service';
+import { LECTURA_RECETAS_IA } from '@core/config/lectura-recetas-ia.token';
 import { RecetasSearchComponent } from './recetas-search.component';
 
 const BASE = `${environment.api.baseurl}/api/v1/recetas`;
@@ -33,8 +34,10 @@ const page = {
 
 describe('RecetasSearchComponent', () => {
   let httpMock: HttpTestingController;
+  let lecturaIa: boolean;
 
   beforeEach(async () => {
+    lecturaIa = true;
     await TestBed.configureTestingModule({
       imports: [RecetasSearchComponent],
       providers: [
@@ -43,6 +46,7 @@ describe('RecetasSearchComponent', () => {
         provideRouter([]),
         provideNoopAnimations(),
         provideTranslocoTesting(),
+        { provide: LECTURA_RECETAS_IA, useFactory: () => lecturaIa },
       ],
     }).compileComponents();
     httpMock = TestBed.inject(HttpTestingController);
@@ -86,6 +90,16 @@ describe('RecetasSearchComponent', () => {
     answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
     expect(scanButton(fixture)).toBeDefined();
+  });
+
+  it('hides the scan entry point from everyone while prescription reading is off', () => {
+    lecturaIa = false;
+    grant([], ['Admin']);
+    const fixture = TestBed.createComponent(RecetasSearchComponent);
+    fixture.detectChanges();
+    answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
+
+    expect(scanButton(fixture)).toBeUndefined();
   });
 
   it('starts with the results table hidden', () => {

@@ -34,6 +34,7 @@ import {
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { AuthService } from '@core/auth/auth.service';
 import { POS_DRAFT_PREFIX, userStorageKey } from '@core/auth/user-storage';
+import { LECTURA_RECETAS_IA } from '@core/config/lectura-recetas-ia.token';
 import { VentaService } from '../services/venta.service';
 import { loteQueVenceAntes, porVencer } from '../utils/lote-vencimiento.util';
 import { porcentajeDeDescuento, precioConDescuento } from '../utils/descuento.util';
@@ -258,9 +259,10 @@ export class NuevaVentaComponent implements OnInit {
   // ── Column A: catalog tabs ────────────────────────────
   readonly activeTab = signal<CatalogTab>('buscar');
   readonly analisisIaActivo = signal(false);
-  // Without Recetas:Analizar the scan tab is hidden and only the catalog search remains
+  private readonly lecturaIaDisponible = inject(LECTURA_RECETAS_IA);
+  // Without Recetas:Analizar, or while prescription reading is off, the scan tab is hidden and only the catalog search remains
   readonly puedeEscanearReceta = computed(() =>
-    this.authService.hasPermission('Recetas', 'Analizar')
+    this.lecturaIaDisponible && this.authService.hasPermission('Recetas', 'Analizar')
   );
 
   readonly catalogoForm = this.fb.group({ productoNombre: [''] });

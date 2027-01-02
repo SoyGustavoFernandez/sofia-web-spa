@@ -17,13 +17,15 @@
           </div>
         </div>
         <div class="d-flex gap-2">
-          <button
-            *appPermiso="'Analizar'"
-            mat-stroked-button
-            (click)="goToScanner()">
-            <mat-icon>document_scanner</mat-icon>
-            {{ t('search.btn-scan') }}
-          </button>
+          @if (lecturaIaDisponible) {
+            <button
+              *appPermiso="'Analizar'"
+              mat-stroked-button
+              (click)="goToScanner()">
+              <mat-icon>document_scanner</mat-icon>
+              {{ t('search.btn-scan') }}
+            </button>
+          }
           <button
             *appPermiso="'Crear'"
             mat-flat-button

@@ -10,6 +10,7 @@ import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { MatDialog } from '@angular/material/dialog';
 import { EMPTY, of, throwError } from 'rxjs';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
+import { LECTURA_RECETAS_IA } from '@core/config/lectura-recetas-ia.token';
 import { AuthService } from '@core/auth/auth.service';
 import {
   POS_DRAFT_PREFIX,
@@ -104,7 +105,7 @@ function cartLine(
   };
 }
 
-function setup(continuar?: string, permisos: string[] = []) {
+function setup(continuar?: string, permisos: string[] = [], lecturaIa = true) {
   const ventaService = jasmine.createSpyObj<VentaService>('VentaService', [
     'lotesDisponibles',
     'presentacionesProducto',
@@ -144,6 +145,7 @@ function setup(continuar?: string, permisos: string[] = []) {
       provideRouter([]),
       provideNoopAnimations(),
       provideTranslocoTesting(),
+      { provide: LECTURA_RECETAS_IA, useValue: lecturaIa },
       {
         provide: AuthService,
         useValue: {
@@ -293,8 +295,8 @@ describe('NuevaVentaComponent — POS lookups', () => {
 });
 
 describe('NuevaVentaComponent — prescription scan tab', () => {
-  function renderToggle(permisos: string[]): HTMLElement | null {
-    const { fixture, component } = setup(undefined, permisos);
+  function renderToggle(permisos: string[], lecturaIa = true): HTMLElement | null {
+    const { fixture, component } = setup(undefined, permisos, lecturaIa);
     component.sesionId.set('sesion-1');
     fixture.detectChanges();
     tick(300);
@@ -319,6 +321,10 @@ describe('NuevaVentaComponent — prescription scan tab', () => {
     expect(host.textContent).not.toContain('pos.checkout.tabReceta');
     expect(component.activeTab()).toBe('buscar');
     expect(host.querySelectorAll('.pos3-product-card').length).toBe(1);
+  }));
+
+  it('hides the scan tab while prescription reading is off, even with the permission', fakeAsync(() => {
+    expect(renderToggle(['Recetas:Analizar'], false)).toBeNull();
   }));
 
   it('offers the scan tab with Recetas:Analizar', fakeAsync(() => {
