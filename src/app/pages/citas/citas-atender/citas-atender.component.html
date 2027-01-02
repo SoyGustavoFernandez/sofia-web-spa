@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'citas'; read: 'citas'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('atender.title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -58,7 +58,7 @@
             </mat-radio-group>
           </div>
           @if (origen() === Origen.CompradoAhora) {
-            <div class="col-12 search-info-text">
+            <div class="col-12 card-hint">
               {{ t('atender.ahora-hint') }}
             </div>
           }

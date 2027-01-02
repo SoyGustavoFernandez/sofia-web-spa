@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'cuentas'; read: 'cuentas'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -18,12 +18,11 @@
         <form [formGroup]="createForm">
           <div class="row g-3">
             <div class="col-md-6">
-              <csw-autocomplete-input
+              <app-autocomplete-input
                 [fetch]="fetchEmpleados"
                 [displayWith]="displayEmpleado"
                 [placeholder]="t('fields.empleado')"
                 [minLength]="2"
-                [clearOnInvalidSelection]="true"
                 (selectedChanges)="onEmpleadoSelected($event)" />
               @if (empleadoError()) {
                 <mat-error style="font-size: 12px; margin-top: 4px">
@@ -105,7 +104,7 @@
             style="margin-bottom: 1rem">
             <div>
               <h4 class="mb-1">{{ t('title') }}</h4>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ 'generic-labels.detail-subtitle' | transloco }}
               </div>
             </div>
@@ -245,7 +244,7 @@
                   {{ t('fields.forzarCambioClave') }}
                 </mat-slide-toggle>
                 @if (entity()?.requiereCambioClave) {
-                  <small class="search-info-text">{{
+                  <small class="card-hint">{{
                     t('fields.forzarCambioClaveActivo')
                   }}</small>
                 }
@@ -301,7 +300,7 @@
           style="margin-bottom: 1rem">
           <div>
             <h4 class="mb-1">{{ t('roles.title') }}</h4>
-            <div class="search-info-text">{{ t('roles.subtitle') }}</div>
+            <div class="card-hint">{{ t('roles.subtitle') }}</div>
           </div>
         </div>
 
@@ -316,13 +315,12 @@
         }
 
         @if (isEditMode() && puedeAsignarRoles()) {
-          <csw-autocomplete-input
+          <app-autocomplete-input
             [fetch]="fetchRoles"
             [displayWith]="displayRol"
             [placeholder]="t('roles.add-placeholder')"
             [initialText]="currentRol()?.nombreRol ?? ''"
             [minLength]="0"
-            [clearOnInvalidSelection]="true"
             (selectedChanges)="onRolSelected($event)" />
         }
       </div>
@@ -334,7 +332,7 @@
           style="margin-bottom: 1rem">
           <div>
             <h4 class="mb-1">{{ t('sucursales.title') }}</h4>
-            <div class="search-info-text">{{ t('sucursales.subtitle') }}</div>
+            <div class="card-hint">{{ t('sucursales.subtitle') }}</div>
           </div>
         </div>
 
@@ -355,18 +353,17 @@
             }
           </div>
         } @empty {
-          <div class="search-info-text">{{ t('sucursales.empty') }}</div>
+          <div class="card-hint">{{ t('sucursales.empty') }}</div>
         }
 
         @if (isEditMode()) {
           <div class="mt-3">
-            <csw-autocomplete-input
+            <app-autocomplete-input
               #sucursalInput
               [fetch]="fetchSucursales"
               [displayWith]="displaySucursal"
               [placeholder]="t('sucursales.add-placeholder')"
               [minLength]="0"
-              [clearOnInvalidSelection]="true"
               (selectedChanges)="onSucursalSelected($event)" />
           </div>
         }

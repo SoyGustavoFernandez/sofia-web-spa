@@ -5,7 +5,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
 import { map } from 'rxjs';
-import { CSLoadingBarComponent } from '@shared/components/loading-bar/loading-bar.component';
+import { RequestProgressComponent } from '@shared/components/request-progress/request-progress.component';
 import { KompilaFooterComponent } from '@shared/components/kompila-footer/kompila-footer.component';
 import { TerminosGateService } from '@shared/services/terminos-gate.service';
 import { SideMenuComponent } from '../side-menu/side-menu.component';
@@ -18,7 +18,7 @@ const NARROW = '(max-width: 1023px)';
   selector: 'app-shell',
   standalone: true,
   imports: [
-    CSLoadingBarComponent,
+    RequestProgressComponent,
     KompilaFooterComponent,
     MatSidenavModule,
     RouterOutlet,

@@ -2,7 +2,7 @@
   <h2 mat-dialog-title>{{ t('precios.dialog.title') }}</h2>
 
   <mat-dialog-content>
-    <p class="search-info-text">{{ t('precios.dialog.hint') }}</p>
+    <p class="card-hint">{{ t('precios.dialog.hint') }}</p>
 
     <form [formGroup]="form" class="row g-3" (ngSubmit)="save()">
       <div class="col-12">
@@ -98,7 +98,7 @@
       </div>
 
       <div class="col-12">
-        <div class="search-info-text">{{ t('precios.dialog.costo-neto') }}</div>
+        <div class="card-hint">{{ t('precios.dialog.costo-neto') }}</div>
         <div>
           <strong id="costo-neto">
             @if (costoNeto() !== null) {

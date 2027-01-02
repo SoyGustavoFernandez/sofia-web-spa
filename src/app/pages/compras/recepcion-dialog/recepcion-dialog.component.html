@@ -2,7 +2,7 @@
   <h2 mat-dialog-title>{{ t('recepcion.titulo') }} {{ orden.numero }}</h2>
 
   <mat-dialog-content>
-    <p class="search-info-text">{{ t('recepcion.ayuda') }}</p>
+    <p class="card-hint">{{ t('recepcion.ayuda') }}</p>
     <mat-form-field appearance="outline" class="w-100 mt-2">
       <mat-label>{{ t('recepcion.documento') }}</mat-label>
       <input matInput maxlength="50" [formControl]="documento" />
@@ -11,7 +11,7 @@
     @for (grupo of grupos; track grupo.linea.id) {
       <div class="border-top pt-2">
         <strong>{{ grupo.linea.productoNombre }}</strong>
-        <div class="search-info-text">
+        <div class="card-hint">
           {{ grupo.linea.unidadDescripcion }} · {{ t('recepcion.pedido') }}:
           {{ grupo.linea.cantidad }} · {{ t('recepcion.ya-recibido') }}:
           {{ grupo.linea.cantidadRecibida }}

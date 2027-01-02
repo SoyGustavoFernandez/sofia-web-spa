@@ -5,7 +5,7 @@
     read: 'presentacionesVenta'
   ">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -23,7 +23,7 @@
             style="margin-bottom: 1rem">
             <div>
               <h4 class="mb-1">{{ t('title') }}</h4>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ 'generic-labels.detail-subtitle' | transloco }}
               </div>
             </div>
@@ -68,7 +68,7 @@
               }}</mat-error>
             }
             @if (!isNew()) {
-              <mat-hint class="search-info-text">{{
+              <mat-hint class="card-hint">{{
                 t('detail.producto-hint')
               }}</mat-hint>
             }
@@ -81,7 +81,7 @@
               </div>
             } @else if (unidadesVendibles().length === 0) {
               <div class="col-12">
-                <div class="search-info-text py-2">
+                <div class="card-hint py-2">
                   {{ t('detail.sin-jerarquia') }}
                 </div>
                 <button
@@ -126,7 +126,7 @@
             }
           } @else if (!isEditMode()) {
             <div class="col-md-6">
-              <mat-label class="d-block search-info-text mb-1">{{
+              <mat-label class="d-block card-hint mb-1">{{
                 t('fields.unidadVenta')
               }}</mat-label>
               <div>{{ snapshot()?.descripcion }}</div>

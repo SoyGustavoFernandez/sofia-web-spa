@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'auditoria'; read: 'auditoria'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -14,7 +14,7 @@
       <div class="sofia-detail-card">
         <div class="pb-3 border-bottom" style="margin-bottom: 1rem">
           <h4 class="mb-1">{{ t('detail.title') }}</h4>
-          <div class="search-info-text">
+          <div class="card-hint">
             {{ 'generic-labels.detail-subtitle' | transloco }}
           </div>
         </div>
@@ -67,7 +67,7 @@
                 pretty(e.payloadAnterior)
               }}</pre>
             } @else {
-              <div class="search-info-text">{{ t('detail.sinPayload') }}</div>
+              <div class="card-hint">{{ t('detail.sinPayload') }}</div>
             }
           </div>
           <div class="col-md-6">
@@ -77,7 +77,7 @@
                 pretty(e.payloadNuevo)
               }}</pre>
             } @else {
-              <div class="search-info-text">{{ t('detail.sinPayload') }}</div>
+              <div class="card-hint">{{ t('detail.sinPayload') }}</div>
             }
           </div>
         </div>

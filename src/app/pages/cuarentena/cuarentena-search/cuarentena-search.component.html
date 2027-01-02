@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'cuarentena'; read: 'cuarentena'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('search.title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="false" />
@@ -8,7 +8,7 @@
     <div class="sofia-filter-card">
       <div class="sofia-filter-header">
         <h4 class="mb-1">{{ t('search.title') }}</h4>
-        <div class="search-info-text">{{ t('search.subtitle') }}</div>
+        <div class="card-hint">{{ t('search.subtitle') }}</div>
       </div>
 
       <form [formGroup]="searchForm" class="row g-3 mt-1">
@@ -151,7 +151,7 @@
         } @else {
           @if (puedeResolver()) {
             <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-              <span class="search-info-text">{{
+              <span class="card-hint">{{
                 t('search.selected', { total: seleccion().size })
               }}</span>
               <button

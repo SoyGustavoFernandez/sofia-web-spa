@@ -105,7 +105,7 @@ describe('CuentasDetailComponent — roles', () => {
 
     const autocompletes = fixture.debugElement.queryAll(By.directive(AutocompleteInputComponent));
     const rolAutocomplete = autocompletes[0].componentInstance as AutocompleteInputComponent<RolResponse>;
-    expect(rolAutocomplete.initialText).toBe('');
+    expect(rolAutocomplete.initialText()).toBe('');
   });
 
   it('save() without a current role only assigns the new one', () => {
@@ -274,7 +274,7 @@ describe('CuentasDetailComponent — action buttons', () => {
 
     const autocompletes = fixture.debugElement.queryAll(By.directive(AutocompleteInputComponent));
     expect(autocompletes.length).toBe(2);
-    expect((autocompletes[0].componentInstance as AutocompleteInputComponent<RolResponse>).initialText).toBe('Cajero');
+    expect((autocompletes[0].componentInstance as AutocompleteInputComponent<RolResponse>).initialText()).toBe('Cajero');
   });
 });
 

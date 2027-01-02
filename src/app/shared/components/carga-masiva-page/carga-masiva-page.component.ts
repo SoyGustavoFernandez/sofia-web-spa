@@ -56,7 +56,7 @@ export class CargaMasivaPageComponent {
   readonly preview = signal<PreviewResult | null>(null);
   readonly limits = { maxMb: MAX_UPLOAD_MB, maxRows: MAX_IMPORT_ROWS };
 
-  // csw-page-header renders title verbatim; selectTranslate waits for the root bundle to load.
+  // app-page-header renders title verbatim; selectTranslate waits for the root bundle to load.
   readonly title = toSignal(this.transloco.selectTranslate('carga-masiva.title'), {
     initialValue: '',
   });

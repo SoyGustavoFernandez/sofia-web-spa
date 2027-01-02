@@ -93,7 +93,8 @@
     "edit": "Edit",
     "export": "Export",
     "close": "Close",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "back": "Back"
   },
   "general": {
     "errors": {
@@ -113,12 +114,14 @@
     "no-results": "No results found",
     "all": "All",
     "date-from": "Date from",
-    "date-to": "Date to"
+    "date-to": "Date to",
+    "searching": "Searching…"
   },
   "header.toggleMenu": "Collapse or expand the menu",
   "header.skipToContent": "Skip to content",
   "header.mainMenu": "Main menu",
   "header.closeMenu": "Close the menu",
+  "header.breadcrumb": "Breadcrumb",
   "header.logout": "Sign Out",
   "header.changePassword": "Change password",
   "header.profileMenu": "User menu",

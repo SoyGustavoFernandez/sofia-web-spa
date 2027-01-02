@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; scope: 'proveedores'; read: 'proveedores'">
   <div class="sofia-page">
-    <csw-page-header
+    <app-page-header
       [title]="t('title')"
       [breadcrumbItems]="breadcrumbs"
       [showBackButton]="true"
@@ -18,7 +18,7 @@
             style="margin-bottom: 1rem">
             <div>
               <h4 class="mb-1">{{ t('title') }}</h4>
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ 'generic-labels.detail-subtitle' | transloco }}
               </div>
             </div>
@@ -63,7 +63,7 @@
 
           @if (!isNew()) {
             <div class="col-md-4">
-              <div class="search-info-text">
+              <div class="card-hint">
                 {{ t('fields.tasaCumplimiento') }}
               </div>
               <strong data-testid="cumplimiento">
@@ -154,7 +154,7 @@
             style="margin-bottom: 1rem">
             <div>
               <h4 class="mb-1">{{ t('precios.title') }}</h4>
-              <div class="search-info-text">{{ t('precios.subtitle') }}</div>
+              <div class="card-hint">{{ t('precios.subtitle') }}</div>
             </div>
             <div class="d-flex gap-2">
               <button

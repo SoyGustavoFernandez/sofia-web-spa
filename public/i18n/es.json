@@ -93,7 +93,8 @@
     "edit": "Editar",
     "export": "Exportar",
     "close": "Cerrar",
-    "confirm": "Confirmar"
+    "confirm": "Confirmar",
+    "back": "Volver"
   },
   "general": {
     "errors": {
@@ -113,12 +114,14 @@
     "no-results": "Sin resultados",
     "all": "Todos",
     "date-from": "Fecha desde",
-    "date-to": "Fecha hasta"
+    "date-to": "Fecha hasta",
+    "searching": "Buscando…"
   },
   "header.toggleMenu": "Contraer o ampliar el menú",
   "header.skipToContent": "Ir al contenido",
   "header.mainMenu": "Menú principal",
   "header.closeMenu": "Cerrar el menú",
+  "header.breadcrumb": "Ruta de la página",
   "header.logout": "Cerrar sesión",
   "header.changePassword": "Cambiar contraseña",
   "header.profileMenu": "Menú de usuario",

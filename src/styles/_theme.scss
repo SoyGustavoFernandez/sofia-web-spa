@@ -56,21 +56,57 @@ html {
     )
   );
 
+  // Tall buttons, easy to hit at the counter
   @include mat.button-overrides(
     (
+      filled-container-height: 50px,
       filled-container-shape: var(--radius-control),
+      filled-horizontal-padding: 30px,
+      filled-icon-offset: -4px,
+      outlined-container-height: 50px,
       outlined-container-shape: var(--radius-control),
-      outlined-outline-color: var(--mat-sys-primary),
+      outlined-horizontal-padding: 30px,
+      outlined-icon-offset: -4px,
+      protected-container-height: 50px,
       protected-container-shape: var(--radius-control),
+      protected-horizontal-padding: 30px,
+      protected-icon-offset: -4px,
+      text-container-height: 50px,
       text-container-shape: var(--radius-control),
+      text-horizontal-padding: 30px,
+      text-icon-offset: -4px,
+      tonal-container-height: 50px,
       tonal-container-shape: var(--radius-control),
+      tonal-horizontal-padding: 30px,
+      tonal-icon-offset: -4px,
+      text-with-icon-horizontal-padding: 30px,
+      outlined-outline-color: var(--mat-sys-primary),
+      filled-disabled-container-color: #e1e9f0,
+      filled-disabled-label-text-color: #7b8fa3,
+      outlined-disabled-outline-color: var(--mat-sys-outline-variant),
+      outlined-disabled-label-text-color: #7b8fa3,
+      text-disabled-label-text-color: #7b8fa3,
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 6px,
+      outlined-outline-color: var(--color-control),
+      outlined-hover-outline-color: var(--mat-sys-outline),
+      outlined-label-text-color: var(--mat-sys-on-surface),
+      outlined-hover-label-text-color: var(--mat-sys-on-surface),
+      outlined-input-text-color: var(--mat-sys-on-surface),
+      outlined-input-text-placeholder-color: var(--color-hint),
+      outlined-disabled-outline-color: var(--mat-sys-outline-variant),
+      outlined-disabled-label-text-color: var(--color-hint),
+      outlined-disabled-input-text-color: var(--mat-sys-on-surface-variant),
     )
   );
   @include mat.card-overrides(
     (
       elevated-container-color: #ffffff,
       elevated-container-shape: var(--radius-card),
-      elevated-container-elevation: 0 1px 3px rgb(10 31 54 / 10%),
+      elevated-container-elevation: var(--shadow-card),
     )
   );
   @include mat.datepicker-overrides(
@@ -99,6 +135,8 @@ html {
   @include mat.select-overrides(
     (
       panel-background-color: #ffffff,
+      placeholder-text-color: var(--color-hint),
+      disabled-trigger-text-color: var(--mat-sys-on-surface-variant),
     )
   );
   @include mat.table-overrides(
@@ -127,4 +165,21 @@ html {
 .mat-mdc-select-panel,
 .mat-mdc-autocomplete-panel {
   box-shadow: 0 8px 24px rgb(10 31 54 / 16%) !important;
+}
+
+// Asking for another page before the last one arrives would show the results out of order
+[data-pending] .mat-mdc-paginator {
+  pointer-events: none;
+
+  button,
+  .mat-mdc-form-field {
+    opacity: 0.5;
+  }
+}
+
+// Messages from the API can have several lines
+.mat-mdc-snack-bar-label {
+  max-height: 60vh;
+  overflow-y: auto;
+  white-space: pre-line;
 }

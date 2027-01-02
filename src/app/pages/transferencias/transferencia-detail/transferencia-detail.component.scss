@@ -80,8 +80,7 @@
 // Same height as the outlined fields next to it
 .captura-agregar {
   height: 37px;
-  // The global button padding is !important and would make it taller
-  padding: 0 1.25rem !important;
+  padding: 0 1.25rem;
 }
 .captura-seccion {
   margin: 1.5rem 0 0.5rem;
