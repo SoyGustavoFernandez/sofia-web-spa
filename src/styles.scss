@@ -5,6 +5,19 @@
   color: #ffffff;
 }
 
+// Marks a feature that is shown but not available yet
+.soon-badge {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 // Whether a record is still in force
 .sofia-vigente-icon {
   width: 20px;

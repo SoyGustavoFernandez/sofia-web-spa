@@ -25,6 +25,18 @@
               <mat-icon>document_scanner</mat-icon>
               {{ t('search.btn-scan') }}
             </button>
+          } @else {
+            <button
+              *appPermiso="'Analizar'"
+              mat-stroked-button
+              disabled
+              data-testid="escanear-pronto">
+              <mat-icon>lock</mat-icon>
+              {{ t('search.btn-scan') }}
+              <span class="soon-badge ms-1">{{
+                'generic-labels.soon' | transloco
+              }}</span>
+            </button>
           }
           <button
             *appPermiso="'Crear'"

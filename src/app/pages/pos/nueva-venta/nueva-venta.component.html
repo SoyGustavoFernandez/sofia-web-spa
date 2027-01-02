@@ -33,7 +33,7 @@
           <!-- ── Column A: search / scan ─────────────────────────── -->
           <div class="pos3-col">
             <div class="pos3-panel">
-              @if (puedeEscanearReceta()) {
+              @if (tienePermisoEscanear()) {
                 <div class="pos3-toggle">
                   <button
                     class="pos3-toggle-opt"
@@ -44,9 +44,17 @@
                   <button
                     class="pos3-toggle-opt"
                     [class.active]="activeTab() === 'receta'"
+                    [disabled]="!lecturaIaDisponible"
                     (click)="setTab('receta')">
-                    <mat-icon>document_scanner</mat-icon
+                    <mat-icon>{{
+                      lecturaIaDisponible ? 'document_scanner' : 'lock'
+                    }}</mat-icon
                     >{{ t('checkout.tabReceta') }}
+                    @if (!lecturaIaDisponible) {
+                      <span class="soon-badge">{{
+                        'generic-labels.soon' | transloco
+                      }}</span>
+                    }
                   </button>
                 </div>
               }

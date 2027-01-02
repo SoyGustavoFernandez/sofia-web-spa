@@ -72,6 +72,11 @@
     height: 17px;
   }
 
+  &:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+
   &.active {
     background: #fff;
     color: var(--mat-sys-primary);

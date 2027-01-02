@@ -24,21 +24,32 @@
     <div class="plan-indicadores" data-testid="limites-vigentes">
       @for (indicador of indicadores; track indicador.clave) {
         <div class="plan-indicador">
-          <mat-icon aria-hidden="true">{{ indicador.icono }}</mat-icon>
+          @let pronto =
+            indicador.clave === 'lecturasIa' && !lecturaIaDisponible;
+          <mat-icon aria-hidden="true">{{
+            pronto ? 'lock' : indicador.icono
+          }}</mat-icon>
           @let maximo = empresa().limites[indicador.clave];
           @let usado = empresa().consumo?.[indicador.clave] ?? 0;
           <div class="flex-grow-1">
-            <div class="plan-cifra">
-              {{ usado }}
-              <span class="plan-maximo">{{ t('deMaximo', { maximo }) }}</span>
-            </div>
-            <div class="card-hint">{{ t(indicador.etiqueta) }}</div>
-            <div
-              class="plan-barra"
-              [class.plan-barra-llena]="usado >= maximo"
-              aria-hidden="true">
-              <span [style.width.%]="porcentaje(usado, maximo)"></span>
-            </div>
+            @if (pronto) {
+              <span class="soon-badge">{{
+                'generic-labels.soon' | transloco
+              }}</span>
+              <div class="card-hint">{{ t('lecturasIa') }}</div>
+            } @else {
+              <div class="plan-cifra">
+                {{ usado }}
+                <span class="plan-maximo">{{ t('deMaximo', { maximo }) }}</span>
+              </div>
+              <div class="card-hint">{{ t(indicador.etiqueta) }}</div>
+              <div
+                class="plan-barra"
+                [class.plan-barra-llena]="usado >= maximo"
+                aria-hidden="true">
+                <span [style.width.%]="porcentaje(usado, maximo)"></span>
+              </div>
+            }
           </div>
         </div>
       }

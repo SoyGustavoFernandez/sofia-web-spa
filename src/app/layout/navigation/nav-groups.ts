@@ -166,6 +166,13 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         icon: 'solar:document-text-line-duotone',
         route: '/recetas-medicas',
       },
+      // Remove "soon" when LECTURA_RECETAS_IA is turned on
+      {
+        label: 'nav.escanearReceta',
+        icon: 'solar:lock-keyhole-line-duotone',
+        route: '/recetas-medicas/escanear',
+        soon: true,
+      },
       {
         label: 'nav.citas',
         icon: 'solar:calendar-line-duotone',

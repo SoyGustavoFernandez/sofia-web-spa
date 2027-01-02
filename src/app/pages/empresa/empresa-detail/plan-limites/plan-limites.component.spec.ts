@@ -89,9 +89,10 @@ describe('PlanLimitesComponent', () => {
     expect(texto).toContain('7 empresa.suscripcion.deMaximo');
   });
 
-  it('mentions no AI readings while prescription reading is off', () => {
+  it('shows the AI readings as something to come, without figures or controls, while prescription reading is off', () => {
     const { query } = setup(true, EMPRESA, false);
 
+    expect(query('limites-vigentes')?.textContent).toContain('generic-labels.soon');
     expect(query('limites-vigentes')?.textContent).not.toContain('empresa.suscripcion.lecturasPorPeriodo');
     expect(query('limite-lecturas')).toBeNull();
     expect(query('agregar-lecturas')).toBeNull();

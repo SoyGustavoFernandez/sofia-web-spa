@@ -92,14 +92,15 @@ describe('RecetasSearchComponent', () => {
     expect(scanButton(fixture)).toBeDefined();
   });
 
-  it('hides the scan entry point from everyone while prescription reading is off', () => {
+  it('shows the scan entry point locked while prescription reading is off', () => {
     lecturaIa = false;
     grant([], ['Admin']);
     const fixture = TestBed.createComponent(RecetasSearchComponent);
     fixture.detectChanges();
     answerRecordCheck(TestBed.inject(HttpTestingController), BASE);
 
-    expect(scanButton(fixture)).toBeUndefined();
+    expect(scanButton(fixture)?.disabled).toBeTrue();
+    expect(scanButton(fixture)?.textContent).toContain('generic-labels.soon');
   });
 
   it('starts with the results table hidden', () => {
