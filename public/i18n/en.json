@@ -27,7 +27,6 @@
     "medicamentos": "Medications",
     "presentacionesVenta": "Sale Presentations",
     "formulacionesClinicas": "Clinical Formulations",
-    "inventario": "Inventory",
     "lotes": "Batches",
     "stockPorSucursal": "Stock by Branch",
     "transferencias": "Transfers",
@@ -92,28 +91,13 @@
     "cancel": "Cancel",
     "delete": "Delete",
     "edit": "Edit",
-    "view": "View",
-    "update": "Update",
-    "create": "Create",
-    "clean": "Clean",
     "export": "Export",
-    "return": "Back",
-    "add": "Add",
     "close": "Close",
-    "ok": "OK",
-    "accept": "Accept",
-    "reject": "Reject",
-    "confirm": "Confirm",
-    "continue": "Keep editing",
-    "upload-files": "Upload Files",
-    "download": "Download",
-    "select": "Select",
-    "back": "Back"
+    "confirm": "Confirm"
   },
   "general": {
     "errors": {
       "required": "This field is required",
-      "minValue": "Minimum value is {{min}}",
       "maxLength": "Maximum length is {{max}} characters",
       "password": "The password must be 8 to 128 characters long, with an uppercase letter, a lowercase letter and a number"
     }
@@ -138,8 +122,6 @@
   "header.logout": "Sign Out",
   "header.changePassword": "Change password",
   "header.profileMenu": "User menu",
-  "header.reloadPermissions": "Reload permissions",
-  "header.roles": "Roles",
   "header.noNotifications": "No notifications",
   "header.notifications": "Notifications",
   "header.language": "Language",
@@ -169,19 +151,12 @@
   },
   "CONFIRMATION": {
     "CHANGE_LANGUAGE_TITLE": "Change language",
-    "CHANGE_LANGUAGE_MESSAGE": "The interface will update to the selected language. Do you want to continue?",
-    "RELOAD_PERMISSIONS_TITLE": "Reload permissions",
-    "RELOAD_PERMISSIONS_MESSAGE": "This will refresh your permissions and menus from the server. The app will reload. Do you want to continue?"
+    "CHANGE_LANGUAGE_MESSAGE": "The interface will update to the selected language. Do you want to continue?"
   },
   "errors": {
     "forbidden": "You do not have permission for this operation.",
     "forbiddenPage": "You do not have permission to access this page.",
     "permissionsLoad": "Your permissions could not be loaded. Reload the page or sign in again.",
-    "unauthorized": "Your session has expired. Please log in again.",
-    "notFound": "The requested resource was not found.",
-    "serverError": "An unexpected server error occurred. Please try again later.",
-    "networkError": "A network error occurred. Please check your internet connection and try again.",
-    "unknownError": "An unknown error occurred. Please try again later.",
     "exportTooManyRows": "There are too many results to export. Apply filters to narrow them down.",
     "stockSinRegistro": "Cannot continue: lot {{lote}} has no stock record in this branch. Register it in Stock by Branch with quantity 0 (or ask whoever manages inventory) and try again.",
     "concurrencyConflict": "Another operation changed this data at the same time. Refresh the screen and try again.",
@@ -191,17 +166,7 @@
     "planLecturasIa": "You have used the {{limite}} AI readings of this period. Contact us to add more.",
     "dbDuplicado": "A record with that same value already exists. Check the data and try again.",
     "dbReferenciaInvalida": "The record refers to data that no longer exists or is still in use.",
-    "dbValorInvalido": "One of the values is outside the allowed range.",
-    "alert": {
-      "denied_access": "Access denied",
-      "session": "Session",
-      "warning": "Warning",
-      "error": "Error",
-      "notFound": "Not Found"
-    }
-  },
-  "messages": {
-    "enter-mandatory-field": "Please enter a mandatory field"
+    "dbValorInvalido": "One of the values is outside the allowed range."
   },
   "fields": {
     "codigo": "Code",
@@ -249,9 +214,6 @@
   },
   "carga-masiva": {
     "download-template": "Download template",
-    "upload-file": "Upload file",
-    "upload-success": "File uploaded successfully.",
-    "upload-error": "Error uploading the file. Please check the format and try again.",
     "download-error": "Error downloading the template. Please try again.",
     "template-filename": "template-{{entity}}.xlsx",
     "title": "Bulk Upload",
@@ -263,16 +225,12 @@
     "error-rows": "{{count}} rows with errors",
     "total-rows": "{{count}} total rows",
     "save-valid": "Save valid ({{count}})",
-    "row-number": "Row",
     "row-status": "Status",
-    "status-valid": "Valid",
-    "status-error": "Error",
     "save-success": "{{count}} records saved successfully",
     "save-error": "Error saving records",
     "preview-error": "Error processing the file",
     "no-valid-rows": "No valid rows to save",
     "loading-preview": "Processing file...",
-    "saving": "Saving...",
     "validation": {
       "required": "Field '{{field}}' is required",
       "max-length": "'{{field}}' cannot exceed {{max}} characters",
