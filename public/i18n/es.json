@@ -27,7 +27,6 @@
     "medicamentos": "Medicamentos",
     "presentacionesVenta": "Presentaciones de Venta",
     "formulacionesClinicas": "Formulaciones Clínicas",
-    "inventario": "Inventario",
     "lotes": "Lotes",
     "stockPorSucursal": "Stock por Sucursal",
     "transferencias": "Transferencias",
@@ -92,28 +91,13 @@
     "cancel": "Cancelar",
     "delete": "Eliminar",
     "edit": "Editar",
-    "view": "Ver",
-    "update": "Actualizar",
-    "create": "Crear",
-    "clean": "Limpiar",
     "export": "Exportar",
-    "return": "Volver",
-    "add": "Agregar",
     "close": "Cerrar",
-    "ok": "OK",
-    "accept": "Aceptar",
-    "reject": "Rechazar",
-    "confirm": "Confirmar",
-    "continue": "Seguir editando",
-    "upload-files": "Cargar archivos",
-    "download": "Descargar",
-    "select": "Seleccionar",
-    "back": "Volver"
+    "confirm": "Confirmar"
   },
   "general": {
     "errors": {
       "required": "Este campo es obligatorio",
-      "minValue": "El valor mínimo es {{min}}",
       "maxLength": "La longitud máxima es de {{max}} caracteres",
       "password": "La contraseña debe tener entre 8 y 128 caracteres, con mayúscula, minúscula y número"
     }
@@ -138,8 +122,6 @@
   "header.logout": "Cerrar sesión",
   "header.changePassword": "Cambiar contraseña",
   "header.profileMenu": "Menú de usuario",
-  "header.reloadPermissions": "Recargar permisos",
-  "header.roles": "Roles",
   "header.noNotifications": "Sin notificaciones",
   "header.notifications": "Notificaciones",
   "header.language": "Idioma",
@@ -169,19 +151,12 @@
   },
   "CONFIRMATION": {
     "CHANGE_LANGUAGE_TITLE": "Cambiar idioma",
-    "CHANGE_LANGUAGE_MESSAGE": "La interfaz se actualizará al idioma seleccionado. ¿Deseas continuar?",
-    "RELOAD_PERMISSIONS_TITLE": "Recargar permisos",
-    "RELOAD_PERMISSIONS_MESSAGE": "Esto obtendrá nuevamente tus permisos y menús desde el servidor. La aplicación se recargará. ¿Deseas continuar?"
+    "CHANGE_LANGUAGE_MESSAGE": "La interfaz se actualizará al idioma seleccionado. ¿Deseas continuar?"
   },
   "errors": {
     "forbidden": "No tienes permisos para esta operación.",
     "forbiddenPage": "No tienes permisos para acceder a esta pantalla.",
     "permissionsLoad": "No se pudieron cargar tus permisos. Recarga la página o vuelve a iniciar sesión.",
-    "unauthorized": "Tu sesión ha expirado. Por favor, inicia sesión de nuevo.",
-    "notFound": "El recurso solicitado no fue encontrado.",
-    "serverError": "Ocurrió un error inesperado en el servidor. Por favor, inténtalo de nuevo más tarde.",
-    "networkError": "Ocurrió un error de red. Por favor, verifica tu conexión a internet e inténtalo de nuevo.",
-    "unknownError": "Ocurrió un error desconocido. Por favor, inténtalo de nuevo más tarde.",
     "exportTooManyRows": "Hay demasiados resultados para exportar. Aplica filtros para reducirlos.",
     "stockSinRegistro": "No se puede completar: el lote {{lote}} no tiene registro de stock en esta sucursal. Regístralo en Stock por Sucursal con cantidad 0 (o pídelo a quien administra el inventario) y vuelve a intentarlo.",
     "concurrencyConflict": "Otra operación modificó estos datos al mismo tiempo. Actualiza la pantalla e inténtalo de nuevo.",
@@ -191,17 +166,7 @@
     "planLecturasIa": "Ya usaste las {{limite}} lecturas con IA de este periodo. Escríbenos para sumar más.",
     "dbDuplicado": "Ya existe un registro con ese mismo valor. Revisa los datos e inténtalo de nuevo.",
     "dbReferenciaInvalida": "El registro hace referencia a datos que ya no existen o todavía está en uso.",
-    "dbValorInvalido": "Uno de los valores está fuera del rango permitido.",
-    "alert": {
-      "denied_access": "Acceso denegado",
-      "session": "Sesión",
-      "warning": "Advertencia",
-      "error": "Error",
-      "notFound": "No encontrado"
-    }
-  },
-  "messages": {
-    "enter-mandatory-field": "Por favor, ingresa un campo obligatorio"
+    "dbValorInvalido": "Uno de los valores está fuera del rango permitido."
   },
   "fields": {
     "codigo": "Código",
@@ -249,9 +214,6 @@
   },
   "carga-masiva": {
     "download-template": "Descargar plantilla",
-    "upload-file": "Subir archivo",
-    "upload-success": "Archivo cargado correctamente.",
-    "upload-error": "Error al cargar el archivo. Verifica el formato e intenta de nuevo.",
     "download-error": "Error al descargar la plantilla. Intenta de nuevo.",
     "template-filename": "plantilla-{{entity}}.xlsx",
     "title": "Carga Masiva",
@@ -263,16 +225,12 @@
     "error-rows": "{{count}} filas con error",
     "total-rows": "{{count}} filas totales",
     "save-valid": "Guardar válidos ({{count}})",
-    "row-number": "Fila",
     "row-status": "Estado",
-    "status-valid": "Válido",
-    "status-error": "Error",
     "save-success": "Se guardaron {{count}} registros correctamente",
     "save-error": "Error al guardar los registros",
     "preview-error": "Error al procesar el archivo",
     "no-valid-rows": "No hay filas válidas para guardar",
     "loading-preview": "Procesando archivo...",
-    "saving": "Guardando...",
     "validation": {
       "required": "El campo '{{field}}' es obligatorio",
       "max-length": "'{{field}}' no puede superar los {{max}} caracteres",
