@@ -1,6 +1,6 @@
-import { NavItem } from '@matdash/layouts/full/vertical/sidebar/nav-item/nav-item';
-import { navItems } from '@matdash/layouts/full/vertical/sidebar/sidebar-data';
-import { visibleNavItems } from '@matdash/layouts/full/vertical/sidebar/visible-nav-items';
+import { allowedGroups } from '@layout/navigation/allowed-groups';
+import { NAV_GROUPS } from '@layout/navigation/nav-groups';
+import { NavGroup } from '@layout/navigation/nav.model';
 import { ROUTE_PERMISSIONS, grantsPermission, isPlatformRoute, routeModule } from '@core/auth/route-permissions';
 import { appRoutes } from '../../../app.routes';
 import { buildMenuPreview } from './menu-preview';
@@ -18,14 +18,13 @@ function canOpenWith(permisos: { modulo: string; accion: string }[]): (route: st
 }
 
 describe('buildMenuPreview', () => {
-  const groups: NavItem[] = [
-    { id: 1, children: [{ navCap: 'cap.home' }, { displayName: 'nav.dashboard', route: '/dashboard' }] },
+  const groups: NavGroup[] = [
+    { caption: 'cap.home', items: [{ label: 'nav.dashboard', icon: 'i', route: '/dashboard' }] },
     {
-      id: 2,
-      children: [
-        { navCap: 'cap.pos' },
-        { displayName: 'nav.sesionesCaja', route: '/sesiones-caja' },
-        { displayName: 'nav.ventas', route: '/pos' },
+      caption: 'cap.pos',
+      items: [
+        { label: 'nav.sesionesCaja', icon: 'i', route: '/sesiones-caja' },
+        { label: 'nav.ventas', icon: 'i', route: '/pos' },
       ],
     },
   ];
@@ -47,7 +46,7 @@ describe('buildMenuPreview', () => {
 });
 
 describe('menu preview over the real sidebar', () => {
-  const previewRoutes = buildMenuPreview(navItems, () => true).flatMap(g => g.items.map(i => i.route));
+  const previewRoutes = buildMenuPreview(NAV_GROUPS, () => true).flatMap(g => g.items.map(i => i.route));
 
   it('lists only routes that exist in the app, so the preview never shows a screen the user cannot reach', () => {
     const shell = appRoutes.find(r => r.canActivateChild?.length);
@@ -64,14 +63,14 @@ describe('menu preview over the real sidebar', () => {
   });
 
   it('leaves out platform screens, which the sidebar lists but no company role can grant', () => {
-    const sidebarRoutes = navItems.flatMap(g => (g.children ?? []).flatMap(c => (c.route ? [c.route] : [])));
+    const sidebarRoutes = NAV_GROUPS.flatMap(g => g.items.map(i => i.route));
 
     expect(sidebarRoutes).toContain('/configuracion-pago');
     expect(previewRoutes).not.toContain('/configuracion-pago');
   });
 
   it('gives every group and screen the translation key the sidebar renders', () => {
-    const preview = buildMenuPreview(navItems, () => true);
+    const preview = buildMenuPreview(NAV_GROUPS, () => true);
 
     expect(preview.every(g => g.label.startsWith('breadcrumbs.'))).toBeTrue();
     expect(preview.flatMap(g => g.items).every(i => i.label.startsWith('nav.'))).toBeTrue();
@@ -85,8 +84,8 @@ describe('menu preview over the real sidebar', () => {
       { modulo: 'Inventarios', accion: 'Crear' },
     ]);
 
-    const visibleInPreview = buildMenuPreview(navItems, canOpen).flatMap(g => g.items.filter(i => i.visible).map(i => i.route));
-    const listedInSidebar = visibleNavItems(navItems, canOpen).flatMap(g => (g.children ?? []).flatMap(c => (c.route ? [c.route] : [])));
+    const visibleInPreview = buildMenuPreview(NAV_GROUPS, canOpen).flatMap(g => g.items.filter(i => i.visible).map(i => i.route));
+    const listedInSidebar = allowedGroups(NAV_GROUPS, canOpen).flatMap(g => g.items.map(i => i.route));
 
     expect(visibleInPreview).toEqual(['/dashboard', '/pos', '/pacientes']);
     expect(visibleInPreview).toEqual(listedInSidebar);

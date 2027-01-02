@@ -1,5 +1,3 @@
-@use 'src/assets/scss/variables' as *;
-
 $blue: #046cb8;
 
 :host {
@@ -58,13 +56,13 @@ p {
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 700 24px/1 $font-display;
+  font: 700 24px/1 var(--font-display);
   letter-spacing: 0.06em;
 }
 
 .headline {
   max-width: 11em;
-  font: 600 clamp(28px, 2.8vw, 42px) / 1.12 $font-display;
+  font: 600 clamp(28px, 2.8vw, 42px) / 1.12 var(--font-display);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -73,7 +71,7 @@ p {
   max-width: 36ch;
   margin-top: 14px;
   color: #e3f1fc;
-  font: 400 16px/1.5 $font-family;
+  font: 400 16px/1.5 var(--font-text);
 }
 
 @media (max-width: 900px) {

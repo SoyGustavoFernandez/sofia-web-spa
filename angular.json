@@ -43,7 +43,7 @@
                 "output": "/"
               }
             ],
-            "styles": ["src/styles.scss", "src/assets/scss/style.scss"],
+            "styles": ["src/styles/index.scss", "src/styles.scss"],
             "scripts": ["node_modules/@iconify/iconify/dist/iconify.min.js"]
           },
           "configurations": {

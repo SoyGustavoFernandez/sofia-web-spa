@@ -131,6 +131,10 @@
     "date-from": "Fecha desde",
     "date-to": "Fecha hasta"
   },
+  "header.toggleMenu": "Contraer o ampliar el menú",
+  "header.skipToContent": "Ir al contenido",
+  "header.mainMenu": "Menú principal",
+  "header.closeMenu": "Cerrar el menú",
   "header.logout": "Cerrar sesión",
   "header.changePassword": "Cambiar contraseña",
   "header.profileMenu": "Menú de usuario",

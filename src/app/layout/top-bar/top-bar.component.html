@@ -1,0 +1,73 @@
+<button
+  mat-icon-button
+  data-testid="menu-toggle"
+  [attr.aria-label]="'header.toggleMenu' | transloco"
+  (click)="menuToggled.emit()">
+  <mat-icon>menu</mat-icon>
+</button>
+<span class="today">{{ today() }}</span>
+
+<div class="actions">
+  <button
+    mat-icon-button
+    [matMenuTriggerFor]="notices"
+    [attr.aria-label]="'header.notifications' | transloco">
+    <mat-icon>notifications_none</mat-icon>
+  </button>
+  <mat-menu #notices="matMenu">
+    <p class="menu-note">{{ 'header.noNotifications' | transloco }}</p>
+  </mat-menu>
+
+  <button
+    mat-button
+    class="language"
+    [matMenuTriggerFor]="languageMenu"
+    [attr.aria-label]="'header.language' | transloco">
+    <mat-icon>language</mat-icon>
+    {{ language().toUpperCase() }}
+  </button>
+  <mat-menu #languageMenu="matMenu">
+    @for (option of languages; track option.code) {
+      <button
+        mat-menu-item
+        [attr.aria-current]="option.code === language()"
+        (click)="changeLanguage(option.code)">
+        <mat-icon>{{ option.code === language() ? 'check' : '' }}</mat-icon>
+        <span>{{ option.name }}</span>
+      </button>
+    }
+  </mat-menu>
+
+  <!-- Shown at every width: it is the only way to sign out or change the password -->
+  <button
+    mat-icon-button
+    class="profile"
+    data-testid="profile"
+    [matMenuTriggerFor]="profileMenu"
+    [attr.aria-label]="'header.profileMenu' | transloco">
+    @if (userInitials()) {
+      <span class="avatar" aria-hidden="true">{{ userInitials() }}</span>
+    } @else {
+      <mat-icon>person</mat-icon>
+    }
+  </button>
+  <mat-menu #profileMenu="matMenu" xPosition="before">
+    <div class="menu-person">
+      <strong>{{ userName() }}</strong>
+      <span>{{ companyName() }}</span>
+    </div>
+    <mat-divider />
+    <a mat-menu-item routerLink="/cambiar-clave" data-testid="change-password">
+      <mat-icon>key</mat-icon>
+      <span>{{ 'header.changePassword' | transloco }}</span>
+    </a>
+    <button mat-menu-item data-testid="logout" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>{{ 'header.logout' | transloco }}</span>
+    </button>
+    <mat-divider />
+    <p class="menu-note">
+      {{ 'header.version' | transloco }}: {{ appVersion }}
+    </p>
+  </mat-menu>
+</div>

@@ -12,7 +12,7 @@
       "@environment/*": ["./src/environments/*"],
       "@shared/*": ["./src/app/shared/*"],
       "@core/*": ["./src/app/core/*"],
-      "@matdash/*": ["./src/app/matdash/*"]
+      "@layout/*": ["./src/app/layout/*"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

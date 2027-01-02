@@ -1,0 +1,125 @@
+// Small single-purpose classes. Only the ones the templates use; add more when a page needs them.
+$steps: (
+  0: 0,
+  1: 4px,
+  2: 8px,
+  3: 12px,
+  4: 24px,
+);
+
+@each $step, $size in $steps {
+  .gap-#{$step} {
+    gap: $size !important;
+  }
+
+  .p-#{$step} {
+    padding: $size !important;
+  }
+
+  .m-#{$step} {
+    margin: $size !important;
+  }
+
+  @each $side, $edge in (t: top, b: bottom, s: inline-start, e: inline-end) {
+    .p#{$side}-#{$step} {
+      padding-#{$edge}: $size !important;
+    }
+
+    .m#{$side}-#{$step} {
+      margin-#{$edge}: $size !important;
+    }
+  }
+}
+
+.d-none {
+  display: none !important;
+}
+
+.d-block {
+  display: block !important;
+}
+
+.d-flex {
+  display: flex !important;
+}
+
+.flex-wrap {
+  flex-wrap: wrap !important;
+}
+
+.flex-grow-1 {
+  flex-grow: 1 !important;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0 !important;
+}
+
+.align-items-start {
+  align-items: flex-start !important;
+}
+
+.align-items-center {
+  align-items: center !important;
+}
+
+.justify-content-between {
+  justify-content: space-between !important;
+}
+
+.justify-content-center {
+  justify-content: center !important;
+}
+
+.justify-content-end {
+  justify-content: flex-end !important;
+}
+
+.w-100,
+.full-width {
+  width: 100% !important;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.text-end {
+  text-align: end !important;
+}
+
+.text-nowrap {
+  white-space: nowrap !important;
+}
+
+.text-muted {
+  color: var(--mat-sys-on-surface-variant) !important;
+}
+
+.text-success {
+  color: var(--color-success) !important;
+}
+
+.text-warning {
+  color: var(--color-warning) !important;
+}
+
+.text-danger {
+  color: var(--mat-sys-error) !important;
+}
+
+.bg-warning {
+  background-color: var(--color-warning-fill) !important;
+}
+
+.border-top {
+  border-top: 1px solid var(--mat-sys-outline-variant) !important;
+}
+
+.border-bottom {
+  border-bottom: 1px solid var(--mat-sys-outline-variant) !important;
+}
+
+.rounded {
+  border-radius: var(--radius-card) !important;
+}

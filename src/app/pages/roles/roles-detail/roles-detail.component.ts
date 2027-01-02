@@ -12,7 +12,7 @@ import { ConfirmDialogComponent, ConfirmDialogData } from '@shared/components/co
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { AuthService } from '@core/auth/auth.service';
 import { grantsPermission, routeModule } from '@core/auth/route-permissions';
-import { navItems } from '@matdash/layouts/full/vertical/sidebar/sidebar-data';
+import { NAV_GROUPS } from '@layout/navigation/nav-groups';
 import { RolService } from '../services/rol.service';
 import { RolResponse, PermisoCatalogGroup, PermisoRolDto, SucursalRolItem } from '../models/rol.model';
 import { buildMenuPreview } from '../models/menu-preview';
@@ -86,7 +86,7 @@ export class RolesDetailComponent implements OnInit {
   readonly menuPreview = computed(() => {
     const roles = [this.nombreRol()];
     const permisos = this.permisosActivos().map(p => ({ modulo: p.moduloSistema, accion: p.accion }));
-    return buildMenuPreview(navItems, route => {
+    return buildMenuPreview(NAV_GROUPS, route => {
       const modulo = routeModule(route);
       return !modulo || grantsPermission(roles, permisos, modulo);
     });

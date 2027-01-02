@@ -1,0 +1,130 @@
+@use '@angular/material' as mat;
+
+// Angular Material dressed with the SOFIA palette, only through its public theming API
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: (
+          Inter,
+          system-ui,
+          sans-serif,
+        ),
+        brand-family: (
+          'Space Grotesk',
+          Inter,
+          system-ui,
+          sans-serif,
+        ),
+      ),
+      density: 0,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: #046cb8,
+      on-primary: #ffffff,
+      primary-container: #d4e6f3,
+      on-primary-container: #063a64,
+      secondary-container: #e8f2f9,
+      on-secondary-container: #03518a,
+      background: #f6fafd,
+      on-background: #0a1f36,
+      surface: #ffffff,
+      surface-bright: #f6fafd,
+      surface-container-lowest: #ffffff,
+      surface-container-low: #f1f6fa,
+      surface-container: #ffffff,
+      surface-container-high: #e8f2f9,
+      surface-container-highest: #dcebf6,
+      on-surface: #0a1f36,
+      on-surface-variant: #3e5773,
+      outline: #7d93a8,
+      outline-variant: #c8dfef,
+      error: #b3261e,
+      body-large-size: 14px,
+      body-large-tracking: 0,
+      body-medium-tracking: 0,
+      label-large-tracking: 0,
+    )
+  );
+
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--radius-control),
+      outlined-container-shape: var(--radius-control),
+      outlined-outline-color: var(--mat-sys-primary),
+      protected-container-shape: var(--radius-control),
+      text-container-shape: var(--radius-control),
+      tonal-container-shape: var(--radius-control),
+    )
+  );
+  @include mat.card-overrides(
+    (
+      elevated-container-color: #ffffff,
+      elevated-container-shape: var(--radius-card),
+      elevated-container-elevation: 0 1px 3px rgb(10 31 54 / 10%),
+    )
+  );
+  @include mat.datepicker-overrides(
+    (
+      calendar-container-background-color: #ffffff,
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-color: #ffffff,
+      container-shape: 16px,
+      subhead-font: var(--font-display),
+      subhead-size: 20px,
+      subhead-weight: 600,
+      supporting-text-color: var(--mat-sys-on-surface),
+    )
+  );
+  @include mat.menu-overrides(
+    (
+      container-color: #ffffff,
+      container-shape: var(--radius-card),
+      item-hover-state-layer-color: var(--mat-sys-surface-bright),
+      item-focus-state-layer-color: var(--mat-sys-surface-container-highest),
+    )
+  );
+  @include mat.select-overrides(
+    (
+      panel-background-color: #ffffff,
+    )
+  );
+  @include mat.table-overrides(
+    (
+      background-color: transparent,
+      header-headline-weight: 600,
+      row-item-outline-color: var(--mat-sys-outline-variant),
+    )
+  );
+  @include mat.tooltip-overrides(
+    (
+      container-color: var(--mat-sys-on-surface),
+      container-shape: 6px,
+    )
+  );
+  @include mat.paginator-overrides(
+    (
+      container-background-color: transparent,
+    )
+  );
+  @include mat.form-field-density(-3);
+}
+
+// Floating panels sit above the page; cards only rest on it
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel {
+  box-shadow: 0 8px 24px rgb(10 31 54 / 16%) !important;
+}

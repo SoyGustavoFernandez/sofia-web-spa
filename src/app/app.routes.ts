@@ -1,5 +1,5 @@
 import { Route } from '@angular/router';
-import { FullComponent } from '@matdash/layouts/full/full.component';
+import { ShellComponent } from '@layout/shell/shell.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { authGuard } from '@core/auth/auth.guard';
 import { permissionGuard } from '@core/auth/permission.guard';
@@ -42,7 +42,7 @@ export const appRoutes: Route[] = [
   },
   {
     path: '',
-    component: FullComponent,
+    component: ShellComponent,
     canActivate: [authGuard],
     // Each child is checked against ROUTE_PERMISSIONS (core/auth/route-permissions.ts)
     canActivateChild: [passwordChangeGuard, permissionGuard],

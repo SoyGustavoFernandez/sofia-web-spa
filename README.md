@@ -84,13 +84,13 @@
 | --------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | **Framework Base**          | Angular                                 | `~20.3.32` (Standalone components, Control Flow `@if/@for`, Signals)                                                        |
 | **Librería de Componentes** | Angular Material / CDK                  | `~20.2.14` (Tema Material 3)                                                                                                |
-| **Iconografía**             | Material Icons / Iconify / Tabler Icons | Fuente Material Icons (Google Fonts), `@iconify/iconify` `2.0.3` (empaquetado localmente), `angular-tabler-icons` `^3.26.0` |
+| **Iconografía**             | Material Icons / Iconify                | Fuente Material Icons (Google Fonts), `@iconify/iconify` `2.0.3` (empaquetado localmente) con el juego Solar (CC BY 4.0)     |
 | **Reactividad y Estado**    | Angular Signals & RxJS                  | Signals nativos de Angular + RxJS `~7.8.2`                                                                                  |
 | **Change Detection**        | Zone.js                                 | `~0.15.1` (con `eventCoalescing: true`)                                                                                     |
 | **Lenguaje**                | TypeScript                              | `~5.8.3` (Target ES2022, Strict mode)                                                                                       |
 | **Build Tool & Bundler**    | Angular CLI / Webpack                   | `@angular-devkit/build-angular:browser` `~20.3.37`                                                                          |
 | **Internacionalización**    | @jsverse/transloco                      | `^7.6.1` (26 scopes en uso cargados bajo demanda, idiomas `es`/`en`, default `es`)                                          |
-| **Estilos**                 | SCSS / MatDash PRO                      | SCSS modular (`sass` `^1.97.3`), soporte responsive                                                                         |
+| **Estilos**                 | SCSS propio                             | `src/styles`: tema de Angular Material, columnas y clases utilitarias de Kompila                                             |
 | **Pruebas Unitarias**       | Karma + Jasmine                         | Karma `~6.4.0`, Jasmine `~5.6.0`, soporte ChromeHeadlessCI                                                                  |
 | **Linters y Formato**       | ESLint + Prettier                       | ESLint `^9.39.3` (Flat Config), Prettier `^3.8.3`                                                                           |
 | **Git Hooks**               | Husky + Commitlint + Lint-Staged        | Husky `^8.0.3`, Commitlint `^19.8.1`, Lint-Staged `^16.3.1`                                                                 |
@@ -101,9 +101,10 @@
 
 - `src/app/core`: autenticación y permisos (`auth`), guardias, interceptores HTTP, servicios transversales y configuración de Transloco.
 - `src/app/shared`: componentes, directivas, pipes, modelos y utilidades compartidas.
-- `src/app/matdash`: plantilla base MatDash (layouts, configuración, pipes y servicios).
+- `src/app/layout`: estructura propia de la aplicación (menú lateral, cabecera y marco de página). Las pantallas del menú se definen en `layout/navigation/nav-groups.ts`.
+- `src/styles`: estilos globales propios. Las licencias de iconos y letras están en `public/third-party-notices.txt`.
 - `src/app/pages`: una carpeta por funcionalidad (búsqueda, detalle, modelos y servicios junto a sus rutas).
-- Alias de rutas de TypeScript: `@core/*`, `@shared/*`, `@matdash/*` y `@environment/*`.
+- Alias de rutas de TypeScript: `@core/*`, `@shared/*`, `@layout/*` y `@environment/*`.
 - **Internacionalización:** idiomas `es`/`en`, archivos en `public/i18n/{scope}/{lang}.json`; el idioma se cambia desde la cabecera.
 - **Pruebas:** 75 archivos `*.spec.ts` junto al código que prueban.
 
@@ -232,7 +233,7 @@ Inicia el dev-server en `http://localhost:4200/` y abre automáticamente el nave
 
 1. **Aseguradoras en Punto de Venta:** El bloque de aseguradoras dentro del formulario de nueva venta está deshabilitado temporalmente (`mostrarAseguradora = false` en `nueva-venta.component.ts`).
 2. **Módulos backend con UI pendiente:** Transferencias entre sucursales, Delivery, Órdenes Magistrales, Agenda de Servicios e Inmunizaciones, Cuarentena y Actas de Destrucción DIGEMID, consulta de devoluciones (listado/detalle) y Auditoría existen en la API pero no tienen pantalla enrutada en la SPA.
-3. **Código sin uso pendiente de depuración:** el componente `pages/empresa/empresa-maintenance`, el componente `shared/components/carga-masiva` (reemplazado por `carga-masiva-page`), siete scopes de traducción que ninguna pantalla carga (`auditoria`, `inventarios`, `login`, `seguridad`, `servicios`, `transferencias`, `uom` en `public/i18n/`) y el menú del layout horizontal de la plantilla (`matdash/layouts/full/horizontal/sidebar/sidebar-data.ts`), que apunta a rutas inexistentes.
+3. **Código sin uso pendiente de depuración:** el componente `pages/empresa/empresa-maintenance`, el componente `shared/components/carga-masiva` (reemplazado por `carga-masiva-page`) y siete scopes de traducción que ninguna pantalla carga (`auditoria`, `inventarios`, `login`, `seguridad`, `servicios`, `transferencias`, `uom` en `public/i18n/`).
 
 ---
 

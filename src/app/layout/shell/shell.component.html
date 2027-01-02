@@ -1,0 +1,30 @@
+<a
+  class="skip"
+  href="#content"
+  (click)="$event.preventDefault(); content.focus()">
+  {{ 'header.skipToContent' | transloco }}
+</a>
+<csw-loading-bar />
+
+<mat-sidenav-container autosize>
+  <mat-sidenav
+    fixedInViewport
+    [class.compact]="compact()"
+    [mode]="narrow() ? 'over' : 'side'"
+    [autoFocus]="narrow() ? 'first-tabbable' : false"
+    [opened]="opened()"
+    (closedStart)="closeDrawer()">
+    <app-side-menu
+      [compact]="compact()"
+      [closable]="narrow()"
+      (closed)="closeDrawer()" />
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <app-top-bar (menuToggled)="toggleMenu()" />
+    <main #content id="content" tabindex="-1">
+      <div class="page"><router-outlet /></div>
+      <app-kompila-footer />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

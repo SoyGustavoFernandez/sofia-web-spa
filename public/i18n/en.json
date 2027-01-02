@@ -131,6 +131,10 @@
     "date-from": "Date from",
     "date-to": "Date to"
   },
+  "header.toggleMenu": "Collapse or expand the menu",
+  "header.skipToContent": "Skip to content",
+  "header.mainMenu": "Main menu",
+  "header.closeMenu": "Close the menu",
   "header.logout": "Sign Out",
   "header.changePassword": "Change password",
   "header.profileMenu": "User menu",
