@@ -198,6 +198,12 @@ describe('RolesDetailComponent — permission labels', () => {
     expect(ordenado[2].acciones).toEqual(['AperturarCaja', 'Leer']);
   });
 
+  it('does not offer the AI prescription permission while prescription reading is off', () => {
+    const { component } = loadRole('Cajero', [{ modulo: 'Recetas', acciones: ['Leer', 'Analizar'] }], []);
+
+    expect(component.permisosCatalogOrdenado()).toEqual([{ modulo: 'Recetas', acciones: ['Leer'] }]);
+  });
+
   it('renders the translated labels in the permissions tab and never a translation key', async () => {
     const { fixture } = loadRole('Cajero', CATALOG, []);
 

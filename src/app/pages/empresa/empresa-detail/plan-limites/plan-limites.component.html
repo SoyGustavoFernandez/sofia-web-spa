@@ -72,18 +72,20 @@
             <mat-error>{{ t('errorMinimoUno') }}</mat-error>
           </mat-form-field>
         </div>
-        <div class="col-md-4">
-          <mat-form-field appearance="outline" class="w-100">
-            <mat-label>{{ t('lecturasIa') }}</mat-label>
-            <input
-              matInput
-              type="number"
-              min="0"
-              formControlName="limiteLecturasIa"
-              data-testid="limite-lecturas" />
-            <mat-error>{{ t('errorMinimoCero') }}</mat-error>
-          </mat-form-field>
-        </div>
+        @if (lecturaIaDisponible) {
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ t('lecturasIa') }}</mat-label>
+              <input
+                matInput
+                type="number"
+                min="0"
+                formControlName="limiteLecturasIa"
+                data-testid="limite-lecturas" />
+              <mat-error>{{ t('errorMinimoCero') }}</mat-error>
+            </mat-form-field>
+          </div>
+        }
         <div class="col-12 d-flex justify-content-end">
           <button
             mat-flat-button
@@ -99,29 +101,31 @@
         </div>
       </form>
 
-      <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-        <mat-form-field appearance="outline">
-          <mat-label>{{ t('paquetes') }}</mat-label>
-          <input
-            matInput
-            type="number"
-            min="1"
-            max="100"
-            [formControl]="paquetes"
-            data-testid="paquetes" />
-          <mat-error>{{ t('errorPaquetes') }}</mat-error>
-        </mat-form-field>
-        <button
-          mat-stroked-button
-          type="button"
-          data-testid="agregar-lecturas"
-          [disabled]="procesando()"
-          appConfirmar="lecturas"
-          [confirmarSi]="paquetes.valid"
-          (confirmado)="agregarLecturas()">
-          {{ t('agregarLecturas') }}
-        </button>
-      </div>
+      @if (lecturaIaDisponible) {
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ t('paquetes') }}</mat-label>
+            <input
+              matInput
+              type="number"
+              min="1"
+              max="100"
+              [formControl]="paquetes"
+              data-testid="paquetes" />
+            <mat-error>{{ t('errorPaquetes') }}</mat-error>
+          </mat-form-field>
+          <button
+            mat-stroked-button
+            type="button"
+            data-testid="agregar-lecturas"
+            [disabled]="procesando()"
+            appConfirmar="lecturas"
+            [confirmarSi]="paquetes.valid"
+            (confirmado)="agregarLecturas()">
+            {{ t('agregarLecturas') }}
+          </button>
+        </div>
+      }
     }
   </div>
 </ng-container>

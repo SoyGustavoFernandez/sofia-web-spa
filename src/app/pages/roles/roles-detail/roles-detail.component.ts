@@ -9,6 +9,7 @@ import { forkJoin, switchMap, of, map } from 'rxjs';
 import { MaterialModule } from '@shared/material.module';
 import { PageHeaderComponent, BreadcrumbItem } from '@shared/components/page-header/page-header.component';
 import { ConfirmDialogComponent, ConfirmDialogData } from '@shared/components/confirm-dialog/confirm-dialog.component';
+import { LECTURA_RECETAS_IA } from '@core/config/lectura-recetas-ia.token';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { AuthService } from '@core/auth/auth.service';
 import { grantsPermission, routeModule } from '@core/auth/route-permissions';
@@ -92,10 +93,12 @@ export class RolesDetailComponent implements OnInit {
     });
   });
 
+  private readonly lecturaIaDisponible = inject(LECTURA_RECETAS_IA);
+
   // Modules and actions in the order of the labels the user reads; the names stay raw for the toggles
   readonly permisosCatalogOrdenado = computed(() =>
     this.permisosCatalog()
-      .map(g => ({ modulo: g.modulo, acciones: [...g.acciones].sort((a, b) => this.accionLabel(a).localeCompare(this.accionLabel(b))) }))
+      .map(g => ({ modulo: g.modulo, acciones: g.acciones.filter(a => this.lecturaIaDisponible || a !== 'Analizar').sort((a, b) => this.accionLabel(a).localeCompare(this.accionLabel(b))) }))
       .sort((a, b) => this.moduloLabel(a.modulo).localeCompare(this.moduloLabel(b.modulo))),
   );
 

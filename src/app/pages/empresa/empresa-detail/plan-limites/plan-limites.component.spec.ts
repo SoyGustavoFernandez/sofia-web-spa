@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { environment } from '@environment/environment';
+import { LECTURA_RECETAS_IA } from '@core/config/lectura-recetas-ia.token';
 import { ErrorNotifierService } from '@core/services/shared/error-notifier.service';
 import { provideTranslocoTesting } from '@shared/testing/transloco-testing.providers';
 import { EmpresaDto, EstadoEmpresa, PlanSuscripcion } from '../../models/empresa.model';
@@ -27,10 +28,10 @@ const EMPRESA: EmpresaDto = {
   limiteLecturasIa: null,
 };
 
-function setup(editable = true, empresa: EmpresaDto = EMPRESA) {
+function setup(editable = true, empresa: EmpresaDto = EMPRESA, lecturaIa = true) {
   TestBed.configureTestingModule({
     imports: [PlanLimitesComponent],
-    providers: [provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations(), provideTranslocoTesting()],
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations(), provideTranslocoTesting(), { provide: LECTURA_RECETAS_IA, useValue: lecturaIa }],
   });
   const notifier = TestBed.inject(ErrorNotifierService);
   spyOn(notifier, 'showSuccess');
@@ -86,6 +87,15 @@ describe('PlanLimitesComponent', () => {
     const texto = query('limites-vigentes')?.textContent?.replace(/\s+/g, ' ');
     expect(texto).toContain('2 empresa.suscripcion.deMaximo');
     expect(texto).toContain('7 empresa.suscripcion.deMaximo');
+  });
+
+  it('mentions no AI readings while prescription reading is off', () => {
+    const { query } = setup(true, EMPRESA, false);
+
+    expect(query('limites-vigentes')?.textContent).not.toContain('empresa.suscripcion.lecturasPorPeriodo');
+    expect(query('limite-lecturas')).toBeNull();
+    expect(query('agregar-lecturas')).toBeNull();
+    expect(query('guardar-limites')).not.toBeNull();
   });
 
   it('adds reading packs', () => {

@@ -1,5 +1,5 @@
 {
-  "version": "Versión del 17/12/2026",
+  "version": "Versión del 01/01/2027",
   "titulos": {
     "terminos": "Términos y condiciones",
     "privacidad": "Política de privacidad"
@@ -72,7 +72,7 @@
       },
       "ia": {
         "titulo": "9. Funciones con inteligencia artificial",
-        "texto": "La lectura de recetas y las sugerencias de productos se generan automáticamente y pueden equivocarse u omitir información. Son una ayuda: un profesional debe verificar cada receta, medicamento, dosis y cantidad antes de dispensar. SOFIA no reemplaza el criterio del químico farmacéutico ni del médico."
+        "texto": "Por ahora, SOFIA no ofrece la lectura de recetas con inteligencia artificial. Si la habilitamos, será opcional y solo una ayuda: puede equivocarse u omitir información, y un profesional debe verificar cada receta, medicamento, dosis y cantidad antes de dispensar. SOFIA no reemplaza el criterio del químico farmacéutico ni del médico."
       },
       "sunat": {
         "titulo": "10. SUNAT y DIGEMID",
@@ -124,11 +124,11 @@
       },
       "proveedores": {
         "titulo": "6. Proveedores y transferencia fuera del Perú",
-        "texto": "Usamos Microsoft Azure para el alojamiento y el envío de correos, y Google para las fuentes tipográficas y, si tu empresa la activa, la lectura de recetas. Si activas la facturación electrónica, los comprobantes se envían a ese servicio y a SUNAT. Estos proveedores pueden tratar datos fuera del Perú."
+        "texto": "Usamos Microsoft Azure para el alojamiento y el envío de correos, y Google para las fuentes tipográficas. Si activas la facturación electrónica, los comprobantes se envían a ese servicio y a SUNAT. Estos proveedores pueden tratar datos fuera del Perú."
       },
       "ia": {
         "titulo": "7. Lectura de recetas con inteligencia artificial",
-        "texto": "Es opcional y está desactivada hasta que un administrador la activa. Al usarla, la foto completa de la receta se envía a Google (Gemini) antes de anonimizar nada, y puede mostrar datos personales y de salud."
+        "texto": "Esta función no está disponible por ahora: SOFIA no envía fotos de recetas a ningún proveedor de inteligencia artificial. Antes de habilitarla actualizaremos esta política para explicar qué datos usa y quién los recibe, y solo funcionará si un administrador de tu empresa la activa."
       },
       "conservacion": {
         "titulo": "8. Cuánto tiempo se conservan",

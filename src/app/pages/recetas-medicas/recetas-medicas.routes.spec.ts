@@ -1,3 +1,6 @@
+import { TestBed } from '@angular/core/testing';
+import { CanActivateFn, UrlTree, provideRouter } from '@angular/router';
+import { LECTURA_RECETAS_IA } from '@core/config/lectura-recetas-ia.token';
 import { ROUTE_ACTIONS } from '@core/auth/route-permissions';
 import { RECETAS_MEDICAS_ROUTES } from './recetas-medicas.routes';
 import { RecetasSearchComponent } from './recetas-search/recetas-search.component';
@@ -26,6 +29,23 @@ describe('RECETAS_MEDICAS_ROUTES', () => {
     const paths = RECETAS_MEDICAS_ROUTES.map(r => r.path);
     expect(paths.indexOf('escanear')).toBeLessThan(paths.indexOf(':id'));
     expect(paths.indexOf('nueva')).toBeLessThan(paths.indexOf(':id'));
+  });
+
+  it('sends the scanner address back to the list while prescription reading is off', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const guard = byPath('escanear')?.canActivate?.[0] as CanActivateFn;
+    const run = () => TestBed.runInInjectionContext(() => guard({} as never, {} as never));
+
+    expect((run() as UrlTree).toString()).toBe('/recetas-medicas');
+  });
+
+  it('opens the scanner once prescription reading is on', () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), { provide: LECTURA_RECETAS_IA, useValue: true }],
+    });
+    const guard = byPath('escanear')?.canActivate?.[0] as CanActivateFn;
+
+    expect(TestBed.runInInjectionContext(() => guard({} as never, {} as never))).toBeTrue();
   });
 
   it('declares every prescription route the permission guard gates by action, so a rename cannot unguard it', () => {
