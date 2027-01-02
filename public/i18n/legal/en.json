@@ -28,7 +28,6 @@
     "domicilio": "Address",
     "correo": "Contact email",
     "telefono": "Phone",
-    "telefonoHint": "With country code, digits only. E.g. 51987654321",
     "rucInvalido": "The RUC has 11 digits",
     "telefonoInvalido": "Enter 8 to 15 digits, without spaces or symbols",
     "correoInvalido": "Enter a valid email",

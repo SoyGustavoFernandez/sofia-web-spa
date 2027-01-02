@@ -32,20 +32,20 @@
           }
         </div>
 
-        <div class="row g-3">
+        <div class="row campos">
           <form [formGroup]="form" class="col-md-7">
-            <div class="row g-3">
+            <div class="row campos">
               <div class="col-12">
                 <mat-form-field
                   appearance="outline"
-                  class="w-100 campo-con-ayuda">
+                  subscriptSizing="dynamic"
+                  class="w-100">
                   <mat-label>{{ t('whatsappNumero') }}</mat-label>
                   <input
                     matInput
                     formControlName="whatsappNumero"
                     inputmode="numeric"
                     maxlength="15" />
-                  <mat-hint>{{ t('whatsappNumeroHint') }}</mat-hint>
                   @if (form.controls.whatsappNumero.hasError('required')) {
                     <mat-error>{{
                       'general.errors.required' | transloco
@@ -61,14 +61,14 @@
               <div class="col-12">
                 <mat-form-field
                   appearance="outline"
-                  class="w-100 campo-con-ayuda">
+                  subscriptSizing="dynamic"
+                  class="w-100">
                   <mat-label>{{ t('yapeNumero') }}</mat-label>
                   <input
                     matInput
                     formControlName="yapeNumero"
                     inputmode="numeric"
                     maxlength="9" />
-                  <mat-hint>{{ t('yapeNumeroHint') }}</mat-hint>
                   @if (form.controls.yapeNumero.hasError('pattern')) {
                     <mat-error>{{ t('yapeNumeroInvalido') }}</mat-error>
                   }
@@ -78,14 +78,14 @@
               <div class="col-12">
                 <mat-form-field
                   appearance="outline"
-                  class="w-100 campo-con-ayuda">
+                  subscriptSizing="dynamic"
+                  class="w-100">
                   <mat-label>{{ t('instrucciones') }}</mat-label>
                   <textarea
                     matInput
                     formControlName="instrucciones"
                     rows="4"
                     maxlength="500"></textarea>
-                  <mat-hint>{{ t('instruccionesHint') }}</mat-hint>
                   @if (form.controls.instrucciones.hasError('maxlength')) {
                     <mat-error>{{
                       'general.errors.maxLength' | transloco: { max: 500 }
